@@ -12,14 +12,14 @@
 source("setup.R")
 ```
 
-Trees are one of the most fundamental data structures for representing hierarchical relationships. Although this book uses phylogenetic trees as its primary running example — they are where the `ggtree` package suite was born and where its richest applications live — the suite itself is not tied to evolutionary biology. Any data that can be organized as a set of nodes connected by parent-child edges can be imported, manipulated, and visualized with the tools introduced in this book. Hierarchical clustering dendrograms, taxonomic classifications, directory trees, and the tree-shaped subgraphs of general graphs are all first-class citizens.
+Trees are one of the most fundamental data structures for representing hierarchical relationships. Although this book uses phylogenetic trees as its primary running example — they are where the `ggtree` package suite was born and where its richest applications live — the suite itself is not tied to evolutionary biology. Any data that can be organized as a set of nodes connected by parent-child edges can be imported, manipulated, and visualized with the tools introduced in this book. Hierarchical clustering dendrograms, taxonomic classifications, geographic and organizational hierarchies, and the tree-shaped subgraphs of general graphs are all first-class citizens.
 
 ## The tree data model
 
 Whatever their origin, all trees share the same three ingredients:
 
-1. **Nodes**: external nodes (tips/leaves) and internal nodes. In evolutionary biology, tips represent sampled taxa and internal nodes represent hypothetical ancestors; in a clustering dendrogram, tips represent observations and internal nodes represent clusters; in a directory tree, tips are files and internal nodes are folders.
-2. **Edges**: the parent-child links between nodes, optionally associated with a length (genetic divergence in a phylogeny, fusion height in a dendrogram, file size in a directory tree).
+1. **Nodes**: external nodes (tips/leaves) and internal nodes. In evolutionary biology, tips represent sampled taxa and internal nodes represent hypothetical ancestors; in a clustering dendrogram, tips represent observations and internal nodes represent clusters; in a geographic hierarchy, tips are countries and internal nodes are continents.
+2. **Edges**: the parent-child links between nodes, optionally associated with a length (genetic divergence in a phylogeny, fusion height in a dendrogram, population size in a geographic hierarchy).
 3. **Associated data**: any additional variables attached to nodes or branches — bootstrap support, sample metadata, cluster statistics, *etc.*
 
 The `r CRANpkg("tidytree")` package (Chapter \@ref(sec-chapter2)) represents these ingredients as a tidy data frame of nodes with their positions, parent, branch length, and any associated data, so that the `r CRANpkg("dplyr")` verbs can be used to manipulate trees of any origin. The `r Biocpkg("treeio")` package (Chapter \@ref(chapter1)) provides parsers and converters that bring different tree sources into this model, and `r Biocpkg("ggtree")` (Chapter \@ref(sec-chapter4)) visualizes it with the `r CRANpkg("ggplot2")` grammar of graphics.
@@ -37,17 +37,17 @@ Table @tbl-tree-types summarizes common tree types, how they typically arise in 
 tree_types <- data.frame(
   `Tree type` = c("Phylogenetic tree", "Clustering dendrogram",
                   "Taxonomy / classification", "Tree-shaped graph",
-                  "Other tree-like objects", "Other tree-like structures"),
+                  "Other tree-like objects", "Any parent-child edge list"),
   `How it arises` = c("Inferred from sequences by BEAST, MrBayes, RAxML, etc.",
                       "stats::hclust(), cluster::agnes(), etc.",
-                      "Microbiome taxonomic ranks, Linnaean classification",
-                      "Subsets of igraph objects",
+                      "Microbiome taxonomic ranks",
+                      "Tree subgraphs of igraph objects",
                       "phylo4, phylog, phyloseq, obkData, etc.",
-                      "Directory trees, decision trees, etc."),
-  `How to use it` = c("Parsed by treeio", "as.treedata()",
-                      "MicrobiotaProcess", "as.treedata()",
-                      "Supported directly by ggtree() or via as.treedata()",
-                      "Constructed as phylo/treedata"),
+                      "Geographic, organizational, and other hierarchies"),
+  `How to use it` = c("Parsed by treeio", "Passed to ggtree() directly",
+                      "MicrobiotaProcess", "ggtree() directly, or as.phylo()",
+                      "ggtree() directly, or as.treedata()",
+                      "as.phylo() on the edge list"),
   `Covered in` = c("Chapter 2", "Section 7.3", "Chapter 14",
                     "Section 7.4", "Chapter 7", "Section 7.5"),
   check.names = FALSE
@@ -57,15 +57,13 @@ knitr::kable(tree_types)
 
 If your data fits any row of this table, the rest of this book applies to you. Readers from outside evolutionary biology can skim the phylogenetics-specific passages — they are marked with domain notes such as the one below — and follow the general workflow: **import** (Part I) → **visualize** (Part II) → **extend** (Part III).
 
-## Phylogenetic trees: a domain perspective
+## Overview of Phylogenetic Tree Construction {#pc}
 
 ::: {.callout-note}
 ## Domain note: phylogenetics
 
 This section introduces concepts from evolutionary biology — taxa, ancestors, bootstrap support, substitution models — that are specific to phylogenetic trees. Readers working with dendrograms, taxonomies, or other tree-like structures can jump directly to Chapter \@ref(chapter1); the tree formats described there are used well beyond phylogenetics.
 :::
-
-## Overview of Phylogenetic Tree Construction {#pc}
 
 
 Phylogenetic trees are used to describe genealogical relationships among a group of organisms, which can be constructed based on the genetic sequences of the organisms. A rooted phylogenetic tree represents a model of evolutionary history depicted by ancestor-descendant relationships between tree nodes and clustering of `r squote('sister')` or `r squote('cousin')` organisms at a different level of relatedness, as illustrated in Figure @fig-phylogeny. In infectious disease research, phylogenetic trees are usually built from the pathogens' gene or genome sequences to show which pathogen sample is genetically closer to another sample, providing insights into the underlying unobserved epidemiologic linkage and the potential source of an outbreak.

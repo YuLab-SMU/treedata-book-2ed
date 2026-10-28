@@ -1,7 +1,13 @@
 
 html:
 	quarto render --to html
+	python3 tools/check-refs.py
 	# sed -i 's/Chalkduster/Comic Sans MS/g' gh-pages/related-tools.html 
+
+# Chapter/session numbers in the prose are hardcoded and drift silently when
+# chapters or sections are added, removed, or reordered. Run after `make html`.
+checkrefs:
+	python3 tools/check-refs.py
 
 pdf:
 	quarto render --to pdf

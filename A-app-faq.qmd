@@ -1,5 +1,4 @@
 \backmatter
-# (APPENDIX) Appendix {-}
 
 \newpage
 

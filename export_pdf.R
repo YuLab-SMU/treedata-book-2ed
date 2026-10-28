@@ -1,26 +1,26 @@
-rmds <- list.files(pattern = ".Rmd")
-rmds <- rmds[rmds != "crc.Rmd"]
-rmds <- rmds[rmds != "index.Rmd"]
+rmds <- list.files(pattern = "\\.qmd$")
+rmds <- rmds[rmds != "crc.qmd"]
+rmds <- rmds[rmds != "index.qmd"]
 
-system("cat index.Rmd > crc.Rmd")
+system("cat index.qmd > crc.qmd")
 
 for (f in rmds) {
-    cat("\n\n\n", file = "crc.Rmd", append=TRUE)
-    cmd <- paste("cat", f, ">> crc.Rmd")
+    cat("\n\n\n", file = "crc.qmd", append=TRUE)
+    cmd <- paste("cat", f, ">> crc.qmd")
     system(cmd)
 }
 
 library(rmarkdown)
 library(pagedown)
 
-render("crc.Rmd", "book_crc")
+render("crc.qmd", "book_crc")
 print("print to pdf")
 chrome_print('crc.html', timeout=10000)
 
 
 file.rename("crc.pdf", "docs/treedata.pdf")
 
-file.remove("crc.Rmd")
-file.remove("html.Rmd")
+file.remove("crc.qmd")
+file.remove("html.qmd")
 
 print("done...")

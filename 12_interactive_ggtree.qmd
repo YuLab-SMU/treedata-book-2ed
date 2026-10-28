@@ -1,3 +1,5 @@
+\newpage
+
 # Interactive `ggtree` {#sec-interactive-ggtree}
 
 ```{r}
