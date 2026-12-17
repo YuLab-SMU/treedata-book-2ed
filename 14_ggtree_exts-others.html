@@ -104,7 +104,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -422,6 +422,7 @@ div.csl-indent {
 <section id="sec-MicrobiotaProcess" class="level2" data-number="14.1">
 <h2 data-number="14.1" class="anchored" data-anchor-id="sec-MicrobiotaProcess"><span class="header-section-number">14.1</span> Taxonomy Annotation Using MicrobiotaProcess</h2>
 <p>The <a href="https://bioconductor.org/packages/MicrobiotaProcess"><strong>MicrobiotaProcess</strong></a> package provides a LEfSe-like algorithm <span class="citation" data-cites="segata_metagenomic_2011">(<a href="#ref-segata_metagenomic_2011" role="doc-biblioref">Segata et al., 2011</a>)</span> to discover microbiome biomarkers by comparing taxon abundance between different classes. It provides several methods to visualize the analysis result. The <code>ggdiffclade</code> is developed based on <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> <span class="citation" data-cites="yu_ggtree:_2017">(<a href="#ref-yu_ggtree:_2017" role="doc-biblioref">Yu et al., 2017</a>)</span>. In addition to the <code>diff_analysis()</code> result, it also supports a data frame that contains a hierarchical relationship (<em>e.g.</em>, <a href="A-app-tools.html#sec-MicrobiotaProcess-taxonomy">taxonomy annotation</a> or KEGG annotation) with another data frame that contains taxa and factor information and/or pvalue. The following example demonstrates how to use data frames (<em>i.e.</em>, analysis results) to visualize the differential taxonomy tree. More details can be found on the vignette of the <a href="https://bioconductor.org/packages/MicrobiotaProcess"><strong>MicrobiotaProcess</strong></a> package.</p>
+<p>An <code>MPSE</code> object returned by <code>MicrobiotaProcess</code> is not itself a <code>treedata</code> object, so <code>tidytree</code> verbs such as <code>unnest()</code> do not apply to it directly. Extract the taxonomy tree with <code>MicrobiotaProcess::mp_extract_taxatree()</code> and use <code>tidytree</code>, <code>treeio</code>, <code>ggtree</code> and <code>ggtreeExtra</code> on the resulting <code>treedata</code> object (<code>tidytree#46</code>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(MicrobiotaProcess)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>

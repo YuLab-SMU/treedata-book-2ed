@@ -104,7 +104,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -400,9 +400,10 @@ div.csl-indent {
 
 Please cite:
 
-Guangchuang Yu.  Data Integration, Manipulation and Visualization of
-Phylogenetic Trees (1st edition). Chapman and Hall/CRC. 2022,
-doi:10.1201/9781003279242, ISBN: 9781032233574</code></pre>
+Guangchuang Yu, Tommy Tsan-Yuk Lam, Huachen Zhu, Yi Guan. Two methods
+for mapping and visualizing associated data on phylogeny using ggtree.
+Molecular Biology and Evolution. 2018, 35(12):3041-3043.
+doi:10.1093/molbev/msy194</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
 <pre><code>
@@ -573,6 +574,8 @@ Figure&nbsp;9.2: <strong>Scaling selected clade.</strong> Clades can be zoomed i
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(p2)</span>
 <span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="fu">expand</span>(p2, <span class="at">node=</span><span class="dv">23</span>) <span class="sc">%&gt;%</span> <span class="fu">expand</span>(<span class="at">node=</span><span class="dv">21</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>For a large taxonomic tree, derive the internal node of each family from its member tips with <code>tidytree::MRCA()</code> and pass those nodes to <code>collapse()</code> in a loop (<code>ggtree#280</code>). For abundance summaries it is often simpler to aggregate the data by family first and align bars with <code>ggtreeExtra::geom_fruit(geom = geom_bar, mapping = aes(x = abundance, y = Family))</code> in a circular layout, or to use the MicrobiotaProcess taxonomy workflow described in the extensions chapter.</p>
+<p>In circular and fan layouts a collapsed clade’s triangle is drawn in Cartesian coordinates and then bent by <code>coord_polar()</code>, so its edges follow an arc; this is expected, not a malformed triangle (<code>ggtree#593</code>). If straight-sided triangles are important, collapse on a rectangular layout.</p>
 <div id="fig-collapseExpand" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-collapseExpand-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">

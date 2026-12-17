@@ -104,7 +104,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -419,6 +419,7 @@ Figure&nbsp;6.1: <strong>Color tree by continuous or discrete feature.</strong> 
 </div>
 </div>
 </div>
+<p>To colour tip labels rather than branches, map the trait in the label layer and supply a manual scale: <code>ggtree(tr) %&lt;+% tip_data + geom_tiplab(aes(colour = Trait)) + scale_colour_manual(values = c(biotroph = "green", necrotroph = "black", hemibiotroph = "gray"))</code>. Do not pass colour <em>values</em> to the aesthetic — map the trait and let the scale assign colours, otherwise the legend contains only <code>NA</code> and the tips stay grey. If that happens, check that the key column in the attached data exactly matches <code>tree$tip.label</code>; a non-matching key makes <code>%&lt;+%</code> attach nothing (<code>ggtree#602</code>, <code>ggtree#608</code>).</p>
 <p>Users can use any feature (if available), including clade posterior and <em>d<sub>N</sub>/d<sub>S</sub></em>, <em>etc.</em>, to scale the color of the tree. If the feature is a continuous numerical value, <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> provides a <code>continuous</code> parameter to support plotting continuous state transition in edges. Here, we use an example<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> to demonstrate this functionality (Figure <a href="#fig-continuousColor-1" class="quarto-xref">Figure&nbsp;<span>6.2 (a)</span></a>). If you want to add a thin black border in tree branches, you can place a tree with black and slightly thicker branches below your tree to emulate edge outlines as demonstrated in Figure <a href="#fig-continuousColor-2" class="quarto-xref">Figure&nbsp;<span>6.2 (b)</span></a>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggtree)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(treeio)</span>
@@ -820,6 +821,7 @@ Figure&nbsp;6.9: <strong>Annotate one tree with values from different variables.
 <section id="sec-densitree" class="level3" data-number="6.6.2">
 <h3 data-number="6.6.2" class="anchored" data-anchor-id="sec-densitree"><span class="header-section-number">6.6.2</span> DensiTree</h3>
 <p>Another way to view the bootstrap trees is to merge them to form a density tree using <code>ggdensitree()</code> function (Figure <a href="#fig-densiTree" class="quarto-xref">Figure&nbsp;<span>6.10</span></a>). This will help us identify consensus and differences among a large set of trees. The trees will be stacked on top of each other and the structures of the trees will be rotated to ensure the consistency of the tip order. The tip order is determined by the <code>tip.order</code> parameter and by default (<code>tip.order = 'mode'</code>) the tips are ordered by the most commonly seen topology. The user can pass in a character vector to specify the tip order, or pass in an integer, N, to order the tips by the order of the tips in the Nth tree. Passing <code>mds</code> to <code>tip.order</code> will order the tips based on MDS (Multidimensional Scaling) of the path length between the tips, or passing <code>mds_dist</code> will order the tips based on MDS of the distance between the tips.</p>
+<p>Use <code>ggdensitree()</code> rather than <code>ggtree()</code> on a <code>multiPhylo</code> when the trees are to be overlaid: <code>ggtree()</code> de-duplicates node numbers globally when it builds the tree layer, so a later <code>geom_tiplab()</code> can keep only the first tree’s labels (<code>ggtree#221</code>). To show one tree per panel with <code>ggtree()</code>, facet by <code>.id</code> (<code>facet_wrap(~.id, scales = "free_y")</code>), as demonstrated in the “Visualize a List of Trees” section of this chapter. <code>ggdensitree()</code> grew out of a community prototype and is now part of <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> (<code>ggtree#134</code>, <code>ggtree#222</code>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggdensitree</span>(btrees, <span class="at">alpha=</span>.<span class="dv">3</span>, <span class="at">colour=</span><span class="st">'steelblue'</span>) <span class="sc">+</span> </span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tiplab</span>(<span class="at">size=</span><span class="dv">3</span>) <span class="sc">+</span> <span class="fu">hexpand</span>(.<span class="dv">35</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1338,6 +1340,7 @@ Figure&nbsp;6.10: <strong>DensiTree.</strong> Trees are stacked on top of each o
 </div>
 </div>
 </div>
+<p><code>ggdensitree()</code> aligns trees by their tips by default (<code>align.tips = TRUE</code>), shifting each tree so its most recent tip sits at zero. The result is a time-scaled density tree with <code>theme_tree2()</code> and no <code>revts()</code> call; reversing the x axis afterwards would move only one of the stacked trees and undo that alignment. Use <code>align.tips = FALSE</code> to align the trees by their roots instead (<code>ggtree#437</code>).</p>
 </section>
 </section>
 <section id="sec-summary4" class="level2" data-number="6.7">

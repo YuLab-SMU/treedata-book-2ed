@@ -104,7 +104,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -370,8 +370,9 @@ div.csl-indent {
   <li><a href="#sec-faq-aes-mapping" id="toc-sec-faq-aes-mapping" class="nav-link" data-scroll-target="#sec-faq-aes-mapping"><span class="header-section-number">17.3</span> Aesthetic mapping</a>
   <ul class="collapse">
   <li><a href="#sec-faq-inherit-aes" id="toc-sec-faq-inherit-aes" class="nav-link" data-scroll-target="#sec-faq-inherit-aes"><span class="header-section-number">17.3.1</span> Inherit aesthetic mapping</a></li>
-  <li><a href="#sec-faq-dollar-aes" id="toc-sec-faq-dollar-aes" class="nav-link" data-scroll-target="#sec-faq-dollar-aes"><span class="header-section-number">17.3.2</span> Never use <code>$</code> in aesthetic mapping</a></li>
-  <li><a href="#sec-faq-subset-char" id="toc-sec-faq-subset-char" class="nav-link" data-scroll-target="#sec-faq-subset-char"><span class="header-section-number">17.3.3</span> Subsetting on character or factor values</a></li>
+  <li><a href="#sec-faq-legend-aes" id="toc-sec-faq-legend-aes" class="nav-link" data-scroll-target="#sec-faq-legend-aes"><span class="header-section-number">17.3.2</span> Legends require an aesthetic mapping</a></li>
+  <li><a href="#sec-faq-dollar-aes" id="toc-sec-faq-dollar-aes" class="nav-link" data-scroll-target="#sec-faq-dollar-aes"><span class="header-section-number">17.3.3</span> Never use <code>$</code> in aesthetic mapping</a></li>
+  <li><a href="#sec-faq-subset-char" id="toc-sec-faq-subset-char" class="nav-link" data-scroll-target="#sec-faq-subset-char"><span class="header-section-number">17.3.4</span> Subsetting on character or factor values</a></li>
   </ul></li>
   <li><a href="#sec-faq-text" id="toc-sec-faq-text" class="nav-link" data-scroll-target="#sec-faq-text"><span class="header-section-number">17.4</span> Text and Label</a>
   <ul class="collapse">
@@ -509,15 +510,19 @@ Usage:
 <pre><code>Error in eval(expr, envir, enclos) : object 'x' not found</code></pre>
 <p>This can be fixed by using the parameter <code>inherit.aes=FALSE</code> which will disable inheriting mapping from the <code>ggtree()</code> function.</p>
 </section>
-<section id="sec-faq-dollar-aes" class="level3" data-number="17.3.2">
-<h3 data-number="17.3.2" class="anchored" data-anchor-id="sec-faq-dollar-aes"><span class="header-section-number">17.3.2</span> Never use <code>$</code> in aesthetic mapping</h3>
+<section id="sec-faq-legend-aes" class="level3" data-number="17.3.2">
+<h3 data-number="17.3.2" class="anchored" data-anchor-id="sec-faq-legend-aes"><span class="header-section-number">17.3.2</span> Legends require an aesthetic mapping</h3>
+<p>A vector passed to a geom’s <code>colour</code> or <code>fill</code> argument (for example <code>geom_tippoint(colour = colors)</code>) paints the points but creates no legend, because ggplot2 only builds a guide for aesthetics mapped with <code>aes()</code>. Attach the grouping column with <code>%&lt;+%</code> and map it: <code>ggtree(tr) %&lt;+% dd + geom_tippoint(aes(colour = Species)) + scale_colour_manual(values = cols)</code>. The same rule applies to branch colours, shapes and any other guide (<code>ggtree#560</code>).</p>
+</section>
+<section id="sec-faq-dollar-aes" class="level3" data-number="17.3.3">
+<h3 data-number="17.3.3" class="anchored" data-anchor-id="sec-faq-dollar-aes"><span class="header-section-number">17.3.3</span> Never use <code>$</code> in aesthetic mapping</h3>
 <p>Never do this<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> and please refer to the explanation in the <a href="https://github.com/hadley/ggplot2-book/blob/master/layers.Rmd#L185">ggplot2 book 2ed</a> <span class="citation" data-cites="wickham_ggplot2_2016">(<a href="#ref-wickham_ggplot2_2016" role="doc-biblioref">Wickham, 2016</a>)</span>:</p>
 <blockquote class="blockquote">
 <p>Never refer to a variable with <code>$</code> (e.g., <code>diamonds$carat</code>) in <code>aes()</code>. This breaks containment so that the plot no longer contains everything it needs and causes problems if ggplot2 changes the order of the rows, as it does when facetting.</p>
 </blockquote>
 </section>
-<section id="sec-faq-subset-char" class="level3" data-number="17.3.3">
-<h3 data-number="17.3.3" class="anchored" data-anchor-id="sec-faq-subset-char"><span class="header-section-number">17.3.3</span> Subsetting on character or factor values</h3>
+<section id="sec-faq-subset-char" class="level3" data-number="17.3.4">
+<h3 data-number="17.3.4" class="anchored" data-anchor-id="sec-faq-subset-char"><span class="header-section-number">17.3.4</span> Subsetting on character or factor values</h3>
 <p><code>subset</code> can be a logical expression on a character or factor column, for example <code>aes(subset = group == "group2")</code>. Older releases failed with <code>object 'group2' not found</code> because the expression was rebuilt with <code>aes_string()</code> and lost the environment of the original <code>aes()</code> call — a variable holding the value only appeared to work when it happened to live in the global environment (<code>ggtree#705</code>, <code>ggtree#699</code>). Current releases rebuild the expression with <code>aes()</code> and carry the quosure environment through, for <code>geom_tippoint()</code>, <code>geom_nodepoint()</code>, <code>geom_tiplab()</code> and <code>geom_tiplab2()</code>. If such a subset expression errors inside a function or loop, update <code>ggtree</code>; the earlier <code>geom_point2()</code> workaround is no longer necessary.</p>
 </section>
 </section>
@@ -727,10 +732,10 @@ Figure&nbsp;17.2: Alternative tip labels.
 
 Please cite:
 
-S Xu, Z Dai, P Guo, X Fu, S Liu, L Zhou, W Tang, T Feng, M Chen, L
-Zhan, T Wu, E Hu, Y Jiang, X Bo, G Yu. ggtreeExtra: Compact
-visualization of richly annotated phylogenetic data. Molecular Biology
-and Evolution. 2021, 38(9):4039-4042. doi: 10.1093/molbev/msab166</code></pre>
+Guangchuang Yu, Tommy Tsan-Yuk Lam, Huachen Zhu, Yi Guan. Two methods
+for mapping and visualizing associated data on phylogeny using ggtree.
+Molecular Biology and Evolution. 2018, 35(12):3041-3043.
+doi:10.1093/molbev/msy194</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
 <pre><code>
@@ -872,6 +877,7 @@ d <- d[d$label > 80,]
 q + geom_text(data=d, aes(label=label))
 
 -->
+<p>Software that writes Newick is free to number internal nodes however it likes, so identifiers from CAFE, RAxML or another program rarely match the node numbers you see in a ggtree plot. ggtree follows ape: tips are <code>1..n</code> in Newick order and internal nodes are <code>n+1..m</code> in order of appearance. When joining external results, key them by tip label or by the MRCA of a group of tips (<code>tidytree::MRCA()</code>), and attach them with <code>%&lt;+%</code> rather than by raw node number (<code>ggtree#333</code>). The same caution applies to jplace <code>edge_num</code>, which must be converted with <code>treeio::edgeNum2nodeNum()</code> as described in <a href="02_treeio_importing_tree.html#format">Chapter 2</a>.</p>
 </section>
 </section>
 <section id="branch-setting" class="level2" data-number="17.5">
@@ -879,6 +885,7 @@ q + geom_text(data=d, aes(label=label))
 <section id="plot-the-same-tree-as-in-plot.phylo" class="level3" data-number="17.5.1">
 <h3 data-number="17.5.1" class="anchored" data-anchor-id="plot-the-same-tree-as-in-plot.phylo"><span class="header-section-number">17.5.1</span> Plot the same tree as in <code>plot.phylo()</code></h3>
 <p>By default, <code>ggtree()</code> ladderizes the input tree so that the tree will appear less cluttered. This is the reason why the tree visualized by <code>ggtree()</code> is different from the one using <code>plot.phylo()</code> which displays a non-ladderized tree. To disable the ladderize effect, users can pass the parameter <code>ladderize = FALSE</code> to the <code>ggtree()</code> function as demonstrated in Figure <a href="#fig-ggtreeladderize" class="quarto-xref">Figure&nbsp;<span>17.6</span></a>.</p>
+<p>A tree drawn with edge lengths can make very short branches look like polytomies, while viewers that ignore branch lengths show every split as a clean bifurcation. To compare topologies rather than distances, plot with <code>ggtree(tree, branch.length = "none")</code> (<code>ggtree#345</code>). Negative edge lengths are another data-level cause of odd-looking branches: distance-based methods such as <code>ape::nj()</code> can return them, and fixing the distance matrix or plotting topology only is preferable to treating the result as a rendering bug (<code>ggtree#305</code>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ape)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
