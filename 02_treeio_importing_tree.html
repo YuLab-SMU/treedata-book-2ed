@@ -104,7 +104,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -435,6 +435,19 @@ Figure&nbsp;2.1: <strong>A sample tree for demonstrating Newick text to encode t
 </div>
 </div>
 <p>The tree text ends with a semicolon. Internal nodes are represented by a pair of matched parentheses. Between the parentheses are descendant nodes of that node. For instance (t2:0.04,t1:0.34) represents the parent node of t2 and t1 that are the immediate descendants. Sibling nodes are separated by a comma and tips are represented by their names. A branch length (from the parent node to child node) is represented by a real number after the child node and is preceded by a colon. Singular data (<em>e.g.</em>, bootstrap values) associated with internal nodes or branches may be encoded as node labels and represented by the simple text/numbers before the colon.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>“Numbers of left and right parentheses in Newick string not equal”
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This <code>ape::read.tree()</code> error is not always about parentheses. A semicolon inside a node label is read as the end of a tree, so a file whose <code>(</code> and <code>)</code> counts match can still fail. Replace the offending character before parsing (for example <code>sed 's\; \|\g' tree.nwk</code>, or <code>gsub("; ", "|", txt)</code> in R). <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> delegates to <code>ape::read.tree()</code>, so the same caveat applies to <code>read.newick()</code> (<code>ggtree#432</code>).</p>
+</div>
+</div>
 <p>Newick tree format was developed by Meacham in 1984 for the Phylogeny Inference Package or <a href="https://evolution.genetics.washington.edu/phylip.html"><strong>PHYLIP</strong></a> <span class="citation" data-cites="retief_phylogenetic_2000">(<a href="#ref-retief_phylogenetic_2000" role="doc-biblioref">Retief, 2000</a>)</span> package. Newick format is now the most widely used tree format and used by <a href="https://evolution.genetics.washington.edu/phylip.html"><strong>PHYLIP</strong></a>, <a href="https://paup.phylosolutions.com/"><strong>PAUP*</strong></a> <span class="citation" data-cites="wilgenbusch_inferring_2003">(<a href="#ref-wilgenbusch_inferring_2003" role="doc-biblioref">Wilgenbusch &amp; Swofford, 2003</a>)</span>, <em>TREE-PUZZLE</em> <span class="citation" data-cites="schmidt_tree-puzzle:_2002">(<a href="#ref-schmidt_tree-puzzle:_2002" role="doc-biblioref">Schmidt et al., 2002</a>)</span>, <a href="http://nbisweden.github.io/MrBayes/"><strong>MrBayes</strong></a>, and many other applications. Phylip tree format contains Phylip multiple sequence alignment (MSA) with a corresponding Newick tree text that was built based on the MSA sequences in the same file.</p>
 </section>
 <section id="nexus-tree-format" class="level3" data-number="2.2.2">
@@ -449,7 +462,7 @@ END;</code></pre>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
 <pre><code>#NEXUS
-[R-package APE, Thu Dec 17 09:22:02 2026]
+[R-package APE, Thu Dec 17 13:20:04 2026]
 
 BEGIN TAXA;
     DIMENSIONS NTAX = 5;
@@ -475,6 +488,7 @@ END;</code></pre>
 </div>
 </div>
 <p>Comments can be placed using square brackets. Some blocks can be recognized by most of the programs including <code>TAXA</code> (contains information of taxa), <code>DATA</code> (contains data matrix, <em>e.g.</em>, sequence alignment), and <code>TREE</code> (contains a phylogenetic tree, <em>i.e.</em>, Newick tree text). Notably, blocks can be very diverse and some of them are only recognized by one particular program. For example NEXUS file exported by <a href="https://paup.phylosolutions.com/"><strong>PAUP*</strong></a> has a <em>paup</em> block that contains <em>PAUP*</em> commands, whereas <a href="http://beast.community/figtree"><strong>FigTree</strong></a> exports the NEXUS file with a <em>figtree</em> block that contains visualization settings. NEXUS organizes different types of data into different blocks, whereas programs that support reading NEXUS can parse some blocks they recognized and ignore those they could not. This is a good mechanism to allow different programs to use the same format without crashing when unsupported types of data are present. Notably, most of the programs only support parsing <code>TAXA</code>, <code>DATA</code>, and <code>TREE</code> blocks; therefore, a program/platform that could generically read all kinds of data blocks from the NEXUS would be useful for phylogenetic data integration.</p>
+<p>NEXUS files exported by FigTree or BEAST may quote taxon names in the <code>TAXA</code> block and <code>TRANSLATE</code> table, and a quoted label may contain spaces. <code>read.beast()</code> strips those quotes from tip labels, and therefore also <code>read.mega()</code>, <code>read.mrbayes()</code> and <code>read.beast.newick()</code>. Older versions of <code>ape::read.nexus()</code> split such labels on whitespace and built a malformed tree: the warning <code>data length [...] is not a sub-multiple of the number of rows [...]</code>, followed by a crash when the tree is plotted, is the signature of this problem (<code>treeio#66</code>, <code>treeio#71</code>). If you see it, update <code>ape</code> and <code>treeio</code>. If a group label still fails to match after import, inspect <code>get.tree(x)$tip.label</code> before blaming <code>groupOTU()</code> (<code>treeio#47</code>).</p>
 <p>The <code>DATA</code> block is widely used to store sequence alignment. For this purpose, the user can store tree and sequence data in Phylip format which are essentially Phylip multiple sequence alignment and Newick tree text, respectively. It is used in <a href="https://evolution.genetics.washington.edu/phylip.html"><strong>PHYLIP</strong></a>.</p>
 <!-- 
 
@@ -550,7 +564,7 @@ ADH1:0.11[&amp;&amp;NHX:S=yeast]):0.1[&amp;&amp;NHX:S=Fungi])[&amp;&amp;NHX:D=N]
 [&amp;length=2.02]:2)[&amp;length=4.35]:4.36)[&amp;length=0];</code></pre>
 </div>
 </div>
-<p><a href="http://beast2.org/"><strong>BEAST</strong></a> output can contain many different evolutionary inferences, depending on the analysis models defined in <em>BEAUTi</em> for running. For example in molecular clock analysis, it contains <code>rate</code>, <code>length</code>, <code>height</code>, <code>posterior</code> and corresponding HPD and range for uncertainty estimation. <code>Rate</code> is the estimated evolutionary rate of the branch. <code>Length</code> is the length of the branch in years. <code>Height</code> is the time from node to root, while <code>posterior</code> is the Bayesian clade credibility value. The above example is the output tree of a molecular clock analysis and should contain these inferences. To save space, only the <code>length</code> estimation was shown above. Besides, Molecular Evolutionary Genetics Analysis (<a href="https://www.megasoftware.net/"><strong>MEGA</strong></a>) <span class="citation" data-cites="kumar_mega7_2016">(<a href="#ref-kumar_mega7_2016" role="doc-biblioref">Kumar et al., 2016</a>)</span> also supports exporting trees in <a href="http://beast2.org/"><strong>BEAST</strong></a> compatible Nexus format (see <a href="#mega">session 2.3.2.2</a>).</p>
+<p><a href="http://beast2.org/"><strong>BEAST</strong></a> output can contain many different evolutionary inferences, depending on the analysis models defined in <em>BEAUTi</em> for running. For example in molecular clock analysis, it contains <code>rate</code>, <code>length</code>, <code>height</code>, <code>posterior</code> and corresponding HPD and range for uncertainty estimation. <code>Rate</code> is the estimated evolutionary rate of the branch. <code>Length</code> is the length of the branch in years. <code>Height</code> is the time from node to root, while <code>posterior</code> is the Bayesian clade credibility value. The above example is the output tree of a molecular clock analysis and should contain these inferences. To save space, only the <code>length</code> estimation was shown above. Besides, Molecular Evolutionary Genetics Analysis (<a href="https://www.megasoftware.net/"><strong>MEGA</strong></a>) <span class="citation" data-cites="kumar_mega7_2016">(<a href="#ref-kumar_mega7_2016" role="doc-biblioref">Kumar et al., 2016</a>)</span> also supports exporting trees in <a href="http://beast2.org/"><strong>BEAST</strong></a> compatible Nexus format (see <a href="#mega">session 2.3.2.3</a>).</p>
 <p><em><a href="http://nbisweden.github.io/MrBayes/"><strong>MrBayes</strong></a></em> <span class="citation" data-cites="huelsenbeck_mrbayes_2001">(<a href="#ref-huelsenbeck_mrbayes_2001" role="doc-biblioref">Huelsenbeck &amp; Ronquist, 2001</a>)</span> is a program that uses the Markov Chain Monte Carlo method to sample from the posterior probability distributions. Its output file annotates nodes and branches separately by two sets of square brackets. For example below, posterior clade probabilities for the node and branch length estimates for the branch:</p>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
@@ -816,8 +830,12 @@ with the following features available:
 <p>Since <em><code>%</code></em> is not a valid character in <em><code>names</code></em>, all the feature names that contain <em><code>x%</code></em> will convert to <em><code>0.x</code></em>. For example, <em><code>length_95%_HPD</code></em> will be changed to <em><code>length_0.95_HPD</code></em>.</p>
 <p>Not only tree structure but also all the features inferred by <a href="http://beast2.org/"><strong>BEAST</strong></a> will be stored in the <code>S4</code> object. These features can be used for tree annotation (Figure <a href="08_ggtree_annotation.html#fig-beast" class="quarto-xref">Figure&nbsp;<span>8.8</span></a>).</p>
 </section>
-<section id="mega" class="level4" data-number="2.3.2.2">
-<h4 data-number="2.3.2.2" class="anchored" data-anchor-id="mega"><span class="header-section-number">2.3.2.2</span> Parsing MEGA output</h4>
+<section id="parsing-iq-tree-output" class="level4" data-number="2.3.2.2">
+<h4 data-number="2.3.2.2" class="anchored" data-anchor-id="parsing-iq-tree-output"><span class="header-section-number">2.3.2.2</span> Parsing IQ-TREE output</h4>
+<p><code>read.iqtree()</code> expects the Newick <code>.treefile</code> written by IQ-TREE, not the <code>.iqtree</code> report that holds the model and partition summary. Passing the report used to produce a meaningless tree or even crash the R session; since <code>treeio</code> 1.37.1 it reports that it cannot find a Newick tree (<code>treeio#98</code>). Support values in a <code>.treefile</code> are split on <code>/</code> into <code>SH-aLRT</code> and <code>UFBoot</code> columns. A tree inferred with standard non-parametric bootstrap carries a single value, which used to be recorded in both columns; since 1.37.1 a single, unsplittable support value also emits a message (<code>treeio#114</code>). For ordinary bootstrap, read the tree with <code>ape::read.tree()</code> and draw the labels with <code>geom_nodelab(aes(label = label))</code>, or use <code>read.newick(node.label = 'support')</code> as described in the <a href="A-app-faq.html#sec-faq-bootstrap">FAQ</a>. A <code>RAxML_bootstrap.*</code> file contains many trees; since 1.37.1 <code>read.raxml()</code> returns a <code>treedataList</code> with one tree per element instead of failing (<code>treeio#121</code>).</p>
+</section>
+<section id="mega" class="level4" data-number="2.3.2.3">
+<h4 data-number="2.3.2.3" class="anchored" data-anchor-id="mega"><span class="header-section-number">2.3.2.3</span> Parsing MEGA output</h4>
 <p>Molecular Evolutionary Genetics Analysis (<a href="https://www.megasoftware.net/"><strong>MEGA</strong></a>) software <span class="citation" data-cites="kumar_mega7_2016">(<a href="#ref-kumar_mega7_2016" role="doc-biblioref">Kumar et al., 2016</a>)</span> supports exporting trees in three distinct formats: Newick, tabular, and Nexus. The Newick file can be parsed using the <code>read.tree</code> or <code>read.newick</code> functions. MEGA Nexus file is similar to BEAST Nexus and <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> <span class="citation" data-cites="wang_treeio_2020">(<a href="#ref-wang_treeio_2020" role="doc-biblioref">Wang et al., 2020</a>)</span> provides <code>read.mega</code> function to parse the tree.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>file <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"extdata/MEGA7"</span>, <span class="st">"mtCDNA_timetree.nex"</span>, </span>
@@ -843,6 +861,7 @@ with the following features available:
 </div>
 </div>
 <p>The tabular output contains tree and associated information (divergence time in this example) in a tabular flat text file. The <code>read.mega_tabular</code> function can parse the tree with data simultaneously.</p>
+<p>A MEGA <code>timetree.nex</code> may number its tips with a non-consecutive <code>TRANSLATE</code> table (for example <code>1, 2, 4, 5</code>). Since <code>treeio</code> 1.37.1 <code>read.mega()</code> and <code>read.beast()</code> map annotation to the <code>TRANSLATE</code> key rather than to its position and number tips <code>1:Ntip</code>; earlier releases silently attached node data to the wrong tips (<code>treeio#132</code>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>file <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"extdata/MEGA7"</span>, <span class="st">"mtCDNA_timetree_tabular.txt"</span>, </span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>                    <span class="at">package =</span> <span class="st">"treeio"</span>)</span>
@@ -868,8 +887,8 @@ with the following features available:
 </div>
 </div>
 </section>
-<section id="parsing-mrbayes-output" class="level4" data-number="2.3.2.3">
-<h4 data-number="2.3.2.3" class="anchored" data-anchor-id="parsing-mrbayes-output"><span class="header-section-number">2.3.2.3</span> Parsing MrBayes output</h4>
+<section id="parsing-mrbayes-output" class="level4" data-number="2.3.2.4">
+<h4 data-number="2.3.2.4" class="anchored" data-anchor-id="parsing-mrbayes-output"><span class="header-section-number">2.3.2.4</span> Parsing MrBayes output</h4>
 <p>Although the Nexus file generated by <a href="http://nbisweden.github.io/MrBayes/"><strong>MrBayes</strong></a> is different from the output of <a href="http://beast2.org/"><strong>BEAST</strong></a>, they are similar. The <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> package provides the <code>read.mrbayes()</code> which internally calls <code>read.beast()</code> to parse <a href="http://nbisweden.github.io/MrBayes/"><strong>MrBayes</strong></a> outputs.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>file <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"extdata/MrBayes"</span>, <span class="st">"Gq_nxs.tre"</span>, <span class="at">package=</span><span class="st">"treeio"</span>)</span>
@@ -894,8 +913,8 @@ with the following features available:
 </div>
 </div>
 </section>
-<section id="parsing-paml-output" class="level4" data-number="2.3.2.4">
-<h4 data-number="2.3.2.4" class="anchored" data-anchor-id="parsing-paml-output"><span class="header-section-number">2.3.2.4</span> Parsing PAML output</h4>
+<section id="parsing-paml-output" class="level4" data-number="2.3.2.5">
+<h4 data-number="2.3.2.5" class="anchored" data-anchor-id="parsing-paml-output"><span class="header-section-number">2.3.2.5</span> Parsing PAML output</h4>
 <p>Phylogenetic Analysis by Maximum Likelihood (<a href="http://abacus.gene.ucl.ac.uk/software/paml.html"><strong>PAML</strong></a>) is a package of tools for phylogenetic analyses of DNA and protein sequences using maximum likelihood. Tree search algorithms are implemented in <a href="http://abacus.gene.ucl.ac.uk/software/paml.html"><strong>BASEML</strong></a> and <a href="http://abacus.gene.ucl.ac.uk/software/paml.html"><strong>CODEML</strong></a>. The <code>read.paml_rst()</code> function provided in <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> can parse <em>rst</em> file from <a href="http://abacus.gene.ucl.ac.uk/software/paml.html"><strong>BASEML</strong></a> and <a href="http://abacus.gene.ucl.ac.uk/software/paml.html"><strong>CODEML</strong></a>. The only difference is the space in the sequences. For <a href="http://abacus.gene.ucl.ac.uk/software/paml.html"><strong>BASEML</strong></a>, every ten bases are separated by one space, while for <a href="http://abacus.gene.ucl.ac.uk/software/paml.html"><strong>CODEML</strong></a>, every three bases (triplet) are separated by one space.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>brstfile <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"extdata/PAML_Baseml"</span>, <span class="st">"rst"</span>, <span class="at">package=</span><span class="st">"treeio"</span>)</span>
@@ -947,6 +966,7 @@ with the following features available:
   'subs', 'AA_subs'.</code></pre>
 </div>
 </div>
+<p>MCMCTree result trees can be read with <code>read.mcmctree()</code>: the 95% credibility interval is stored as numeric <code>reltime_0.95_CI</code> and can be drawn with <code>geom_range(range = 'reltime_0.95_CI', center = 'reltime')</code> (<code>treeio#13</code>). The <code>UTREE</code> keyword used by MCMCTree and by IQ-TREE 2 LSD2 timetrees is accepted by <code>read.beast()</code>, and <code>write.beast()</code> no longer writes <code>NULL</code> for nodes without annotation (<code>treeio#111</code>).</p>
 <p>Ancestral sequences inferred by <a href="http://abacus.gene.ucl.ac.uk/software/paml.html"><strong>BASEML</strong></a> or <a href="http://abacus.gene.ucl.ac.uk/software/paml.html"><strong>CODEML</strong></a> via marginal or joint ML reconstruction methods will be stored in the S4 object and mapped to tree nodes. <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> <span class="citation" data-cites="wang_treeio_2020">(<a href="#ref-wang_treeio_2020" role="doc-biblioref">Wang et al., 2020</a>)</span> will automatically determine the substitutions between the sequences at both ends of each branch. The amino acid substitution will also be determined by translating nucleotide sequences to amino acid sequences. These computed substitutions will also be stored in the S4 object for efficient tree annotation later (Figure <a href="08_ggtree_annotation.html#fig-codeml" class="quarto-xref">Figure&nbsp;<span>8.10</span></a>).</p>
 <p><a href="http://abacus.gene.ucl.ac.uk/software/paml.html"><strong>CODEML</strong></a> infers selection pressure and estimated <em>d<sub>N</sub>/d<sub>S</sub></em>, <em>d<sub>N</sub></em> and <em>d<sub>S</sub></em>. These pieces of information are stored in output file <em>mlc</em>, which can be parsed by the <code>read.codeml_mlc()</code> function.</p>
 <div class="cell">
@@ -1002,8 +1022,8 @@ with the following features available:
 </div>
 <p>All the features in both <em>rst</em> and <em>mlc</em> files are imported into a single S4 object and hence are available for further annotation and visualization. For example, we can annotate and display both <em>d<sub>N</sub>/d<sub>S</sub></em> (from <em>mlc</em> file) and amino acid substitutions (derived from <em>rst</em> file) on the same phylogenetic tree <span class="citation" data-cites="yu_ggtree:_2017">(<a href="#ref-yu_ggtree:_2017" role="doc-biblioref">Yu et al., 2017</a>)</span>.</p>
 </section>
-<section id="parsing-hyphy-output" class="level4" data-number="2.3.2.5">
-<h4 data-number="2.3.2.5" class="anchored" data-anchor-id="parsing-hyphy-output"><span class="header-section-number">2.3.2.5</span> Parsing HyPhy output</h4>
+<section id="parsing-hyphy-output" class="level4" data-number="2.3.2.6">
+<h4 data-number="2.3.2.6" class="anchored" data-anchor-id="parsing-hyphy-output"><span class="header-section-number">2.3.2.6</span> Parsing HyPhy output</h4>
 <p>Hypothesis testing using Phylogenies (<a href="https://veg.github.io/hyphy-site/"><strong>HyPhy</strong></a>) is a software package for analyzing genetic sequences. Ancestral sequences inferred by <a href="https://veg.github.io/hyphy-site/"><strong>HyPhy</strong></a> are stored in the Nexus output file, which contains the tree topology and ancestral sequences. To parse this data file, users can use the <code>read.hyphy.seq()</code> function.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>ancseq <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"extdata/HYPHY"</span>, <span class="st">"ancseq.nex"</span>, <span class="at">package=</span><span class="st">"treeio"</span>)</span>
@@ -1055,8 +1075,8 @@ with the following features available:
 </div>
 </div>
 </section>
-<section id="parsing-r8s-output" class="level4" data-number="2.3.2.6">
-<h4 data-number="2.3.2.6" class="anchored" data-anchor-id="parsing-r8s-output"><span class="header-section-number">2.3.2.6</span> Parsing r8s output</h4>
+<section id="parsing-r8s-output" class="level4" data-number="2.3.2.7">
+<h4 data-number="2.3.2.7" class="anchored" data-anchor-id="parsing-r8s-output"><span class="header-section-number">2.3.2.7</span> Parsing r8s output</h4>
 <p>The <a href="http://loco.biosci.arizona.edu/r8s/"><strong>r8s</strong></a> package uses parametric, semi-parametric, and non-parametric methods to relax the molecular clock to allow better estimations of divergence times and evolution rates <span class="citation" data-cites="sanderson_r8s:_2003">(<a href="#ref-sanderson_r8s:_2003" role="doc-biblioref">Sanderson, 2003</a>)</span>. It outputs three trees in a log file, namely, <em>TREE</em>, <em>RATO</em>, and <em>PHYLO</em> for time tree, rate tree, and absolute substitution tree, respectively.</p>
 <p>The time tree is scaled by divergence time, the rate tree is scaled by substitution rate and the absolute substitution tree is scaled by the absolute number of substitutions. After parsing the file, all these three trees are stored in a <em>multiPhylo</em> object (Figure <a href="06_ggtree_aesthetics.html#fig-multiPhylo" class="quarto-xref">Figure&nbsp;<span>6.7</span></a>).</p>
 <div class="cell" data-layout-align="center" width="60">
@@ -1067,8 +1087,8 @@ with the following features available:
 </div>
 </div>
 </section>
-<section id="parsing-output-of-raxml-bootstrap-analysis" class="level4" data-number="2.3.2.7">
-<h4 data-number="2.3.2.7" class="anchored" data-anchor-id="parsing-output-of-raxml-bootstrap-analysis"><span class="header-section-number">2.3.2.7</span> Parsing output of RAxML bootstrap analysis</h4>
+<section id="parsing-output-of-raxml-bootstrap-analysis" class="level4" data-number="2.3.2.8">
+<h4 data-number="2.3.2.8" class="anchored" data-anchor-id="parsing-output-of-raxml-bootstrap-analysis"><span class="header-section-number">2.3.2.8</span> Parsing output of RAxML bootstrap analysis</h4>
 <p><a href="http://evomics.org/learning/phylogenetics/raxml/"><strong>RAxML</strong></a> bootstrapping analysis outputs a Newick tree text that is not standard, as it stores bootstrap values inside square brackets after branch lengths. This file usually cannot be parsed by a traditional Newick parser, such as <code>ape::read.tree()</code>. The function <code>read.raxml()</code> can read such files and store the bootstrap as an additional feature, which can be used to display on the tree or used to color tree branches, <em>etc.</em></p>
 <div class="cell" data-layout-align="center" width="60">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>raxml_file <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"extdata/RAxML"</span>, </span>
@@ -1098,9 +1118,10 @@ with the following features available:
   'bootstrap'.</code></pre>
 </div>
 </div>
+<p>As noted above, a <code>RAxML_bootstrap.*</code> file holds many bootstrap trees rather than a single annotated tree; current <code>read.raxml()</code> returns them as a <code>treedataList</code> (<code>treeio#121</code>).</p>
 </section>
-<section id="parsing-nhx-tree" class="level4" data-number="2.3.2.8">
-<h4 data-number="2.3.2.8" class="anchored" data-anchor-id="parsing-nhx-tree"><span class="header-section-number">2.3.2.8</span> Parsing NHX tree</h4>
+<section id="parsing-nhx-tree" class="level4" data-number="2.3.2.9">
+<h4 data-number="2.3.2.9" class="anchored" data-anchor-id="parsing-nhx-tree"><span class="header-section-number">2.3.2.9</span> Parsing NHX tree</h4>
 <p>NHX (New Hampshire eXtended) format is an extension of Newick by introducing NHX tags. NHX is commonly used in phylogenetics software, including <a href="http://pbil.univ-lyon1.fr/software/phyldog/"><strong>PHYLDOG</strong></a> <span class="citation" data-cites="boussau_genome-scale_2013">(<a href="#ref-boussau_genome-scale_2013" role="doc-biblioref">Boussau et al., 2013</a>)</span>, <a href="http://revbayes.github.io/intro.html"><strong>RevBayes</strong></a> <span class="citation" data-cites="hohna_probabilistic_2014">(<a href="#ref-hohna_probabilistic_2014" role="doc-biblioref">Höhna et al., 2014</a>)</span>, for storing statistical inferences. The following codes imported an NHX tree with associated data inferred by <a href="http://pbil.univ-lyon1.fr/software/phyldog/"><strong>PHYLDOG</strong></a> (Figure <a href="04_treeio_exporting_tree.html#fig-beastFigtree-1" class="quarto-xref">Figure&nbsp;<span>4.1 (a)</span></a>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>nhxfile <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"extdata/NHX"</span>, <span class="st">"phyldog.nhx"</span>, <span class="at">package=</span><span class="st">"treeio"</span>)</span>
@@ -1127,8 +1148,8 @@ with the following features available:
 </div>
 </div>
 </section>
-<section id="parsing-phylip-tree" class="level4" data-number="2.3.2.9">
-<h4 data-number="2.3.2.9" class="anchored" data-anchor-id="parsing-phylip-tree"><span class="header-section-number">2.3.2.9</span> Parsing Phylip tree</h4>
+<section id="parsing-phylip-tree" class="level4" data-number="2.3.2.10">
+<h4 data-number="2.3.2.10" class="anchored" data-anchor-id="parsing-phylip-tree"><span class="header-section-number">2.3.2.10</span> Parsing Phylip tree</h4>
 <p>Phylip format contains multiple sequence alignment of taxa in Phylip sequence format with corresponding Newick tree text that was built from taxon sequences. Multiple sequence alignment can be sorted based on the tree structure and displayed at the right-hand side of the tree using <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> through the <a href="10_ggtree_tree_with_data.html#sec-msaplot"><code>msaplot()</code> function</a> or in combining with the <a href="https://bioconductor.org/packages/ggmsa"><strong>ggmsa</strong></a> package (see also Basic Protocol 5 of <span class="citation" data-cites="yu_cp_2020">(<a href="#ref-yu_cp_2020" role="doc-biblioref">Yu, 2020</a>)</span>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>phyfile <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"extdata"</span>, <span class="st">"sample.phy"</span>, <span class="at">package=</span><span class="st">"treeio"</span>)</span>
@@ -1150,8 +1171,8 @@ Unrooted; no branch length.</code></pre>
 </div>
 </div>
 </section>
-<section id="parsing-epa-and-pplacer-output" class="level4" data-number="2.3.2.10">
-<h4 data-number="2.3.2.10" class="anchored" data-anchor-id="parsing-epa-and-pplacer-output"><span class="header-section-number">2.3.2.10</span> Parsing EPA and pplacer output</h4>
+<section id="parsing-epa-and-pplacer-output" class="level4" data-number="2.3.2.11">
+<h4 data-number="2.3.2.11" class="anchored" data-anchor-id="parsing-epa-and-pplacer-output"><span class="header-section-number">2.3.2.11</span> Parsing EPA and pplacer output</h4>
 <p><a href="http://sco.h-its.org/exelixis/web/software/epa/index.html"><strong>EPA</strong></a> <span class="citation" data-cites="berger_performance_2011">(<a href="#ref-berger_performance_2011" role="doc-biblioref">Berger et al., 2011</a>)</span> and <a href="http://matsen.fhcrc.org/pplacer/"><strong>PPLACER</strong></a> <span class="citation" data-cites="matsen_pplacer_2010">(<a href="#ref-matsen_pplacer_2010" role="doc-biblioref">Matsen et al., 2010</a>)</span> have a common output file format, <code>jplace</code>, which can be parsed by the <code>read.jplace()</code> function.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>jpf <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"extdata/EPA.jplace"</span>,  <span class="at">package=</span><span class="st">"treeio"</span>)</span>
@@ -1176,9 +1197,10 @@ with the following features available:
 </div>
 </div>
 <p>The number of evolutionary placement on each branch will be calculated and stored as the <em>nplace</em> feature, which can be mapped to line size and/or color using <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> <span class="citation" data-cites="yu_ggtree:_2017">(<a href="#ref-yu_ggtree:_2017" role="doc-biblioref">Yu et al., 2017</a>)</span>.</p>
+<p>In the tibble returned by <code>get.placements()</code>, <code>node</code> is the node number of the reference tree (tip nodes <code>1:Ntip</code>, internal nodes above them), whereas <code>edge_num</code> is the post-order traversal index stored in the jplace file. The two numberings are not interchangeable. To join placement data to the tree, map the placement <code>edge_num</code> to a reference-tree node with <code>treeio::edgeNum2nodeNum()</code>, exported since <code>treeio</code> 1.37.1 (<code>treeio#22</code>, <code>treeio#31</code>).</p>
 </section>
-<section id="jtree" class="level4" data-number="2.3.2.11">
-<h4 data-number="2.3.2.11" class="anchored" data-anchor-id="jtree"><span class="header-section-number">2.3.2.11</span> Parsing jtree format</h4>
+<section id="jtree" class="level4" data-number="2.3.2.12">
+<h4 data-number="2.3.2.12" class="anchored" data-anchor-id="jtree"><span class="header-section-number">2.3.2.12</span> Parsing jtree format</h4>
 <p>The <em>jtree</em> is a JSON-based format that was defined in this <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> package <span class="citation" data-cites="wang_treeio_2020">(<a href="#ref-wang_treeio_2020" role="doc-biblioref">Wang et al., 2020</a>)</span> to support tree data interchange (see <a href="04_treeio_exporting_tree.html#sec-write-jtree">session 4.3</a>). Phylogenetic tree with associated data can be exported to a single <em>jtree</em> file using the <code>write.jtree()</code> function. The <em>jtree</em> can be easily parsed using any JSON parser. The <em>jtree</em> format contains three keys: tree, data, and meta-data. The tree value contains tree text extended from Newick tree format by putting the edge number in curly braces after branch length. The data value contains node/branch-specific data, while the meta-data value contains additional meta information.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>jtree_file <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">'.jtree'</span>)</span>
@@ -1187,7 +1209,7 @@ with the following features available:
 <div class="cell-output cell-output-stdout">
 <pre><code>'treedata' S4 object that stored information
 of
-    '/tmp/Rtmp5Aj2Wu/file1fc968114623.jtree'.
+    '/tmp/RtmpvOh2z5/file233b7613c41a.jtree'.
 
 ...@ phylo:
 

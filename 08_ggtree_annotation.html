@@ -104,7 +104,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -420,10 +420,9 @@ doi: 10.1093/molbev/msz240</code></pre>
 
 Please cite:
 
-Guangchuang Yu, Tommy Tsan-Yuk Lam, Huachen Zhu, Yi Guan. Two methods
-for mapping and visualizing associated data on phylogeny using ggtree.
-Molecular Biology and Evolution. 2018, 35(12):3041-3043.
-doi:10.1093/molbev/msy194</code></pre>
+Guangchuang Yu.  Data Integration, Manipulation and Visualization of
+Phylogenetic Trees (1st edition). Chapman and Hall/CRC. 2022,
+doi:10.1201/9781003279242, ISBN: 9781032233574</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
 <pre><code>
@@ -613,6 +612,7 @@ Figure&nbsp;8.1: <strong>Annotating tree using the grammar of graphics.</strong>
 </div>
 </div>
 <p>Users can change the <code>angle</code> of the clade label text and relative position from text to bar via the parameter <code>offset.text</code>. The size of the bar and text can be changed via the parameters <code>barsize</code> and <code>fontsize</code>, respectively (Figure <a href="#fig-cladelabel-3" class="quarto-xref">Figure&nbsp;<span>8.2 (c)</span></a>).</p>
+<p>Set <code>parse = TRUE</code> to render a clade label as a plotmath expression. <code>parse</code> is an argument of <code>geom_cladelab()</code>/<code>geom_cladelabel()</code>, not an aesthetic, and should be given outside <code>aes()</code>. Older releases silently ignored a plain <code>parse = TRUE</code> (only <code>parse = "emoji"</code> was handled), so the label was drawn as the literal string; current releases forward it in both the standard and the circular-layout text paths (<code>ggtree#709</code>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>p <span class="sc">+</span> <span class="fu">geom_cladelab</span>(<span class="at">node=</span><span class="dv">45</span>, <span class="at">label=</span><span class="st">"test label"</span>, <span class="at">align=</span><span class="cn">TRUE</span>, <span class="at">angle=</span><span class="dv">270</span>, </span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>            <span class="at">hjust=</span><span class="st">'center'</span>, <span class="at">offset.text=</span>.<span class="dv">5</span>, <span class="at">barsize=</span><span class="fl">1.5</span>, <span class="at">fontsize=</span><span class="dv">8</span>) <span class="sc">+</span></span>
@@ -1008,6 +1008,7 @@ Figure&nbsp;8.5: <strong>Highlight selected clades.</strong>
 <h3 data-number="8.2.3" class="anchored" data-anchor-id="taxa-connection"><span class="header-section-number">8.2.3</span> Taxa connection</h3>
 <p>Some evolutionary events (<em>e.g.</em>, reassortment, horizontal gene transfer) cannot be modeled by a simple tree. The <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> provides the <code>geom_taxalink()</code> layer that allows drawing straight or curved lines between any of two nodes in the tree, allowing it to represent evolutionary events by connecting taxa. It works with rectangular (Figure <a href="#fig-taxalink-1" class="quarto-xref">Figure&nbsp;<span>8.6 (a)</span></a>), circular (Figure <a href="#fig-taxalink-2" class="quarto-xref">Figure&nbsp;<span>8.6 (b)</span></a>), and inward circular (Figure <a href="#fig-taxalink-3" class="quarto-xref">Figure&nbsp;<span>8.6 (c)</span></a>) layouts. The <code>geom_taxalink()</code> is not only useful for presenting evolutionary events, but it can also be used to combine evolutionary trees to present relationships or interactions between species <span class="citation" data-cites="ggtreeExtra_2021">(<a href="#ref-ggtreeExtra_2021" role="doc-biblioref">Xu et al., 2021</a>)</span>.</p>
 <p>The <code>geom_taxalink()</code> layout supports aesthetic mapping, which requires a <code>data.frame</code> that stores association information with/without meta-data as input (Figure <a href="#fig-taxalink-4" class="quarto-xref">Figure&nbsp;<span>8.6 (d)</span></a>).</p>
+<p><code>taxa1</code> and <code>taxa2</code> are matched against the plotted tree, so they must be actual <code>tip.label</code> values or internal node numbers — not arbitrary identifiers copied from an example figure. Passing a label that does not exist yields <code>Can't convert NULL to a string</code> when the values are given directly, or <code>The taxa: ... can not be found</code> when they come from a data frame. For the data-frame form, map the columns with <code>aes(taxa1 = from, taxa2 = to)</code> and check the values against <code>tree$tip.label</code> (<code>ggtree#615</code>). An older, circular-layout-specific failure (<code>object 'outward' not found</code> in curved links) was fixed in release 4.2.0 (<code>ggtree#691</code>).</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(tree) <span class="sc">+</span> <span class="fu">geom_tiplab</span>() <span class="sc">+</span> <span class="fu">geom_taxalink</span>(<span class="at">taxa1=</span><span class="st">'A'</span>, <span class="at">taxa2=</span><span class="st">'E'</span>) <span class="sc">+</span> </span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_taxalink</span>(<span class="at">taxa1=</span><span class="st">'F'</span>, <span class="at">taxa2=</span><span class="st">'K'</span>, <span class="at">color=</span><span class="st">'red'</span>, <span class="at">linetype =</span> <span class="st">'dashed'</span>,</span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">arrow=</span><span class="fu">arrow</span>(<span class="at">length=</span><span class="fu">unit</span>(<span class="fl">0.02</span>, <span class="st">"npc"</span>)))</span>

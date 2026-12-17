@@ -104,7 +104,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -418,6 +418,7 @@ div.csl-indent {
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># write.beast(nhx, file = "phyldog.tree")</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">write.beast</span>(nhx)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>A <code>read.beast()</code> → <code>write.beast()</code> round trip should preserve topology, node ages and annotations. Older releases changed posterior probabilities and HPD values on export (<code>treeio#131</code>, fixed in 1.37.1) and wrote <code>NULL</code> for nodes with no data, which could stop with <code>object 'nl' not found</code> on LSD2 timetrees (<code>treeio#111</code>). <code>write.beast()</code> also accepts a <code>treedataList</code>, so a file containing several BEAST trees can be written in one call (<code>treeio#39</code>). For jplace objects, <code>write.jplace()</code> is available in recent releases; an earlier version of this chapter mentioned only <code>write.jtree()</code> (<code>treeio#112</code>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="st">'#NEXUS</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="st">[R-package treeio, Thu Oct 14 11:24:19 2021]</span></span>
@@ -708,10 +709,10 @@ NA Ectopleura_larynx@3556167:0.33):0.19);</code></pre>
 
 Please cite:
 
-Guangchuang Yu, Tommy Tsan-Yuk Lam, Huachen Zhu, Yi Guan. Two methods
-for mapping and visualizing associated data on phylogeny using ggtree.
-Molecular Biology and Evolution. 2018, 35(12):3041-3043.
-doi:10.1093/molbev/msy194</code></pre>
+Guangchuang Yu, David Smith, Huachen Zhu, Yi Guan, Tommy Tsan-Yuk Lam.
+ggtree: an R package for visualization and annotation of phylogenetic
+trees with their covariates and other associated data. Methods in
+Ecology and Evolution. 2017, 8(1):28-36. doi:10.1111/2041-210X.12628</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
 <pre><code>
@@ -738,7 +739,7 @@ Attaching package: 'tidytree'</code></pre>
 <span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a><span class="fu">write.beast</span>(fake_tree2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#NEXUS
-[R-package treeio, Thu Dec 17 09:22:18 2026]
+[R-package treeio, Thu Dec 17 13:20:31 2026]
 
 BEGIN TAXA;
     DIMENSIONS NTAX = 5;
@@ -758,7 +759,7 @@ BEGIN TREES;
         4   Nanomia_bijuga@717864,
         5   Cordagalma_sp_@1525873
     ;
-    TREE * UNTITLED = [&amp;R] ((1[&amp;fake_trait=0.34,another_trait=0.36]:0.09,2[&amp;fake_trait=-1.55,another_trait=0.68]:0)[&amp;fake_trait=-0.71,another_trait=0.78]:0,(5[&amp;fake_trait=0.04,another_trait=0.25]:0.07,(3[&amp;fake_trait=0.45,another_trait=0.4]:0.12,4[&amp;fake_trait=-1.83,another_trait=0.68]:0.13)[&amp;fake_trait=-0.29,another_trait=0.39]:0)[&amp;fake_trait=0.74,another_trait=0.87]:0):0.29;
+    TREE * UNTITLED = [&amp;R] ((1[&amp;fake_trait=0.3,another_trait=0.23]:0.09,2[&amp;fake_trait=2.2,another_trait=0.47]:0)[&amp;fake_trait=-1.17,another_trait=0.16]:0,(5[&amp;fake_trait=1.55,another_trait=0.23]:0.07,(3[&amp;fake_trait=1.65,another_trait=0.91]:0.12,4[&amp;fake_trait=1.77,another_trait=0.76]:0.13)[&amp;fake_trait=-0.3,another_trait=0.97]:0)[&amp;fake_trait=-0.19,another_trait=0.2]:0):0.29;
 END;</code></pre>
 </div>
 </div>
@@ -870,7 +871,7 @@ with the following features available:
 <div class="cell-output cell-output-stdout">
 <pre><code>'treedata' S4 object that stored information
 of
-    '/tmp/RtmpJVNBZi/file201038ab0efe.tree'.
+    '/tmp/RtmpJtEkKV/file239150665639.tree'.
 
 ...@ phylo:
 
@@ -979,13 +980,13 @@ NA $metadata$data
 NA [1] "Tue Nov 16 10:24:34 2021"</code></pre>
 </div>
 </div>
-<p>The <code>jtree</code> file can be directly imported as a <code>treedata</code> object using the <code>read.jtree()</code> function provided also in <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> package (see also <a href="02_treeio_importing_tree.html#jtree">session 2.3.2.11</a>).</p>
+<p>The <code>jtree</code> file can be directly imported as a <code>treedata</code> object using the <code>read.jtree()</code> function provided also in <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> package (see also <a href="02_treeio_importing_tree.html#jtree">session 2.3.2.12</a>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">read.jtree</span>(jtree_file)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>'treedata' S4 object that stored information
 of
-    '/tmp/RtmpJVNBZi/file201011379626.jtree'.
+    '/tmp/RtmpJtEkKV/file23915d7a65f0.jtree'.
 
 ...@ phylo:
 

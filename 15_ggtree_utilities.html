@@ -84,7 +84,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -840,6 +840,7 @@ Figure&nbsp;15.4: <strong>Layout functions for transforming among different layo
 <section id="sec-xlim_expand" class="level3" data-number="15.4.1">
 <h3 data-number="15.4.1" class="anchored" data-anchor-id="sec-xlim_expand"><span class="header-section-number">15.4.1</span> Expand x limit for a specific facet panel</h3>
 <p>Sometimes we need to set <code>xlim</code> for a specific facet panel (<em>e.g.</em>, allocate more space for <a href="A-app-faq.html#sec-faq-label-truncated">long tip labels</a> at <code>Tree</code> panel). However, the <code>ggplot2::xlim()</code> function applies to all the panels. The <a href="https://bioconductor.org/packages/ggtree">ggtree</a> provides <code>xlim_expand()</code> to adjust <code>xlim</code> for user-specific facet panel. It accepts two parameters, <code>xlim</code>, and <code>panel</code>, and can adjust all individual panels as demonstrated in Figure <a href="#fig-xlimExpand-1" class="quarto-xref">Figure&nbsp;<span>15.5 (a)</span></a>. If you only want to adjust <code>xlim</code> of the <code>Tree</code> panel, you can use <code>xlim_tree()</code> as a shortcut.</p>
+<p>When a tree is combined with annotation panels via <code>geom_facet()</code>, a plain <code>xlim()</code> can censor every row of an annotation layer; in ggplot2 versions before the <code>dapply()</code> fix this produced a <code>Problem while computing stat ... seq_len()</code> error rather than a helpful warning (<code>ggtree#658</code>). Use <code>xlim_tree()</code> for the tree panel, <code>xlim_expand()</code> for one named panel, or <code>coord_cartesian(xlim = ...)</code> to zoom without censoring data. <code>scale_x_continuous(limits = )</code> clips annotation layers in the same way (<code>ggtree#637</code>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2019-05-02</span>)</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">rtree</span>(<span class="dv">30</span>)</span>
@@ -1220,17 +1221,7 @@ Figure&nbsp;15.10: <strong>Align tip label to the end.</strong>
 </section>
 <section id="sec-identify" class="level2" data-number="15.7">
 <h2 data-number="15.7" class="anchored" data-anchor-id="sec-identify"><span class="header-section-number">15.7</span> Interactive ggtree Annotation</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>link <span class="ot">=</span> <span class="fu">ifelse</span> (knitr<span class="sc">::</span><span class="fu">is_latex_output</span>(), <span class="st">"https://twitter.com/drandersgs/status/965996335882059776"</span>, <span class="st">"#plotly"</span>)</span>
-<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>plotly_ggtree_link <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"an [interactive phylogenetic tree]("</span>, link, <span class="st">")"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>The <a href="https://bioconductor.org/packages/ggtree">ggtree</a> package supports interactive tree annotation or manipulation by implementing an <code>identify()</code> method. Users can click on a node to highlight a clade, to label or rotate it, <em>etc</em>. Users can also use the <a href="https://CRAN.R-project.org/package=plotly">plotly</a> package to convert a <code>ggtree</code> object to a <code>plotly</code> object to quickly create</p>
-<div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code>an [interactive phylogenetic tree](#plotly).</code></pre>
-</div>
-</div>
+<p>The <a href="https://bioconductor.org/packages/ggtree">ggtree</a> package supports interactive tree annotation or manipulation by implementing an <code>identify()</code> method. Users can click on a node to highlight a clade, to label or rotate it, <em>etc</em>. For interactive exploration of trees with associated data, use the ggiraph-based workflow described in <a href="12_interactive_ggtree.html">Chapter 12</a>.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
