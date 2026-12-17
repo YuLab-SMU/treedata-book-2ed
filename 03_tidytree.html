@@ -104,7 +104,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -323,19 +323,19 @@ div.csl-indent {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./A-app-faq.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">(APPENDIX) Appendix</span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Frequently Asked Questions</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./A-app-tools.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Related Tools</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Related Tools</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./A-app-fig-tab.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Figures and Tables</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Figures and Tables</span></span></a>
   </div>
 </li>
       </ul>
@@ -1011,7 +1011,7 @@ Figure&nbsp;3.2: <strong>Reroot a phylogenetic tree with associated data.</stron
 </section>
 <section id="sec-rescale-treeio" class="level2" data-number="3.4">
 <h2 data-number="3.4" class="anchored" data-anchor-id="sec-rescale-treeio"><span class="header-section-number">3.4</span> Rescaling Tree Branches</h2>
-<p>Phylogenetic data can be merged for joint analysis (Figure <a href="#fig-correlations" class="quarto-xref">Figure&nbsp;<span>3.1</span></a>). They can be displayed on the same tree structure as a more complex annotation to help visually inspection of their evolutionary patterns. All the numerical data stored in a <code>treedata</code> object can be used to re-scale tree branches. For example, CodeML infers d<sub>N</sub>/d<sub>S</sub>, d<sub>N</sub>, and d<sub>S</sub>, all these statistics can be used as branch lengths (Figure <a href="#fig-rescale" class="quarto-xref">Figure&nbsp;<span>3.3</span></a>). All these values can also be used to color the tree (session <a href="06_ggtree_aesthetics.html#color-tree">4.3.4</a>) and can be projected to a vertical dimension to create a two-dimensional tree or phenogram (session <a href="05_ggtree_layouts.html#sec-tree-layouts">4.2.2</a> and Figures <a href="05_ggtree_layouts.html#fig-2d" class="quarto-xref">Figure&nbsp;<span>5.8</span></a> and <a href="06_ggtree_aesthetics.html#fig-continuousColor" class="quarto-xref">Figure&nbsp;<span>6.2</span></a>).</p>
+<p>Phylogenetic data can be merged for joint analysis (Figure <a href="#fig-correlations" class="quarto-xref">Figure&nbsp;<span>3.1</span></a>). They can be displayed on the same tree structure as a more complex annotation to help visually inspection of their evolutionary patterns. All the numerical data stored in a <code>treedata</code> object can be used to re-scale tree branches. For example, CodeML infers d<sub>N</sub>/d<sub>S</sub>, d<sub>N</sub>, and d<sub>S</sub>, all these statistics can be used as branch lengths (Figure <a href="#fig-rescale" class="quarto-xref">Figure&nbsp;<span>3.3</span></a>). All these values can also be used to color the tree (session <a href="06_ggtree_aesthetics.html#color-tree">4.3.4</a>) and can be projected to a vertical dimension to create a two-dimensional tree or phenogram (session <a href="05_ggtree_layouts.html#sec-tree-layouts">4.2.2</a> and Figures <a href="05_ggtree_layouts.html#fig-2d" class="quarto-xref">Figure&nbsp;<span>5.10</span></a> and <a href="06_ggtree_aesthetics.html#fig-continuousColor" class="quarto-xref">Figure&nbsp;<span>6.2</span></a>).</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(merged_tree) <span class="sc">+</span> <span class="fu">theme_tree2</span>()</span>
 <span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(<span class="fu">rescale_tree</span>(merged_tree, <span class="st">'dN'</span>)) <span class="sc">+</span> <span class="fu">theme_tree2</span>()</span>
 <span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>p3 <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(<span class="fu">rescale_tree</span>(merged_tree, <span class="st">'rate'</span>)) <span class="sc">+</span> <span class="fu">theme_tree2</span>()</span>

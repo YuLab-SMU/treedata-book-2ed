@@ -69,7 +69,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -317,19 +317,19 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./A-app-faq.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">(APPENDIX) Appendix</span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Frequently Asked Questions</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./A-app-tools.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Related Tools</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Related Tools</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./A-app-fig-tab.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Figures and Tables</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Figures and Tables</span></span></a>
   </div>
 </li>
       </ul>
@@ -352,8 +352,7 @@ window.Quarto = {
   <ul>
   <li><a href="#the-tree-data-model" id="toc-the-tree-data-model" class="nav-link active" data-scroll-target="#the-tree-data-model"><span class="header-section-number">1.1</span> The tree data model</a></li>
   <li><a href="#trees-across-disciplines" id="toc-trees-across-disciplines" class="nav-link" data-scroll-target="#trees-across-disciplines"><span class="header-section-number">1.2</span> Trees across disciplines</a></li>
-  <li><a href="#phylogenetic-trees-a-domain-perspective" id="toc-phylogenetic-trees-a-domain-perspective" class="nav-link" data-scroll-target="#phylogenetic-trees-a-domain-perspective"><span class="header-section-number">1.3</span> Phylogenetic trees: a domain perspective</a></li>
-  <li><a href="#pc" id="toc-pc" class="nav-link" data-scroll-target="#pc"><span class="header-section-number">1.4</span> Overview of Phylogenetic Tree Construction</a></li>
+  <li><a href="#pc" id="toc-pc" class="nav-link" data-scroll-target="#pc"><span class="header-section-number">1.3</span> Overview of Phylogenetic Tree Construction</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/YuLab-SMU/treedata-book/edit/main/01_trees_and_tree_like_structures.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/YuLab-SMU/treedata-book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/YuLab-SMU/treedata-book/blob/main/01_trees_and_tree_like_structures.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
@@ -380,13 +379,13 @@ window.Quarto = {
 
 
 <div style="page-break-after: always;"></div>
-<p>Trees are one of the most fundamental data structures for representing hierarchical relationships. Although this book uses phylogenetic trees as its primary running example — they are where the <code>ggtree</code> package suite was born and where its richest applications live — the suite itself is not tied to evolutionary biology. Any data that can be organized as a set of nodes connected by parent-child edges can be imported, manipulated, and visualized with the tools introduced in this book. Hierarchical clustering dendrograms, taxonomic classifications, directory trees, and the tree-shaped subgraphs of general graphs are all first-class citizens.</p>
+<p>Trees are one of the most fundamental data structures for representing hierarchical relationships. Although this book uses phylogenetic trees as its primary running example — they are where the <code>ggtree</code> package suite was born and where its richest applications live — the suite itself is not tied to evolutionary biology. Any data that can be organized as a set of nodes connected by parent-child edges can be imported, manipulated, and visualized with the tools introduced in this book. Hierarchical clustering dendrograms, taxonomic classifications, geographic and organizational hierarchies, and the tree-shaped subgraphs of general graphs are all first-class citizens.</p>
 <section id="the-tree-data-model" class="level2" data-number="1.1">
 <h2 data-number="1.1" class="anchored" data-anchor-id="the-tree-data-model"><span class="header-section-number">1.1</span> The tree data model</h2>
 <p>Whatever their origin, all trees share the same three ingredients:</p>
 <ol type="1">
-<li><strong>Nodes</strong>: external nodes (tips/leaves) and internal nodes. In evolutionary biology, tips represent sampled taxa and internal nodes represent hypothetical ancestors; in a clustering dendrogram, tips represent observations and internal nodes represent clusters; in a directory tree, tips are files and internal nodes are folders.</li>
-<li><strong>Edges</strong>: the parent-child links between nodes, optionally associated with a length (genetic divergence in a phylogeny, fusion height in a dendrogram, file size in a directory tree).</li>
+<li><strong>Nodes</strong>: external nodes (tips/leaves) and internal nodes. In evolutionary biology, tips represent sampled taxa and internal nodes represent hypothetical ancestors; in a clustering dendrogram, tips represent observations and internal nodes represent clusters; in a geographic hierarchy, tips are countries and internal nodes are continents.</li>
+<li><strong>Edges</strong>: the parent-child links between nodes, optionally associated with a length (genetic divergence in a phylogeny, fusion height in a dendrogram, population size in a geographic hierarchy).</li>
 <li><strong>Associated data</strong>: any additional variables attached to nodes or branches — bootstrap support, sample metadata, cluster statistics, <em>etc.</em></li>
 </ol>
 <p>The <a href="https://CRAN.R-project.org/package=tidytree"><strong>tidytree</strong></a> package (Chapter @ref(sec-chapter2)) represents these ingredients as a tidy data frame of nodes with their positions, parent, branch length, and any associated data, so that the <a href="https://CRAN.R-project.org/package=dplyr"><strong>dplyr</strong></a> verbs can be used to manipulate trees of any origin. The <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> package (Chapter @ref(chapter1)) provides parsers and converters that bring different tree sources into this model, and <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> (Chapter @ref(sec-chapter4)) visualizes it with the <a href="https://CRAN.R-project.org/package=ggplot2"><strong>ggplot2</strong></a> grammar of graphics.</p>
@@ -404,10 +403,10 @@ Table&nbsp;1.1: <strong>Common tree and tree-like data types supported by the <c
 <div class="cell-output-display">
 <table class="cell caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 18%">
-<col style="width: 37%">
-<col style="width: 35%">
-<col style="width: 8%">
+<col style="width: 20%">
+<col style="width: 42%">
+<col style="width: 27%">
+<col style="width: 9%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -427,31 +426,31 @@ Table&nbsp;1.1: <strong>Common tree and tree-like data types supported by the <c
 <tr class="even">
 <td style="text-align: left;">Clustering dendrogram</td>
 <td style="text-align: left;">stats::hclust(), cluster::agnes(), etc.</td>
-<td style="text-align: left;">as.treedata()</td>
+<td style="text-align: left;">Passed to ggtree() directly</td>
 <td style="text-align: left;">Section 7.3</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Taxonomy / classification</td>
-<td style="text-align: left;">Microbiome taxonomic ranks, Linnaean classification</td>
+<td style="text-align: left;">Microbiome taxonomic ranks</td>
 <td style="text-align: left;">MicrobiotaProcess</td>
 <td style="text-align: left;">Chapter 14</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Tree-shaped graph</td>
-<td style="text-align: left;">Subsets of igraph objects</td>
-<td style="text-align: left;">as.treedata()</td>
+<td style="text-align: left;">Tree subgraphs of igraph objects</td>
+<td style="text-align: left;">ggtree() directly, or as.phylo()</td>
 <td style="text-align: left;">Section 7.4</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Other tree-like objects</td>
 <td style="text-align: left;">phylo4, phylog, phyloseq, obkData, etc.</td>
-<td style="text-align: left;">Supported directly by ggtree() or via as.treedata()</td>
+<td style="text-align: left;">ggtree() directly, or as.treedata()</td>
 <td style="text-align: left;">Chapter 7</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Other tree-like structures</td>
-<td style="text-align: left;">Directory trees, decision trees, etc.</td>
-<td style="text-align: left;">Constructed as phylo/treedata</td>
+<td style="text-align: left;">Any parent-child edge list</td>
+<td style="text-align: left;">Geographic, organizational, and other hierarchies</td>
+<td style="text-align: left;">as.phylo() on the edge list</td>
 <td style="text-align: left;">Section 7.5</td>
 </tr>
 </tbody>
@@ -463,8 +462,8 @@ Table&nbsp;1.1: <strong>Common tree and tree-like data types supported by the <c
 </div>
 <p>If your data fits any row of this table, the rest of this book applies to you. Readers from outside evolutionary biology can skim the phylogenetics-specific passages — they are marked with domain notes such as the one below — and follow the general workflow: <strong>import</strong> (Part I) → <strong>visualize</strong> (Part II) → <strong>extend</strong> (Part III).</p>
 </section>
-<section id="phylogenetic-trees-a-domain-perspective" class="level2" data-number="1.3">
-<h2 data-number="1.3" class="anchored" data-anchor-id="phylogenetic-trees-a-domain-perspective"><span class="header-section-number">1.3</span> Phylogenetic trees: a domain perspective</h2>
+<section id="pc" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="pc"><span class="header-section-number">1.3</span> Overview of Phylogenetic Tree Construction</h2>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -478,9 +477,6 @@ Table&nbsp;1.1: <strong>Common tree and tree-like data types supported by the <c
 <p>This section introduces concepts from evolutionary biology — taxa, ancestors, bootstrap support, substitution models — that are specific to phylogenetic trees. Readers working with dendrograms, taxonomies, or other tree-like structures can jump directly to Chapter @ref(chapter1); the tree formats described there are used well beyond phylogenetics.</p>
 </div>
 </div>
-</section>
-<section id="pc" class="level2" data-number="1.4">
-<h2 data-number="1.4" class="anchored" data-anchor-id="pc"><span class="header-section-number">1.4</span> Overview of Phylogenetic Tree Construction</h2>
 <p>Phylogenetic trees are used to describe genealogical relationships among a group of organisms, which can be constructed based on the genetic sequences of the organisms. A rooted phylogenetic tree represents a model of evolutionary history depicted by ancestor-descendant relationships between tree nodes and clustering of ‘sister’ or ‘cousin’ organisms at a different level of relatedness, as illustrated in Figure <a href="#fig-phylogeny" class="quarto-xref">Figure&nbsp;<span>1.1</span></a>. In infectious disease research, phylogenetic trees are usually built from the pathogens’ gene or genome sequences to show which pathogen sample is genetically closer to another sample, providing insights into the underlying unobserved epidemiologic linkage and the potential source of an outbreak.</p>
 <p>(ref:phylogenyscap) Components of a phylogenetic tree.</p>
 <p>(ref:phylogenycap) <strong>Components of a phylogenetic tree.</strong> External nodes (green circles), also called ‘tips’, represent actual organisms sampled and sequenced (<em>e.g.</em>, viruses in infectious disease research). They are the ‘taxa’ in the terminology of evolutionary biology. The internal nodes (blue circles) represent hypothetical ancestors for the tips. The root (red circle) is the common ancestor of all species in the tree. The horizontal lines are branches and represent evolutionary changes (gray number) measured in a unit of time or genetic divergence. The bar at the bottom provides the scale of these branch lengths.</p>
