@@ -101,7 +101,7 @@ file <- system.file("extdata/trees/woodmouse.nxs", package = "phangorn")
 Nnet <- phangorn::read.nexus.networx(file)
 
 ggsplitnet(Nnet) +
-    geom_tiplab2(aes(color=label), hjust=-.1)+
+    geom_tiplab(aes(color=label), hjust=-.1)+
     geom_nodepoint(color='firebrick', alpha=.4) +
     scale_color_manual(values=rainbow(15)) +   
     theme(legend.position="none") +
@@ -113,4 +113,3 @@ ggsplitnet(Nnet) +
 
 
 The `r Biocpkg("ggtree")` is designed to support the grammar of graphics, allowing users to quickly explore phylogenetic data through visualization. When users have special needs and `r Biocpkg("ggtree")` does not provide them, it is highly recommended to develop extension packages to implement these missing functions. This is a good mechanism, and we also hope that `r Biocpkg("ggtree")` users can become a `r Biocpkg("ggtree")` community. In this way, more functions for special needs can be developed and shared among users. Everyone will benefit from it, and it's exciting that this is happening.
-

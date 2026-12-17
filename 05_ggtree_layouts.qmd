@@ -147,7 +147,7 @@ p4
 
 ### Layouts of a phylogenetic tree {#sec-tree-layouts}
 
-Viewing phylogenetic with `r Biocpkg("ggtree")` is quite simple, just pass the tree object to the `ggtree()` function. We have developed several types of layouts for tree presentation (Figure @fig-layout), including *rectangular* (by default), *roundrect* (rounded rectangular), *ellipse*, *slanted*, *circular*, *fan*, *unrooted*\index{unrooted} (equal angle, daylight, and TreeAndLeaf-inspired methods), time-scaled, and two-dimensional layouts\index{tree layout}. 
+Viewing phylogenetic with `r Biocpkg("ggtree")` is quite simple, just pass the tree object to the `ggtree()` function. We have developed several types of layouts for tree presentation (Figure @fig-layout), including *rectangular* (by default), *roundrect* (rounded rectangular), *ellipse*, *slanted*, *circular*, *fan*, *spiral* (Figure @fig-spiral), *unrooted*\index{unrooted} (equal angle, daylight, and TreeAndLeaf-inspired methods), time-scaled, and two-dimensional layouts\index{tree layout}. 
 
 Here are examples of visualizing a tree with different layouts:
 
@@ -383,6 +383,30 @@ p_tangle <- ggdoubletree(
 
 p_tangle +
   geom_tanglelink(alpha = 0.35, color = "grey50")
+```
+
+
+**Spiral layout.** `r Biocpkg("ggtree")` can also wrap a tree around a multi-revolution Archimedean spiral, which is useful for displaying a tree compactly. Use `layout = "spiral"` in `ggtree()` to create it directly; `spiralize()` turns an existing tree view into a spiral, and `layout_spiral()` is the corresponding layout layer. The `turns` argument sets the number of revolutions and `pitch` controls the radial distance gained per revolution, in units of the tree height (a value close to 1 keeps the whorls from overlapping). `spiralize()` and `layout_spiral()` also accept `direction` and `start` to control the winding direction and starting angle. Because the spiral is implemented as the coordinate system `coord_spiral()`, straight-edge layers such as `geom_hilight()`, `geom_cladelab()`, `geom_strip()` and `geom_taxalink()` are subdivided to follow the curve, and `geom_tiplab()` automatically derives label angles along the spiral (Figure @fig-spiral).
+
+```{r}
+#| label: fig-spiral
+#| fig-cap: |
+#|   **Spiral layouts.** The same tree wrapped on an Archimedean spiral. Increasing `turns` adds revolutions; `pitch` sets the radial distance between whorls.
+#| fig-subcap:
+#|   - "Three turns (default pitch)"
+#|   - "Five turns with a tighter pitch"
+#| out-width: "100%"
+#| fig-height: 4.5
+#| fig-show: hold
+#| layout-ncol: 2
+set.seed(20261217)
+tree_spiral <- rtree(24)
+
+ggtree(tree_spiral, layout = "spiral", turns = 3) +
+  geom_tiplab(size = 2.2)
+
+ggtree(tree_spiral, layout = "spiral", turns = 5, pitch = 0.8) +
+  geom_tiplab(size = 2.2)
 ```
 
 
