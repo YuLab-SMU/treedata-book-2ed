@@ -90,6 +90,7 @@ jobs:
             YuLab-SMU/seqmagick
             YuLab-SMU/tidytree
             YuLab-SMU/treeio
+            YuLab-SMU/ggfun
             YuLab-SMU/ggtree
             YuLab-SMU/ggtreeExtra@devel
 
