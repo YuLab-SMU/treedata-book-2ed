@@ -147,7 +147,7 @@ p4
 
 ### Layouts of a phylogenetic tree {#sec-tree-layouts}
 
-Viewing phylogenetic with `r Biocpkg("ggtree")` is quite simple, just pass the tree object to the `ggtree()` function. We have developed several types of layouts for tree presentation (Figure @fig-layout), including *rectangular* (by default), *roundrect* (rounded rectangular), *ellipse*, *slanted*, *circular*, *fan*, *spiral* (Figure @fig-spiral), *unrooted*\index{unrooted} (equal angle, daylight, and TreeAndLeaf-inspired methods), time-scaled, and two-dimensional layouts\index{tree layout}. 
+Viewing phylogenetic with `r Biocpkg("ggtree")` is quite simple, just pass the tree object to the `ggtree()` function. We have developed several types of layouts for tree presentation (Figure @fig-layout), including *rectangular* (by default), *roundrect* (rounded rectangular), *ellipse*, *slanted*, *circular*, *fan*, *spiral* (Figure @fig-spiral), *crown* (Figure @fig-crown), *unrooted*\index{unrooted} (equal angle, daylight, and TreeAndLeaf-inspired methods), time-scaled, and two-dimensional layouts\index{tree layout}. 
 
 Here are examples of visualizing a tree with different layouts:
 
@@ -406,6 +406,30 @@ ggtree(tree_spiral, layout = "spiral", turns = 3) +
   geom_tiplab(size = 2.2)
 
 ggtree(tree_spiral, layout = "spiral", turns = 5, pitch = 0.8) +
+  geom_tiplab(size = 2.2)
+```
+
+
+**Semicircular crown layout.** `r Biocpkg("ggtree")` can also fold a tree into an arch with two vertical flanks and a semicircular crown. Tips on the left and right flanks are labelled horizontally, while tips in the crown are labelled radially. Use `layout = "crown"` in `ggtree()`; `crownize()` turns an existing tree view into a crown, and `layout_crown()` is the corresponding layout layer. The `crown.ratio` argument sets the radius of the semicircular crown as a fraction of the layout height (default `0.3`). The layout is implemented as the coordinate system `coord_crown()`, which scales the tree depth along the flanks and the crown and reports a `distance()` so that straight-edge layers such as `geom_hilight()`, `geom_cladelab()` and `geom_strip()` follow the arch, while `geom_tiplab()` automatically derives horizontal labels on the flanks and radial labels in the crown (Figure @fig-crown). External layers from `r Biocpkg("ggtreeExtra")` follow the same arch.
+
+```{r}
+#| label: fig-crown
+#| fig-cap: |
+#|   **Semicircular crown layouts.** A tree folded into two vertical flanks and a semicircular crown. The `crown.ratio` argument controls the radius of the crown relative to the layout height.
+#| fig-subcap:
+#|   - "Crown radius = 0.3 (default)"
+#|   - "Crown radius = 0.45"
+#| out-width: "100%"
+#| fig-height: 4.5
+#| fig-show: hold
+#| layout-ncol: 2
+set.seed(20261217)
+tree_crown <- rtree(24)
+
+ggtree(tree_crown, layout = "crown", crown.ratio = 0.3) +
+  geom_tiplab(size = 2.2)
+
+ggtree(tree_crown, layout = "crown", crown.ratio = 0.45) +
   geom_tiplab(size = 2.2)
 ```
 
