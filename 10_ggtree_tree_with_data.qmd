@@ -22,6 +22,8 @@ The `r Biocpkg("ggtree")` package provides two general methods for mapping and v
 
 In `r Biocpkg("ggtree")`, we implemented an operator, `%<+%`, to attach annotation data to a `ggtree` graphic object. Any data that contains a column of "node" or the first column of taxa labels can be integrated using the `%<+%` operator. Multiple datasets can be attached progressively. When the data are attached, all the information stored in the data serves as numerical/categorical node attributes and can be directly used to visualize the tree by scaling the attributes as different colors or line sizes, labeling the tree using the original values of the attributes or parsing them as [math expression](#sec-faq-formatting-label), [emoji](#sec-phylomoji) or [silhouette image](#sec-ggimage). The following example uses the `%<+%` operator to integrate taxon (`df_tip_data`) and internal node (`df_inode_data`) information and map the data to different colors or shapes of symbolic points and labels (Figure @fig-attacher). The tip data contains `imageURL` that links to online figures of the species, which can be parsed and used as tip labels in `r Biocpkg("ggtree")` (see [Chapter 11](#sec-chapter8))\index{data integration}. 
 
+Annotation keys must match the tree's tip labels exactly; a common surprise is that tip labels carry a prefix (`s__`) that is absent from the metadata, leaving some tips without an annotation (`ggtreeExtra#25`). Normalise the labels first, then attach the data with `%<+%` or with the tree-aware `full_join()` method provided by `treeio`/`tidytree`; a generic data-frame join can change the join semantics and leave missing keys (`ggtreeExtra#8`). Missing values in a mapped numeric column should also be removed before plotting (`ggtreeExtra#8`). Once the data are attached to the tree, `geom_fruit()` can omit `x` and `y` from `aes()`.
+
 
 
 ```{r}
@@ -58,6 +60,8 @@ Although the data integrated by the `%<+%` operator in `r Biocpkg("ggtree")` is 
 ## Aligning Graph to the Tree Based on the Tree Structure {#sec-facet_plot}
 
 For associating phylogenetic tree with different types of plot produced by user's data, `r Biocpkg("ggtree")` provides `geom_facet()` layer and `facet_plot()` function which accept an input `data.frame` and a `geom` layer to draw the input data. The data will be displayed in an additional panel of the plot. The `geom_facet()` (or `facet_plot`) is a general solution for linking the graphic layer to a tree. The function internally re-orders the input data based on the tree structure and visualizes the data at the specific panel by the geometric layer. Users are free to visualize several panels to plot different types of data as demonstrated in Figure @fig-phyloseq and to use different geometric layers to plot the same dataset (Figure @fig-jv2017) or different datasets on the same panel.
+
+Two details of `geom_facet()`/`facet_plot()` are easy to miss. First, the first column of `data` must hold the tip labels: ggplot2's `facet_grid()` re-orders the data by the tree structure, and dropping that column leaves nothing to align. Second, the tree's *x* scale is continuous, so a companion layer must map a numeric *x*: `geom_tile(aes(x = Color, ...))` with a factor `Color` fails with `Discrete value supplied to continuous scale`; convert categories to numeric codes first (`ggtree#331`). Bar, boxplot and range panels need the horizontal geoms from `r CRANpkg("ggstance")` (`geom_barh()`, `geom_boxploth()`, …), not `geom_bar()` (`ggtree#120`). For circular or fan layouts use `ggtreeExtra::geom_fruit()` instead — `geom_facet()` works only in Cartesian coordinates.
 
 The `geom_facet()` is designed to work with most of the `geom` layers defined in `r CRANpkg("ggplot2")` and other `r CRANpkg("ggplot2")`-based packages. A list of the geometric layers that work seamlessly with `geom_facet()` and `facet_plot()` can be found in Table @tbl-facet-geom. As the `r CRANpkg("ggplot2")` community keeps expanding and more `geom` layers will be implemented in either `r CRANpkg("ggplot2")` or other extensions, `geom_facet()` and `facet_plot()` will gain more power to present data in the future. Note that different `geom` layers can be combined to present data on the same panel and the combinations of different `geom` layers create the possibility to present more complex data with phylogeny (see also Figures @fig-jv2017 and @fig-gggenes). Users can progressively add multiple panels to present and compare different datasets in the evolutionary context (Figure @fig-plottree). Detailed descriptions can be found in the [supplemental file](https://github.com/GuangchuangYu/plotting_tree_with_data/) of [@yu_two_2018]\index{geom\textunderscore facet}.
 
@@ -162,6 +166,14 @@ gheatmap(p, genotype, offset=5, width=0.5, font.size=3,
 
 The `width` parameter is to control the width of the heatmap. It supports another parameter `offset` for controlling the distance between the tree and the heatmap, such as allocating space for tip labels.
 
+`gheatmap()` links each row of the associated matrix to a tip by the **row names** of the data frame, not by row order or by a column of labels. If the matrix has no row names matching `tree$tip.label`, the tree still plots but the heat layer is empty and ggplot2 may report that a fill scale is being replaced (`ggtree#191`). Set the row names first:
+
+```{r}
+#| eval: false
+rownames(mat) <- tree$tip.label
+gheatmap(ggtree(tree), mat[, "category", drop = FALSE], width = 0.1)
+```
+
 
 For a timescaled tree, as in this example, it's more common to use *x*-axis by using `theme_tree2`. But with this solution, the heatmap is just another layer and will change the *x*-axis. To overcome this issue, we implemented `scale_x_ggtree()` to set the *x*-axis more reasonably (Figure @fig-gheatmap-2).
 
@@ -233,6 +245,14 @@ g2
 Of course, we can use multiple `gheatmap()` function calls to align several associated matrices with the tree. However, `r CRANpkg("ggplot2")` doesn't allow us to use multiple `fill` scales^[See also discussion in <https://github.com/GuangchuangYu/ggtree/issues/78> and <https://groups.google.com/d/msg/bioc-ggtree/VQqbF79NAWU/IjIvpQOBGwAJ>].
 
 To solve this issue, we can use the `r CRANpkg("ggnewscale")` package to create new `fill` scales. Here is an example of using `r CRANpkg("ggnewscale")` with `gheatmap()`.
+
+::: {.callout-note}
+## Expected warnings and version requirements
+
+This example can emit `Invaild edge matrix for <phylo>`, `invalid tbl_tree object. Missing column: label`, `no non-missing arguments to min; returning Inf` and "Scale for fill is already present" while producing exactly the figure below. These messages come from `tidytree`'s tree-to-tibble coercion and from adding a second fill scale, not from incorrect input (`ggtree#577`). Keep `ggnewscale` at 0.4.3 or newer — version 0.4.2 made the legend of the first heatmap render all black (`ggtree#335`).
+
+The two-heatmap example also requires a current `ggtree` when run with ggplot2 >= 4.0. Older `gheatmap()` versions stored column-axis metadata in `attr(p, "mapping")`; ggplot2 4.0 reads that attribute as the plot-wide aesthetic mapping, so the tree layer receives a data frame and plotting fails with `@mapping must be <ggplot2::mapping>, not S3<data.frame>` or `Fix the following mappings: from, to, .panel`. The attribute was renamed to `data_axis` in release 4.2.0 (`ggtree#667`, `ggtree#669`, `ggtree#670`, `ggtree#686`, `ggtree#700`), and the once-posted workaround `attr(p, "mapping") <- NULL` is no longer needed. If you see this error, run `BiocManager::install("ggtree")` before debugging your matrices.
+:::
 
 
 
@@ -502,4 +522,3 @@ The `r Biocpkg("ggtree")` package has many unique features that cannot be found 
 Modular design is a unique feature for `r Biocpkg("ggtree")` to stand out from other packages. The tree can be visualized with data stored in the tree object or external data linked by the `%<+%` operator, and fully annotated with multiple layers of annotations (Figures @fig-attacher and @fig-jv2017), before passing it to `geom_facet()` layer. The `geom_facet()` layer can be called progressively to add multiple panels or multiple layers on the same panels (Figure @fig-jv2017). This creates the possibility of plotting a full annotated tree with complex data panels that contain multiple graphic layers.
 
 The `r Biocpkg("ggtree")` package fits the `R` ecosystem and extends the abilities to integrate and present data with trees to existing phylogenetic packages. As demonstrated in Figure @fig-phyloseq, we can plot species abundance distributions with the `phyloseq` object. This cannot be easily done without `r Biocpkg("ggtree")`. With `r Biocpkg("ggtree")`, we are able to attach additional data to tree objects using the `%<+%` operator and align graphs to a tree using the `geom_facet()` layer. Integrating `r Biocpkg("ggtree")` into existing workflows will extend the abilities and broaden the applications to present phylogeny-associated data, especially for comparative studies.
-

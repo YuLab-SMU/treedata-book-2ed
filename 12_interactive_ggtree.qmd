@@ -115,4 +115,4 @@ For a more complex and comprehensive example of interactive `ggtree` visualizati
 - Assign stable and unique `data_id` values within each layer.
 - Keep tooltips short. Use them for values, labels, and short summaries.
 - If a plot becomes slow, remove unnecessary interactive mappings from dense layers.
-
+- Interactive layers are provided by ggiraph-based geoms. Use `ggtree_set_interactive()` with `tooltip` and `data_id` for exploration, and call `ggtree_unset_interactive()` before exporting static figures.

@@ -68,12 +68,6 @@ ggtree(tr) + geom_tiplab() + xlim(NA, 5)
 
 ```{r}
 #| label: = !knitr::is_latex_output()
-#| child: "ggtree-plotly.qmd"
-```
-
-
-```{r}
-#| label: = !knitr::is_latex_output()
 #| child: "ggtree-comicR.qmd"
 ```
 
@@ -238,6 +232,5 @@ Then you can use `r Biocpkg("ggtree")` and other R packages in the Jupyter noteb
 ## htmltools::includeHTML("img/ggtree_jupyter.html")
 knitr::include_graphics("img/Screenshot_2019-06-24_ggtree-jupyter.png")
 ```
-
 
 

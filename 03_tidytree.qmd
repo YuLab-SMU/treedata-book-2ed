@@ -99,6 +99,8 @@ as linking external data to the same tree structure.
 y %>% as.treedata %>% as_tibble
 ```
 
+A tree stored as a data frame must retain the `tbl_tree` class for `as.treedata()` and `as.phylo()` to recognise it. Base verbs such as `merge()` drop that class, after which `check_edgelist()` reports `Cannot find root. network is not a tree!`; use `dplyr::full_join()` or re-attach the class with `class(x) <- c("tbl_tree", class(x))` (`treeio#36`, `treeio#59`). The `label` column is the join key: older `as.treedata()` methods treated node numbers as labels and produced `label.x`/`label.y` columns, while since `treeio` 1.37.1 labels are taken from the `label` column (`treeio#87`). Since `tidytree` 0.4.5 a `tbl_tree` is checked when it is created, so assigning the class by hand to a table without the required `parent`, `node` and `label` columns produces `invalid tbl_tree object. Missing column: parent,node,label.` (`tidytree#50`); build one with `as_tibble()` instead.
+
 
 
 ### Access related nodes {#sec-accesor-tidytree}
@@ -118,6 +120,8 @@ sibling(y, 2)
 MRCA(y, 2, 3)
 ```
 
+Pass the two nodes to `MRCA()` positionally, as above, or by their formal names `.node1` and `.node2`; there is no `tip` argument. Writing `MRCA(p, tip = c("I", "L"))` raises `argument ".node1" is missing, with no default` because the first node was never supplied (`tidytree#23`). A vector of taxa is passed as the first argument by name, `MRCA(p, .node1 = c("a", "b"))`, and `MRCA()` must be called on a tree or `ggtree()` object rather than on the fortified table in `p$data` (`ggtree#271`).
+
 All these methods are also implemented in `r Biocpkg("treeio")` for working with `phylo` and `treedata` objects. You can try accessing related nodes using the tree object. For instance, the following command will output child nodes of the selected internal node `5`:
 
 ```{r}
@@ -125,6 +129,8 @@ child(tree, 5)
 ```
 
 Beware that the methods for tree objects output relevant node numbers, while the methods for `tbl_tree` object output a `tibble` object that contains related information.
+
+Beware also that the `tbl_tree` class can be lost during data manipulation. Some operations — for example `group_split()` followed by `modify_at()` and `bind_rows()`, or older versions of some node-access verbs — return a plain `tibble`/`tbl_df`. Converting such a table with `as.treedata()` or `as.phylo()` loses branch lengths and misreads node and tip labels (`tidytree#5`, `tidytree#7`, `tidytree#35`). Check `class(x)` before converting; if the edge structure is unchanged, the class can be reinstated with `class(x) <- c("tbl_tree", class(x))`. For structural changes such as removing tips or extracting a clade, prefer `drop.tip()` and `tree_subset()` (described below), which keep the tree structure and associated data consistent.
 
 
 ## Data Integration
@@ -319,6 +325,8 @@ x <- as_tibble(tr)
 groupOTU(x, c('t1', 't4'), group_name = "fake_group")
 ```
 
+The `'0'` shown for ungrouped branches is a reserved marker: avoid naming one of your groups `'0'`, because it would be indistinguishable from the ungrouped branches. It is deliberately not `NA` — branches marked `NA` are not drawn by `ggtree(tree, aes(colour = group))`, whereas `'0'` keeps every branch visible (`tidytree#15`). A legend entry for the ungrouped value can be hidden with `scale_color_manual(breaks = ...)` or `na.translate = FALSE` (`ggtree#127`).
+
 Both `groupClade()` and `groupOTU()` work with the `tbl_tree`, `phylo` and `treedata`, and `ggtree` objects. Here is an example of using `groupOTU()` with a `phylo` tree object\index{groupOTU}.
 
 ```{r}
@@ -461,6 +469,8 @@ p2
 
 The `outgroup` parameter represents the specific new `outgroup`, it can be a node label (character) or node number. If it is a "single one" value, meaning using the node below this tip as the new root, if it has multiple values, meaning the most recent common of the values will be used as the new root. Note that, if the node labels should be treated as edge labels, the `edgelabel` should be set to `TRUE` to return the correct relationship between the `node` and `associated data`. For more details about re-root, including precautions and pitfalls, please refer to the review article [@reroot_review].
 
+Re-rooting a `treedata` object used to replace the tip and node labels with `1`, `2`, … and, for trees imported with `read.iqtree()`, to drop all branch lengths and leave a cladogram. Both symptoms came from `as.phylo()` defaulting to node numbers and ignoring the `branch.length` column during the round trip. Since `treeio` 1.37.1 the original labels and branch lengths survive `root()` on a `treedata` object (`treeio#120`, `treeio#134`, `treeio#18`); for a plain `phylo`, `treeio` delegates to `ape::root.phylo()`, so the result remains compatible with packages such as `phytools`. Rerooting a `treedata` object with an outgroup requires `treeio` >= 1.18.1 (`ggtree#488`).
+
 ## Rescaling Tree Branches {#sec-rescale-treeio}
 
 Phylogenetic data can be merged for joint analysis (Figure @fig-correlations). They can be displayed on the same tree structure as a more complex annotation to help visually inspection of their evolutionary patterns. All the numerical data stored in a `treedata` object can be used to re-scale tree branches. For example, CodeML infers d~N~/d~S~, d~N~, and d~S~, all these statistics can be used as branch lengths (Figure @fig-rescale). All these values can also be used to color the tree (session [4.3.4](#color-tree)) and can be projected to a vertical dimension to create a two-dimensional tree or phenogram (session [4.2.2](#sec-tree-layouts) and Figures @fig-2d and @fig-continuousColor). 
@@ -535,7 +545,9 @@ p2
 
 ### Subsetting tree by tip label {#sec-subset-tip}
 
-Sometimes a tree can be large and difficult to look at only the portions of interest. The `tree_subset()` function was created in the `r Biocpkg("treeio")` package [@wang_treeio_2020] to extract a subset of the tree portion while still maintaining the structure of the tree portion. The `beast_tree` in Figure @fig-subsetTip-1 is slightly crowded. Obviously, we can make the figure taller to allow more space for the labels (similar to using the "Expansion" slider in `FigTree`) or we can make the text smaller. However, these solutions are not always applicable when you have a lot of tips (*e.g.*, hundreds or thousands of tips). In particular, when you are only interested in the portion of the tree around a particular tip, you certainly don't want to explore a large tree to find the certain species you are interested in.
+`drop.tip()` removes **tips**, never internal nodes; the remaining tree is collapsed as necessary. `ape::drop.tip()` returns `NULL` (with a "drop all tips of the tree" warning) when fewer than two tips remain, which is what happens if you try to remove an internal node of a tiny tree (`treeio#119`). To remove the clade below an internal node, drop its descendant tips with `tidytree::offspring()`. `tree_subset(node, levels_back = 0)` is not equivalent: it returns the subtree **rooted at `node`**, discarding the path above it, whereas `drop.tip()` keeps the original root and the branches down to the clade; the two agree only when `node` is the root. Note that `tree_subset()` defaults to `levels_back = 5`, which walks back up the tree (`treeio#108`). On a `treedata` object, `drop.tip()` keeps the annotation of the remaining nodes (`treeio#38`).
+
+Sometimes a tree can be large and difficult to look at only the portions of interest. The `tree_subset()` function was created in the `r Biocpkg("treeio")` package [@wang_treeio_2020] and is now exported by `r CRANpkg("tidytree")` (`treeio#125`) to extract a subset of the tree portion while still maintaining the structure of the tree portion. The `beast_tree` in Figure @fig-subsetTip-1 is slightly crowded. Obviously, we can make the figure taller to allow more space for the labels (similar to using the "Expansion" slider in `FigTree`) or we can make the text smaller. However, these solutions are not always applicable when you have a lot of tips (*e.g.*, hundreds or thousands of tips). In particular, when you are only interested in the portion of the tree around a particular tip, you certainly don't want to explore a large tree to find the certain species you are interested in.
 
 Let's say you are interested in tip *A/Swine/HK/168/2012* from the tree (Figure @fig-subsetTip-1) and you want to look at the immediate relatives of this tip. 
 
@@ -743,4 +755,3 @@ p1 + geom_tree(data = d2) + geom_tree(data = d3) + geom_tiplab(data=d3) +
 ## Summary {#sec-summary2}
 
 The `r Biocpkg("treeio")` package allows us to import diverse phylogeny associated data into R. However, a phylogenetic tree is stored in a way to facilitate computational processing which is not human friendly and needs the expertise to manipulate and explore tree data. The `r CRANpkg("tidytree")` package provides a tidy interface for exploring tree data, while `r Biocpkg("ggtree")` provides a set of utilities to visualize and explore tree data using the grammar of graphics. This full suite of packages makes it easy for ordinary users to interact with tree data and allows us to integrate phylogeny associated data from different sources (*e.g.*, experimental results or analysis findings), which creates the possibilities of integrative and comparative study. Moreover, this package suite brings phylogenetic analysis into the tidyverse and certainly takes us to the next level of processing phylogenetic data.
-

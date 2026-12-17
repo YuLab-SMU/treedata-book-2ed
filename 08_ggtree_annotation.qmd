@@ -133,6 +133,8 @@ p + geom_cladelab(node=45, label="test label", align=TRUE,
 
 Users can change the `angle` of the clade label text and relative position from text to bar via the parameter `offset.text`. The size of the bar and text can be changed via the parameters `barsize` and `fontsize`, respectively (Figure @fig-cladelabel-3).
 
+Set `parse = TRUE` to render a clade label as a plotmath expression. `parse` is an argument of `geom_cladelab()`/`geom_cladelabel()`, not an aesthetic, and should be given outside `aes()`. Older releases silently ignored a plain `parse = TRUE` (only `parse = "emoji"` was handled), so the label was drawn as the literal string; current releases forward it in both the standard and the circular-layout text paths (`ggtree#709`).
+
 ```{r}
 p + geom_cladelab(node=45, label="test label", align=TRUE, angle=270, 
             hjust='center', offset.text=.5, barsize=1.5, fontsize=8) +
@@ -442,6 +444,8 @@ Some evolutionary events (*e.g.*, reassortment, horizontal gene transfer) cannot
 
 The `geom_taxalink()` layout supports aesthetic mapping, which requires a `data.frame` that stores association information with/without meta-data as input (Figure @fig-taxalink-4).
 
+`taxa1` and `taxa2` are matched against the plotted tree, so they must be actual `tip.label` values or internal node numbers — not arbitrary identifiers copied from an example figure. Passing a label that does not exist yields `Can't convert NULL to a string` when the values are given directly, or `The taxa: ... can not be found` when they come from a data frame. For the data-frame form, map the columns with `aes(taxa1 = from, taxa2 = to)` and check the values against `tree$tip.label` (`ggtree#615`). An older, circular-layout-specific failure (`object 'outward' not found` in curved links) was fixed in release 4.2.0 (`ggtree#691`).
+
 
 
 
@@ -660,5 +664,4 @@ Not only all the tree data parsed by `r Biocpkg("treeio")` can be used to visual
 
 
 The `r Biocpkg("ggtree")` package implements the grammar of graphics for annotating phylogenetic trees. Users can use the `r CRANpkg("ggplot2")` syntax to combine different annotation layers to produce complex tree annotation. If you are familiar with `r CRANpkg("ggplot2")`, tree annotation with a high level of customization can be intuitive and flexible using `r Biocpkg("ggtree")`. The `r Biocpkg("ggtree")` can collect information in the `treedata` object or link external data to the structure of the tree. This will enable us to use the phylogenetic tree for data integration analysis and comparative studies, and will greatly expand the application of the phylogenetic tree in different fields.
-
 

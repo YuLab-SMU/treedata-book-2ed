@@ -76,6 +76,12 @@ siblingNodes <- sub(";", "", write.tree(tr2))
 
 The tree text ends with a semicolon. Internal nodes are represented by a pair of matched parentheses. Between the parentheses are descendant nodes of that node. For instance `r siblingNodes` represents the parent node of `r tr2$tip.label[1]` and `r tr2$tip.label[2]` that are the immediate descendants. Sibling nodes are separated by a comma and tips are represented by their names. A branch length (from the parent node to child node) is represented by a real number after the child node and is preceded by a colon. Singular data (*e.g.*, bootstrap values) associated with internal nodes or branches may be encoded as node labels and represented by the simple text/numbers before the colon.
 
+::: {.callout-warning}
+## "Numbers of left and right parentheses in Newick string not equal"
+
+This `ape::read.tree()` error is not always about parentheses. A semicolon inside a node label is read as the end of a tree, so a file whose `(` and `)` counts match can still fail. Replace the offending character before parsing (for example `sed 's\; \|\g' tree.nwk`, or `gsub("; ", "|", txt)` in R). `r Biocpkg("treeio")` delegates to `ape::read.tree()`, so the same caveat applies to `read.newick()` (`ggtree#432`).
+:::
+
 
 Newick tree format was developed by Meacham in 1984 for the Phylogeny Inference Package or `r pkg_phylip` [@retief_phylogenetic_2000] package. Newick format is now the most widely used tree format and used by `r pkg_phylip`, `r pkg_paup` [@wilgenbusch_inferring_2003], *TREE-PUZZLE* [@schmidt_tree-puzzle:_2002], `r pkg_mrbayes`, and many other applications. Phylip tree format contains Phylip multiple sequence alignment (MSA) with a corresponding Newick tree text that was built based on the MSA sequences in the same file.
 
@@ -104,6 +110,8 @@ cat(aa, sep="\n")
 
 
 Comments can be placed using square brackets. Some blocks can be recognized by most of the programs including `TAXA` (contains information of taxa), `DATA` (contains data matrix, *e.g.*, sequence alignment), and `TREE` (contains a phylogenetic tree, *i.e.*, Newick tree text). Notably, blocks can be very diverse and some of them are only recognized by one particular program. For example NEXUS file exported by `r pkg_paup` has a *paup* block that contains *PAUP\** commands, whereas `r pkg_figtree` exports the NEXUS file with a *figtree* block that contains visualization settings. NEXUS organizes different types of data into different blocks, whereas programs that support reading NEXUS can parse some blocks they recognized and ignore those they could not. This is a good mechanism to allow different programs to use the same format without crashing when unsupported types of data are present. Notably, most of the programs only support parsing `TAXA`, `DATA`, and `TREE` blocks; therefore, a program/platform that could generically read all kinds of data blocks from the NEXUS would be useful for phylogenetic data integration.
+
+NEXUS files exported by FigTree or BEAST may quote taxon names in the `TAXA` block and `TRANSLATE` table, and a quoted label may contain spaces. `read.beast()` strips those quotes from tip labels, and therefore also `read.mega()`, `read.mrbayes()` and `read.beast.newick()`. Older versions of `ape::read.nexus()` split such labels on whitespace and built a malformed tree: the warning `data length [...] is not a sub-multiple of the number of rows [...]`, followed by a crash when the tree is plotted, is the signature of this problem (`treeio#66`, `treeio#71`). If you see it, update `ape` and `treeio`. If a group label still fails to match after import, inspect `get.tree(x)$tip.label` before blaming `groupOTU()` (`treeio#47`).
 
 The `DATA` block is widely used to store sequence alignment. For this purpose, the user can store tree and sequence data in Phylip format which are essentially Phylip multiple sequence alignment and Newick tree text, respectively. It is used in `r pkg_phylip`. 
 
@@ -231,7 +239,7 @@ writeLines(x)
 ```
 
 
-`r pkg_beast` output can contain many different evolutionary inferences, depending on the analysis models defined in *BEAUTi* for running. For example in molecular clock analysis, it contains `rate`, `length`, `height`, `posterior` and corresponding HPD and range for uncertainty estimation. `Rate` is the estimated evolutionary rate of the branch. `Length` is the length of the branch in years. `Height` is the time from node to root, while `posterior` is the Bayesian clade credibility value. The above example is the output tree of a molecular clock analysis and should contain these inferences. To save space, only the `length` estimation was shown above. Besides, Molecular Evolutionary Genetics Analysis (`r pkg_mega`) [@kumar_mega7_2016] also supports exporting trees in `r pkg_beast` compatible Nexus format (see [session 2.3.2.2](#mega)). 
+`r pkg_beast` output can contain many different evolutionary inferences, depending on the analysis models defined in *BEAUTi* for running. For example in molecular clock analysis, it contains `rate`, `length`, `height`, `posterior` and corresponding HPD and range for uncertainty estimation. `Rate` is the estimated evolutionary rate of the branch. `Length` is the length of the branch in years. `Height` is the time from node to root, while `posterior` is the Bayesian clade credibility value. The above example is the output tree of a molecular clock analysis and should contain these inferences. To save space, only the `length` estimation was shown above. Besides, Molecular Evolutionary Genetics Analysis (`r pkg_mega`) [@kumar_mega7_2016] also supports exporting trees in `r pkg_beast` compatible Nexus format (see [session 2.3.2.3](#mega)).
 
 *`r pkg_mrbayes`*\index{MrBayes} [@huelsenbeck_mrbayes_2001] is a program that uses the Markov Chain Monte Carlo\index{Markov Chain Monte Carlo} method to sample from the posterior probability distributions. Its output file annotates nodes and branches separately by two sets of square brackets. For example below, posterior clade probabilities for the node and branch length estimates for the branch:
 
@@ -490,6 +498,10 @@ Since _`%`_ is not a valid character in _`names`_, all the feature names that co
 
 Not only tree structure but also all the features inferred by `r pkg_beast`\index{BEAST} will be stored in the `S4` object. These features can be used for tree annotation (Figure @fig-beast). 
 
+#### Parsing IQ-TREE output
+
+`read.iqtree()` expects the Newick `.treefile` written by IQ-TREE, not the `.iqtree` report that holds the model and partition summary. Passing the report used to produce a meaningless tree or even crash the R session; since `treeio` 1.37.1 it reports that it cannot find a Newick tree (`treeio#98`). Support values in a `.treefile` are split on `/` into `SH-aLRT` and `UFBoot` columns. A tree inferred with standard non-parametric bootstrap carries a single value, which used to be recorded in both columns; since 1.37.1 a single, unsplittable support value also emits a message (`treeio#114`). For ordinary bootstrap, read the tree with `ape::read.tree()` and draw the labels with `geom_nodelab(aes(label = label))`, or use `read.newick(node.label = 'support')` as described in the [FAQ](#sec-faq-bootstrap). A `RAxML_bootstrap.*` file contains many trees; since 1.37.1 `read.raxml()` returns a `treedataList` with one tree per element instead of failing (`treeio#121`).
+
 #### Parsing MEGA output {#mega}
 
 Molecular Evolutionary Genetics Analysis (`r pkg_mega`)\index{MEGA} software [@kumar_mega7_2016] supports exporting trees in three distinct formats: Newick, tabular, and Nexus. The Newick file can be parsed using the `read.tree` or `read.newick` functions. MEGA Nexus file is similar to BEAST Nexus and `r Biocpkg("treeio")` [@wang_treeio_2020] provides `read.mega` function to parse the tree.
@@ -501,6 +513,8 @@ read.mega(file)
 ```
 
 The tabular output contains tree and associated information (divergence time in this example) in a tabular flat text file. The `read.mega_tabular` function can parse the tree with data simultaneously.
+
+A MEGA `timetree.nex` may number its tips with a non-consecutive `TRANSLATE` table (for example `1, 2, 4, 5`). Since `treeio` 1.37.1 `read.mega()` and `read.beast()` map annotation to the `TRANSLATE` key rather than to its position and number tips `1:Ntip`; earlier releases silently attached node data to the wrong tips (`treeio#132`).
 
 
 ```{r}
@@ -539,6 +553,8 @@ crstfile <- system.file("extdata/PAML_Codeml", "rst", package="treeio")
 crst <- read.paml_rst(crstfile, type = "Joint")
 crst
 ```
+
+MCMCTree result trees can be read with `read.mcmctree()`: the 95% credibility interval is stored as numeric `reltime_0.95_CI` and can be drawn with `geom_range(range = 'reltime_0.95_CI', center = 'reltime')` (`treeio#13`). The `UTREE` keyword used by MCMCTree and by IQ-TREE 2 LSD2 timetrees is accepted by `read.beast()`, and `write.beast()` no longer writes `NULL` for nodes without annotation (`treeio#111`).
 
 
 Ancestral sequences inferred by `r pkg_baseml` or `r pkg_codeml` via marginal or
@@ -641,6 +657,8 @@ raxml <- read.raxml(raxml_file)
 raxml
 ```
 
+As noted above, a `RAxML_bootstrap.*` file holds many bootstrap trees rather than a single annotated tree; current `read.raxml()` returns them as a `treedataList` (`treeio#121`).
+
 
 
 #### Parsing NHX tree
@@ -686,6 +704,8 @@ print(jp)
 The number of evolutionary placement on each branch will be calculated and
 stored as the *nplace* feature, which can be mapped to line size and/or color
 using `r Biocpkg("ggtree")` [@yu_ggtree:_2017].
+
+In the tibble returned by `get.placements()`, `node` is the node number of the reference tree (tip nodes `1:Ntip`, internal nodes above them), whereas `edge_num` is the post-order traversal index stored in the jplace file. The two numberings are not interchangeable. To join placement data to the tree, map the placement `edge_num` to a reference-tree node with `treeio::edgeNum2nodeNum()`, exported since `treeio` 1.37.1 (`treeio#22`, `treeio#31`).
 
 
 #### Parsing jtree format{#jtree}

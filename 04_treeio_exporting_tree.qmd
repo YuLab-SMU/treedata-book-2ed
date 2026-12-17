@@ -71,6 +71,8 @@ nhx <- read.nhx(nhxfile)
 write.beast(nhx)
 ```
 
+A `read.beast()` → `write.beast()` round trip should preserve topology, node ages and annotations. Older releases changed posterior probabilities and HPD values on export (`treeio#131`, fixed in 1.37.1) and wrote `NULL` for nodes with no data, which could stop with `object 'nl' not found` on LSD2 timetrees (`treeio#111`). `write.beast()` also accepts a `treedataList`, so a file containing several BEAST trees can be written in one call (`treeio#39`). For jplace objects, `write.jplace()` is available in recent releases; an earlier version of this chapter mentioned only `write.jtree()` (`treeio#112`).
+
 ```{r}
 #| echo: false
 
@@ -502,7 +504,7 @@ writeLines(x)
 
 The `jtree` file can be directly imported as a `treedata` object using
 the `read.jtree()` function provided also
-in `r Biocpkg("treeio")` package (see also [session 2.3.2.11](#jtree)).
+in `r Biocpkg("treeio")` package (see also [session 2.3.2.12](#jtree)).
 
 ```{r}
 read.jtree(jtree_file)

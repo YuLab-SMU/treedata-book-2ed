@@ -290,12 +290,27 @@ ggtree(tree) + layout_inward_circular(xlim=15)
 
 ```
 
+`layout_dendrogram()` can be combined with `theme_tree2()` on a time-scaled tree — the axis keeps calendar-year labels on the reversed axis — and with `geom_inset()` to place pies or bars at nodes; both combinations were fixed in recent releases (4.5.1.003 and 4.2.0 respectively: `ggtree#598`, `ggtree#635`). Note that the dendrogram y-axis runs from 0 at the tips upwards to the root height, so an order that looks reversed compared with a rectangular phylogram is correct (`ggtree#689`). If insets or axis labels still misbehave, update `ggtree` before reversing scales by hand.
+
 
 
 **Phylogram.** Layouts of *rectangular*, *roundrect*, *slanted*, *ellipse*, *circular*, and *fan* are supported to visualize phylogram\index{phylogram} (by default, with branch length scaled) as demonstrated in Figures @fig-layout-1–@fig-layout-6.
 
 
 **Unrooted layout.** Unrooted (also called `r squote('radial')`) layout is supported by the equal-angle, daylight, and `tree_and_leaf` algorithms. Users can choose among them by setting the `layout` parameter to `"equal_angle"`, `"daylight"`, or `"tree_and_leaf"`. The equal-angle method was proposed by Christopher Meacham in *PLOTREE* and later incorporated into `r pkg_phylip` [@retief_phylogenetic_2000]. Starting from the root, it allocates angular space to each subtree in proportion to the number of descendant tips. This strategy is fast and has been implemented in many software packages, but it often leaves large unused areas while densely packing the tips (Figure @fig-layout-7). The daylight method begins with an equal-angle tree and iteratively swings subtrees around internal nodes so that the arcs of "daylight" are more evenly distributed (Figure @fig-layout-8); this method was first implemented in `r pkg_paup` [@wilgenbusch_inferring_2003]. The `tree_and_leaf` layout, inspired by the `r Biocpkg("TreeAndLeaf")` package and now integrated directly into `ggtree()`, provides another deterministic alternative. It starts from an existing unrooted layout and applies a static relaxation step to increase the separation among leaves while preserving the overall shape of the tree. This behavior is especially useful when tip labels or other annotations are concentrated near the periphery.
+
+The daylight method is iterative, so it does not scale to very large trees: one report measured about 0.8 s at 10 tips, 14 s at 100 tips and failure to render at 1000 tips (`ggtree#568`). `MAX_COUNT` (default 5) caps the number of passes; `ggtree(tree, layout = "daylight", MAX_COUNT = 1)` approaches the equal-angle layout in a fraction of the time, or `layout = "equal_angle"` can be used directly. Several older "daylight crashes" were dependency-version problems rather than algorithmic ones (see [FAQ](#sec-faq-version)).
+
+In the `equal_angle` (unrooted) layout the node coordinates are Cartesian, so adding a constant to `x` alone does not move an annotation outwards along its branch as it does in rectangular or circular layouts. The fortified data contains an `angle` column (degrees) giving the direction of each branch; use it to displace both coordinates (`ggtree#687`):
+
+```{r}
+#| eval: false
+ggtree(tr, layout = "equal_angle") +
+  geom_tippoint(size = 2) +
+  geom_tippoint(aes(x = x + cos(angle*pi/180) * 0.3,
+                    y = y + sin(angle*pi/180) * 0.3),
+                size = 1, colour = "blue")
+```
 
 
 
@@ -535,6 +550,8 @@ ggtree(tree) + geom_treescale()
 + *linesize* for the size of the line
 + *offset* for relative position of the line and the text
 + *color* for color of the treescale
+
+`label` draws a caption next to the scale bar (for example the substitution-rate unit), `offset.label` spaces the caption away from the bar, and `unit` selects the coordinate system — the default `"native"` uses tree coordinates, while `"npc"` interprets `x` and `y` as normalised parent coordinates (0–1 relative to the plot panel) (`ggtree#359`).
 
 
 ```{r}

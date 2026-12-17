@@ -23,6 +23,8 @@ The `r Biocpkg("ggtreeExtra")` package provides a layer function, `geom_fruit()`
 
 The `geom_fruit()` is designed to work with most `geom` layers defined in `r CRANpkg("ggplot2")` and its extensions. The position of the graph (*i.e.*, on the outer ring) is controlled by the `position` parameter, which accepts a `Position` object. The default value of the `position` parameter is `r squote('auto')` and the `geom_fruit()` layer will guess and determine (hopefully) a suitable position for the specified geometric layer. That means using `position_stackx()` for `geom_bar()`, `position_dodgex()` for `geom_violin()` and `geom_boxplot()`, and `position_identityx()` for others (*e.g.*, `geom_point()`, `geom_tile()`, *etc.*). A geometric layer that has a `position` parameter should be compatible with `geom_fruit()`, as it allows using position functions defined in the `r Biocpkg("ggtreeExtra")` package to adjust output layer positions. Besides, the `geom_fruit()` layer allows setting `axis` and background grid lines for the current layer using the `axis.params` and `grid.params` parameters, respectively\index{data integration}.
 
+Several parameter distinctions are easy to miss. `pwidth()` sets the width of the **whole `geom_fruit()` layer** along the tree's x axis, whereas the `width` argument of `geom_tile()` sizes an individual tile. When `x` is not mapped in `aes()` — for example when the annotation was attached with `%<+%` — all tiles share one x value and only `width` has a visible effect; the same holds when the mapped `x` column has a single unique value (`ggtreeExtra#11`, `ggtreeExtra#12`, `ggtreeExtra#25`). The layer axis is not an independent ggplot2 scale: its values are normalised into the tree's x range, so `xlim()` or `scale_x_continuous(limits = ...)` cannot be set for the layer, and applying `xlim()` to the whole plot on a circular tree can remove the layer entirely (`ggtreeExtra#2`, `ggtreeExtra#3`, `ggtreeExtra#25`). Use `axis.params` (`nbreak`, `title`, `text.size`, …) and `grid.params` to control ticks and labels; `axis.params$title` adds a per-layer header, and `title.height` controls the gap between rings (`ggtreeExtra#7`, `ggtreeExtra#14`).
+
 
 The following example uses microbiome\index{microbiome} data provided in the `r Biocpkg("phyloseq")` package and a boxplot is employed to visualize species abundance data. The `geom_fruit()` layer automatically rearranges the abundance data according to the circular tree structure and visualizes the data using the specific `geom` function (*i.e.*, `geom_boxplot()`). Visualizing this dataset using `geom_density_ridges()` with `geom_facet()` can be found in figure 1 of [@yu_two_2018].
 
@@ -103,6 +105,8 @@ p
 ## Aligning Multiple Graphs to the Tree for Multi-dimensional Data {#sec-geom-fruit2}
 
 We are able to add multiple `geom_fruit()`\index{geom\textunderscore fruit} layers to a tree and the circular layout is indeed more compact and efficient for multi-dimensional data. This example reproduces figure 2 of [@morgan2013HMP]. The data is provided by GraPhlAn [@GraPhlAn], which contained the relative abundance of the microbiome at different body sites. This example demonstrates the ability to add multiple layers (heat map and bar plot) to present different types of data (Figure @fig-HMPplot)\index{microbiome}. This figure is also an interactive one, where you can hover over the branches, nodes, and other graphical elements to explore the data. For more details on creating interactive `ggtree` plots, please refer to [Chapter 12](#sec-interactive-ggtree).
+
+A `geom_tile()` ring is a heat map; to show a continuous variable as a bar height use `geom_col()` with `orientation = "y"` and `stat = "identity"`, mapping a constant to `fill` for a one-item legend (`ggtreeExtra#21`). If `fill` is already used by another layer, insert `ggnewscale::new_scale("fill")` first. Note also that `geom_fruit_list()` overlays layers in the same ring by mutating a shared `position` object: a layer object that has already been added to a plot carries that plot's expansion with it, so reusing the same layers for a second tree can silently overlay the rings at the old radii. Build fresh layer objects for every plot (`ggtreeExtra#36`, a reported behaviour with a user workaround rather than a confirmed upstream fix).
 
 ```{r}
 #| dev: 'png'
@@ -578,7 +582,6 @@ such as `geom_star` in `r CRANpkg("ggstar")`, which provides the regular polygon
 -->
 
 Compared to `geom_facet()`, `geom_fruit()` layer provided in `r Biocpkg("ggtreeExtra")` is a better implementation of Method 2 proposed by [@yu_two_2018]. The `geom_facet()` and `geom_fruit()` have the same design philosophy and have a similar user interface. They rely on other geometric layers to visualize the tree-associated data. These dependent layers are provided by `r CRANpkg("ggplot2")` and its extension packages, including `r Biocpkg("ggtree")`. As more and more layers are implemented by the `r CRANpkg("ggplot2")` community, the types of data and graphics that `geom_facet()` and `geom_fruit()` can present will also increase.
-
 
 
 
