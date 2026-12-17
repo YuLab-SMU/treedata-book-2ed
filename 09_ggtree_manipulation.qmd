@@ -144,6 +144,10 @@ print(p2)
 expand(p2, node=23) %>% expand(node=21)
 ```
 
+For a large taxonomic tree, derive the internal node of each family from its member tips with `tidytree::MRCA()` and pass those nodes to `collapse()` in a loop (`ggtree#280`). For abundance summaries it is often simpler to aggregate the data by family first and align bars with `ggtreeExtra::geom_fruit(geom = geom_bar, mapping = aes(x = abundance, y = Family))` in a circular layout, or to use the MicrobiotaProcess taxonomy workflow described in the extensions chapter.
+
+In circular and fan layouts a collapsed clade's triangle is drawn in Cartesian coordinates and then bent by `coord_polar()`, so its edges follow an arc; this is expected, not a malformed triangle (`ggtree#593`). If straight-sided triangles are important, collapse on a rectangular layout.
+
 
 ```{r}
 #| echo: false

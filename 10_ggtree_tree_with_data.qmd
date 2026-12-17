@@ -63,6 +63,8 @@ For associating phylogenetic tree with different types of plot produced by user'
 
 Two details of `geom_facet()`/`facet_plot()` are easy to miss. First, the first column of `data` must hold the tip labels: ggplot2's `facet_grid()` re-orders the data by the tree structure, and dropping that column leaves nothing to align. Second, the tree's *x* scale is continuous, so a companion layer must map a numeric *x*: `geom_tile(aes(x = Color, ...))` with a factor `Color` fails with `Discrete value supplied to continuous scale`; convert categories to numeric codes first (`ggtree#331`). Bar, boxplot and range panels need the horizontal geoms from `r CRANpkg("ggstance")` (`geom_barh()`, `geom_boxploth()`, …), not `geom_bar()` (`ggtree#120`). For circular or fan layouts use `ggtreeExtra::geom_fruit()` instead — `geom_facet()` works only in Cartesian coordinates.
 
+To print values inside heatmap cells, build the heatmap as a companion `facet_plot()` panel with `geom_tile(mapping = aes(x = ..., y = ..., fill = value))` and add `geom_text()` on the same panel (`ggtree#154`, `ggtree#208`). Different geoms can be combined on one panel because the data are reordered by the same tree structure, so the text stays aligned with the coloured cells. For circular or fan layouts, where `facet_plot()` does not work, use `ggtreeExtra::geom_fruit()` with a `geom_tile` layer plus a `geom_text` layer instead.
+
 The `geom_facet()` is designed to work with most of the `geom` layers defined in `r CRANpkg("ggplot2")` and other `r CRANpkg("ggplot2")`-based packages. A list of the geometric layers that work seamlessly with `geom_facet()` and `facet_plot()` can be found in Table @tbl-facet-geom. As the `r CRANpkg("ggplot2")` community keeps expanding and more `geom` layers will be implemented in either `r CRANpkg("ggplot2")` or other extensions, `geom_facet()` and `facet_plot()` will gain more power to present data in the future. Note that different `geom` layers can be combined to present data on the same panel and the combinations of different `geom` layers create the possibility to present more complex data with phylogeny (see also Figures @fig-jv2017 and @fig-gggenes). Users can progressively add multiple panels to present and compare different datasets in the evolutionary context (Figure @fig-plottree). Detailed descriptions can be found in the [supplemental file](https://github.com/GuangchuangYu/plotting_tree_with_data/) of [@yu_two_2018]\index{geom\textunderscore facet}.
 
 ```{r}
@@ -173,6 +175,8 @@ The `width` parameter is to control the width of the heatmap. It supports anothe
 rownames(mat) <- tree$tip.label
 gheatmap(ggtree(tree), mat[, "category", drop = FALSE], width = 0.1)
 ```
+
+`gheatmap()` draws a border around every tile (`color = 'white'` by default). With a manual black/white presence–absence palette those borders can make the filled cells look grey or transparent; set `color = NA` to drop them when the fills alone carry the meaning (`ggtree#572`). There is no separate border-width argument, and no `geom_raster` switch: `geom_raster()` only supports Cartesian coordinates whereas `gheatmap()` works on circular and fan layouts, so `geom_tile()` remains the portable backend (`ggtree#435`, `ggtree#450`). Older versions that reshaped the matrix with `reshape2::melt()` emitted "attributes are not identical across measure variables; they will be dropped"; this warns about column metadata, not the cell values or tip matching, and current versions use `tidyr::gather()` (`ggtree#262`).
 
 
 For a timescaled tree, as in this example, it's more common to use *x*-axis by using `theme_tree2`. But with this solution, the heatmap is just another layer and will change the *x*-axis. To overcome this issue, we implemented `scale_x_ggtree()` to set the *x*-axis more reasonably (Figure @fig-gheatmap-2).
@@ -356,6 +360,8 @@ g2 = msaplot(p2, AA_sequence, window=c(120, 200))
 g1
 g2
 ```
+
+`msaplot()` matches sequences to tips by exact tip-label identity (`ggtree#172`). FASTA headers that differ from `tree$tip.label`, or an extra/missing taxon, produce `taxa name in input sequences are not match with the ones on the tree`, so rename the headers before plotting. Older releases could pick up `seqinr::read.fasta()` when `seqinr` was attached; this was fixed in 2018, but a name mismatch still looks similar. `msaplot()` does not apply custom colour schemes — use `ggmsa()` or `ggtreeExtra::geom_msa()` as described below.
 
 To better support visualizing multiple sequence alignments with a tree and other associated data, we developed the `r Biocpkg("ggmsa")` package with the ability to label the sequences and color the sequences with different color schemes [@yu_cp_2020]. The `ggmsa()` output is compatible with `geom_facet()` and `ggtreeExtra::geom_fruit()` and can be used to visualize a tree, multiple sequence alignments, and different types of associated data to explore their underlying linkages/associations. 
 

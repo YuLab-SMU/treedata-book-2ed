@@ -132,6 +132,8 @@ Beware that the methods for tree objects output relevant node numbers, while the
 
 Beware also that the `tbl_tree` class can be lost during data manipulation. Some operations — for example `group_split()` followed by `modify_at()` and `bind_rows()`, or older versions of some node-access verbs — return a plain `tibble`/`tbl_df`. Converting such a table with `as.treedata()` or `as.phylo()` loses branch lengths and misreads node and tip labels (`tidytree#5`, `tidytree#7`, `tidytree#35`). Check `class(x)` before converting; if the edge structure is unchanged, the class can be reinstated with `class(x) <- c("tbl_tree", class(x))`. For structural changes such as removing tips or extracting a clade, prefer `drop.tip()` and `tree_subset()` (described below), which keep the tree structure and associated data consistent.
 
+To list basic tree components, use `tree$tip.label` for tip labels, `tidytree::as_tibble(tree)` for a table with `parent`, `node`, `label` and `branch.length` (when present), `unique(tree$edge[, 1])` for internal node numbers, and `tree$edge.length` for branch lengths; `tree$node.label` holds internal node labels when present (`tidytree#28`, `tidytree#33`). The `isTip` column seen in `ggtree` plots is added by `ggtree::fortify()`, not by `as_tibble()`; use `tidytree::get_taxa_name()` when you need tip names in plot order.
+
 
 ## Data Integration
 
@@ -249,6 +251,8 @@ Functional annotations may need to be mapped onto gene trees for comparative
 genomics studies. To facilitate data
 integration, `r Biocpkg("treeio")` provides
 `full_join()` methods to link external data to phylogeny and store it in either `phylo` or `treedata` object. Beware that linking external data to a `phylo` object will produce a `treedata` object to store the input `phylo` with associated data. The `full_join` methods can also be used at tidy data frame level (*i.e.*, `tbl_tree` object described previously) and at `ggtree` level (described in [Chapter 10](#sec-attach-operator)) [@yu_two_2018].
+
+The tree side of `full_join()` is keyed by `node` or `label`. For a data frame whose key column has another name, either rename it to `node`/`label` first and use `by = "node"` or `by = "label"`, or use the dplyr named-vector form `by = c("node" = "X")`, which current versions forward to dplyr (`tidytree#32`). `left_join()` follows the same rule; for tip annotations joining on `label` is usually what you want.
 
 
 The following example calculated bootstrap values and merged those values with the tree (a `phylo` object) by matching their node numbers.

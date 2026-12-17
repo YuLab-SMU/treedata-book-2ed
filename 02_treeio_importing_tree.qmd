@@ -534,6 +534,10 @@ file <- system.file("extdata/MrBayes", "Gq_nxs.tre", package="treeio")
 read.mrbayes(file)
 ```
 
+#### Parsing TreeTime output
+
+TreeTime's annotated NEXUS output is read with `treeio::read.treetime()` (added in July 2024), which cleans the escaped square brackets in the file and then delegates to `read.beast()`, returning a `treedata` object ready for `ggtree()`. Annotation fields land in the associated data and can be mapped onto branches with the usual aesthetics. Timing uncertainty that TreeTime writes to a separate table is not part of the NEXUS, so attach it with `%<+%` and draw intervals with `geom_range()` (`ggtree#583`).
+
 #### Parsing PAML output
 
 Phylogenetic Analysis by Maximum Likelihood (`r pkg_paml`)\index{PAML} is a package of tools for phylogenetic analyses of DNA and protein sequences using maximum likelihood. Tree search algorithms are implemented in `r pkg_baseml` and `r pkg_codeml`. The `read.paml_rst()` function provided in `r Biocpkg("treeio")` can parse *rst* file from `r pkg_baseml` and `r pkg_codeml`. The only difference is the space in the sequences.
@@ -793,6 +797,8 @@ fit <- optim.pml(fit, optNni=FALSE, optBf=T, optQ=T,
 pmltree <- as.treedata(fit)
 ggtree(pmltree) + geom_text(aes(x=branch, label=AA_subs, vjust=-.5))
 ```
+
+`as.treedata()` matches reconstructed sequences to tree nodes by name. If a tip or internal node label is absent from the reconstruction — for example because node labels such as support values are duplicated, or the tree was reordered after `optim.pml()` — the missing sequence is empty, and older releases reported the unhelpful `seqA should have equal length to seqB` (`treeio#91`). Since treeio 1.37.1 the message names the node and the two sequence lengths, and an earlier check reports the node whose sequence cannot be found. Check `any(duplicated(fit$tree$node.label))` before converting; make node labels unique, or convert before reordering the tree.
 
 Visualizing these objects directly with `ggtree()` — without explicit conversion — is covered in Chapter \@ref(sec-chapter9).
 

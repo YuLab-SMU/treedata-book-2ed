@@ -25,6 +25,8 @@ The `geom_fruit()` is designed to work with most `geom` layers defined in `r CRA
 
 Several parameter distinctions are easy to miss. `pwidth()` sets the width of the **whole `geom_fruit()` layer** along the tree's x axis, whereas the `width` argument of `geom_tile()` sizes an individual tile. When `x` is not mapped in `aes()` — for example when the annotation was attached with `%<+%` — all tiles share one x value and only `width` has a visible effect; the same holds when the mapped `x` column has a single unique value (`ggtreeExtra#11`, `ggtreeExtra#12`, `ggtreeExtra#25`). The layer axis is not an independent ggplot2 scale: its values are normalised into the tree's x range, so `xlim()` or `scale_x_continuous(limits = ...)` cannot be set for the layer, and applying `xlim()` to the whole plot on a circular tree can remove the layer entirely (`ggtreeExtra#2`, `ggtreeExtra#3`, `ggtreeExtra#25`). Use `axis.params` (`nbreak`, `title`, `text.size`, …) and `grid.params` to control ticks and labels; `axis.params$title` adds a per-layer header, and `title.height` controls the gap between rings (`ggtreeExtra#7`, `ggtreeExtra#14`).
 
+Per-ring axis limits are available as `axis.params = list(limits = 200)` (or `limits = c(0, 200)`); because layer values are normalised into the tree's x range, `limits` acts on the ring's own scale rather than on the tree axis, and rings in one plot can keep different limits (`ggtree#565`).
+
 
 The following example uses microbiome\index{microbiome} data provided in the `r Biocpkg("phyloseq")` package and a boxplot is employed to visualize species abundance data. The `geom_fruit()` layer automatically rearranges the abundance data according to the circular tree structure and visualizes the data using the specific `geom` function (*i.e.*, `geom_boxplot()`). Visualizing this dataset using `geom_density_ridges()` with `geom_facet()` can be found in figure 1 of [@yu_two_2018].
 
@@ -582,6 +584,5 @@ such as `geom_star` in `r CRANpkg("ggstar")`, which provides the regular polygon
 -->
 
 Compared to `geom_facet()`, `geom_fruit()` layer provided in `r Biocpkg("ggtreeExtra")` is a better implementation of Method 2 proposed by [@yu_two_2018]. The `geom_facet()` and `geom_fruit()` have the same design philosophy and have a similar user interface. They rely on other geometric layers to visualize the tree-associated data. These dependent layers are provided by `r CRANpkg("ggplot2")` and its extension packages, including `r Biocpkg("ggtree")`. As more and more layers are implemented by the `r CRANpkg("ggplot2")` community, the types of data and graphics that `geom_facet()` and `geom_fruit()` can present will also increase.
-
 
 

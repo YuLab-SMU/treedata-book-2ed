@@ -149,6 +149,8 @@ p4
 
 Viewing phylogenetic with `r Biocpkg("ggtree")` is quite simple, just pass the tree object to the `ggtree()` function. We have developed several types of layouts for tree presentation (Figure @fig-layout), including *rectangular* (by default), *roundrect* (rounded rectangular), *ellipse*, *slanted*, *circular*, *fan*, *spiral* (Figure @fig-spiral), *crown* (Figure @fig-crown), *unrooted*\index{unrooted} (equal angle, daylight, and TreeAndLeaf-inspired methods), time-scaled, and two-dimensional layouts\index{tree layout}. 
 
+Set the layout when constructing the tree with `ggtree(tree, layout = "circular")`, or apply a layout layer such as `layout_circular()` to an existing plot. Although the help page for `geom_tree()` still lists a `layout` argument, that is not the way to change the layout of a `ggplot() + geom_tree()` plot (`ggtree#352`). For label placement, note that `geom_tiplab()` uses `offset`, whereas `geom_nodelab()` uses `nudge_x`/`nudge_y` inherited from `geom_text()`; `geom_nodelab()` works in both rectangular and circular layouts.
+
 Here are examples of visualizing a tree with different layouts:
 
 
@@ -291,6 +293,8 @@ ggtree(tree) + layout_inward_circular(xlim=15)
 ```
 
 `layout_dendrogram()` can be combined with `theme_tree2()` on a time-scaled tree — the axis keeps calendar-year labels on the reversed axis — and with `geom_inset()` to place pies or bars at nodes; both combinations were fixed in recent releases (4.5.1.003 and 4.2.0 respectively: `ggtree#598`, `ggtree#635`). Note that the dendrogram y-axis runs from 0 at the tips upwards to the root height, so an order that looks reversed compared with a rectangular phylogram is correct (`ggtree#689`). If insets or axis labels still misbehave, update `ggtree` before reversing scales by hand.
+
+When starting from an `hclust` object, convert it only if you want a `phylo`: `ape::as.phylo(hclust)` deliberately replaces the clustering heights with equal edge lengths, so a phylogram drawn from it looks uniformly spaced. To keep the original heights, pass the `hclust` object directly to `ggtree(hc, layout = "dendrogram") + theme_dendrogram()` (`ggtree#556`).
 
 
 
@@ -551,7 +555,9 @@ ggtree(tree) + geom_treescale()
 + *offset* for relative position of the line and the text
 + *color* for color of the treescale
 
-`label` draws a caption next to the scale bar (for example the substitution-rate unit), `offset.label` spaces the caption away from the bar, and `unit` selects the coordinate system — the default `"native"` uses tree coordinates, while `"npc"` interprets `x` and `y` as normalised parent coordinates (0–1 relative to the plot panel) (`ggtree#359`).
+`label` draws a caption next to the scale bar (for example the substitution-rate unit), and `offset.label` spaces the caption away from the bar (`ggtree#359`).
+
+The treescale bar has no unit of its own: `x` and `width` are in the tree's x-axis units and `y` is the tip-order index in a rectangular layout, so `width = 5` represents five SNP differences on a tree built from SNP distances, or five time units on a time tree (`ggtree#300`, `ggtree#319`). In `fan` and `circular` layouts the position is interpreted in polar tree coordinates — `x` acts as a radius and `y` rotates the bar — so a Cartesian-style placement will not stay put; draw the tree in a rectangular layout with `theme_tree2()` if you need a horizontal scale (`ggtree#234`). With `theme_tree2()` the scale bar is the x-axis line, so its thickness follows `theme(axis.line.x = element_line(linewidth = 0.8))`, not a dedicated tree argument (`ggtree#613`).
 
 
 ```{r}

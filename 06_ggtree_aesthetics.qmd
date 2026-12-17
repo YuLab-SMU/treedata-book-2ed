@@ -41,6 +41,8 @@ ggtree(beast_tree, aes(color=rate)) +
     theme(legend.position="right")
 ```
 
+To colour tip labels rather than branches, map the trait in the label layer and supply a manual scale: `ggtree(tr) %<+% tip_data + geom_tiplab(aes(colour = Trait)) + scale_colour_manual(values = c(biotroph = "green", necrotroph = "black", hemibiotroph = "gray"))`. Do not pass colour *values* to the aesthetic — map the trait and let the scale assign colours, otherwise the legend contains only `NA` and the tips stay grey. If that happens, check that the key column in the attached data exactly matches `tree$tip.label`; a non-matching key makes `%<+%` attach nothing (`ggtree#602`, `ggtree#608`).
+
 Users can use any feature (if available), including clade posterior and _d~N~/d~S~_, _etc._, to scale the color of the tree. If the feature is a continuous numerical value, `r Biocpkg("ggtree")` provides a `continuous` parameter to support plotting continuous state transition in edges. Here, we use an example^[<http://www.phytools.org/eqg2015/asr.html>] to demonstrate this functionality (Figure @fig-continuousColor-1). If you want to add a thin black border in tree branches, you can place a tree with black and slightly thicker branches below your tree to emulate edge outlines as demonstrated in Figure @fig-continuousColor-2.
 
 
@@ -347,6 +349,8 @@ ggtree(trs) + facet_wrap(~.id) +
 
 Another way to view the bootstrap trees is to merge them to form a density tree using `ggdensitree()`\index{multiple trees} function (Figure @fig-densiTree). This will help us identify consensus and differences among a large set of trees. The trees will be stacked on top of each other and the structures of the trees will be rotated to ensure the consistency of the tip order. The tip order is determined by the `tip.order` parameter and by default (`tip.order = 'mode'`) the tips are ordered by the most commonly seen topology. The user can pass in a character vector to specify the tip order, or pass in an integer, N, to order the tips by the order of the tips in the Nth tree. Passing `mds` to `tip.order` will order the tips based on MDS (Multidimensional Scaling) of the path length between the tips, or passing `mds_dist` will order the tips based on MDS of the distance between the tips. 
 
+Use `ggdensitree()` rather than `ggtree()` on a `multiPhylo` when the trees are to be overlaid: `ggtree()` de-duplicates node numbers globally when it builds the tree layer, so a later `geom_tiplab()` can keep only the first tree's labels (`ggtree#221`). To show one tree per panel with `ggtree()`, facet by `.id` (`facet_wrap(~.id, scales = "free_y")`), as demonstrated in the “Visualize a List of Trees” section of this chapter. `ggdensitree()` grew out of a community prototype and is now part of `r Biocpkg("ggtree")` (`ggtree#134`, `ggtree#222`).
+
 
 
 ```{r}
@@ -361,11 +365,12 @@ ggdensitree(btrees, alpha=.3, colour='steelblue') +
     geom_tiplab(size=3) + hexpand(.35)
 ```
 
+`ggdensitree()` aligns trees by their tips by default (`align.tips = TRUE`), shifting each tree so its most recent tip sits at zero. The result is a time-scaled density tree with `theme_tree2()` and no `revts()` call; reversing the x axis afterwards would move only one of the stacked trees and undo that alignment. Use `align.tips = FALSE` to align the trees by their roots instead (`ggtree#437`).
+
 
 
 ## Summary {#sec-summary4}
 
 Visualizing phylogenetic trees with `r Biocpkg("ggtree")` is easy by using a single command `ggtree(tree)`. The `r Biocpkg("ggtree")` package provides several geometric layers to display tree components such as tip labels, symbolic points for both external and internal nodes, root-edge, *etc*. Associated data can be used to rescale branch lengths, color the tree, and be displayed on the tree. All these can be done by the `r CRANpkg("ggplot2")` grammar of graphic syntax, which makes it very easy to overlay layers and customize the tree graph (via `r CRANpkg("ggplot2")` themes and scales). The `r Biocpkg("ggtree")` package also provides several layers that are specifically designed for tree annotation which will be introduced in [Chapter 8](#sec-chapter5). The `r Biocpkg("ggtree")` package makes the presentation of trees and associated data extremely easy. Simple graphs are easy to generate, while complex graphs are simply superimposed layers and are also easy to generate. 
-
 
 

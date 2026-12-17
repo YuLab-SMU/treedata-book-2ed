@@ -122,6 +122,10 @@ Error in eval(expr, envir, enclos) : object 'x' not found
 
 This can be fixed by using the parameter `inherit.aes=FALSE` which will disable inheriting mapping from the `ggtree()` function.
 
+### Legends require an aesthetic mapping {#sec-faq-legend-aes}
+
+A vector passed to a geom's `colour` or `fill` argument (for example `geom_tippoint(colour = colors)`) paints the points but creates no legend, because ggplot2 only builds a guide for aesthetics mapped with `aes()`. Attach the grouping column with `%<+%` and map it: `ggtree(tr) %<+% dd + geom_tippoint(aes(colour = Species)) + scale_colour_manual(values = cols)`. The same rule applies to branch colours, shapes and any other guide (`ggtree#560`).
+
 ### Never use `$` in aesthetic mapping {#sec-faq-dollar-aes}
 
 Never do this^[<https://groups.google.com/d/msg/bioc-ggtree/hViM6vRZF94/MsZT8qRgBwAJ>
@@ -413,12 +417,16 @@ q + geom_text(data=d, aes(label=label))
 
 -->
 
+Software that writes Newick is free to number internal nodes however it likes, so identifiers from CAFE, RAxML or another program rarely match the node numbers you see in a ggtree plot. ggtree follows ape: tips are `1..n` in Newick order and internal nodes are `n+1..m` in order of appearance. When joining external results, key them by tip label or by the MRCA of a group of tips (`tidytree::MRCA()`), and attach them with `%<+%` rather than by raw node number (`ggtree#333`). The same caution applies to jplace `edge_num`, which must be converted with `treeio::edgeNum2nodeNum()` as described in [Chapter 2](#format).
+
 
 ## Branch Setting
 
 ### Plot the same tree as in `plot.phylo()`
 
 By default, `ggtree()` ladderizes the input tree so that the tree will appear less cluttered. This is the reason why the tree visualized by `ggtree()` is different from the one using `plot.phylo()` which displays a non-ladderized tree. To disable the ladderize effect, users can pass the parameter `ladderize = FALSE` to the `ggtree()` function as demonstrated in Figure @fig-ggtreeladderize. 
+
+A tree drawn with edge lengths can make very short branches look like polytomies, while viewers that ignore branch lengths show every split as a clean bifurcation. To compare topologies rather than distances, plot with `ggtree(tree, branch.length = "none")` (`ggtree#345`). Negative edge lengths are another data-level cause of odd-looking branches: distance-based methods such as `ape::nj()` can return them, and fixing the distance matrix or plotting topology only is preferable to treating the result as a rendering bug (`ggtree#305`).
 
 
 ```{r}

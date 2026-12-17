@@ -63,12 +63,12 @@ Already covered: #17/#32/#34 (`system.file()`), #49, #38, #7, #20 (`geom_nodelab
 | `gheatmap()` links by row names, not column order | #191 | `10_ggtree_tree_with_data.qmd` `{#sec-gheatmap}` | landed |
 | gheatmap+ggnewscale warnings are cosmetic; ggnewscale ≥0.4.3 | #577/#335/#78 | `10_ggtree_tree_with_data.qmd` callout | landed |
 | `geom_facet()` data contract; ggstance horizontal geoms | #331/#120 | `10_ggtree_tree_with_data.qmd` `{#sec-facet_plot}` | landed |
-| `geom_inset()` Cartesian-only; circular image `angle = 0` | #31/#292/#587 | `11_ggtree_with_silhouette.qmd` | landed |
+| `geom_inset()` Cartesian-only; circular image `angle = 0` | #31/#292/#587 | `11_ggtree_with_silhouette.qmd` | landed, then corrected: 4.5.2 added circular/fan/radial insets via `ggpp::geom_plot()` (#599); only the `angle = 0` note for image labels remains |
 | `MRCA()` on the tree, vector via `.node1` | #271/#488 | `09_ggtree_manipulation.qmd` | landed |
 | `groupOTU()` ungrouped entry in the legend | #127 | FAQ branch-colour section | landed |
 | Numeric (non-date) timescale by shifting `p$data$x` | #164 | FAQ timescale section | landed |
 | Daylight is iterative; `MAX_COUNT` trades quality for speed | #568 | `05_ggtree_layouts.qmd` unrooted paragraph | landed |
-| `geom_treescale()` `label`, `offset.label`, `unit` | #359 | `05_ggtree_layouts.qmd` parameter list | landed |
+| `geom_treescale()` `label`, `offset.label`, `unit` | #359 | `05_ggtree_layouts.qmd` parameter list | landed partly: `label`/`offset.label` exist; the proposed `unit = "npc"` was never implemented in the released signature and was removed on 2026-12-17 |
 | Newick "parentheses not equal" can be `;` in a label | #432 | `02_treeio_importing_tree.qmd` Newick section | landed |
 
 Borderline, not landed: #596 (`roundrect` corner radius via `shape`) — narrow cosmetic parameter.
@@ -107,6 +107,68 @@ unresolved feature requests) were not added; see the per-repo report.
 | Do not reuse `geom_fruit()` layers after `geom_fruit_list()` | #36 | `13_ggtree_exts.qmd` `{#sec-geom-fruit2}` | landed (reported behaviour, flagged as such) |
 
 Not book-worthy: #22/#28/#4/#16/#5.
+
+## tidytree open-issue triage (2026-12-17)
+
+Seven of the eight open tidytree issues were replied to and closed as
+`completed`: #27 (`setClassUnion` now imported since 0.4.6), #28/#33 (basic
+accessors are documented in the book), #32 (named `by` vectors now work in
+`full_join()`), #34 (`groupOTU.phylo()` now exported; the reserved group `0`
+is documented), #42 (stale binary/version skew, already covered by the FAQ),
+and #46 (extract a `treedata` tree from an `MPSE` object with
+`mp_extract_taxatree()`).
+
+#51 (`groupClade()` on single-branch clades) was **kept open**: the minimal
+reprex still leaves the supplied node ungrouped on tidytree 0.4.9 / local devel
+0.5.0, so it is a live bug, not a closable question.
+
+New book text from this pass: basic tree accessors and the `isTip` distinction
+(`03_tidytree.qmd` §Access related nodes), tree-aware `full_join()` keys
+(`03_tidytree.qmd` §Linking external data), and `mp_extract_taxatree()`
+(`14_ggtree_exts-others.qmd` §MicrobiotaProcess).
+
+## treeio open-issue triage (2026-12-17)
+
+`treeio` had a single open issue, #91 (`as.treedata sequence length`). Its
+thread already contained the diagnosis — sequences are matched to tree nodes
+by name, so a missing name gives an empty sequence — and treeio 1.37.1
+replaced the unhelpful `seqA should have equal length to seqB` error with a
+message that names the node and the two lengths. No `fit.rds` was ever
+supplied, so a reply explaining the mechanism and inviting a reopening with a
+reprex was posted and the issue was closed as `not_planned`. The repo now has
+zero open issues. The lesson (unique node labels, convert before reordering,
+and the improved diagnostic) was added to `02_treeio_importing_tree.qmd` in
+the `as.treedata(pml)` example.
+
+## Open-issue triage (2026-12-17, ggtree)
+
+All 136 open `ggtree` issues were triaged against local devel (4.5.2.003),
+sibling packages and the book. Full per-issue verdicts, paste-ready replies and
+evidence are in `../issue-lessons/triage-{early,mid1,mid2,recent}.md`.
+
+- **109 issues were replied to and closed**: 79 `completed` (fixed, answered,
+  or the feature now exists) and 30 `not_planned` (design limit, obsolete,
+  duplicate, wrong repo, or stale no-repro with a current-version check).
+  Zero failures; verified that exactly the intended issues remain open.
+- **27 issues deliberately remain open**: #103, #163, #221, #386, #389,
+  #428, #451, #465, #504, #509, #532, #553, #557, #558, #562, #573, #600,
+  #603, #604, #605, #610, #633, #640, #643, #644, #649, #685 — live bugs,
+  unresolved feature requests, or issues needing reporter data.
+- New book lessons landed from this triage: tip-label colour mapping and
+  legends (#602/#608, ch6), `ggdensitree()` versus `ggtree(multiPhylo)` and
+  `align.tips` (#221/#134/#437, ch6), values inside heatmap cells
+  (#154/#208, ch10), `gheatmap()` border/`color = NA`/`geom_raster` caveats
+  (#435/#450/#572/#262, ch10), `msaplot()` exact-name matching (#172, ch10),
+  `read.treetime()` (#583, ch2), `axis.params$limits` (#565, ch13),
+  legends need `aes()` (#560, FAQ), non-portable node numbering (#333, FAQ),
+  short branches and NJ negative lengths (#345/#305, FAQ), fan/circular
+  treescale placement and `theme_tree2()` bar thickness (#234/#613, ch5),
+  `hclust` → `as.phylo()` equal edge lengths (#556, ch5), collapsing by family
+  and circular triangle curvature (#280/#593, ch9), and layout-on-plot plus
+  `nudge_x`/`nudge_y` (#352, ch5).
+- Two earlier notes were corrected during this pass: `geom_inset()` gained
+  circular/fan/radial support in 4.5.2 (#599), and the proposed
+  `geom_treescale(unit = "npc")` was never implemented and was removed.
 
 ## Verification (2026-12-17)
 
