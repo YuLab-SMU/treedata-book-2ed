@@ -1,0 +1,209 @@
+\newpage
+
+# Visualizing Multiple Sequence Alignments with ggmsa {#sec-ggmsa}
+
+```{r}
+#| echo: false
+#| results: hide
+#| message: false
+#| warning: false
+source("setup.R")
+library(ggmsa)
+library(Biostrings)
+knitr::opts_chunk$set(message = FALSE, warning = FALSE)
+```
+
+Multiple sequence alignments are widely used in phylogenetics to inspect
+sequence conservation, variation and annotation. The `r Biocpkg("seqmagick")`
+package introduced in [Chapter 5](#sec-seqmagick) handles reading, writing and
+converting sequence data, while `r Biocpkg("treeio")` stores tip and ancestral
+sequences alongside a tree. The `msaplot()` function of `r Biocpkg("ggtree")`
+(see [Chapter 11](#sec-msaplot)) provides a quick way to display an alignment
+next to a tree. For more flexible exploration of alignments and their
+associated data, we developed the `r Biocpkg("ggmsa")` package
+[@zhou_ggmsa_2022]. The `r Biocpkg("ggmsa")` package produces
+`r CRANpkg("ggplot2")` objects and supports color schemes, glyph fonts,
+consensus views, and additional annotation layers that can be combined with
+trees and other plots.
+
+## Getting started {#sec-ggmsa-getting-started}
+
+`ggmsa()` accepts a FASTA file or an alignment object such as a
+`DNAStringSet`, `RNAStringSet`, `AAStringSet`, `BStringSet`, `DNAbin` or
+`AAbin` object. It returns a ggplot object that can be customized with
+`ggplot2` syntax and additional layers. The `start` and `end` arguments select
+a region of the alignment, `char_width` controls the width of each residue,
+and `seq_name` controls whether sequence names are displayed on the y axis.
+
+```{r}
+#| label: fig-ggmsa-basic
+#| fig-width: 9
+#| fig-height: 3
+#| fig-cap: |
+#|   **A basic multiple sequence alignment plot.** Residues 300--340 of the sample protein alignment are colored with the `Chemistry_AA` scheme and sequence names are shown on the y axis.
+protein_sequences <- system.file("extdata", "sample.fasta", package = "ggmsa")
+ggmsa(protein_sequences, start = 300, end = 340, char_width = 0.5,
+      color = "Chemistry_AA", seq_name = TRUE)
+```
+
+By default `ggmsa()` draws each residue as a glyph polygon. Setting
+`font = NULL` plots only the background tiles; this is much faster and
+produces smaller output for large alignments. The input can also be an object
+returned by `r Biocpkg("seqmagick")` or a sequence stored in a `treedata`
+object, such as a `DNAbin` or `AAbin` object.
+
+## Color schemes, fonts, and conservation {#sec-ggmsa-colors}
+
+The `available_colors()` function lists the available color schemes:
+'Chemistry_NT', 'Shapely_NT', 'Taylor_NT' and 'Zappo_NT' for nucleotide
+sequences, and 'Clustal', 'Chemistry_AA', 'Shapely_AA', 'Taylor_AA',
+'Zappo_AA', 'LETTER', 'CN6' and 'Hydrophobicity' for amino acid sequences.
+The `available_fonts()` function lists the bundled glyph fonts
+('helvetical', 'mono', 'TimesNewRoman', 'DroidSansMono' and 'AlleleMono').
+A user-defined color scheme can be supplied through `custom_color`, a data
+frame with columns `names` and `color`.
+
+Setting `by_conservation = TRUE` adjusts the brightness of each color
+according to the conservation of its column, so that the most conserved
+positions are shown with the brightest colors
+(Figure @fig-ggmsa-conservation).
+
+```{r}
+#| label: fig-ggmsa-conservation
+#| fig-width: 9
+#| fig-height: 3
+#| fig-cap: |
+#|   **Shading residues by sequence conservation.** The same alignment region is colored with `by_conservation = TRUE`.
+ggmsa(protein_sequences, start = 300, end = 340, char_width = 0.5,
+      color = "Chemistry_AA", by_conservation = TRUE, seq_name = TRUE)
+```
+
+## Consensus views and position highlighting {#sec-ggmsa-views}
+
+In a consensus view, a consensus sequence (or a selected reference sequence)
+is added as the first row and residues can be shown relative to it. Setting
+`consensus_views = TRUE` enables the consensus view; `ref` selects one of the
+input sequences as the reference, `disagreement = TRUE` highlights residues
+that disagree with the consensus (the default), `use_dot = TRUE` displays
+matching residues as dots instead of fading them, and `ignore_gaps = TRUE`
+excludes gaps when calculating the consensus (Figure @fig-ggmsa-consensus).
+
+```{r}
+#| label: fig-ggmsa-consensus
+#| fig-width: 9
+#| fig-height: 3.5
+#| fig-cap: |
+#|   **Consensus view with a reference sequence.** The `PH4H_Homo_sapiens` sequence is used as the reference and residues differing from the reference are highlighted.
+ggmsa(protein_sequences, start = 300, end = 340, char_width = 0.5,
+      color = "Chemistry_AA", seq_name = TRUE, consensus_views = TRUE,
+      ref = "PH4H_Homo_sapiens", disagreement = TRUE)
+```
+
+Selected columns can be highlighted across all sequences with
+`position_highlight` (Figure @fig-ggmsa-highlight).
+
+```{r}
+#| label: fig-ggmsa-highlight
+#| fig-width: 9
+#| fig-height: 3
+#| fig-cap: |
+#|   **Highlighting selected columns.** Positions 310--315 are highlighted across all sequences.
+ggmsa(protein_sequences, start = 300, end = 340, char_width = 0.5,
+      color = "Chemistry_AA", seq_name = TRUE,
+      position_highlight = 310:315)
+```
+
+## Annotation layers {#sec-ggmsa-layers}
+
+Because `ggmsa()` returns a ggplot object, additional layers can be added with
+`+`. `geom_seqlogo()` adds a sequence logo above the alignment and
+`geom_msaBar()` adds a conservation bar below it
+(Figure @fig-ggmsa-tracks). `geom_GC()` displays GC content for nucleotide
+alignments, `geom_seed()` highlights a seed region in miRNA sequences (with
+`star = TRUE` to draw asterisks, Figure @fig-ggmsa-seed), and `geom_helix()`
+visualizes RNA secondary structure as arc diagrams using data read by
+`readSSfile()`. Long alignments can be split into blocks with `facet_msa()`.
+
+```{r}
+#| label: fig-ggmsa-tracks
+#| fig-width: 9
+#| fig-height: 3.5
+#| warning: false
+#| fig-cap: |
+#|   **Sequence logo and conservation bar added to an alignment.** The seqlogo is drawn above the alignment and the conservation bar below it.
+ggmsa(protein_sequences, start = 221, end = 280, char_width = 0.5,
+      color = "Chemistry_AA", seq_name = TRUE) +
+  geom_seqlogo() + geom_msaBar()
+```
+
+```{r}
+#| label: fig-ggmsa-seed
+#| fig-width: 7
+#| fig-height: 2.5
+#| fig-cap: |
+#|   **Highlighting an miRNA seed region.** The seed `GAGGUAG` is marked with stars by `geom_seed()`.
+miRNA_sequences <- system.file("extdata", "seedSample.fa", package = "ggmsa")
+ggmsa(miRNA_sequences, font = "DroidSansMono", color = "Chemistry_NT") +
+  geom_seed(seed = "GAGGUAG", star = TRUE)
+```
+
+## Combining a tree and an alignment {#sec-ggmsa-tree}
+
+A phylogenetic tree and a multiple sequence alignment can be combined with
+`treeMSA_plot()`, which uses `geom_facet()` to add the alignment as a panel
+next to the tree and orders the alignment according to the tree tips
+(Figure @fig-ggmsa-tree). Sequence names must match the tree tip labels, as
+described for `msaplot()` in [Chapter 11](#sec-msaplot).
+
+```{r}
+#| label: fig-ggmsa-tree
+#| fig-width: 9
+#| fig-height: 7
+#| fig-cap: |
+#|   **A phylogenetic tree aligned with a multiple sequence alignment.** The example uses `tree_seq_nwk` and `AA_sequence` from TDbook; the first 30 alignment columns are displayed with `Chemistry_AA`.
+library(TDbook)
+library(ggtree)
+aln <- AA_sequence[tree_seq_nwk$tip.label]
+treeMSA_plot(ggtree(tree_seq_nwk), tidy_msa(aln, 1, 30),
+             font = "DroidSansMono", color = "Chemistry_AA")
+```
+
+The same panel can be added directly with
+`geom_facet(geom = geom_msa, data = tidy_msa(aln, ...), panel = "MSA", ...)`.
+To match the tree tip order, subset or reorder the alignment using the tree
+tip labels as shown above (or use `ggtree::get_taxa_name()` for a plotted
+tree). `treeMSA_plot()` also supports displaying ancestral sequences stored
+in the tree data through its `ancestral_node` argument.
+
+## Other sequence graphics {#sec-ggmsa-other}
+
+`r Biocpkg("ggmsa")` includes several other functions for sequence-related
+graphics. `simplot()` plots sequence similarity to a query along the alignment
+(Figure @fig-ggmsa-simplot), while `seqdiff()` identifies differences between
+two aligned sequences and returns an object that can be plotted. `ggSeqBundle()`
+draws sequence bundles, `ggmaf()` (with `read_maf()`) visualizes genome MAF
+alignments, and `treeMSA_plot()` along with `adjust_ally()` and `extract_seq()`
+handles alignments containing ancestral sequences. These modules are described
+in detail in the package vignette.
+
+```{r}
+#| label: fig-ggmsa-simplot
+#| fig-width: 8
+#| fig-height: 4
+#| fig-cap: |
+#|   **Sequence similarity plot.** Similarity to the query sequence `CF_YL21` is shown across the alignment for the sample sequences.
+fas <- system.file("extdata", "GVariation", "sample_alignment.fa",
+                   package = "ggmsa")
+simplot(fas, "CF_YL21")
+```
+
+## Summary {#sec-summary-ggmsa}
+
+The `r Biocpkg("ggmsa")` package complements the sequence handling of
+`r Biocpkg("seqmagick")` ([Chapter 5](#sec-seqmagick)) and the tree
+visualization of `r Biocpkg("ggtree")` and `r Biocpkg("ggtreeExtra")`
+([Chapter 11](#sec-msaplot) and [Chapter 14](#sec-chapter10)) by providing a
+grammar-of-graphics interface for multiple sequence alignments. It accepts the
+sequence objects used throughout this book, returns ggplot objects that can be
+combined with trees and other plots, and offers consensus views, annotation
+layers and additional sequence graphics.

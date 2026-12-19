@@ -224,7 +224,7 @@ ggtree(x, color="#0808E5", size=1) + theme_tree("#FEE4E9")
 ggtree(x, color="orange", size=1) + theme_tree('grey30')
 ```
 
-Users can also use an image file as the tree background, see example in [Chapter 17](#sec-ggimage-bgimage).
+Users can also use an image file as the tree background, see example in [Chapter 18](#sec-ggimage-bgimage).
 
 ## Paired Trees and Tanglegrams
 

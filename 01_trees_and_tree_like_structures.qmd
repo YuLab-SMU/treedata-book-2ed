@@ -48,7 +48,7 @@ tree_types <- data.frame(
                       "MicrobiotaProcess", "ggtree() directly, or as.phylo()",
                       "ggtree() directly, or as.treedata()",
                       "as.phylo() on the edge list"),
-  `Covered in` = c("Chapter 2", "Section 8.3", "Chapter 15",
+  `Covered in` = c("Chapter 2", "Section 8.3", "Chapter 16",
                     "Section 8.4", "Chapter 8", "Section 8.5"),
   check.names = FALSE
 )

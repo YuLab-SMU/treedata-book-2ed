@@ -93,6 +93,7 @@ jobs:
             YuLab-SMU/ggfun
             YuLab-SMU/ggtree
             YuLab-SMU/ggtreeExtra@devel
+            YuLab-SMU/ggmsa
 
       - name: Render Quarto Project
         uses: quarto-dev/quarto-actions/render@v2

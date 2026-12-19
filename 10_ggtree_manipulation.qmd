@@ -554,7 +554,7 @@ pp[[6]]
 ```
 
 
-Interactive tree manipulation is also possible via the `identify()` method (see details described in [Chapter 16](#sec-identify)).
+Interactive tree manipulation is also possible via the `identify()` method (see details described in [Chapter 17](#sec-identify)).
 
 
 

@@ -134,7 +134,7 @@ p + geom_facet(panel = "SNP", data = snp_data, geom = geom_point,
     theme_tree2(legend.position=c(.05, .85))
 ```
 
-Companion functions to adjust [panel widths](#sec-facet_widths) and [rename panel names](#sec-facet_labeller) are described in [session 16.1](#sec-facet-utils). Removing the panel name is also possible and an example was presented in Figure @fig-gggenes. We can also use `r CRANpkg("aplot")` or `r CRANpkg("patchwork")` to create composite plots as described in [section 10.5](#sec-composite_plot). 
+Companion functions to adjust [panel widths](#sec-facet_widths) and [rename panel names](#sec-facet_labeller) are described in [session 17.1](#sec-facet-utils). Removing the panel name is also possible and an example was presented in Figure @fig-gggenes. We can also use `r CRANpkg("aplot")` or `r CRANpkg("patchwork")` to create composite plots as described in [section 10.5](#sec-composite_plot). 
 
 The `geom_facet()` (or `facet_plot()`) internally used `ggplot2::facet_grid()` and only works with Cartesian coordinate system. To align the graph to the tree for the polar system (e.g., for circular or fan layouts), we developed another Bioconductor package, `r Biocpkg("ggtreeExtra")`. The `r Biocpkg("ggtreeExtra")` package provides the `geom_fruit()` layer that works similar to `geom_facet()` (details described in [Chapter 14](#sec-chapter10)). The `geom_fruit()` is a better implementation of the Method 2 proposed in [@yu_two_2018].
 
@@ -363,7 +363,7 @@ g2
 
 `msaplot()` matches sequences to tips by exact tip-label identity (`ggtree#172`). FASTA headers that differ from `tree$tip.label`, or an extra/missing taxon, produce `taxa name in input sequences are not match with the ones on the tree`, so rename the headers before plotting. Older releases could pick up `seqinr::read.fasta()` when `seqinr` was attached; this was fixed in 2018, but a name mismatch still looks similar. `msaplot()` does not apply custom colour schemes — use `ggmsa()` or `ggtreeExtra::geom_msa()` as described below.
 
-To better support visualizing multiple sequence alignments with a tree and other associated data, we developed the `r Biocpkg("ggmsa")` package with the ability to label the sequences and color the sequences with different color schemes [@yu_cp_2020]. The `ggmsa()` output is compatible with `geom_facet()` and `ggtreeExtra::geom_fruit()` and can be used to visualize a tree, multiple sequence alignments, and different types of associated data to explore their underlying linkages/associations. 
+To better support visualizing multiple sequence alignments with a tree and other associated data, we developed the `r Biocpkg("ggmsa")` package with the ability to label the sequences and color the sequences with different color schemes [@zhou_ggmsa_2022]. See [Chapter 15](#sec-ggmsa) for details. The `ggmsa()` output is compatible with `geom_facet()` and `ggtreeExtra::geom_fruit()` and can be used to visualize a tree, multiple sequence alignments, and different types of associated data to explore their underlying linkages/associations. 
 
 ## Composite Plots {#sec-composite_plot}
 
@@ -442,7 +442,7 @@ plot_grid(g, p1, p2, ncol=3, align='h',
     labels=LETTERS[1:3], rel_widths = c(1, .5, .8))
 
 
-The `ylim2()` is not designed specific for `r Biocpkg("ggtree")`, it works fine with `ggplot` object. Another function `xlim2()` that works for x limits is also provided. See [Chapter 16](#sec-xlim_expand) for more details.
+The `ylim2()` is not designed specific for `r Biocpkg("ggtree")`, it works fine with `ggplot` object. Another function `xlim2()` that works for x limits is also provided. See [Chapter 17](#sec-xlim_expand) for more details.
 
 -->
 
