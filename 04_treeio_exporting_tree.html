@@ -284,6 +284,12 @@ div.csl-indent {
  <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">ggtreeExtra for Presenting Data on a Circular Layout</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15_ggmsa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Visualizing Multiple Sequence Alignments with ggmsa</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -294,8 +300,8 @@ div.csl-indent {
       <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./15_ggtree_exts-others.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Other ggtree Extensions</span></span></a>
+  <a href="./16_ggtree_exts-others.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Other ggtree Extensions</span></span></a>
   </div>
 </li>
       </ul>
@@ -308,14 +314,14 @@ div.csl-indent {
       <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./16_ggtree_utilities.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">ggtree Utilities</span></span></a>
+  <a href="./17_ggtree_utilities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">ggtree Utilities</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./17_ggtree_gallery.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Gallery of Reproducible Examples</span></span></a>
+  <a href="./18_ggtree_gallery.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Gallery of Reproducible Examples</span></span></a>
   </div>
 </li>
       </ul>
@@ -329,19 +335,19 @@ div.csl-indent {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./A-app-faq.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Frequently Asked Questions</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Frequently Asked Questions</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./A-app-tools.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Related Tools</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Related Tools</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./A-app-fig-tab.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Figures and Tables</span></span></a>
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Figures and Tables</span></span></a>
   </div>
 </li>
       </ul>
@@ -711,15 +717,15 @@ NA Ectopleura_larynx@3556167:0.33):0.19);</code></pre>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidytree)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
-<pre><code>tidytree v0.5.0 Learn more at https://yulab-smu.top/contribution-tree-data/
+<pre><code>tidytree v0.5.0.001 Learn more at https://yulab-smu.top/contribution-tree-data/
 
 Please cite:
 
-L Zhan, X Luo, W Xie, XA Zhu, Z Xie, J Lin, L Li, W Tang, R Wang, L
-Deng, Y Liao, B Liu, Y Cai, Q Wang, S Xu, G Yu. shinyTempSignal: an R
-shiny application for exploring temporal and other phylogenetic
-signals. Journal of Genetics and Genomics 2024, 51(7):762-768. doi:
-10.1016/j.jgg.2024.02.004</code></pre>
+LG Wang, TTY Lam, S Xu, Z Dai, L Zhou, T Feng, P Guo, CW Dunn, BR
+Jones, T Bradley, H Zhu, Y Guan, Y Jiang, G Yu. treeio: an R package
+for phylogenetic tree input and output with richly annotated and
+associated data. Molecular Biology and Evolution. 2020, 37(2):599-603.
+doi: 10.1093/molbev/msz240</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
 <pre><code>
@@ -746,7 +752,7 @@ Attaching package: 'tidytree'</code></pre>
 <span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a><span class="fu">write.beast</span>(fake_tree2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>#NEXUS
-[R-package treeio, Sat Dec 19 15:16:00 2026]
+[R-package treeio, Sat Dec 19 16:22:24 2026]
 
 BEGIN TAXA;
     DIMENSIONS NTAX = 5;
@@ -766,7 +772,7 @@ BEGIN TREES;
         4   Nanomia_bijuga@717864,
         5   Cordagalma_sp_@1525873
     ;
-    TREE * UNTITLED = [&amp;R] ((1[&amp;fake_trait=0.77,another_trait=0.13]:0.09,2[&amp;fake_trait=1.23,another_trait=0.23]:0)[&amp;fake_trait=1.17,another_trait=0.28]:0,(5[&amp;fake_trait=-0.31,another_trait=0.47]:0.07,(3[&amp;fake_trait=-2.59,another_trait=0.91]:0.12,4[&amp;fake_trait=0.19,another_trait=0.34]:0.13)[&amp;fake_trait=-1.42,another_trait=0.13]:0)[&amp;fake_trait=0.43,another_trait=0.75]:0):0.29;
+    TREE * UNTITLED = [&amp;R] ((1[&amp;fake_trait=-1.18,another_trait=0.84]:0.09,2[&amp;fake_trait=-2.03,another_trait=0.8]:0)[&amp;fake_trait=-0.68,another_trait=0.24]:0,(5[&amp;fake_trait=1.25,another_trait=0.93]:0.07,(3[&amp;fake_trait=0.16,another_trait=0.12]:0.12,4[&amp;fake_trait=0.41,another_trait=0.92]:0.13)[&amp;fake_trait=-0.06,another_trait=0.58]:0)[&amp;fake_trait=0.06,another_trait=0.15]:0):0.29;
 END;</code></pre>
 </div>
 </div>
@@ -878,7 +884,7 @@ with the following features available:
 <div class="cell-output cell-output-stdout">
 <pre><code>'treedata' S4 object that stored information
 of
-    '/tmp/RtmpvsrjAF/file241d2713f339.tree'.
+    '/tmp/RtmpY3KbnV/file20e42a75a586.tree'.
 
 ...@ phylo:
 
@@ -993,7 +999,7 @@ NA [1] "Tue Nov 16 10:24:34 2021"</code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code>'treedata' S4 object that stored information
 of
-    '/tmp/RtmpvsrjAF/file241d994b4ca.jtree'.
+    '/tmp/RtmpY3KbnV/file20e44afab1d4.jtree'.
 
 ...@ phylo:
 
