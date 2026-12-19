@@ -97,6 +97,8 @@ jobs:
             YuLab-SMU/ggtreeExtra@devel
 
       - name: Install ggmsa
+        env:
+          GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
         run: Rscript -e 'remotes::install_github("YuLab-SMU/ggmsa", dependencies = FALSE, upgrade = "never")'
 
       - name: Render Quarto Project
