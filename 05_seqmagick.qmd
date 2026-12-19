@@ -1,0 +1,215 @@
+\newpage
+
+# Sequence Data with seqmagick {#sec-seqmagick}
+
+```{r}
+#| echo: false
+#| results: hide
+#| message: false
+#| warning: false
+source("setup.R")
+library(seqmagick)
+library(Biostrings)
+library(treeio)
+```
+
+Phylogenetic trees are often inferred from molecular sequences, and many tree
+files or annotation pipelines carry sequences alongside the tree. The
+`r Biocpkg("treeio")` package imports trees and stores associated tip and
+ancestral sequences as `DNAbin`/`AAbin` objects (the representation used by
+`r CRANpkg("ape")`). The `r CRANpkg("seqmagick")` package is the sequence
+companion in the `ggtree` package suite: it reads and writes common sequence
+file formats, manipulates sequences as Biostrings `XStringSet` objects, and
+retrieves sequences from NCBI. `r Biocpkg("treeio")` imports `seqmagick` and
+uses it internally for its sequence-aware readers, so both packages share one
+set of sequence parsers without changing their user-facing return types.
+
+## Supported sequence formats {#sec-seqmagick-formats}
+
+| Format | Read | Write | Notes |
+|:--|:--|:--|:--|
+| FASTA | yes | yes | sequential / interleaved line wrapping |
+| PHYLIP | yes | yes | sequential / interleaved |
+| CLUSTAL | yes | no | multiple blocks |
+| STOCKHOLM | yes | no | multiple blocks |
+| NEXUS | yes | yes | sequence blocks only |
+| MEGA | yes | no | MEGA sequence alignment format |
+| GenBank | yes | no | sequence and source/accession |
+| NCBI (online) | yes | no | via `rentrez` |
+
+`seqmagick` handles `gzip`, `bzip2` and `xz` compressed files transparently
+throughout its readers and writers. Format names overlap with tree formats:
+NEXUS files may contain both sequence (`DATA`/`CHARACTERS`) and tree (`TREES`)
+blocks, and MEGA has both sequence-format and tree-output variants. In this
+book, `seqmagick` is responsible for **sequence blocks** and sequence files;
+`r Biocpkg("treeio")` is responsible for **trees**. Thus `nexus_read()` reads
+the sequence matrix of a NEXUS file and ignores `TREES` blocks, while
+`treeio::read.nexus()` reads the tree blocks. Likewise, `mega_read()` reads
+MEGA sequence alignments, whereas `treeio::read.mega()` reads MEGA tree
+output.
+
+## Reading and writing sequence files {#sec-seqmagick-io}
+
+`seq_read()` detects the format from the file content first, with the file
+extension as a fallback. `seq_write()` chooses FASTA, PHYLIP or NEXUS from the
+output extension (`.phy`/`.phylip`, `.nex`/`.nxs`/`.nexus`, otherwise FASTA)
+or from an explicit `format=` argument. The original format-specific helpers
+(`fa_read()`, `phy_read()`, `clw_read()`, `sth_read()`, `mega_read()`,
+`gb_read()`, `nexus_read()`, and their writers) remain available.
+
+```{r}
+fas <- system.file("extdata", "HA.fas", package = "seqmagick")
+phy <- system.file("extdata", "HA.phy", package = "seqmagick")
+
+x <- seq_read(fas)                 # FASTA, detected from content
+y <- seq_read(phy)                 # PHYLIP sequential
+
+fa_summary(x)
+```
+
+The bundled HA sequences have descriptive names that contain spaces. Writing
+an interleaved PHYLIP file pads those names to a common column; when reading
+such a file back, `phy_read()` warns that names contain spaces and uses
+fixed-column parsing. For unambiguous PHYLIP files, use space-free names or
+keep the default sequential layout.
+
+```{r}
+tmp_fa <- tempfile(fileext = ".fa.gz")
+seq_write(x[1:5], tmp_fa)
+z <- seq_read(tmp_fa)
+identical(as.character(z), as.character(x[1:5]))
+
+aln <- DNAStringSet(c(s1 = "ACGTACGT", s2 = "ACGTTTGT"))
+tmp_phy <- tempfile(fileext = ".phy")
+seq_write(aln, tmp_phy, layout = "interleaved")
+phy_read(tmp_phy)
+```
+
+NEXUS sequence blocks can be read and written with `nexus_read()` and
+`nexus_write()`, or through `seq_read()` and `seq_write()`. Only the sequence
+matrix is handled; tree blocks in the same file are left to `treeio`.
+
+```{r}
+tmp_nex <- tempfile(fileext = ".nex")
+seq_write(aln, tmp_nex)
+read_nexus <- nexus_read(tmp_nex)
+read_nexus
+```
+
+```{r}
+meg <- system.file("extdata/mega/Crab_rRNA.meg", package = "seqmagick")
+m <- mega_read(meg)
+length(m)
+
+gb <- system.file("extdata/AB115403.gb", package = "seqmagick")
+g <- gb_read(gb)
+width(g)
+```
+
+## Manipulating sequences {#sec-seqmagick-manipulation}
+
+The sequence manipulation functions operate on `XStringSet` objects and
+return the same class where possible:
+
+- `bs_filter()` / `fa_filter()` filter sequences by description or sequence
+  pattern; an empty `XStringSet` is returned when nothing matches.
+- `bs_rename()` / `fa_rename()` rename sequences using a two-column mapping.
+- `get_id()` extracts a token from a description line, and `renameTXT()`
+  rewrites description-line files in batch.
+- `replaceInside()` replaces characters inside a sequence while keeping
+  terminal gaps intact; it preserves DNA/RNA/protein classes.
+- `seqlen()` reports lengths after removing gaps, and `fa_summary()` reports
+  counts, length summary, GC content and the ambiguous-character proportion.
+- `consensus()` / `bs_consensus()` compute a consensus sequence for aligned
+  DNA sequences, including IUPAC ambiguity codes.
+- `bs_hamming()` computes pairwise Hamming distances between aligned sequences;
+  `bs_aln()` calls `muscle` for optional multiple sequence alignment.
+
+```{r}
+fa_summary(x)
+
+x_sub <- bs_filter(x, "Boston", by = "description")
+length(x_sub)
+
+mapping <- data.frame(old = names(x)[1:3],
+                      new = c("seq_A", "seq_B", "seq_C"))
+xr <- bs_rename(x[1:3], mapping)
+names(xr)
+
+seqlen(fas)[1:3]
+
+small <- BStringSet(c(s1 = "ACGT", s2 = "ACGA"))
+consensus(small)
+bs_hamming(small)
+```
+
+Invalid nucleotide characters that cannot be represented directly by
+Biostrings are handled explicitly. For DNA/RNA input, `X` and `?` are mapped
+to `N` with a warning rather than being silently dropped; for protein input
+`?` is mapped to `X`. This keeps sequence lengths and names intact while
+telling the user that a substitution was made.
+
+## Interoperability with ape and treeio {#sec-seqmagick-interop}
+
+`seqmagick` uses Biostrings `XStringSet` objects internally, whereas
+`treedata` objects from `r Biocpkg("treeio")`/`r CRANpkg("tidytree")` store
+`tip_seq` and `anc_seq` as `ape` `DNAbin`/`AAbin` objects. The conversion
+functions bridge these two representations:
+
+```{r}
+db <- as.dnabin(x[1:3])
+class(db)
+back <- as_xstringset(db)
+identical(as.character(back), as.character(x[1:3]))
+```
+
+`as.dnabin()` and `as.aabin()` preserve sequence names, gaps and IUPAC codes;
+they reject protein input in `as.dnabin()` and nucleotide input in
+`as.aabin()` with clear errors. `as_xstringset()` accepts `DNAbin`/`AAbin`
+objects, character vectors, matrices and lists.
+
+Because `r Biocpkg("treeio")` uses `seqmagick` internally, its sequence-aware
+readers accept the same file formats and compression schemes:
+
+```{r}
+ancnex <- system.file("extdata/HYPHY/ancseq.nex", package = "treeio")
+anc <- treeio::read.hyphy.seq(ancnex)
+class(anc)
+length(anc)
+
+treeio_phy <- system.file("extdata", "sample.phy", package = "treeio")
+phylip_seq <- treeio::read.phylip.seq(treeio_phy)
+class(phylip_seq)
+length(phylip_seq)
+```
+
+`treeio::read.hyphy.seq()` therefore parses the HyPhy NEXUS sequence matrix
+through `seqmagick::nexus_read()` and converts the result to `DNAbin`, keeping
+its original return contract.
+
+## Retrieving sequences from NCBI {#sec-seqmagick-ncbi}
+
+`ncbi_fetch()` retrieves nucleotide or protein records by accession number
+using `r CRANpkg("rentrez")` and returns an `XStringSet`. Both FASTA and
+GenBank formats are supported, and the `nuccore` and `protein` databases are
+available (other valid NCBI databases can be passed through).
+
+```{r eval=FALSE}
+seqs <- ncbi_fetch("AB115403", format = "fasta")
+seqs <- ncbi_fetch("AB115403", format = "genbank")
+```
+
+The older `ncbi_fa_read()` and `download_genbank()` functions remain as
+compatible wrappers. Request throttling and the optional NCBI API key are
+managed by `rentrez` (see `rentrez::set_entrez_key()`).
+
+## Summary {#sec-summary-seqmagick}
+
+`r CRANpkg("seqmagick")` provides the sequence layer of the `ggtree` package
+suite: a unified interface for reading and writing sequence files, common
+sequence manipulation operations on Biostrings objects, NCBI retrieval, and
+explicit conversion to the `ape` representations used by
+`r Biocpkg("treeio")` and `r Biocpkg("ggtree")`. Tree formats and sequence
+formats are kept distinct: sequence blocks in NEXUS and MEGA sequence
+alignments belong to `seqmagick`, while tree files and tree blocks belong to
+`r Biocpkg("treeio")`.
