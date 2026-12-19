@@ -24,6 +24,8 @@ This chapter describes how tree data gets into R. A tree usually arrives as a te
 
 The formats introduced below are not exclusively phylogenetic: Newick and NEXUS are used to encode any hierarchical structure with associated data, and the converters described at the end of this chapter bring trees from other R packages into the same `treedata` model.
 
+Sequence data that accompany trees—including FASTA, PHYLIP, CLUSTAL, STOCKHOLM, MEGA, GenBank and NEXUS sequence blocks—are handled by the `r CRANpkg("seqmagick")` package, which `treeio` uses internally for its sequence-aware readers. See Chapter \@ref(sec-seqmagick) for sequence reading, writing, manipulation, NCBI retrieval and conversion between `XStringSet` and `ape` `DNAbin`/`AAbin` objects.
+
 ## Phylogenetic Tree Formats {#format}
 
 

@@ -250,7 +250,7 @@ associated with epidemiological information, such as location, age, and subtype.
 Functional annotations may need to be mapped onto gene trees for comparative
 genomics studies. To facilitate data
 integration, `r Biocpkg("treeio")` provides
-`full_join()` methods to link external data to phylogeny and store it in either `phylo` or `treedata` object. Beware that linking external data to a `phylo` object will produce a `treedata` object to store the input `phylo` with associated data. The `full_join` methods can also be used at tidy data frame level (*i.e.*, `tbl_tree` object described previously) and at `ggtree` level (described in [Chapter 10](#sec-attach-operator)) [@yu_two_2018].
+`full_join()` methods to link external data to phylogeny and store it in either `phylo` or `treedata` object. Beware that linking external data to a `phylo` object will produce a `treedata` object to store the input `phylo` with associated data. The `full_join` methods can also be used at tidy data frame level (*i.e.*, `tbl_tree` object described previously) and at `ggtree` level (described in [Chapter 11](#sec-attach-operator)) [@yu_two_2018].
 
 The tree side of `full_join()` is keyed by `node` or `label`. For a data frame whose key column has another name, either rename it to `node`/`label` first and use `by = "node"` or `by = "label"`, or use the dplyr named-vector form `by = c("node" = "X")`, which current versions forward to dplyr (`tidytree#32`). `left_join()` follows the same rule; for tip annotations joining on `label` is usually what you want.
 
@@ -338,7 +338,7 @@ groupOTU(tr, c('t2', 't4'), group_name = "fake_group") %>%
   as_tibble
 ```
 
-Another example of working with the `ggtree` object can be found in [session 9.4](#sec-group-taxa-vis).
+Another example of working with the `ggtree` object can be found in [session 10.4](#sec-group-taxa-vis).
 
 
 The `groupOTU` will trace back from input nodes to most recent common ancestor.

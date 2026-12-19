@@ -55,7 +55,7 @@ After several years of development, `r Biocpkg("ggtree")` has evolved into a pac
 
 Although phylogenetic trees are the primary running example of this book, the `r Biocpkg("ggtree")` package suite supports tree and tree-like structures in general — clustering dendrograms, taxonomies, geographic hierarchies, and many others. The book is organized around this generality:
 
-+ Part I (Tree data input, output and manipulation) begins with an overview of trees and tree-like structures and the unified tree data model, and then describes the `r Biocpkg("treeio")` package for tree data input and output, and the `r CRANpkg("tidytree")` package for tree data manipulation.
++ Part I (Tree data input, output and manipulation) begins with an overview of trees and tree-like structures and the unified tree data model, and then describes the `r Biocpkg("treeio")` package for tree data input and output, the `r CRANpkg("tidytree")` package for tree data manipulation, and the `r CRANpkg("seqmagick")` package for sequence data input, output and manipulation.
 + Part II (Tree data visualization and annotation) introduces tree visualization and annotation using the grammar of graphic syntax implemented in the `r Biocpkg("ggtree")` package, covering layouts and tree components, aesthetics, tree objects of different classes, annotation layers, visual exploration, and presenting tree-associated data on and alongside the tree, interactively and with `r Biocpkg("ggtreeExtra")`.
 + Part III (ggtree extensions) introduces other extensions including `r Biocpkg("MicrobiotaProcess")` and `r Biocpkg("tanggle")` *etc*.
 + Part IV (Utilities and gallery) describes utilities provided by the `r Biocpkg("ggtree")` package suite and presents a set of reproducible examples.

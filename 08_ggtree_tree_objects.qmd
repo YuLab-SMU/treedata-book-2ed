@@ -78,7 +78,7 @@ p2
 
 ### The phylog object {#sec-phylog}
 
-The `phylog` is defined in the `r CRANpkg("ade4")` package. The package is designed for analyzing ecological data and provides `newick2phylog()`, `hclust2phylog()`, and `taxo2phylog()` functions to create phylogeny from Newick string, hierarchical clustering result, or a taxonomy (see also the `r Biocpkg("MicrobiotaProcess")` package described in [Chapter 14](#sec-chapter11)). The `phylog` object is also supported by `r Biocpkg("ggtree")` as demonstrated in Figure @fig-phylog.
+The `phylog` is defined in the `r CRANpkg("ade4")` package. The package is designed for analyzing ecological data and provides `newick2phylog()`, `hclust2phylog()`, and `taxo2phylog()` functions to create phylogeny from Newick string, hierarchical clustering result, or a taxonomy (see also the `r Biocpkg("MicrobiotaProcess")` package described in [Chapter 15](#sec-chapter11)). The `phylog` object is also supported by `r Biocpkg("ggtree")` as demonstrated in Figure @fig-phylog.
 
 
 
