@@ -199,7 +199,7 @@ p2
 p3
 ```
 
-The third solution is to use `hexpand()` as demonstrated in [session 17.4.2](#sec-ggexpand). 
+The third solution is to use `hexpand()` as demonstrated in [session 16.4.2](#sec-ggexpand). 
 
 
 For rectangular/dendrogram layout trees, users can display tip labels as *y*-axis labels. In this case, no matter how long the labels are, they will not be truncated (see Figure @fig-tiplab-3).
@@ -475,7 +475,7 @@ print(pg)
 ### Specifying the order of the tips 
 
 
-The `rotateConstr()` function provided in the `r CRANpkg("ape")` package rotates internal branches based on the specified order of the tips, and the order should be followed when plotting the tree (from bottom to top). As `ggtree()` by default ladderizes the input tree, users need to disable by passing `ladderize = FALSE`. Then the order of the tree will be displayed as expected (Figure @fig-rotateConstr). Users can also extract tip order displayed by `ggtree()` using the `get_taxa_name()` function as demonstrated in [session 17.6.1](#sec-tiporder).  
+The `rotateConstr()` function provided in the `r CRANpkg("ape")` package rotates internal branches based on the specified order of the tips, and the order should be followed when plotting the tree (from bottom to top). As `ggtree()` by default ladderizes the input tree, users need to disable by passing `ladderize = FALSE`. Then the order of the tree will be displayed as expected (Figure @fig-rotateConstr). Users can also extract tip order displayed by `ggtree()` using the `get_taxa_name()` function as demonstrated in [session 16.6.1](#sec-tiporder).  
 
 
 

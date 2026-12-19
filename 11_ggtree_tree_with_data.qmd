@@ -134,7 +134,7 @@ p + geom_facet(panel = "SNP", data = snp_data, geom = geom_point,
     theme_tree2(legend.position=c(.05, .85))
 ```
 
-Companion functions to adjust [panel widths](#sec-facet_widths) and [rename panel names](#sec-facet_labeller) are described in [session 17.1](#sec-facet-utils). Removing the panel name is also possible and an example was presented in Figure @fig-gggenes. We can also use `r CRANpkg("aplot")` or `r CRANpkg("patchwork")` to create composite plots as described in [section 10.5](#sec-composite_plot). 
+Companion functions to adjust [panel widths](#sec-facet_widths) and [rename panel names](#sec-facet_labeller) are described in [session 16.1](#sec-facet-utils). Removing the panel name is also possible and an example was presented in Figure @fig-gggenes. We can also use `r CRANpkg("aplot")` or `r CRANpkg("patchwork")` to create composite plots as described in [section 10.5](#sec-composite_plot). 
 
 The `geom_facet()` (or `facet_plot()`) internally used `ggplot2::facet_grid()` and only works with Cartesian coordinate system. To align the graph to the tree for the polar system (e.g., for circular or fan layouts), we developed another Bioconductor package, `r Biocpkg("ggtreeExtra")`. The `r Biocpkg("ggtreeExtra")` package provides the `geom_fruit()` layer that works similar to `geom_facet()` (details described in [Chapter 14](#sec-chapter10)). The `geom_fruit()` is a better implementation of the Method 2 proposed in [@yu_two_2018].
 
