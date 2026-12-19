@@ -506,7 +506,7 @@ p2
 p3
 ```
 
-Modifying branch lengths in the tree object in addtion to using the `rescale_tree()` function, users can directly specify a variable as branch length in `ggtree()` as demonstrated in [session 6.3](#rescale-tree). 
+Modifying branch lengths in the tree object in addtion to using the `rescale_tree()` function, users can directly specify a variable as branch length in `ggtree()` as demonstrated in [session 7.3](#rescale-tree). 
 
 
 ## Subsetting Tree with Data
@@ -612,7 +612,7 @@ p5
 
 ### Subsetting tree by internal node number {#sec-subset-node}
 
-If you are interested in a certain clade, you can specify the input node as an internal node number. The `tree_subset()` function will take the clade as a whole and also trace it back to particular levels to look at the immediate relatives of the clade (Figures @fig-subsetNode-1 and @fig-subsetNode-2). We can use the `tree_subset()` function to zoom in selected portions and plot a whole tree with the portion of it, which is similar to the `ape::zoom()` function to explore a very large tree (Figures @fig-subsetNode-3 and @fig-subsetNode-4). Users can also use `viewClade()` function to restrict tree visualization at specific clade as demonstrated in [session 9.1](#viewing-selected-clade).
+If you are interested in a certain clade, you can specify the input node as an internal node number. The `tree_subset()` function will take the clade as a whole and also trace it back to particular levels to look at the immediate relatives of the clade (Figures @fig-subsetNode-1 and @fig-subsetNode-2). We can use the `tree_subset()` function to zoom in selected portions and plot a whole tree with the portion of it, which is similar to the `ape::zoom()` function to explore a very large tree (Figures @fig-subsetNode-3 and @fig-subsetNode-4). Users can also use `viewClade()` function to restrict tree visualization at specific clade as demonstrated in [session 10.1](#viewing-selected-clade).
 
 
 

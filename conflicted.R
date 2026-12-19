@@ -20,5 +20,8 @@ conflict_prefer("strsplit", "base")
 conflict_prefer("paste", "base")
 conflict_prefer("geom_errorbarh", "ggplot2")
 conflict_prefer("tax_table", "MicrobiotaProcess")
+conflict_prefer("consensus", "seqmagick")
+conflict_prefer("data", "utils")
+conflict_prefer("as.factor", "base")
 
 conflict_prefer("as.data.frame", "BiocGenerics")
