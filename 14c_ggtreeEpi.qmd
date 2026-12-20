@@ -49,6 +49,49 @@ p <- ggtree(tr, mrsd = mrsd, as.Date = TRUE) +
 p
 ```
 
+## Temporal signal and root-to-tip regression
+
+Before interpreting a time-scaled tree, it is good practice to check whether
+there is temporal signal in the data. The `r CRANpkg("shinyTempSignal")`
+package provides an interactive application (`run_shinyTempSignal()`) as well as a programmatic
+root-to-tip regression through `rtt_regression()` and `rtt_plot()`. Here we use
+the divergence tree (the default `branch.length = "div"` of
+`read.nextstrain.json()`, with branch lengths in substitutions) and the
+`num_date` column as sampling dates.
+
+```{r}
+#| label: ggtreeEpi-rtt
+tr_div <- read.nextstrain.json(file)
+fit <- shinyTempSignal::rtt_regression(tr_div)
+fit
+```
+
+`rtt_regression()` fits `divergence ~ date` and reports the slope (clock rate),
+intercept, implied root date, correlation, R-squared and residual standard
+error. Tips with unusually large studentized residuals are flagged as
+outliers. The regression can be visualized together with the tree to connect
+the outliers back to their phylogenetic positions.
+
+```{r}
+#| label: fig-ggtreeEpi-rtt
+#| fig-width: 9
+#| fig-height: 4.5
+#| fig-cap: |
+#|   **Temporal signal and root-to-tip regression.** Left: the divergence tree with the outlier tip highlighted. Right: root-to-tip divergence against sampling date with the fitted linear regression; outlier tips are shown in orange.
+#| fig-scap: "Temporal signal and root-to-tip regression"
+p_rtt_tree <- ggtree(tr_div) %<+% fit$data +
+    geom_tippoint(aes(colour = outlier), size = 1.8) +
+    scale_colour_manual(values = c(`FALSE` = "grey55", `TRUE` = "#D55E00"),
+                        labels = c(`FALSE` = "Kept", `TRUE` = "Outlier"),
+                        name = NULL) +
+    theme_tree()
+p_rtt_tree + shinyTempSignal::rtt_plot(fit)
+```
+
+For interactive exploration of temporal and other phylogenetic signals,
+including outlier removal, regression of subtrees and phylogenetic signal
+analysis with PIC or PGLS, use `shinyTempSignal::run_shinyTempSignal()`.
+
 ## Clade frequencies and sampling over time
 
 `facet_clade_freq()` counts tips in each clade within successive time bins and
@@ -71,6 +114,9 @@ q
 
 The default bar width is 0.8 of the bin width; pass `width` to
 `facet_clade_freq()` or `facet_sampling()` to change the gap between bars.
+For each clade, `facet_clade_freq(smooth = TRUE)` fits a binomial logistic
+regression over time (a natural spline controlled by `df`) and draws smoothed
+frequency trajectories with an approximate confidence ribbon (`level`).
 
 ## Time series aligned with the tree
 

@@ -105,6 +105,8 @@ jobs:
             YuLab-SMU/ggtree
             YuLab-SMU/ggtreeDendro
             YuLab-SMU/ggtreeExtra@master
+            YuLab-SMU/ggtreeEpi
+            YuLab-SMU/shinyTempSignal
 
       - name: Install ggmsa
         env:
