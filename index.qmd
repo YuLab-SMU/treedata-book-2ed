@@ -47,7 +47,65 @@ I am so excited to have this book published. The book is meant as a guide for da
 
 The development of the `r Biocpkg("ggtree")` package started during my PhD study at the University of Hong Kong. I joined the State Key Laboratory of Emerging Infectious Diseases (SKLEID) under the supervision of Yi Guan and Tommy Lam. I was asked to provide assistance to modify the newick tree string to incorporate some additional information, such as amino acid substitutions, in the internal node labels of the phylogeny for visualization. I wrote an R script to do it and soon realized that most phylogenetic tree visualization software can only display one type of data through node labels. Basically, we cannot display two data variables at the same time for comparative analysis. In order to produce tree graphs displaying different types of branch/node associated information, such as bootstrap values and substitutions, people mostly relied on post-processing image software. This situation motivates me to develop `r Biocpkg("ggtree")`. First of all, I think a good user interface must fully support the `r CRANpkg("ggplot2")` syntax, which allows us to draw graphs by superimposing layers. In this way, simple graphs are simple, and complex graphs are just a combination of simple layers, which are easy to generate. 
 
-After several years of development, `r Biocpkg("ggtree")` has evolved into a package suite, including `r CRANpkg("tidytree")` for manipulating tree with data using the tidy interface; `r Biocpkg("treeio")` for importing and exporting tree with richly annotated data; `r Biocpkg("ggtree")` for tree visualization and annotation; `r Biocpkg("ggtreeDendro")` for visualising hierarchical clustering dendrograms and decision trees; `r Biocpkg("ggtreeExtra")` for presenting data with a phylogeny side-by-side for a rectangular layout or in outer rings for a circular layout; `r Biocpkg("ggtreeSpace")` for visualizing phylomorphospace; `r CRANpkg("seqmagick")` for sequence data input, output and manipulation; and `r Biocpkg("ggmsa")` for visual exploration of multiple sequence alignments. The `r Biocpkg("ggtree")` is a general tool that supports different types of tree and tree-like structures and can be applied to different disciplines to help researchers presenting and interpreting data in the evolutionary or hierarchical context.
+After several years of development, `r Biocpkg("ggtree")` has evolved into a package family rather than a single plotting package. The family includes `r CRANpkg("treelayout")` for computing tree layouts; `r CRANpkg("tidytree")` for manipulating tree with data using the tidy interface; `r Biocpkg("treeio")` for importing and exporting tree with richly annotated data; `r Biocpkg("ggtree")` for tree visualization and annotation; `r Biocpkg("ggtreeDendro")` for visualising hierarchical clustering dendrograms and decision trees; `r Biocpkg("ggtreeExtra")` for presenting data with a phylogeny side-by-side for a rectangular layout or in outer rings for a circular layout; `r Biocpkg("ggtreeSpace")` for visualizing phylomorphospace; `r CRANpkg("seqmagick")` for sequence data input, output and manipulation; and `r Biocpkg("ggmsa")` for visual exploration of multiple sequence alignments. The `r Biocpkg("ggtree")` is a general tool that supports different types of tree and tree-like structures and can be applied to different disciplines to help researchers presenting and interpreting data in the evolutionary or hierarchical context.
+
+
+
+## The ggtree package family {.unnumbered}
+
+Each package in the family has a focused responsibility, but they share a common tree data model and a common plotting grammar. Figure @fig-ggtree-family shows how the packages fit together, and Table @tbl-ggtree-family summarizes their roles.
+
+```{r}
+#| label: fig-ggtree-family
+#| echo: false
+#| out-width: "100%"
+#| fig-cap: |
+#|   **The ggtree package family.** The packages build on a shared tree data model and the ggplot2 grammar of graphics. Infrastructure packages provide tree data, layouts and sequence tools; `ggtree` provides the visualization grammar; extension packages add specialized layers and views. All components build on the wider R ecosystem.
+#| fig-scap: "The ggtree package family"
+knitr::include_graphics("img/ggtree-family.png", auto_pdf = TRUE)
+```
+
+```{r}
+#| label: tbl-ggtree-family
+#| tbl-cap: |
+#|   **Packages in the ggtree family.**
+#| echo: false
+#| message: false
+ggtree_family <- data.frame(
+  Package = c("treelayout", "tidytree", "treeio", "seqmagick",
+              "ggtree", "ggtreeExtra", "ggtreeDendro", "ggtreeSpace", "ggmsa"),
+  `Main responsibility` = c(
+    "Compute node coordinates for tree layouts without depending on a plotting system",
+    "Tidy tree data model and manipulation (tbl_tree, joins, node operations)",
+    "Import and export phylogenetic trees and associated data in many formats",
+    "Read, write, filter, rename and convert biological sequence files",
+    "Visualize and annotate trees using the ggplot2 grammar of graphics",
+    "Add data layers around trees in circular, fan or rectangular layouts",
+    "autoplot() methods and subtree layers for dendrograms and decision trees",
+    "Phylomorphospace and trees embedded in arbitrary two-dimensional spaces",
+    "Visualize and explore multiple sequence alignments with annotation"
+  ),
+  `Representative functions or objects` = c(
+    "tree_layout(), get_layout(), layout_names(), network_layout()",
+    "tbl_tree, as_tibble(), full_join(), nodeid(), MRCA(), ancestor()",
+    "read.tree(), read.beast(), read.nexus(), as.treedata(), write.tree()",
+    "seq_read(), seq_write(), bs_*() sequence utilities",
+    "ggtree(), geom_tree(), geom_tippoint(), geom_tiplab(), geom_hilight()",
+    "geom_fruit(), position_*()",
+    "autoplot(), geom_rect_subtree(), geom_line_cutree(), scale_color_subtree()",
+    "ggtreespace(), geom_treespace(), geom_tscontour(), geom_tsdensity(), phylospm()",
+    "ggmsa(), geom_msa(), geom_seqlogo()"
+  ),
+  check.names = FALSE
+)
+knitr::kable(ggtree_family)
+```
+
+The packages form a small stack rather than a collection of unrelated tools: `seqmagick` and `treeio` bring sequence and tree data into R; `tidytree` provides a tidy data model for that data; `treelayout` computes coordinates for many tree layouts independently of the rendering system; `ggtree` adds the grammar-of-graphics interface and annotation layers on top of `ggplot2`; and `ggtreeExtra`, `ggtreeDendro`, `ggtreeSpace` and `ggmsa` extend the grammar for particular views. Domain packages such as `r Biocpkg("MicrobiotaProcess")` and many other packages in the R ecosystem build on the same interfaces.
+
+This architecture is possible because the family is built on the broader R ecosystem, not outside it. Tree objects from `r CRANpkg("ape")`, `r Biocpkg("treeio")` and other phylogenetic packages can be converted to or from `phylo` and `treedata`; tree data is stored in tidy data frames so that `r CRANpkg("dplyr")`, `r CRANpkg("tidyr")` and `r CRANpkg("tibble")` verbs apply directly; and plots are ordinary `r CRANpkg("ggplot2")` objects, so scales, themes, facets, `r CRANpkg("aplot")` and `r CRANpkg("patchwork")` composition, and layers from other ggplot2 extensions can be added without conversion. Tree layout is separated from rendering in `r CRANpkg("treelayout")`, so the same coordinates can be used by ggplot2, base graphics or another graphics system; sequence tools such as `r CRANpkg("seqmagick")` and `r Biocpkg("ggmsa")` connect alignments to trees; and `r CRANpkg("ggiraph")` provides an interactive path when a static figure is not enough.
+
+You do not need to install or use every package. Most users start with `r Biocpkg("treeio")` for reading data, `r CRANpkg("tidytree")` for data manipulation, and `r Biocpkg("ggtree")` for plotting, and then add `r Biocpkg("ggtreeExtra")`, `r Biocpkg("ggtreeDendro")`, `r Biocpkg("ggtreeSpace")`, `r Biocpkg("ggmsa")` or any other R package when the task requires it. The shared interfaces also make it straightforward to write new extension packages: provide an `autoplot()` method or a ggplot2 layer that returns a `ggtree` or `ggplot` object, and it will compose with the rest of the ecosystem.
 
 
 ## Structure of the book {.unnumbered}
