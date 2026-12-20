@@ -21,6 +21,8 @@ conflict_prefer("paste", "base")
 conflict_prefer("geom_errorbarh", "ggplot2")
 conflict_prefer("tax_table", "MicrobiotaProcess")
 conflict_prefer("consensus", "seqmagick")
+conflict_prefer("scale_color_subtree", "ggtreeDendro")
+conflict_prefer("scale_colour_subtree", "ggtreeDendro")
 conflict_prefer("data", "utils")
 conflict_prefer("as.factor", "base")
 
