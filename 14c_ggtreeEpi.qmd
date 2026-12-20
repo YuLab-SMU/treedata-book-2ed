@@ -360,6 +360,57 @@ p2 + inset_map(map_plot, width = 0.45, height = 0.3,
     geom_tip_link(aes(colour = label), linewidth = 0.4)
 ```
 
+## Continuous phylogeography and transmission trees
+
+For continuous phylogeography, `geom_hpd()` adds `sf` polygons (for example
+HPD polygons from seraphim) to a map plot. It is a normal ggplot2 layer and
+needs `coord_sf()` when combined with `geom_sf()`.
+
+```{r}
+#| label: fig-ggtreeEpi-hpd
+#| fig-width: 6
+#| fig-height: 4
+#| fig-cap: |
+#|   **HPD polygons on a map.** Synthetic HPD polygons are added to a world map with `geom_hpd()`.
+#| fig-scap: "HPD polygons on a map"
+hpd <- sf::st_sf(
+    node = c("A", "B"),
+    geometry = sf::st_sfc(
+        sf::st_polygon(list(rbind(c(140, -40), c(155, -40), c(155, -20),
+                                  c(140, -20), c(140, -40)))),
+        sf::st_polygon(list(rbind(c(-80, 30), c(-70, 30), c(-70, 45),
+                                  c(-80, 45), c(-80, 30))))
+    )
+)
+ggplot(world, aes(long, lat, group = group)) +
+    geom_polygon(fill = "grey90", colour = "white") +
+    geom_hpd(hpd, aes(fill = node)) +
+    coord_sf()
+```
+
+`transmission_tree()` converts a case table with infector and time columns
+into a `phylo` tree. Cases that infect others become internal nodes, so they
+can be labelled with `geom_nodelab()`; terminal cases are tips. Results from
+outbreaker2 or TransPhylo can be reshaped to this format.
+
+```{r}
+#| label: fig-ggtreeEpi-transmission
+#| fig-width: 6
+#| fig-height: 4
+#| fig-cap: |
+#|   **Transmission tree.** Cases A, B and C transmit to other cases and are shown as internal nodes; D and E are terminal cases.
+#| fig-scap: "Transmission tree"
+cases <- data.frame(
+    case = c("A", "B", "C", "D", "E"),
+    infector = c(NA, "A", "A", "B", "C"),
+    time = c(0, 1, 2, 3, 2.5)
+)
+tt <- transmission_tree(cases)
+ggtree(tt) + geom_tippoint(size = 2) +
+    geom_nodelab(size = 3, hjust = -0.1) +
+    geom_tiplab(size = 3)
+```
+
 ## Exporting to Auspice and Microreact
 
 `write.nextstrain.json()` exports a `treedata` object as an Auspice v2 JSON
