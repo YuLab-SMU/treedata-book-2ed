@@ -71,36 +71,58 @@ print(p)
 
 Here, as an example, we visualized the tree with several layers to display annotation stored in NHX tags, including a layer of `geom_tiplab()` to display tip labels (gene name in this case), a layer using `geom_label()` to show species information (`S` tag) colored by light green, a layer of duplication event information (`D` tag) colored by steelblue and another layer using `geom_text()` to show bootstrap value (`B` tag).
 
-Layers defined in `r CRANpkg("ggplot2")` can be applied to `r Biocpkg("ggtree")` directly as demonstrated in Figure @fig-ggtreeNHX of using `geom_label()` and `geom_text()`. But `r CRANpkg("ggplot2")` does not provide graphic layers that are specifically designed for phylogenetic tree annotation. For instance, layers for tip labels, tree branch scale legend, highlight, or labeling clade are all unavailable. To make tree annotation more flexible, several layers have been implemented in `r Biocpkg("ggtree")` (Table @tbl-geoms), enabling different ways of annotation on various parts/components of a phylogenetic tree.
+Layers defined in `r CRANpkg("ggplot2")` can be applied to `r Biocpkg("ggtree")` directly as demonstrated in Figure @fig-ggtreeNHX of using `geom_label()` and `geom_text()`. But `r CRANpkg("ggplot2")` does not provide graphic layers that are specifically designed for phylogenetic tree annotation. For instance, layers for tip labels, tree branch scale legend, highlight, or labeling clade are all unavailable. To make tree annotation more flexible, several layers have been implemented in `r Biocpkg("ggtree")` (Table @tbl-ggtree-geoms), enabling different ways of annotation on various parts/components of a phylogenetic tree.
 
 ```{r}
 #| echo: false
 #| message: false
-geoms <- matrix(c(
-  "geom_balance", "Highlights the two direct descendant clades of an internal node",
-  "geom_cladelab", "Annotates a clade with bar and text label (or image)",
-  "geom_facet", "Plots associated data in a specific panel (facet) and aligns the plot with the tree",
-  "geom_hilight", "Highlights selected clade with rectangular or round shape",
-  "geom_inset", "Adds insets (subplots) to tree nodes",
-  "geom_label2", "The modified version of geom_label, with subset aesthetic supported",
-  "geom_nodepoint", "Annotates internal nodes with symbolic points",
-  "geom_point2", "The modified version of geom_point, with subset aesthetic supported",
-  "geom_range", "Bar layer to present uncertainty of evolutionary inference",
-  "geom_rootpoint", "Annotates root node with symbolic point",
-  "geom_rootedge", "Adds root-edge to a tree", 
-  "geom_segment2", "The modified version of geom_segment, with subset aesthetic supported",
-  "geom_strip", "Annotates associated taxa with bar and (optional) text label",
-  "geom_taxalink", "Links related taxa",
-  "geom_text2", "The modified version of geom_text, with subset aesthetic supported",
-  "geom_tiplab", "The layer of tip labels",
-  "geom_tippoint", "Annotates external nodes with symbolic points",
-  "geom_tree", "Tree structure layer, with multiple layouts supported",
-  "geom_treescale", "Tree branch scale legend"
-), ncol=2, byrow=TRUE)
-geoms <- as.data.frame(geoms)
-colnames(geoms) <- c("Layer", "Description")
-knitr::kable(geoms, caption = "Geom layers defined in ggtree.", booktabs = T) %>%
-  kable_styling(latex_options = c("striped", "hold_position"), full_width = T)
+#| label: tbl-ggtree-geoms
+#| tbl-cap: |
+#|   Geometric layers provided by `r Biocpkg("ggtree")`.
+geoms <- tibble::tribble(
+  ~Layer, ~Description,
+  # Tree structure
+  "geom_tree",       "draw the tree structure; supports multiple layouts",
+  "geom_rootedge",   "draw the root edge",
+  "geom_treescale",  "add a branch-length scale bar",
+  # Nodes and tips
+  "geom_tippoint",   "add points at tips",
+  "geom_nodepoint",  "add points at internal nodes",
+  "geom_rootpoint",  "add a point at the root",
+  # Labels
+  "geom_tiplab",     "label tips with text, label boxes, images or phylopic icons",
+  "geom_nodelab",    "label internal nodes, tips or all nodes",
+  "geom_aline",      "draw guide lines that align tip labels",
+  # Modified ggplot2 layers
+  "geom_point2",     "geom_point() with subset aesthetic support",
+  "geom_label2",     "geom_label() with subset aesthetic support",
+  "geom_text2",      "geom_text() with subset aesthetic support",
+  "geom_segment2",   "geom_segment() with subset aesthetic support",
+  # Clade and associated taxa annotation
+  "geom_balance",    "highlight the two direct descendant clades of an internal node",
+  "geom_hilight",    "highlight selected clades with rectangles or round rectangles",
+  "geom_cladelab",   "label a clade with a bar and text, image or phylopic",
+  "geom_strip",      "annotate associated taxa with a bar and optional text",
+  "geom_striplab",   "like geom_strip(), with text, label box, image or phylopic output",
+  "geom_taxalink",   "link related taxa",
+  "geom_tanglelink", "draw association links between two trees",
+  # Data panels and insets
+  "geom_facet",      "plot associated data in a facet aligned with the tree",
+  "geom_inset",      "add insets (subplots) to tree nodes",
+  # Uncertainty and view utilities
+  "geom_range",      "show uncertainty ranges of branch lengths or node values",
+  "geom_zoom_clade", "zoom in on a selected clade beside the full tree"
+)
+library(kableExtra)
+knitr::kable(geoms, booktabs = TRUE) %>%
+  pack_rows("Tree structure", 1, 3) %>%
+  pack_rows("Nodes and tips", 4, 6) %>%
+  pack_rows("Labels", 7, 9) %>%
+  pack_rows("Modified ggplot2 layers", 10, 13) %>%
+  pack_rows("Clade and taxa annotation", 14, 20) %>%
+  pack_rows("Data panels and insets", 21, 22) %>%
+  pack_rows("Uncertainty and view utilities", 23, 24) %>%
+  kable_styling(latex_options = c("striped", "hold_position"), full_width = TRUE)
 ```
 
 ## Layers for Tree Annotation

@@ -34,27 +34,36 @@ The R language is increasingly used in phylogenetics. However, a comprehensive p
 
 The `r Biocpkg("ggtree")` package [@yu_ggtree:_2017] is designed for annotating phylogenetic trees with their associated data of different types and from various sources. These data could come from users or analysis programs and might include evolutionary rates, ancestral sequences\index{ancestral sequences}, *etc.* that are associated with the taxa from real samples, or with the internal nodes representing hypothetic ancestor strain/species, or with the tree branches indicating evolutionary time courses [@wang_treeio_2020]. For instance, the data could be the geographic positions of the sampled avian influenza viruses (informed by the survey locations) and the ancestral nodes (by phylogeographic inference) in the viral gene tree [@lam_phylodynamics_2012].
 
-The `r Biocpkg("ggtree")` supports `r CRANpkg("ggplot2")`'s graphical language, which allows a high level of customization, is intuitive and flexible. Notably, `r CRANpkg("ggplot2")` itself does not provide low-level geometric objects or other support for tree-like structures, and hence `r Biocpkg("ggtree")` is a useful extension in that regard. Even though the other two phylogenetics-related R packages, `r CRANpkg("OutbreakTools")`, and `r Biocpkg("phyloseq")`, are developed based on `r CRANpkg("ggplot2")`, the most valuable part of the `r CRANpkg("ggplot2")`\index{ggplot2} syntax - adding layers of annotations - is not supported in these packages. For example, if we have plotted a tree without taxa labels, `r CRANpkg("OutbreakTools")` and `r Biocpkg("phyloseq")` provide no easy way for general `R` users, who have little knowledge about the infrastructures of these packages, to add a layer of taxa labels. The `r Biocpkg("ggtree")` extends `r CRANpkg("ggplot2")` to support tree objects by implementing a geometric layer, `geom_tree()`, to support visualizing tree structure. In `r Biocpkg("ggtree")`, viewing a phylogenetic tree is relatively easy, via the command `ggplot(tree_object) + geom_tree() + theme_tree()` or `ggtree(tree_object)` for short. Layers of annotations can be added one-by-one via the `+` operator. To facilitate tree visualization, `r Biocpkg("ggtree")` provides several geometric layers, including `geom_treescale()` for adding legend of tree branch scale (genetic distance, divergence time, *etc.*), `geom_range()` for displaying uncertainty of branch lengths (confidence interval or range, *etc.*), `geom_tiplab()` for adding taxa label, `geom_tippoint()` and `geom_nodepoint()` for adding symbols of tips and internal nodes, `geom_hilight()` for highlighting clades with rectangle, and `geom_cladelab()` for annotating selected clades with bar and text label, *etc.*. A full list of geometric layers provided by `r Biocpkg("ggtree")` is summarized in Table @tbl-geoms.
+The `r Biocpkg("ggtree")` supports `r CRANpkg("ggplot2")`'s graphical language, which allows a high level of customization, is intuitive and flexible. Notably, `r CRANpkg("ggplot2")` itself does not provide low-level geometric objects or other support for tree-like structures, and hence `r Biocpkg("ggtree")` is a useful extension in that regard. Even though the other two phylogenetics-related R packages, `r CRANpkg("OutbreakTools")`, and `r Biocpkg("phyloseq")`, are developed based on `r CRANpkg("ggplot2")`, the most valuable part of the `r CRANpkg("ggplot2")`\index{ggplot2} syntax - adding layers of annotations - is not supported in these packages. For example, if we have plotted a tree without taxa labels, `r CRANpkg("OutbreakTools")` and `r Biocpkg("phyloseq")` provide no easy way for general `R` users, who have little knowledge about the infrastructures of these packages, to add a layer of taxa labels. The `r Biocpkg("ggtree")` extends `r CRANpkg("ggplot2")` to support tree objects by implementing a geometric layer, `geom_tree()`, to support visualizing tree structure. In `r Biocpkg("ggtree")`, viewing a phylogenetic tree is relatively easy, via the command `ggplot(tree_object) + geom_tree() + theme_tree()` or `ggtree(tree_object)` for short. Layers of annotations can be added one-by-one via the `+` operator. To facilitate tree visualization, `r Biocpkg("ggtree")` provides several geometric layers, including `geom_treescale()` for adding legend of tree branch scale (genetic distance, divergence time, *etc.*), `geom_range()` for displaying uncertainty of branch lengths (confidence interval or range, *etc.*), `geom_tiplab()` for adding taxa label, `geom_tippoint()` and `geom_nodepoint()` for adding symbols of tips and internal nodes, `geom_hilight()` for highlighting clades with rectangle, and `geom_cladelab()` for annotating selected clades with bar and text label, *etc.*. A selection of frequently used geometric layers is summarized in Table @tbl-geoms; a broader, grouped list appears in Table @tbl-ggtree-geoms.
 
 ```{r}
 #| echo: false
 #| label: tbl-geoms
 #| tbl-cap: |
 #|   A selection of `r Biocpkg("ggtree")` geometric layers.
+library(kableExtra)
 geoms <- tibble::tribble(
   ~Layer, ~Description,
-  "geom_tree()", "draw tree branches",
-  "geom_tiplab()", "add tip labels",
-  "geom_tippoint()", "add points for tips",
-  "geom_nodepoint()", "add points for internal nodes",
-  "geom_treescale()", "add a scale bar",
-  "geom_range()", "display uncertainty ranges",
-  "geom_rootedge()", "draw root edge",
-  "geom_hilight()", "highlight a clade",
-  "geom_cladelab()", "label a clade with bar and text",
-  "geom_nodelab()", "label internal nodes"
+  # Tree structure
+  "geom_tree()",       "draw tree branches",
+  "geom_treescale()",  "add a scale bar",
+  "geom_rootedge()",   "draw the root edge",
+  # Labels and points
+  "geom_tiplab()",     "add tip labels",
+  "geom_tippoint()",   "add points for tips",
+  "geom_nodepoint()",  "add points for internal nodes",
+  "geom_nodelab()",    "label internal nodes",
+  # Clade annotation
+  "geom_hilight()",    "highlight a clade",
+  "geom_cladelab()",   "label a clade with bar and text",
+  # Uncertainty
+  "geom_range()",      "display uncertainty ranges"
 )
-knitr::kable(geoms, booktabs = TRUE)
+knitr::kable(geoms, booktabs = TRUE) %>%
+  pack_rows("Tree structure", 1, 3) %>%
+  pack_rows("Labels and points", 4, 7) %>%
+  pack_rows("Clade annotation", 8, 9) %>%
+  pack_rows("Uncertainty", 10, 10)
 ```
 
 
@@ -295,6 +304,104 @@ ggtree(tree) + layout_inward_circular(xlim=15)
 `layout_dendrogram()` can be combined with `theme_tree2()` on a time-scaled tree — the axis keeps calendar-year labels on the reversed axis — and with `geom_inset()` to place pies or bars at nodes; both combinations were fixed in recent releases (4.5.1.003 and 4.2.0 respectively: `ggtree#598`, `ggtree#635`). Note that the dendrogram y-axis runs from 0 at the tips upwards to the root height, so an order that looks reversed compared with a rectangular phylogram is correct (`ggtree#689`). If insets or axis labels still misbehave, update `ggtree` before reversing scales by hand.
 
 When starting from an `hclust` object, convert it only if you want a `phylo`: `ape::as.phylo(hclust)` deliberately replaces the clustering heights with equal edge lengths, so a phylogram drawn from it looks uniformly spaced. To keep the original heights, pass the `hclust` object directly to `ggtree(hc, layout = "dendrogram") + theme_dendrogram()` (`ggtree#556`). The `r Biocpkg("ggtreeDendro")` package wraps this pattern in `autoplot()` methods; see [Section 8.3](#sec-dendrogram).
+
+
+
+
+**Layout transformers.** The `r Biocpkg("ggtree")` package provides layout functions that transform a tree view from one layout to another, and a few coordinate transformations. These layers can be applied to an existing tree view, whereas the `layout` argument of `ggtree()` selects a layout at construction time. Table @tbl-layoutLayerTab lists the available functions and Figure @fig-layoutLayer compares several of them. The spiral and crown coordinate layouts are demonstrated below in Figures @fig-spiral and @fig-crown.
+
+```{r}
+#| echo: false
+#| label: tbl-layoutLayerTab
+#| tbl-cap: |
+#|   Layout transformer functions.
+library(kableExtra)
+layout.df <- tibble::tribble(
+  ~Function, ~Transformation,
+  # Rectangular, circular, fan and dendrogram layouts
+  "layout_rectangular",    "transform circular or fan layout to rectangular layout",
+  "layout_circular",       "transform rectangular layout to circular layout",
+  "layout_fan",            "transform rectangular or circular layout to fan layout; angle sets the opening",
+  "layout_inward_circular", "transform rectangular or circular layout to inward circular layout; xlim sets the centre space",
+  "layout_dendrogram",     "transform rectangular layout to dendrogram layout",
+  # Spiral and crown coordinate layouts
+  "layout_spiral",         "wrap a tree view around a spiral; turns, pitch, start and direction control the winding",
+  "layout_crown",          "fold a rectangular tree into a semicircular crown; crown.ratio sets the crown radius",
+  # View transforms
+  "layout_rotate",         "rotate a Cartesian tree view and its annotation layers by angle degrees",
+  "layout_flip",           "swap the x and y coordinates of the tree and its annotation layers"
+)
+knitr::kable(layout.df, booktabs = TRUE) %>%
+  pack_rows("Rectangular, circular, fan and dendrogram layouts", 1, 5) %>%
+  pack_rows("Spiral and crown coordinate layouts", 6, 7) %>%
+  pack_rows("View transforms", 8, 9)
+```
+
+
+```{r}
+set.seed(2019)
+x <- rtree(20)
+p <- ggtree(x)
+p + layout_dendrogram()
+ggtree(x, layout = "circular") + layout_rectangular()
+p + layout_circular()
+p + layout_fan(angle=90)
+p + layout_inward_circular(xlim=4) + geom_tiplab(hjust=1)
+```
+
+
+
+
+```{r}
+#| echo: false
+#| fig-width: 10.8
+#| fig-height: 7.5
+#| message: false
+#| label: fig-layoutLayer
+#| fig-cap: |
+#|   **Layout functions for transforming among different layouts**.
+#| fig-subcap:
+#|   - "Default rectangular layout"
+#|   - "Transform rectangular to dendrogram layout"
+#|   - "Transform circular to rectangular layout"
+#|   - "Transform rectangular to circular layout"
+#|   - "Transform rectangular to fan layout"
+#|   - "Transform rectangular to inward circular layout"
+#| fig-scap: "(ref:layoutLayerscap)"
+#| out-width: '100%'
+#| fig-show: hold
+#| layout-ncol: 3
+set.seed(2019)
+x <- rtree(20)
+p <- ggtree(x)
+
+if (FALSE) {
+pp1 <- cowplot::plot_grid(
+    p,
+    p + layout_dendrogram(),
+    p + layout_circular() + layout_rectangular(),
+    ncol=3, labels = LETTERS[1:3])
+
+require(ggplotify)
+
+pp2 <- cowplot::plot_grid(
+    ggplotify::as.ggplot(p + layout_circular(), scale=1.2, hjust=-.1), 
+    ggplotify::as.ggplot(p + layout_fan(angle=90), scale=1.2),
+    ggplotify::as.ggplot(p + layout_inward_circular(xlim=4) + geom_tiplab(hjust=1), scale=1.2, hjust=.1),
+    ncol=3, labels = LETTERS[4:6])
+
+cowplot::plot_grid(pp1, pp2, ncol=1, rel_heights=c(2, 3))
+}
+
+p
+p + layout_dendrogram()
+p + layout_circular() + layout_rectangular()
+ggplotify::as.ggplot(p + layout_circular(), scale=1.2, hjust=-.1)
+ggplotify::as.ggplot(p + layout_fan(angle=90), scale=1.2)
+ggplotify::as.ggplot(p + layout_inward_circular(xlim=4) + geom_tiplab(hjust=1), scale=1.2, hjust=.1)
+```
+
+
 
 
 

@@ -72,18 +72,31 @@ The `geom_facet()` is designed to work with most of the `geom` layers defined in
 #| label: tbl-facet-geom
 #| tbl-cap: |
 #|   Geometric layers compatible with `geom_facet()` and `facet_plot()`.
-facet_geoms <- data.frame(
-  Geom = c(
-    "geom_point", "geom_col", "geom_bar", "geom_line", "geom_area",
-    "geom_boxplot", "geom_violin", "geom_tile", "geom_text", "geom_label"
-  ),
-  Description = c(
-    "Points", "Columns", "Bars", "Lines", "Areas",
-    "Boxplots", "Violin plots", "Tiles/heatmaps", "Text labels", "Label boxes"
-  ),
-  stringsAsFactors = FALSE
+library(kableExtra)
+facet_geoms <- tibble::tribble(
+  ~Geom, ~Description,
+  # Points and lines
+  "geom_point",   "Points",
+  "geom_line",    "Lines",
+  # Bars and areas
+  "geom_col",     "Columns",
+  "geom_bar",     "Bars",
+  "geom_area",    "Areas",
+  # Distributions
+  "geom_boxplot", "Boxplots",
+  "geom_violin",  "Violin plots",
+  # Heatmaps
+  "geom_tile",    "Tiles/heatmaps",
+  # Text
+  "geom_text",    "Text labels",
+  "geom_label",   "Label boxes"
 )
-knitr::kable(facet_geoms, booktabs = TRUE)
+knitr::kable(facet_geoms, booktabs = TRUE) %>%
+  pack_rows("Points and lines", 1, 2) %>%
+  pack_rows("Bars and areas", 3, 5) %>%
+  pack_rows("Distributions", 6, 7) %>%
+  pack_rows("Heatmaps", 8, 8) %>%
+  pack_rows("Text", 9, 10)
 ```
 
 

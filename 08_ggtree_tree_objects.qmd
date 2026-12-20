@@ -243,40 +243,38 @@ den
 #| echo: false
 #| label: tbl-tree-objects
 #| tbl-cap: |
-#|   Supported tree-like objects in `r Biocpkg("ggtree")`.
-tree_objects <- data.frame(
-  Object = c(
-    "phylo",
-    "multiPhylo",
-    "phylo4",
-    "phylo4d",
-    "phyloseq",
-    "obkData",
-    "hclust",
-    "dendrogram",
-    "agnes",
-    "diana",
-    "twins",
-    "pvclust",
-    "igraph (tree graph)"
-  ),
-  Package = c(
-    "ape",
-    "ape",
-    "phylobase",
-    "phylobase",
-    "phyloseq",
-    "OutbreakTools",
-    "stats",
-    "stats",
-    "cluster",
-    "cluster",
-    "cluster",
-    "pvclust",
-    "igraph"
-  )
+#|   Tree-like objects supported by `r Biocpkg("ggtree")`.
+library(kableExtra)
+tree_objects <- tibble::tribble(
+  ~Object, ~Package,
+  # Tree data object model
+  "tbl_tree",             "tidytree",
+  "treedata",             "treeio",
+  "jplace",               "treeio",
+  # Phylogenetic tree classes
+  "phylo",                "ape",
+  "multiPhylo",           "ape",
+  "phylo4",               "phylobase",
+  "phylo4d",              "phylobase",
+  "phylog",               "ade4",
+  "phyloseq",             "phyloseq",
+  "obkData",              "OutbreakTools",
+  # Clustering tree classes
+  "hclust",               "stats",
+  "dendrogram",           "stats",
+  "agnes",                "cluster",
+  "diana",                "cluster",
+  "twins",                "cluster",
+  "pvclust",              "pvclust",
+  # Graph classes
+  "igraph (tree graph)",  "igraph"
 )
-knitr::kable(tree_objects)
+knitr::kable(tree_objects, booktabs = TRUE) %>%
+  pack_rows("Tree data object model", 1, 3) %>%
+  pack_rows("Phylogenetic tree classes", 4, 10) %>%
+  pack_rows("Clustering tree classes", 11, 16) %>%
+  pack_rows("Graph classes", 17, 17) %>%
+  kable_styling(latex_options = c("striped", "hold_position"), full_width = TRUE)
 ```
 
 The `r Biocpkg("ggtree")` package supports most of the hierarchical clustering objects defined in the R community, including `hclust` and `dendrogram` as well as `agnes`, `diana`, and `twins` that are defined in the `r CRANpkg("cluster")` package, and the `pvclust` object defined in the `r CRANpkg("pvclust")` package (Table @tbl-tree-objects). Users can use `ggtree(object)` to display its tree structure, and use other layers and utilities to customize the graph and of course, add annotations to the tree.
@@ -330,35 +328,33 @@ MRCA = tidytree::MRCA
 #| label: tbl-dendro-objects
 #| tbl-cap: |
 #|   Tree-like objects with `autoplot()` methods in `r Biocpkg("ggtreeDendro")`.
-dendro_objects <- data.frame(
-  Object = c(
-    "hclust", "dendrogram", "agnes, diana, twins", "pvclust",
-    "linkage", "dendro", "hdbscan", "hkmeans", "bclust",
-    "ClusterExperiment", "genoMatriXeR, multiLocalZScore",
-    "rpart", "party"
-  ),
-  Package = c(
-    "stats", "stats", "cluster", "pvclust", "mdendro", "ggdendro",
-    "dbscan", "factoextra", "flexclust / e1071",
-    "ClusterExperiment", "regioneReloaded", "rpart", "partykit"
-  ),
-  Notes = c(
-    "hierarchical clustering; also returned by amap, fastcluster and HGC",
-    "nested-list representation of a clustering tree",
-    "agglomerative, divisive and hybrid clustering",
-    "AU and BP p-values can be labelled on nodes",
-    "multiscale linkage; supports other layouts such as circular",
-    "output of ggdendro::dendro_data()",
-    "hclust object stored in $hc",
-    "hclust object stored in $hclust",
-    "S4 object from flexclust or S3 object from e1071",
-    "dendrogram with merged clusters",
-    "row or column dendrogram of a matrix",
-    "classification and regression tree",
-    "conditional inference and model tree"
-  )
+library(kableExtra)
+dendro_objects <- tibble::tribble(
+  ~Object, ~Package, ~Notes,
+  # Clustering trees
+  "hclust", "stats", "hierarchical clustering; also returned by amap, fastcluster and HGC",
+  "dendrogram", "stats", "nested-list representation of a clustering tree",
+  "agnes, diana, twins", "cluster", "agglomerative, divisive and hybrid clustering",
+  "pvclust", "pvclust", "AU and BP p-values can be labelled on nodes",
+  # Wrappers and compatible classes
+  "linkage", "mdendro", "multiscale linkage; supports other layouts such as circular",
+  "dendro", "ggdendro", "output of ggdendro::dendro_data()",
+  "hdbscan", "dbscan", "hclust object stored in $hc",
+  "hkmeans", "factoextra", "hclust object stored in $hclust",
+  "bclust", "flexclust / e1071", "S4 object from flexclust or S3 object from e1071",
+  # Specialized clustering results
+  "ClusterExperiment", "ClusterExperiment", "dendrogram with merged clusters",
+  "genoMatriXeR, multiLocalZScore", "regioneReloaded", "row or column dendrogram of a matrix",
+  # Decision trees
+  "rpart", "rpart", "classification and regression tree",
+  "party", "partykit", "conditional inference and model tree"
 )
-knitr::kable(dendro_objects)
+knitr::kable(dendro_objects, booktabs = TRUE) %>%
+  pack_rows("Clustering trees", 1, 4) %>%
+  pack_rows("Wrappers and compatible classes", 5, 9) %>%
+  pack_rows("Specialized clustering results", 10, 11) %>%
+  pack_rows("Decision trees", 12, 13) %>%
+  kable_styling(latex_options = c("striped", "hold_position"), full_width = TRUE)
 ```
 
 ```{r}

@@ -4,7 +4,6 @@
 
 ```{r}
 library("yulab.utils")
-library(ggplotify)
 ```
 
 
@@ -195,90 +194,7 @@ p2
 
 ## Layout Utilities
 
-In [session 6.2.2](#sec-tree-layouts), we introduce several layouts supported by `r Biocpkg("ggtree")`. The `r Biocpkg("ggtree")` package also provides several layout functions that can transform from one to another. Note that not all layouts are supported (see Table @tbl-layoutLayerTab and Figure @fig-layoutLayer)\index{tree layout}.
-
-```{r}
-#| echo: false
-#| label: tbl-layoutLayerTab
-#| tbl-cap: |
-#|   Layout transformers.
-layout.df = tibble::tribble(~Layout, ~Description,
-    "layout_circular",      "transform rectangular layout to circular layout",
-    "layout_dendrogram",    "transform rectangular layout to dendrogram layout",
-    "layout_fan",           "transform rectangular/circular layout to fan layout",
-    "layout_rectangular",   "transform circular/fan layout to rectangular layout",
-    "layout_inward_circular",    "transform rectangular/circular layout to inward_circular layout"
-    )
-
-knitr::kable(layout.df, booktabs = TRUE)
-```
-
-
-```{r}
-set.seed(2019)
-x <- rtree(20)
-p <- ggtree(x)
-p + layout_dendrogram()
-ggtree(x, layout = "circular") + layout_rectangular()
-p + layout_circular()
-p + layout_fan(angle=90)
-p + layout_inward_circular(xlim=4) + geom_tiplab(hjust=1)
-```
-
-
-
-
-```{r}
-#| echo: false
-#| fig-width: 10.8
-#| fig-height: 7.5
-#| message: false
-#| label: fig-layoutLayer
-#| fig-cap: |
-#|   **Layout functions for transforming among different layouts**.
-#| fig-subcap:
-#|   - "Default rectangular layout"
-#|   - "Transform rectangular to dendrogram layout"
-#|   - "Transform circular to rectangular layout"
-#|   - "Transform rectangular to circular layout"
-#|   - "Transform rectangular to fan layout"
-#|   - "Transform rectangular to inward circular layout"
-#| fig-scap: "(ref:layoutLayerscap)"
-#| out-width: '100%'
-#| fig-show: hold
-#| layout-ncol: 3
-set.seed(2019)
-x <- rtree(20)
-p <- ggtree(x)
-
-if (FALSE) {
-pp1 <- cowplot::plot_grid(
-    p,
-    p + layout_dendrogram(),
-    p + layout_circular() + layout_rectangular(),
-    ncol=3, labels = LETTERS[1:3])
-
-require(ggplotify)
-
-pp2 <- cowplot::plot_grid(
-    as.ggplot(p + layout_circular(), scale=1.2, hjust=-.1), 
-    as.ggplot(p + layout_fan(angle=90), scale=1.2),
-    as.ggplot(p + layout_inward_circular(xlim=4) + geom_tiplab(hjust=1), scale=1.2, hjust=.1),
-    ncol=3, labels = LETTERS[4:6])
-
-cowplot::plot_grid(pp1, pp2, ncol=1, rel_heights=c(2, 3))
-}
-
-p
-p + layout_dendrogram()
-p + layout_circular() + layout_rectangular()
-as.ggplot(p + layout_circular(), scale=1.2, hjust=-.1)
-as.ggplot(p + layout_fan(angle=90), scale=1.2)
-as.ggplot(p + layout_inward_circular(xlim=4) + geom_tiplab(hjust=1), scale=1.2, hjust=.1)
-```
-
-
-
+The layout transformer functions are described with the layouts they produce in [Section 6.2.2](#sec-tree-layouts) (Table @tbl-layoutLayerTab and Figure @fig-layoutLayer).
 
 ## Scale Utilities
 

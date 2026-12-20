@@ -26,22 +26,30 @@ The `r Biocpkg("ggtree")` [@yu_ggtree:_2017] supports many ways of manipulating 
 #|   Tree manipulation functions.
 #| out-extra: ''
 #| message: false
-treeman <- matrix(c(
-  "collapse", "Collapse a selecting clade",
-  "expand", "Expand collapsed clade",
-  "flip", "Exchange position of 2 clades that share a parent node",
-  "groupClade", "Grouping clades",
-  "groupOTU", "Grouping OTUs by tracing back to the most recent common ancestor",
-  "identify", "Interactive tree manipulation",
-  "rotate", "Rotating a selected clade by 180 degrees",
-  "rotate_tree", "Rotating circular layout tree by a specific angle",
-  "scaleClade", "Zoom in or zoom out selecting clade",
-  "open_tree", "Convert a tree to fan layout by specific open angle"
-), ncol=2, byrow=TRUE)
-treeman <- as.data.frame(treeman)
-colnames(treeman) <- c("Function", "Description")
-knitr::kable(treeman, booktabs = T) %>%
-  kable_styling(latex_options = c("striped", "hold_position"), full_width = T)
+library(kableExtra)
+treeman <- tibble::tribble(
+  ~Function, ~Description,
+  # Display and scale clades
+  "collapse",    "collapse a selected clade",
+  "expand",      "expand a collapsed clade",
+  "scaleClade",  "zoom in or zoom out a selected clade",
+  # Rotate, flip and arrange
+  "rotate",      "rotate a selected clade by 180 degrees",
+  "rotate_tree", "rotate a tree by a specific angle",
+  "flip",        "exchange the positions of two clades sharing a parent node",
+  "open_tree",   "open a tree into a fan layout by a specific angle",
+  # Grouping
+  "groupClade",  "group clades",
+  "groupOTU",    "group OTUs by tracing back to their most recent common ancestor",
+  # Interactive
+  "identify",    "interactive tree manipulation"
+)
+knitr::kable(treeman, booktabs = TRUE) %>%
+  pack_rows("Display and scale clades", 1, 3) %>%
+  pack_rows("Rotate, flip and arrange", 4, 7) %>%
+  pack_rows("Grouping", 8, 9) %>%
+  pack_rows("Interactive", 10, 10) %>%
+  kable_styling(latex_options = c("striped", "hold_position"), full_width = TRUE)
 ```
 
 
