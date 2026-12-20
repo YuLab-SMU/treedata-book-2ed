@@ -195,6 +195,41 @@ tip labels as shown above (or use `ggtree::get_taxa_name()` for a plotted
 tree). `treeMSA_plot()` also supports displaying ancestral sequences stored
 in the tree data through its `ancestral_node` argument.
 
+### Interfacing with ggtree and ggtreeExtra {#sec-ggmsa-tree-interfaces}
+
+Because `geom_msa()` produces graphical layers, it can also be used directly
+within the tree ecosystems. With `r Biocpkg("ggtree")`, `geom_facet()` adds the
+alignment as a side panel:
+
+```{r}
+#| label: fig-ggmsa-geom-facet
+#| fig-width: 10
+#| fig-height: 7
+#| fig-cap: |
+#|   **MSA panel added with `ggtree::geom_facet()`.** The alignment is shown next to the tree with sequence names matching the tip labels.
+ggtree(tree_seq_nwk) + geom_tiplab(size = 2) +
+  geom_facet(geom = geom_msa, data = tidy_msa(aln, 1, 30),
+             panel = "Alignment", font = NULL, color = "Chemistry_AA")
+```
+
+With `r Biocpkg("ggtreeExtra")`, `geom_fruit()` adds the alignment as an outer
+panel on a rectangular layout:
+
+```{r}
+#| label: fig-ggmsa-geom-fruit
+#| fig-width: 10
+#| fig-height: 7
+#| fig-cap: |
+#|   **MSA panel added with `ggtreeExtra::geom_fruit()`.** The alignment is placed outside the tree while preserving the tip order.
+library(ggtreeExtra)
+ggtree(tree_seq_nwk) + geom_tiplab(size = 2) +
+  geom_fruit(geom = geom_msa, data = tidy_msa(aln, 1, 30),
+             font = NULL, color = "Chemistry_AA", pwidth = 0.3)
+```
+
+The data passed to both functions is the tidy alignment table returned by
+`tidy_msa()`; its `name` column must match the tree tip labels.
+
 ## Other sequence graphics {#sec-ggmsa-other}
 
 `r Biocpkg("ggmsa")` includes several other functions for sequence-related
