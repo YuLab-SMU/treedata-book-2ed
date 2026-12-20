@@ -11,7 +11,7 @@ library("yulab.utils")
 
 ### facet_widths {#sec-facet_widths}
 
-Adjusting relative widths of facet panels is a common requirement, especially for using `geom_facet()`\index{geom\textunderscore facet} to visualize a tree with associated data. However, this is not supported by the `r CRANpkg("ggplot2")` package. To address this issue, `r Biocpkg("ggtree")` provides the `facet_widths()` function and it works with both `ggtree` and `ggplot` objects.   
+Adjusting relative widths of facet panels is a common requirement, especially for using `geom_facet()`\index{geom\textunderscore facet} to visualize a tree with associated data. However, this is not supported by the `r CRANpkg("ggplot2")` package. To address this issue, `r Biocpkg("ggtree")` provides the `facet_widths()` function and it works with both `ggtree` and `ggplot` objects.
 
 ```{r}
 library(ggplot2)
@@ -21,7 +21,7 @@ library(reshape2)
 set.seed(123)
 tree <- rtree(30)
 
-p <- ggtree(tree, branch.length = "none") + 
+p <- ggtree(tree, branch.length = "none") +
     geom_tiplab() + theme(legend.position='none')
 
 a <- runif(30, 0,1)
@@ -29,9 +29,9 @@ b <- 1 - a
 df <- data.frame(tree$tip.label, a, b)
 df <- melt(df, id = "tree.tip.label")
 
-p2 <- p + geom_facet(panel = 'bar', data = df, geom = geom_bar, 
-                 mapping = aes(x = value, fill = as.factor(variable)), 
-                 orientation = 'y', width = 0.8, stat='identity') + 
+p2 <- p + geom_facet(panel = 'bar', data = df, geom = geom_bar,
+                 mapping = aes(x = value, fill = as.factor(variable)),
+                 orientation = 'y', width = 0.8, stat='identity') +
         xlim_tree(9)
 
 facet_widths(p2, widths = c(1, 2))
@@ -48,7 +48,7 @@ The `facet_widths()` function also works with other `ggplot` objects as demonstr
 
 
 ```{r}
-p <- ggplot(iris, aes(Sepal.Width, Petal.Length)) + 
+p <- ggplot(iris, aes(Sepal.Width, Petal.Length)) +
   geom_point() + facet_grid(.~Species)
 facet_widths(p, c(setosa = .5))
 ```
@@ -75,7 +75,7 @@ library(reshape2)
 set.seed(123)
 tree <- rtree(30)
 
-p <- ggtree(tree, branch.length = "none") + 
+p <- ggtree(tree, branch.length = "none") +
     geom_tiplab(size=3) + theme(legend.position='none')
 
 a <- runif(30, 0,1)
@@ -83,18 +83,18 @@ b <- 1 - a
 df <- data.frame(tree$tip.label, a, b)
 df <- melt(df, id = "tree.tip.label")
 
-p2 <- p + geom_facet(panel = 'bar', data = df, geom = geom_bar, 
-                 mapping = aes(x = value, fill = as.factor(variable)), 
-                 orientation = 'y', width = 0.8, stat='identity') + 
+p2 <- p + geom_facet(panel = 'bar', data = df, geom = geom_bar,
+                 mapping = aes(x = value, fill = as.factor(variable)),
+                 orientation = 'y', width = 0.8, stat='identity') +
         xlim_tree(9)
 
 pp = facet_widths(p2, widths = c(1, 2))
 
-g <- ggplot(iris, aes(Sepal.Width, Petal.Length)) + 
+g <- ggplot(iris, aes(Sepal.Width, Petal.Length)) +
   geom_point() + facet_grid(.~Species)
 gg = facet_widths(g, c(setosa = .5))
 
-#plot_grid(plot_grid(ggdraw(), pp, rel_widths=c(.04, 1)), 
+#plot_grid(plot_grid(ggdraw(), pp, rel_widths=c(.04, 1)),
 #        gg, ncol=1, labels = LETTERS[1:2], rel_heights=c(1.5, 1))
 
 pp
@@ -132,12 +132,12 @@ facet_labeller(p2, c(Tree = "phylogeny")) %>% facet_widths(c(Tree = .4))
 #|   - "Rename a specific label and adjust relative widths"
 #| fig-show: hold
 #| layout-ncol: 1
-pg1 <- facet_labeller(p2, c(Tree = "phylogeny", bar = "HELLO")) 
+pg1 <- facet_labeller(p2, c(Tree = "phylogeny", bar = "HELLO"))
 pg2 <- facet_labeller(p2, c(Tree = "phylogeny")) %>% facet_widths(c(Tree = .4))
-#plot_grid(plot_grid(ggdraw(), pg1, rel_widths=c(.04, 1)), 
-#        plot_grid(ggdraw(), pg2, rel_widths=c(.04, 1)), 
+#plot_grid(plot_grid(ggdraw(), pg1, rel_widths=c(.04, 1)),
+#        plot_grid(ggdraw(), pg2, rel_widths=c(.04, 1)),
 #        ncol=1, labels = c("A", "B"))
- 
+
 pg1
 pg2
 ```
@@ -177,15 +177,15 @@ library(ggplot2)
 library(ggtree)
 data(mpg)
 p <- ggplot(data = mpg, mapping = aes(x = displ, y = hwy)) +
-   geom_point(mapping = aes(color = class)) + 
-   geom_text2(aes(label=manufacturer, 
-                  subset = hwy > 40 | displ > 6.5), 
+   geom_point(mapping = aes(color = class)) +
+   geom_text2(aes(label=manufacturer,
+                  subset = hwy > 40 | displ > 6.5),
                   nudge_y = 1) +
    coord_cartesian(clip = "off") +
    theme_light() +
-   theme(legend.position = c(.85, .75))          
+   theme(legend.position = c(.85, .75))
 
-p2 <- ggtree(rtree(10)) + 
+p2 <- ggtree(rtree(10)) +
     geom_label2(aes(subset = node <5, label = label))
 
 p
@@ -194,7 +194,7 @@ p2
 
 ## Layout Utilities
 
-The layout transformer functions are described with the layouts they produce in [Section 6.2.2](#sec-tree-layouts) (Table @tbl-layoutLayerTab and Figure @fig-layoutLayer).
+The layout transformer functions are described with the layouts they produce in [Section 7.2.2](#sec-tree-layouts) (Table @tbl-layoutLayerTab and Figure @fig-layoutLayer).
 
 ## Scale Utilities
 
@@ -213,9 +213,9 @@ When a tree is combined with annotation panels via `geom_facet()`, a plain `xlim
 set.seed(2019-05-02)
 x <- rtree(30)
 p <- ggtree(x) + geom_tiplab()
-d <- data.frame(label = x$tip.label, 
+d <- data.frame(label = x$tip.label,
                 value = rnorm(30))
-p2 <- p + geom_facet(panel = "Dot", data = d, 
+p2 <- p + geom_facet(panel = "Dot", data = d,
             geom = geom_point, mapping = aes(x = value))
 p2 + xlim_tree(6) + xlim_expand(c(-10, 10), 'Dot')
 ```
@@ -226,10 +226,10 @@ The `xlim_expand()` function also works with `ggplot2::facet_grid()`. As demonst
 
 
 ```{r}
-g <- ggplot(iris, aes(Sepal.Length, Sepal.Width)) + 
-    geom_point() + facet_grid(. ~ Species, scales = "free_x") 
+g <- ggplot(iris, aes(Sepal.Length, Sepal.Width)) +
+    geom_point() + facet_grid(. ~ Species, scales = "free_x")
 g + xlim_expand(c(0, 15), 'virginica')
-```    
+```
 
 
 
@@ -251,13 +251,13 @@ g + xlim_expand(c(0, 15), 'virginica')
 set.seed(2019-05-02)
 x <- rtree(30)
 p <- ggtree(x) + geom_tiplab()
-d <- data.frame(label = x$tip.label, 
+d <- data.frame(label = x$tip.label,
                 value = rnorm(30))
-p2 <- p + geom_facet(panel = "Dot", data = d, 
+p2 <- p + geom_facet(panel = "Dot", data = d,
             geom = geom_point, mapping = aes(x = value))
-p2 <- p2 + xlim_expand(c(0, 6), 'Tree') + xlim_expand(c(-10, 10), 'Dot')            
-g <- ggplot(iris, aes(Sepal.Length, Sepal.Width)) + 
-    geom_point() + facet_grid(. ~ Species, scales = "free_x") 
+p2 <- p2 + xlim_expand(c(0, 6), 'Tree') + xlim_expand(c(-10, 10), 'Dot')
+g <- ggplot(iris, aes(Sepal.Length, Sepal.Width)) +
+    geom_point() + facet_grid(. ~ Species, scales = "free_x")
 
 #plot_grid(plot_grid(ggdraw(), p2, rel_widths=c(.04, 1)),
 #    g + theme_grey() + xlim_expand(c(0, 15), 'virginica'),
@@ -268,11 +268,11 @@ g + theme_grey() + xlim_expand(c(0, 15), 'virginica')
 
 ### Expand plot limit by the ratio of plot range {#sec-ggexpand}
 
-The `r CRANpkg("ggplot2")` package cannot automatically adjust plot limits and it is very common that long text was truncated. Users need to adjust x (y) limits manually via the `xlim()` (`ylim()`) command (see also [FAQ: Tip label truncated](#sec-faq-label-truncated)). 
+The `r CRANpkg("ggplot2")` package cannot automatically adjust plot limits and it is very common that long text was truncated. Users need to adjust x (y) limits manually via the `xlim()` (`ylim()`) command (see also [FAQ: Tip label truncated](#sec-faq-label-truncated)).
 
-The `xlim()` (`ylim()`) is a good solution to this issue. However, we can make it more simple, by expanding the plot panel by a ratio of the axis range without knowing what the exact value is. 
+The `xlim()` (`ylim()`) is a good solution to this issue. However, we can make it more simple, by expanding the plot panel by a ratio of the axis range without knowing what the exact value is.
 
-We provide `hexpand()` function to expand x limit by specifying a fraction of the x range and it works for both directions (`direction=1` for right-hand side and `direction=-1` for left-hand side) (Figure @fig-hexpand). Another version of `vexpand()` works with similar behavior for *y*-axis and the `ggexpand()` function works for both *x*- and *y*-axis (Figure @fig-phylonetworx). 
+We provide `hexpand()` function to expand x limit by specifying a fraction of the x range and it works for both directions (`direction=1` for right-hand side and `direction=-1` for left-hand side) (Figure @fig-hexpand). Another version of `vexpand()` works with similar behavior for *y*-axis and the `ggexpand()` function works for both *x*- and *y*-axis (Figure @fig-phylonetworx).
 
 
 
@@ -292,8 +292,8 @@ We provide `hexpand()` function to expand x limit by specifying a fraction of th
 #| layout-ncol: 2
 x$tip.label <- paste0('to make the label longer_', x$tip.label)
 p1 <- ggtree(x) + geom_tiplab() + hexpand(.4)
-p2 <- ggplot(iris, aes(Sepal.Width, Petal.Width)) + 
-    geom_point() + 
+p2 <- ggplot(iris, aes(Sepal.Width, Petal.Width)) +
+    geom_point() +
     hexpand(.2, direction = -1) +
     vexpand(.2)
 
@@ -320,13 +320,13 @@ library(tidytree)
 
 set.seed(1997)
 tree <- rtree(50)
-p <- ggtree(tree) 
+p <- ggtree(tree)
 selected_nodes <- offspring(p, 67)$node
-p + geom_text(aes(label=label), 
-            data=td_filter(isTip & 
-                        node %in% selected_nodes), 
+p + geom_text(aes(label=label),
+            data=td_filter(isTip &
+                        node %in% selected_nodes),
             hjust=0) +
-    geom_nodepoint(aes(subset = node ==67), 
+    geom_nodepoint(aes(subset = node ==67),
                     size=5, color='blue')
 ```
 
@@ -337,8 +337,8 @@ The `ggtree` plot data is a tidy data frame where each row represents a unique n
 ```{r}
 set.seed(1997)
 tr <- rtree(5)
-d <- data.frame(id=rep(tr$tip.label,2), 
-                value=abs(rnorm(10, 6, 2)), 
+d <- data.frame(id=rep(tr$tip.label,2),
+                value=abs(rnorm(10, 6, 2)),
                 group=c(rep("A", 5),rep("B",5)))
 
 require(tidyr)
@@ -349,7 +349,7 @@ d2
 
 Nested data is supported by the operator, `%<+%`, and can be mapped to the tree structure. If a geom layer can't directly support visualizing nested data, we need to flatten the data before applying the geom layer to display it. The `r Biocpkg("ggtree")` package provides a function, `td_unnest()`, which returns a function that works similar to `tidyr::unnest()` and can be used to flatten `ggtree` plot data as demonstrated in Figure @fig-tdUnnest-1.
 
-All tree data utilities provide a `.f` parameter to pass a function to pre-operate the data. This creates the possibility to combine different tree data utilities as demonstrated in Figure @fig-tdUnnest-2. 
+All tree data utilities provide a `.f` parameter to pass a function to pre-operate the data. This creates the possibility to combine different tree data utilities as demonstrated in Figure @fig-tdUnnest-2.
 
 
 
@@ -367,15 +367,15 @@ All tree data utilities provide a `.f` parameter to pass a function to pre-opera
 #| fig-show: hold
 #| layout-ncol: 2
 p <- ggtree(tr) %<+% d2
-p2 <- p + 
-    geom_point(aes(x, y, size= value, colour=group), 
+p2 <- p +
+    geom_point(aes(x, y, size= value, colour=group),
             data = td_unnest(c(value, group)), alpha=.4) +
     scale_size(range=c(3,10), limits=c(3, 10))
 
-p3 <- p + 
-    geom_point(aes(x, y, size= value, colour=group), 
-            data = td_unnest(c(value, group), 
-                        .f = td_filter(isTip & node==4)), 
+p3 <- p +
+    geom_point(aes(x, y, size= value, colour=group),
+            data = td_unnest(c(value, group),
+                        .f = td_filter(isTip & node==4)),
             alpha=.4) +
     scale_size(range=c(3,10), limits=c(3, 10))
 
@@ -388,7 +388,7 @@ p3
 
 ### Extract tip order {#sec-tiporder}
 
-To create [composite plots](#sec-composite_plot), users need to re-order their data manually before creating tree-associated graphs. The order of their data should be consistent with the tip order presented in the `ggtree()` plot. For this purpose, we provide the `get_taxa_name()` function to extract an ordered vector of tips based on the tree structure plotted by `ggtree()`. 
+To create [composite plots](#sec-composite_plot), users need to re-order their data manually before creating tree-associated graphs. The order of their data should be consistent with the tip order presented in the `ggtree()` plot. For this purpose, we provide the `get_taxa_name()` function to extract an ordered vector of tips based on the tree structure plotted by `ggtree()`.
 
 
 
@@ -402,10 +402,10 @@ To create [composite plots](#sec-composite_plot), users need to re-order their d
 #| fig-height: 5
 set.seed(123)
 tree <- rtree(10)
-p <- ggtree(tree) + geom_tiplab() + 
+p <- ggtree(tree) + geom_tiplab() +
     geom_hilight(node = 12, extendto = 2.5)
 
-x <- paste("Taxa order:", 
+x <- paste("Taxa order:",
         paste0(get_taxa_name(p), collapse=', '))
 p + labs(title=x)
 ```
@@ -425,14 +425,14 @@ get_taxa_name(p, node = 12)
 
 ### Padding taxa labels
 
-The `label_pad()` function adds padding characters (default is `·`) to taxa labels. 
+The `label_pad()` function adds padding characters (default is `·`) to taxa labels.
 
 ```{r}
 set.seed(2015-12-21)
 tree <- rtree(5)
 tree$tip.label[2] <- "long string for test"
 
-d <- data.frame(label = tree$tip.label, 
+d <- data.frame(label = tree$tip.label,
                 newlabel = label_pad(tree$tip.label),
                 newlabel2 = label_pad(tree$tip.label, pad = " "))
 print(d)
@@ -458,10 +458,10 @@ This feature is useful if we want to align tip labels to the end as demonstrated
 #| fig-show: hold
 #| layout-ncol: 2
 p <- ggtree(tree) %<+% d + xlim(NA, 5)
-p1 <- p + geom_tiplab(aes(label=newlabel), 
+p1 <- p + geom_tiplab(aes(label=newlabel),
                     align=TRUE, family='mono',
-                    linetype = "dotted", linesize = .7) 
-p2 <- p + geom_tiplab(aes(label=newlabel2), 
+                    linetype = "dotted", linesize = .7)
+p2 <- p + geom_tiplab(aes(label=newlabel2),
                     align=TRUE, family='mono',
                     linetype = NULL, offset=-.5) + xlim(NA, 5)
 p1
@@ -488,5 +488,5 @@ The `r Biocpkg("ggtree")` package supports interactive tree annotation or manipu
 Video of using `identify()` to interactively manipulate a phylogenetic tree can be found on Youtube and Youku:
 
 + Highlighting clades: [Youtube](https://youtu.be/KcF8Ec38mzI) and [Youku](http://v.youku.com/v_show/id_XMTYyMzgyODYyOA).
-+ Labelling  clades: [Youtube](https://youtu.be/SmcceRD_jxg) and [Youku](http://v.youku.com/v_show/id_XMTYyNDIzODA0NA). 
-+ Rotating clades: [Youtube](https://youtu.be/lKNn4QlPO0E) and [Youku](http://v.youku.com/v_show/id_XMTYyMzgyODg2OA). 
++ Labelling  clades: [Youtube](https://youtu.be/SmcceRD_jxg) and [Youku](http://v.youku.com/v_show/id_XMTYyNDIzODA0NA).
++ Rotating clades: [Youtube](https://youtu.be/lKNn4QlPO0E) and [Youku](http://v.youku.com/v_show/id_XMTYyMzgyODg2OA).

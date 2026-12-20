@@ -1,0 +1,207 @@
+\newpage
+
+# Dendrograms and Decision Trees {#sec-dendrogram}
+
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+source("setup.R")
+source("software-link.R")
+library(ggtreeDendro)
+```
+
+Hierarchical clustering is one of the most common sources of trees outside evolutionary biology: `stats::hclust()` and similar functions produce dendrograms that can be visualized directly with `ggtree()`. The same tree-like layout is used by classification and regression trees, where each internal node carries a splitting rule and each tip carries a prediction instead of a cluster label. This chapter covers both kinds of trees: first the native support of `r Biocpkg("ggtree")` for hierarchy objects, then `r Biocpkg("ggtreeDendro")`, which provides a unified `autoplot()` interface and specialized layers for clustering and decision trees.
+
+In the ggtree ecosystem, `r Biocpkg("ggtreeDendro")` extends `r Biocpkg("ggtree")` with `autoplot()` methods and subtree layers for dendrograms and decision trees. It builds on the base `phylo`/`treedata` model and returns ordinary `ggtree` objects, so it composes with the annotation layers introduced earlier and with other extension packages such as `r Biocpkg("ggtreeExtra")`.
+
+## Dendrograms in ggtree
+
+A dendrogram is a tree diagram to display hierarchical clustering and classification/regression trees. In R, we can calculate a hierarchical clustering using the function `hclust()`\index{dendrogram}.
+
+```{r}
+hc <- hclust(dist(mtcars))
+hc
+```
+
+The `hclust` object describes the tree produced by the clustering process. It can be converted to a `dendrogram` object, which stores the tree as deeply-nested lists.
+
+```{r}
+den <- as.dendrogram(hc)
+den
+```
+
+
+The `r Biocpkg("ggtree")` package supports most of the hierarchical clustering objects defined in the R community, including `hclust` and `dendrogram` as well as `agnes`, `diana`, and `twins` that are defined in the `r CRANpkg("cluster")` package, and the `pvclust` object defined in the `r CRANpkg("pvclust")` package (Table @tbl-tree-objects). Users can use `ggtree(object)` to display its tree structure, and use other layers and utilities to customize the graph and of course, add annotations to the tree.
+
+The `r Biocpkg("ggtree")` provides `layout_dendrogram()` to layout the tree top-down, and `theme_dendrogram()` to display tree height (similar to `theme_tree2()` for phylogenetic tree). Figure @fig-ggtreehclust splits the `mtcars` clustering into four subtrees with `cutree()`, finds their most recent common ancestors with `MRCA()`, and colors them with `groupClade()` (see also the example in [@yu_cp_2020]).
+
+```{r}
+MRCA = ggtree:::MRCA.ggtree
+```
+
+```{r}
+#| fig-width: 9
+#| fig-height: 5
+#| label: fig-ggtreehclust
+#| fig-cap: |
+#|   **Visualizing dendrogram.** Use `cutree()` to split the tree into several groups and `groupClade()` to assign this grouping information. The tree was displayed in the classic top-down layout with branches colored by the grouping information and the tips were colored and labeled by the number of cylinders.
+#| fig-scap: "(ref:ggtreehclustscap)"
+#| out-width: '100%'
+clus <- cutree(hc, 4)
+g <- split(names(clus), clus)
+
+p <- ggtree(hc, linetype='dashed')
+clades <- sapply(g, function(n) MRCA(p, n))
+
+p <- groupClade(p, clades, group_name='subtree') + aes(color=subtree)
+
+d <- data.frame(label = names(clus),
+                  cyl = mtcars[names(clus), "cyl"])
+
+p %<+% d +
+  layout_dendrogram() +
+  geom_tippoint(aes(fill=factor(cyl), x=x+.5),
+                size=5, shape=21, color='black') +
+  geom_tiplab(aes(label=cyl), size=3, hjust=.5, color='black') +
+  geom_tiplab(angle=90, hjust=1, offset=-10, show.legend=FALSE) +
+  scale_color_brewer(palette='Set1', breaks=1:4) +
+  theme_dendrogram(plot.margin=margin(6,6,80,6)) +
+  theme(legend.position=c(.9, .6))
+```
+
+```{r}
+MRCA = tidytree::MRCA
+```
+
+## The ggtreeDendro package {#sec-ggtreeDendro}
+
+`r Biocpkg("ggtreeDendro")` provides S3 `autoplot()` methods for clustering results and tree-based models. Each method converts the object to a tree (with associated data when the object carries any) and calls `ggtree()`. The result is an ordinary ggtree object, so any layer, theme, external data and extension discussed in this book can be added to it. Table @tbl-dendro-objects lists the supported classes.
+
+```{r}
+#| echo: false
+#| label: tbl-dendro-objects
+#| tbl-cap: |
+#|   Tree-like objects with `autoplot()` methods in `r Biocpkg("ggtreeDendro")`.
+library(kableExtra)
+dendro_objects <- tibble::tribble(
+  ~Object, ~Package, ~Notes,
+  # Clustering trees
+  "hclust", "stats", "hierarchical clustering; also returned by amap, fastcluster and HGC",
+  "dendrogram", "stats", "nested-list representation of a clustering tree",
+  "agnes, diana, twins", "cluster", "agglomerative, divisive and hybrid clustering",
+  "pvclust", "pvclust", "AU and BP p-values can be labelled on nodes",
+  # Wrappers and compatible classes
+  "linkage", "mdendro", "multiscale linkage; supports other layouts such as circular",
+  "dendro", "ggdendro", "output of ggdendro::dendro_data()",
+  "hdbscan", "dbscan", "hclust object stored in $hc",
+  "hkmeans", "factoextra", "hclust object stored in $hclust",
+  "bclust", "flexclust / e1071", "S4 object from flexclust or S3 object from e1071",
+  # Specialized clustering results
+  "ClusterExperiment", "ClusterExperiment", "dendrogram with merged clusters",
+  "genoMatriXeR, multiLocalZScore", "regioneReloaded", "row or column dendrogram of a matrix",
+  # Decision trees
+  "rpart", "rpart", "classification and regression tree",
+  "party", "partykit", "conditional inference and model tree"
+)
+knitr::kable(dendro_objects, booktabs = TRUE) %>%
+  pack_rows("Clustering trees", 1, 4) %>%
+  pack_rows("Wrappers and compatible classes", 5, 9) %>%
+  pack_rows("Specialized clustering results", 10, 11) %>%
+  pack_rows("Decision trees", 12, 13) %>%
+  kable_styling(latex_options = c("striped", "hold_position"), full_width = TRUE)
+```
+
+```{r}
+#| fig-width: 12
+#| fig-height: 6
+#| label: fig-dendro-autoplot
+#| fig-cap: |
+#|   **Visualizing clustering trees with `ggtreeDendro`.** Panel A applies `autoplot()` to the `hclust` object `hc`; panel B applies it to the `dendrogram` object `den` and highlights the four subtrees with `geom_rect_subtree(4)`.
+#| fig-scap: "autoplot() for hclust and dendrogram objects"
+#| out-width: '100%'
+library(ggtreeDendro)
+p1 <- autoplot(hc) + geom_tiplab(size = 3)
+p2 <- autoplot(den) + geom_rect_subtree(4)
+aplot::plot_list(p1, p2, ncol = 2, tag_levels = "A")
+```
+
+The default layout for clustering objects is `"dendrogram"`, which draws the tree top-down and adds `theme_dendrogram()`. Passing `layout = "circular"`, `"fan"` or any other ggtree layout changes the drawing; `ladderize` and `hang` are also available. Panel B shows `geom_rect_subtree(4)`, which highlights the four subtrees obtained by cutting the tree into four groups without manually calling `cutree()` or `MRCA()`.
+
+The same interface applies to objects that wrap or inherit from an `hclust` object. For example, `agnes()` and `diana()` from `r CRANpkg("cluster")` return clustering objects that `autoplot()` handles directly (Figure @fig-dendro-cluster).
+
+```{r}
+#| fig-width: 12
+#| fig-height: 7
+#| label: fig-dendro-cluster
+#| fig-cap: |
+#|   **Clustering objects from the cluster package.** `autoplot()` draws an `agnes` (A) and a `diana` (B) object with the same interface as `hclust`.
+#| fig-scap: "autoplot() for agnes and diana objects"
+#| out-width: '100%'
+library(cluster)
+p1 <- autoplot(agnes(mtcars)) + geom_tiplab(size = 3)
+p2 <- autoplot(diana(mtcars)) + geom_tiplab(size = 3)
+aplot::plot_list(p1, p2, ncol = 2, tag_levels = "A")
+```
+
+`autoplot()` also handles `pvclust` objects, on which it annotates the AU and BP p-values when `label_edge = TRUE` and can highlight clusters whose AU p-value passes the threshold when `pvrect = TRUE` (default `alpha = 0.95`). Other supported wrappers include `bclust`, `hdbscan`, `hkmeans`, `dendro`, `linkage`, `ClusterExperiment`, `genoMatriXeR` and `multiLocalZScore` (Table @tbl-dendro-objects). In addition, `plot_wgcna()` draws the gene dendrogram and module colors of a `WGCNA::blockwiseModules()` result with a `gheatmap()` strip.
+
+## Cutting and highlighting subtrees
+
+`r Biocpkg("ggtreeDendro")` provides three layers for working with groups. `geom_rect_subtree()` highlights selected subtrees as rectangles, `geom_line_cutree()` draws the line at the height where the tree is cut, and `scale_color_subtree()` colors branches by subtree. All three accept the same group specification: the number of groups `k`, the output of `cutree()`, a `kmeans` object, or a named vector assigning each tip to a group. Figure @fig-dendro-layers shows the rectangle and line/colour layers on the same `mtcars` tree.
+
+```{r}
+#| fig-width: 12
+#| fig-height: 6
+#| label: fig-dendro-layers
+#| fig-cap: |
+#|   **Cutting a dendrogram into subtrees.** Panel A highlights the four subtrees with `geom_rect_subtree(4)`. Panel B draws the cut height with `geom_line_cutree(4)` and colors branches by subtree with `scale_color_subtree(4)`.
+#| fig-scap: "Subtree layers in ggtreeDendro"
+#| out-width: '100%'
+p1 <- autoplot(hc) + geom_rect_subtree(4)
+p2 <- autoplot(hc) + geom_line_cutree(4) +
+    scale_color_subtree(4) + geom_tiplab(size = 2.5)
+aplot::plot_list(p1, p2, ncol = 2, tag_levels = "A")
+```
+
+Unlike the manual construction in Figure @fig-ggtreehclust, no `MRCA()` or `groupClade()` call is needed; the helpers derive the clade representatives from the tree itself.
+
+## Decision trees
+
+Classification and regression trees fitted by `r CRANpkg("rpart")` and conditional inference or model trees fitted by `r CRANpkg("partykit")` are supported by `autoplot.rpart()` and `autoplot.party()`. The methods label internal nodes with the split rule and tips with the predicted response and the number of observations (Figure @fig-dendro-decision).
+
+```{r}
+#| fig-width: 12
+#| fig-height: 6
+#| label: fig-dendro-decision
+#| fig-cap: |
+#|   **Decision trees with ggtreeDendro.** Panel A shows an `rpart` classification tree of the iris data; panel B shows the same fit converted to a `partykit` `party` object with `as.party()`. Internal nodes carry the split rule and tips carry the predicted species and sample count.
+#| fig-scap: "autoplot() for rpart and party objects"
+#| out-width: '100%'
+library(rpart)
+fit <- rpart(Species ~ ., data = iris, control = rpart.control(cp = 0.2))
+library(partykit)
+p1 <- autoplot(fit)
+p2 <- autoplot(as.party(fit))
+aplot::plot_list(p1, p2, ncol = 2, tag_levels = "A")
+```
+
+For `rpart`, the internal label has the form `variable: left | right`, for example `Petal.Length: < 2.45 | >= 2.45`. For `partykit` trees, multiway splits on factors are expanded with their level names, and the tip prediction is reported as a range for `modelparty` leaves whose fitted values vary. The plot data of the returned ggtree object keeps the original tree statistics: the `rpart` method adds `rpart_node` (the original node id), `split`, `split_label`, `prediction`, `n` and `deviance`, while the `partykit` method adds `party_node`, `split`, `split_label`, `prediction` and `n`. Standard ggtree layers can use these columns directly. Figure @fig-dendro-decision-layers highlights the node that splits *versicolor* from *virginica* and colors the tips by their predicted class.
+
+```{r}
+#| fig-width: 8
+#| fig-height: 5
+#| label: fig-dendro-decision-layers
+#| fig-cap: |
+#|   **Annotating a decision tree with ggtree layers.** The internal node labelled `Petal.Width: < 1.75 | >= 1.75` is highlighted with `geom_hilight()`, and tips are colored by the `prediction` column stored in the plot data.
+#| fig-scap: "ggtree layers on a decision tree"
+#| out-width: '100%'
+p <- autoplot(fit)
+clade <- p$data$node[!p$data$isTip &
+    grepl("Petal.Width", p$data$split_label)]
+p + geom_hilight(node = clade, fill = "steelblue", alpha = 0.2) +
+    geom_tippoint(aes(color = prediction), size = 3) +
+    theme(legend.position = "bottom")
+```
+
+Pass `labels = FALSE` to `autoplot.rpart()` or `autoplot.party()` to suppress the default split-rule and tip-label layers, for example when drawing custom labels. Decision trees default to the `"rectangular"` layout (other ggtree layouts work too); in rectangular layouts, the right margin is sized from the longest tip label so long predictions are not clipped. The converted tree uses unit edge lengths for the layout, so branch lengths reflect the depth of the tree rather than the split thresholds or the model improvement.

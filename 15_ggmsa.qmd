@@ -17,14 +17,11 @@ Multiple sequence alignments are widely used in phylogenetics to inspect
 sequence conservation, variation and annotation. The `r Biocpkg("seqmagick")`
 package introduced in [Chapter 5](#sec-seqmagick) handles reading, writing and
 converting sequence data, while `r Biocpkg("treeio")` stores tip and ancestral
-sequences alongside a tree. The `msaplot()` function of `r Biocpkg("ggtree")`
-(see [Chapter 11](#sec-msaplot)) provides a quick way to display an alignment
-next to a tree. For more flexible exploration of alignments and their
-associated data, we developed the `r Biocpkg("ggmsa")` package
-[@zhou_ggmsa_2022]. The `r Biocpkg("ggmsa")` package produces
-`r CRANpkg("ggplot2")` objects and supports color schemes, glyph fonts,
-consensus views, and additional annotation layers that can be combined with
-trees and other plots.
+sequences alongside a tree. The `r Biocpkg("ggmsa")` package
+[@zhou_ggmsa_2022] provides a flexible tool for exploring alignments and their
+associated data. It produces `r CRANpkg("ggplot2")` objects and supports color
+schemes, glyph fonts, consensus views, and additional annotation layers that
+can be combined with trees and other plots.
 
 ## Getting started {#sec-ggmsa-getting-started}
 
@@ -170,8 +167,7 @@ ggmsa(miRNA_sequences, font = "DroidSansMono", color = "Chemistry_NT") +
 A phylogenetic tree and a multiple sequence alignment can be combined with
 `treeMSA_plot()`, which uses `geom_facet()` to add the alignment as a panel
 next to the tree and orders the alignment according to the tree tips
-(Figure @fig-ggmsa-tree). Sequence names must match the tree tip labels, as
-described for `msaplot()` in [Chapter 11](#sec-msaplot).
+(Figure @fig-ggmsa-tree). Sequence names must match the tree tip labels.
 
 ```{r}
 #| label: fig-ggmsa-tree
@@ -256,9 +252,8 @@ simplot(fas, "CF_YL21")
 
 The `r Biocpkg("ggmsa")` package complements the sequence handling of
 `r Biocpkg("seqmagick")` ([Chapter 5](#sec-seqmagick)) and the tree
-visualization of `r Biocpkg("ggtree")` and `r Biocpkg("ggtreeExtra")`
-([Chapter 11](#sec-msaplot) and [Chapter 14](#sec-chapter10)) by providing a
-grammar-of-graphics interface for multiple sequence alignments. It accepts the
+visualization of `r Biocpkg("ggtree")` and `r Biocpkg("ggtreeExtra")` by
+providing a grammar-of-graphics interface for multiple sequence alignments. It accepts the
 sequence objects used throughout this book, returns ggplot objects that can be
 combined with trees and other plots, and offers consensus views, annotation
 layers and additional sequence graphics.

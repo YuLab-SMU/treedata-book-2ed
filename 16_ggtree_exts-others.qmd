@@ -1,6 +1,6 @@
 \newpage
 
-# Other ggtree Extensions {#sec-chapter11}
+# Other ggtree Extensions and Domain Packages {#sec-chapter11}
 
 ```{r}
 library(knitr)
@@ -10,25 +10,25 @@ library(yulab.utils)
 source("software-link.R")
 ```
 
-The `r Biocpkg("ggtree")` package is a general package for visualizing tree structures and associated data. If you have some special requirements that are not directly provided by `r Biocpkg("ggtree")`, you may need to use one of the extension packages built on top of `r Biocpkg("ggtree")`. For example, the `r CRANpkg("RevGadgets")` package for visualizing the output of the `r pkg_revbayes`, the `r Biocpkg("sitePath")` package for visualizing fixation events on phylogenetic pathways, and the `r Biocpkg("enrichplot")` package for visualizing hierarchical structure of the enriched pathways.  
+The `r Biocpkg("ggtree")` package is a general package for visualizing tree structures and associated data. If you have some special requirements that are not directly provided by `r Biocpkg("ggtree")`, you may need to use one of the extension packages built on top of `r Biocpkg("ggtree")`. For example, the `r CRANpkg("RevGadgets")` package for visualizing the output of the `r pkg_revbayes`, the `r Biocpkg("sitePath")` package for visualizing fixation events on phylogenetic pathways, and the `r Biocpkg("enrichplot")` package for visualizing hierarchical structure of the enriched pathways.
 
 
 ```{r}
 rp <- BiocManager::repositories()
 db <- utils::available.packages(repo=rp)
-x <- tools::package_dependencies('ggtree', db=db, 
-                                which = c("Depends", "Imports"), 
+x <- tools::package_dependencies('ggtree', db=db,
+                                which = c("Depends", "Imports"),
                                 reverse=TRUE)
-print(x)                                
+print(x)
 ```
 
-There are `r length(unlist(x))` packages in CRAN or Bioconductor that depend on or import `r Biocpkg("ggtree")` and several packages on GitHub that extend `r Biocpkg("ggtree")`. Here we briefly introduce some extension packages, including `r Biocpkg("MicrobiotaProcess")`. We also describe the support for phylogenetic networks provided by the `tidytree`, `treeio`, `treelayout` and `ggtree` packages.
+There are `r length(unlist(x))` packages in CRAN or Bioconductor that depend on or import `r Biocpkg("ggtree")` and several packages on GitHub that extend `r Biocpkg("ggtree")`. Here we briefly introduce domain-oriented extension packages, including `r Biocpkg("MicrobiotaProcess")`. Core extension packages such as `r Biocpkg("ggtreeExtra")`, `r Biocpkg("ggtreeDendro")`, `r Biocpkg("ggtreeSpace")` and `r Biocpkg("ggmsa")` are covered in their own chapters.
 
 
 
 ## Taxonomy Annotation Using MicrobiotaProcess {#sec-MicrobiotaProcess}
 
-The `r Biocpkg("MicrobiotaProcess")` package provides a LEfSe-like algorithm [@segata_metagenomic_2011] to discover microbiome biomarkers by comparing taxon abundance between different classes. It provides several methods to visualize the analysis result. The `ggdiffclade` is developed based on `r Biocpkg("ggtree")` [@yu_ggtree:_2017]. In addition to the `diff_analysis()` result, it also supports a data frame that contains a hierarchical relationship (*e.g.*, [taxonomy annotation](#sec-MicrobiotaProcess-taxonomy) or KEGG annotation) with another data frame that contains taxa and factor information and/or pvalue. The following example demonstrates how to use data frames (*i.e.*, analysis results) to visualize the differential taxonomy tree. More details can be found on the vignette of the `r Biocpkg("MicrobiotaProcess")` package. 
+The `r Biocpkg("MicrobiotaProcess")` package provides a LEfSe-like algorithm [@segata_metagenomic_2011] to discover microbiome biomarkers by comparing taxon abundance between different classes. It provides several methods to visualize the analysis result. The `ggdiffclade` is developed based on `r Biocpkg("ggtree")` [@yu_ggtree:_2017]. In addition to the `diff_analysis()` result, it also supports a data frame that contains a hierarchical relationship (*e.g.*, [taxonomy annotation](#sec-MicrobiotaProcess-taxonomy) or KEGG annotation) with another data frame that contains taxa and factor information and/or pvalue. The following example demonstrates how to use data frames (*i.e.*, analysis results) to visualize the differential taxonomy tree. More details can be found on the vignette of the `r Biocpkg("MicrobiotaProcess")` package.
 
 An `MPSE` object returned by `MicrobiotaProcess` is not itself a `treedata` object, so `tidytree` verbs such as `unnest()` do not apply to it directly. Extract the taxonomy tree with `MicrobiotaProcess::mp_extract_taxatree()` and use `tidytree`, `treeio`, `ggtree` and `ggtreeExtra` on the resulting `treedata` object (`tidytree#46`).
 
@@ -62,417 +62,21 @@ ggdiffclade(obj=taxa,
             linewd=0.2,
             taxlevel=3,
             # This argument is to remove the branch of unknown taxonomy.
-            reduce=TRUE) + 
+            reduce=TRUE) +
      scale_fill_manual(values=c("#00AED7", "#009E73"))+
      guides(color = guide_legend(keywidth = 0.1, keyheight = 0.6,
                                  order = 3,ncol=1)) +
      theme(panel.background=element_rect(fill=NA),
            legend.position="right",
            plot.margin=margin(0,0,0,0),
-           legend.spacing.y=unit(0.02, "cm"), 
-           legend.title=element_text(size=7.5), 
-           legend.text=element_text(size=5.5), 
+           legend.spacing.y=unit(0.02, "cm"),
+           legend.title=element_text(size=7.5),
+           legend.text=element_text(size=5.5),
            legend.box.spacing=unit(0.02,"cm")
         )
 ```
 
-The data frame of this example is from the analysis result of `diff_analysis()` using public datasets [@kostic2012genomic]. The `colors` represent the features enriched in the relevant class groups. The size of circle points represents the `-log10(pvalue)`, *i.e.*, a larger point indicates a greater significance. In Figure @fig-CRCdiffclade, we can find that *Fusobacterium* sequences were enriched in carcinomas, while Firmicutes, Bacteroides, and Clostridiales were greatly reduced in tumors. These results were consistent with the original article [@kostic2012genomic]. The species of *Campylobacter* has been proven to be associated with colorectal cancer [@He289; @wu2013dysbiosis; @amer2017microbiome]. We can find in Figure @fig-CRCdiffclade that *Campylobacter* was enriched in tumors, while its relative abundance is lower than *Fusobacterium*.  
-
-
-## Visualizing Phylogenetic Networks {#sec-phylogenetic-networks}
-
-Phylogenetic networks extend trees to represent reticulate evolutionary events such as hybridization, introgression and horizontal gene transfer. The `r Biocpkg("ggtree")` package suite now supports both **explicit** networks (rooted, directed networks with reticulation/hybrid nodes) and **split** or implicit networks (unrooted networks that summarize conflicting splits), from data input and manipulation to layout and visualization.
-
-### Network data model {#sec-network-data}
-
-The `r CRANpkg("tidytree")` package provides `tidynetwork()` to represent a network as a node table and an edge table. An explicit network has `type = "explicit"`; its edges are classified as `tree`, `hybrid_major` or `hybrid_minor`, and a hybrid node can carry inheritance probabilities in `gamma`. A split network has `type = "split"`, unrooted and undirected edges (`edge_type = "split"`), and a `split_id` column linking edges to the split system stored in `$splits`.
-
-Extended Newick (eNewick) strings can be read with `read_enewick()` and written with `write_enewick()` from `r Biocpkg("treeio")`. Hybrid nodes are encoded by repeated `#H` labels, and inheritance probabilities can be supplied as edge annotations (`[&gamma=...]`). Plain Newick trees are read as networks with no hybrid nodes. `as.tidynetwork()` converts `ape::evonet` and `phangorn::networx` objects into `tidynetwork` objects, and `as.evonet()` and `as.networx()` convert them back.
-
-```{r}
-#| include: false
-library(tidytree)
-library(treeio)
-library(ggtree)
-library(ggplot2)
-```
-
-```{r}
-enewick <- paste0(
-  "(((t2:0.6,t6:0.1)#H1:0.7[&gamma=0.7],t5:0.9):0.4,",
-  "(t3:0.3,(t1:0.8,t4:0.5):0.4):0.3,",
-  "#H1:0.5[&gamma=0.3]);"
-)
-net <- read_enewick(text = enewick)
-net
-```
-
-### Network layout and visualization {#sec-network-layout}
-
-Coordinates for a `tidynetwork` are computed by `treelayout::network_layout()`, which is called by `ggnetwork()` in `r Biocpkg("ggtree")`. For explicit networks, the `tree` and `hybrid_major` edges form the backbone, and the layout can be `"rectangular"` (default) or `"slanted"`; `branch.length = "none"` draws a cladogram. Hybrid-minor edges are drawn by `geom_hybrid_edge()` and can be restyled with standard ggplot2 aesthetics. In the slanted layout both backbone and hybrid connections are drawn as straight segments.
-
-```{r}
-#| label: fig-phylonetwork-explicit
-#| fig-width: 9
-#| fig-height: 4
-#| fig-cap: |
-#|   **Visualizing explicit phylogenetic networks.** A reticulation is represented by the red hybrid-minor edge. Left: rectangular layout (default). Right: slanted layout, where connections are drawn as straight segments.
-#| fig-subcap:
-#|   - "Rectangular layout"
-#|   - "Slanted layout"
-#| fig-show: hold
-#| layout-ncol: 2
-p_rect <- ggnetwork(net) +
-  geom_tiplab(size = 3.5) +
-  geom_tippoint(size = 2, colour = "steelblue") +
-  geom_hybrid_edge(colour = "firebrick", curvature = 0.2)
-p_slanted <- ggnetwork(net, layout = "slanted") +
-  geom_tiplab(size = 3.5) +
-  geom_tippoint(size = 2, colour = "steelblue") +
-  geom_hybrid_edge(colour = "firebrick", curvature = 0)
-p_rect
-p_slanted
-```
-
-For split networks, `network_layout()` uses an equal-angle algorithm and `ggnetwork()` draws all edges with `geom_split_edge()` in a fixed aspect ratio (`coord_fixed()`). In the example below, a neighbor-net is reconstructed from a distance matrix with `phangorn::neighborNet()` [@schliep_phangorn_2011], converted to a `tidynetwork` and plotted; the boxes correspond to incompatible splits. Tip labels are automatically oriented outward by `geom_tiplab()`.
-
-```{r}
-#| label: fig-phylonetworx
-#| fig-width: 7
-#| fig-height: 6
-#| fig-cap: |
-#|   **Visualizing a split network.** A neighbor-net with incompatible splits shown as boxes, drawn with the equal-angle layout. The panel is expanded with `ggexpand()` to make room for tip labels.
-#| fig-scap: "Visualizing a split network"
-set.seed(7)
-n <- 8
-m <- matrix(stats::runif(n * n), n, n)
-m <- (m + t(m)) / 2
-diag(m) <- 0
-dimnames(m) <- list(LETTERS[1:n], LETTERS[1:n])
-netw <- phangorn::neighborNet(stats::as.dist(m))
-split_net <- as.tidynetwork(netw)
-
-ggnetwork(split_net) +
-  geom_split_edge(colour = "steelblue", linewidth = 0.4) +
-  geom_tiplab(size = 3.5) +
-  geom_tippoint(size = 2, colour = "firebrick") +
-  ggexpand(.1) + ggexpand(.1, direction = -1)
-```
-
-Both explicit and split networks return `ggplot` objects (class `"ggnetwork"`) that can be combined with existing `ggtree` annotation layers such as `geom_tiplab()` and `geom_tippoint()`.
-
-
-## Visualizing Phylomorphospace with ggtreeSpace {#sec-ggtreeSpace}
-
-The `r Biocpkg("ggtreeSpace")` package extends `r Biocpkg("ggtree")` for phylomorphospace visualization\index{ggtreeSpace}\index{phylomorphospace}. A phylomorphospace places the nodes of a phylogenetic tree in a two-dimensional trait space, so that branches trace evolutionary changes in morphology or ecology. `ggtreeSpace` keeps the same grammar as `ggtree`: trait coordinates are stored in the tree data, the result is an ordinary `ggtree` object, and standard layers such as `geom_tippoint()`, `geom_tiplab()` and `%<+%` work as usual.
-
-### Basic phylomorphospace
-
-```{r}
-#| include: false
-library(ggtreeSpace)
-library(phytools)
-library(ggplot2)
-```
-
-The `ggtreespace()` function accepts a tree and a two-column trait matrix or data frame. When the trait data provides one row per tip, ancestral traits are reconstructed for internal nodes with `phytools::fastAnc()`; when it provides one row per node, the values are used directly. A vector of two column names can also be used with a `treedata` object.
-
-```{r}
-#| label: fig-ggtreeSpace-basic
-#| fig-width: 6
-#| fig-height: 5
-#| fig-cap: |
-#|   **Basic phylomorphospace.** The tree is drawn in the space of two simulated traits. Tip points are added with the standard `geom_tippoint()` layer.
-#| fig-scap: "Basic phylomorphospace"
-set.seed(123)
-tr <- rtree(15)
-td <- fastBM(tr, nsim = 2)
-
-ggtreespace(tr, td) +
-    geom_tippoint(size = 2)
-```
-
-### Embedding a tree in any two-dimensional space
-
-Because `ggtreespace()` only puts the trait coordinates into the standard `x`/`y` columns of the tree data, the same idea works directly with pure `ggtree()` syntax. If a tree carries two coordinate columns (for example, longitude and latitude, UMAP coordinates, or pixel coordinates), map them to `x` and `y` in `geom_tree()`. No custom layout function is needed; the `layout = "slanted"` setting draws straight segments between parent and child coordinates.
-
-```{r}
-#| label: fig-ggtreeSpace-embed
-#| fig-width: 6
-#| fig-height: 5
-#| fig-cap: |
-#|   **Tree embedded in an arbitrary two-dimensional space.** Coordinate columns are attached to the tree data and mapped directly through `geom_tree(aes(x = ..., y = ...), layout = "slanted")`.
-#| fig-scap: "Tree embedded in an arbitrary two-dimensional space"
-trd <- fortify(tr)
-set.seed(42)
-trd$lon <- runif(nrow(trd), 100, 120)
-trd$lat <- runif(nrow(trd), 20, 30)
-
-ggplot(trd, aes(x = lon, y = lat)) +
-    geom_tree(aes(x = lon, y = lat), layout = "slanted") +
-    geom_tippoint()
-```
-
-The same syntax can be used to overlay a tree on a geographic map, a tissue image, a single-cell embedding, or any other two-dimensional coordinate system.
-
-### Phylomorphospace as a layer
-
-To add a phylomorphospace to an existing `ggplot` object instead of starting from a `ggtree` plot, use `geom_treespace()`, which returns a standard `geom_tree()` layer.
-
-```{r}
-ggplot() +
-    geom_treespace(tr, td) +
-    theme_treespace()
-```
-
-### Trait landscapes and point density
-
-The `geom_tscontour()` layer interpolates a trait over the morphospace and draws filled contours, which is useful for showing a trait surface or an environmental gradient across the space. The older name `geom_tsheatmap()` is kept as a deprecated alias.
-
-```{r}
-#| label: fig-ggtreeSpace-contour
-#| fig-width: 6
-#| fig-height: 5
-#| fig-cap: |
-#|   **Trait contour in phylomorphospace.** The trait `z` is interpolated over the morphospace and displayed with filled contours.
-#| fig-scap: "Trait contour in phylomorphospace"
-tdex <- data.frame(
-    z = fastBM(tr, nsim = 1, bounds = c(0, Inf)),
-    node = seq_len(Ntip(tr))
-)
-
-ggtreespace(tr, td) %<+% tdex +
-    geom_tippoint() +
-    geom_tscontour(trait = "z", resolution = 0.05, bins = 10)
-```
-
-For the density of observed tips in trait space, use `geom_tsdensity()`, a standard `geom_density_2d_filled()` layer. Filtering with `isTip` keeps only observed tips rather than internal estimates.
-
-```{r}
-#| label: fig-ggtreeSpace-density
-#| fig-width: 6
-#| fig-height: 5
-#| fig-cap: |
-#|   **Tip density in phylomorphospace.** Filled density contours show where observed tips concentrate in the two-trait space.
-#| fig-scap: "Tip density in phylomorphospace"
-ggtreespace(tr, td) +
-    geom_tsdensity(data = function(d) d[d$isTip, ]) +
-    geom_tippoint()
-```
-
-### PCA and PCoA projections
-
-Multivariate trait data can be projected to two dimensions before plotting. `ggtreespace()` accepts `prcomp()` and `princomp()` objects directly and labels the axes with the percentage of variance explained. Alternatively, any two-column score matrix with rownames matching the tree tip labels can be supplied.
-
-```{r}
-#| label: fig-ggtreeSpace-pca
-#| fig-width: 6
-#| fig-height: 5
-#| fig-cap: |
-#|   **Phylomorphospace of PCA scores.** The first two principal components summarize five simulated traits, and the axis labels report the variance explained.
-#| fig-scap: "Phylomorphospace of PCA scores"
-traits <- fastBM(tr, nsim = 5)
-pca <- prcomp(traits, scale. = TRUE)
-
-ggtreespace(tr, pca) +
-    geom_tippoint()
-```
-
-For PCoA or MDS, use the first two axes of the score matrix:
-
-```{r}
-#| eval: false
-scores <- cmdscale(dist(traits), k = 2)
-colnames(scores) <- c("PCoA1", "PCoA2")
-ggtreespace(tr, scores) + geom_tippoint()
-```
-
-### Ancestral-state uncertainty
-
-The coordinate of an internal node is an estimate. With `ci = TRUE`, `ggtreespace()` calls `phytools::fastAnc(..., vars = TRUE, CI = TRUE)` for each trait and adds horizontal and vertical error bars for the 95% confidence intervals. The bounds are also stored in the plot data as `xmin`, `xmax`, `ymin` and `ymax`, so they can be reused or restyled with standard `ggplot2` layers. The tips have no uncertainty here because their trait values are observed.
-
-```{r}
-#| label: fig-ggtreeSpace-ci
-#| fig-width: 6
-#| fig-height: 5
-#| fig-cap: |
-#|   **Ancestral estimates with confidence intervals.** Setting `ci = TRUE` adds horizontal and vertical error bars showing the 95% confidence intervals of the reconstructed internal-node coordinates.
-#| fig-scap: "Ancestral estimates with confidence intervals"
-ggtreespace(tr, td, ci = TRUE) +
-    geom_tippoint()
-```
-
-### Phylogenetic scatterplot matrix
-
-For multiple traits, `phylospm()` summarizes all pairwise phylomorphospaces in one matrix. The diagonal, upper and lower panels can be configured independently with `diag`, `upper` and `lower`. Here the diagonal shows trait histograms, the upper triangle shows correlations, and the lower triangle shows phylomorphospaces.
-
-```{r}
-#| label: fig-ggtreeSpace-phylospm
-#| fig-width: 7
-#| fig-height: 7
-#| fig-cap: |
-#|   **Phylogenetic scatterplot matrix.** Pairwise phylomorphospaces are placed below the diagonal, correlations above it, and trait histograms on the diagonal.
-#| fig-scap: "Phylogenetic scatterplot matrix"
-set.seed(123)
-tr_spm <- rtree(10)
-td_spm <- fastBM(tr_spm, nsim = 4)
-
-phylospm(tr_spm, td_spm,
-    diag = "histogram",
-    upper = "cor",
-    lower = "treespace"
-)
-```
-
-Tree-associated tip data can be used to colour points in the phylomorphospace panels by supplying `mapping`. Data can be attached to the tree with `tidytree::full_join()` (or used in a `ggtreespace()` workflow with `%<+%`).
-
-```{r}
-#| label: fig-ggtreeSpace-phylospm-group
-#| fig-width: 7
-#| fig-height: 7
-#| fig-cap: |
-#|   **Grouped phylogenetic scatterplot matrix.** Tips are coloured by a group attached to the tree data.
-#| fig-scap: "Grouped phylogenetic scatterplot matrix"
-tip_data <- data.frame(
-    node = seq_len(Ntip(tr_spm)),
-    group = rep(c("A", "B"), each = 5)
-)
-tr_grouped <- tidytree::full_join(tr_spm, tip_data, by = "node")
-
-phylospm(tr_grouped, td_spm,
-    diag = "density",
-    upper = "cor",
-    lower = "treespace",
-    mapping = aes(color = group)
-)
-```
-
-The `facet` argument forwards a faceting specification to `ggplot2::facet_wrap()` in the panels. It is most useful with non-tree panels such as density and correlation panels:
-
-```{r}
-phylospm(tr_grouped, td_spm,
-    diag = "density",
-    upper = "cor",
-    lower = "none",
-    facet = ~ group
-)
-```
-
-### Interactive exploration with ggiraph
-
-`ggtreespace()` returns a `ggtree` object and therefore inherits ggtree's ggiraph-based interactive mode. Map `tooltip` and `data_id` in `mapping`, turn interactive mode on, and print the plot as an HTML widget. Call `ggtree_unset_interactive()` before exporting a static figure.
-
-```{r}
-ggtree_set_interactive()
-
-p_int <- ggtreespace(
-    tr, td,
-    mapping = aes(tooltip = node, data_id = node)
-)
-p_int
-
-ggtree_unset_interactive()
-```
-
-The same interactive aesthetics can be used with the `geom_treespace()` layer in a standard `ggplot2` workflow; wrap the plot with `ggiraph::girafe()` when a plain `ggplot` object is used.
-
-### Tree on a spatial or tissue image
-
-Because `geom_treespace()` accepts any two-column coordinate matrix, it can overlay a tree on a registered image. The example below uses a synthetic image and synthetic pixel coordinates; the internal-node positions are reconstructed from the tip coordinates by `fastAnc()` and are estimates rather than observed locations.
-
-```{r}
-#| label: fig-ggtreeSpace-spatial
-#| fig-width: 6
-#| fig-height: 6
-#| fig-cap: |
-#|   **Tree overlaid on a synthetic spatial image.** Tips are observed image coordinates; internal-node positions are phylomorphospace estimates.
-#| fig-scap: "Tree overlaid on a synthetic spatial image"
-set.seed(1)
-w <- 200
-h <- 200
-img <- outer(seq_len(w), seq_len(h), function(i, j) {
-    0.5 + 0.4 * sin(i / 20) * cos(j / 20)
-})
-
-tr_spatial <- rtree(8)
-xy <- cbind(
-    x = runif(Ntip(tr_spatial), 20, w - 20),
-    y = runif(Ntip(tr_spatial), 20, h - 20)
-)
-rownames(xy) <- tr_spatial$tip.label
-
-ggplot() +
-    annotation_raster(as.raster(img), 0, w, 0, h) +
-    geom_treespace(tr_spatial, xy) +
-    geom_point(
-        data = as.data.frame(xy),
-        aes(x = x, y = y),
-        shape = 21, fill = "firebrick", colour = "white", size = 3
-    ) +
-    coord_fixed(xlim = c(0, w), ylim = c(0, h), expand = FALSE) +
-    theme_void()
-```
-
-### Geographic phylogeography
-
-The same layer can place a tree on a geographic map by supplying longitude and latitude coordinates. This is the pure-`ggtree` mapping pattern introduced above: coordinate columns are mapped to `x` and `y` with `layout = "slanted"`.
-
-```{r}
-#| label: fig-ggtreeSpace-geography
-#| fig-width: 8
-#| fig-height: 4
-#| fig-cap: |
-#|   **Phylogenetic tree projected onto geographic coordinates.** Tips are placed at their sampling locations and internal nodes are reconstructed in coordinate space.
-#| fig-scap: "Phylogenetic tree projected onto geographic coordinates"
-set.seed(1)
-tr_geo <- rtree(12)
-locs <- data.frame(
-    lon = c(-74, -43, 10, 139, 151, -122, -58, 2, -0.1, 116, 37, 28),
-    lat = c(40.7, -22.9, 48.9, 35.7, -33.9, 49.3, -34.6, 48.9, 51.5, 39.9, -1.3, -26.2)
-)
-rownames(locs) <- tr_geo$tip.label
-
-ggplot() +
-    geom_polygon(
-        data = map_data("world"),
-        aes(long, lat, group = group),
-        fill = "grey95", colour = "grey70"
-    ) +
-    geom_treespace(tr_geo, locs, colour = "firebrick") +
-    geom_point(data = locs, aes(x = lon, y = lat), size = 1.5) +
-    coord_quickmap() +
-    theme_void()
-```
-
-### Lineage tree on a single-cell embedding
-
-In single-cell lineage tracing, tip positions can be cell-state coordinates from a UMAP or t-SNE embedding. Here the tree is drawn in a simulated embedding and tips are coloured by a cell state attached with `%<+%`.
-
-```{r}
-#| label: fig-ggtreeSpace-singlecell
-#| fig-width: 6
-#| fig-height: 5
-#| fig-cap: |
-#|   **Lineage tree on a single-cell embedding.** The tree is placed in a simulated two-dimensional cell-state embedding, and tip states are attached with `%<+%`.
-#| fig-scap: "Lineage tree on a single-cell embedding"
-set.seed(1)
-tr_sc <- rtree(10)
-embedding <- cbind(
-    UMAP1 = c(rnorm(5, -2), rnorm(5, 2)),
-    UMAP2 = rnorm(10)
-)
-rownames(embedding) <- tr_sc$tip.label
-state <- data.frame(
-    node = seq_len(Ntip(tr_sc)),
-    state = rep(c("A", "B"), each = 5)
-)
-
-p_sc <- ggtreespace(tr_sc, embedding)
-p_sc <- p_sc %<+% state
-
-p_sc +
-    geom_tippoint(aes(color = state), size = 2)
-```
+The data frame of this example is from the analysis result of `diff_analysis()` using public datasets [@kostic2012genomic]. The `colors` represent the features enriched in the relevant class groups. The size of circle points represents the `-log10(pvalue)`, *i.e.*, a larger point indicates a greater significance. In Figure @fig-CRCdiffclade, we can find that *Fusobacterium* sequences were enriched in carcinomas, while Firmicutes, Bacteroides, and Clostridiales were greatly reduced in tumors. These results were consistent with the original article [@kostic2012genomic]. The species of *Campylobacter* has been proven to be associated with colorectal cancer [@He289; @wu2013dysbiosis; @amer2017microbiome]. We can find in Figure @fig-CRCdiffclade that *Campylobacter* was enriched in tumors, while its relative abundance is lower than *Fusobacterium*.
 
 
 ## Summary {#sec-summary11}

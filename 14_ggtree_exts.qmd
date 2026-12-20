@@ -13,12 +13,12 @@ source("setup.R")
 ## Introduction
 
 
-The `r Biocpkg("ggtree")` package [@yu_ggtree:_2017] provides programmable visualization and annotation of [phylogenetic trees](#sec-chapter5) and [other tree-like structures](#sec-chapter9). It supports visualizing tree data in multiple layers or with the tree side-by-side (see also [Chapter 11](#sec-chapter7) and [@yu_two_2018]). Although `r Biocpkg("ggtree")` supports [many layouts](#sec-tree-layouts), the `geom_facet()` layer only works with `rectangular`, `roundrect`, `ellipse`, and `slanted` layouts to present tree data on different panels. There is no direct support in `r Biocpkg("ggtree")` to present data on the outer rings of a tree in `circular`, `fan`, and `radial` layouts. To solve this issue, we developed the `r Biocpkg("ggtreeExtra")` package, which allows users to align associated graph layers in outer rings of circular layout tree. In addition, it also works with a `rectangular` tree layout (Figure @fig-HMPplot2)\index{ggtreeExtra}. 
+In the ggtree ecosystem, `r Biocpkg("ggtreeExtra")` builds on `r Biocpkg("ggtree")` and `r CRANpkg("tidytree")` to align ggplot2 layers with the tree structure, especially on circular, fan and rectangular layouts. `r Biocpkg("ggtree")` [@yu_ggtree:_2017] provides programmable visualization and annotation of [phylogenetic trees](#sec-chapter5) and [other tree-like structures](#sec-chapter9). It supports visualizing tree data in multiple layers or with the tree side-by-side (see also [Chapter 11](#sec-chapter7) and [@yu_two_2018]). Although `r Biocpkg("ggtree")` supports [many layouts](#sec-tree-layouts), the `geom_facet()` layer only works with `rectangular`, `roundrect`, `ellipse`, and `slanted` layouts to present tree data on different panels. There is no direct support in `r Biocpkg("ggtree")` to present data on the outer rings of a tree in `circular`, `fan`, and `radial` layouts. To solve this issue, we developed the `r Biocpkg("ggtreeExtra")` package, which allows users to align associated graph layers in outer rings of circular layout tree. In addition, it also works with a `rectangular` tree layout (Figure @fig-HMPplot2)\index{ggtreeExtra}.
 
 
 ## Aligning Graphs to the Tree Based on a Tree Structure {#sec-geom-fruit1}
 
-The `r Biocpkg("ggtreeExtra")` package provides a layer function, `geom_fruit()`, to align graphs with the tree side-by-side. Similar to the `geom_facet()` layout described in [Chapter 11](#sec-chapter7), `geom_fruit()` internally re-orders the input data based on the tree structure and visualizes the data using a specified geometric layer function with user-provided aesthetic mapping and non-variable setting. The graph will be displayed on the outer ring of the tree\index{geom\textunderscore fruit}. 
+The `r Biocpkg("ggtreeExtra")` package provides a layer function, `geom_fruit()`, to align graphs with the tree side-by-side. Similar to the `geom_facet()` layout described in [Chapter 11](#sec-chapter7), `geom_fruit()` internally re-orders the input data based on the tree structure and visualizes the data using a specified geometric layer function with user-provided aesthetic mapping and non-variable setting. The graph will be displayed on the outer ring of the tree\index{geom\textunderscore fruit}.
 
 
 The `geom_fruit()` is designed to work with most `geom` layers defined in `r CRANpkg("ggplot2")` and its extensions. The position of the graph (*i.e.*, on the outer ring) is controlled by the `position` parameter, which accepts a `Position` object. The default value of the `position` parameter is `r squote('auto')` and the `geom_fruit()` layer will guess and determine (hopefully) a suitable position for the specified geometric layer. That means using `position_stackx()` for `geom_bar()`, `position_dodgex()` for `geom_violin()` and `geom_boxplot()`, and `position_identityx()` for others (*e.g.*, `geom_point()`, `geom_tile()`, *etc.*). A geometric layer that has a `position` parameter should be compatible with `geom_fruit()`, as it allows using position functions defined in the `r Biocpkg("ggtreeExtra")` package to adjust output layer positions. Besides, the `geom_fruit()` layer allows setting `axis` and background grid lines for the current layer using the `axis.params` and `grid.params` parameters, respectively\index{data integration}.
@@ -61,8 +61,8 @@ melt_simple <- psmelt(mergedGP) %>%
                filter(Abundance < 120) %>%
                select(OTU, val=Abundance)
 
-p <- ggtree(mergedGP, layout="fan", open.angle=10) + 
-     geom_tippoint(mapping=aes(color=Phylum), 
+p <- ggtree(mergedGP, layout="fan", open.angle=10) +
+     geom_tippoint(mapping=aes(color=Phylum),
                    size=1.5,
                    show.legend=FALSE)
 p <- rotate_tree(p, -90)
@@ -88,16 +88,16 @@ p <- p +
                          nbreak     = 3,
                      ),
          grid.params=list()
-     ) 
-     
+     )
+
 p <- p +
      scale_fill_discrete(
          name="Phyla",
          guide=guide_legend(keywidth=0.8, keyheight=0.8, ncol=1)
      ) +
      theme(
-         legend.title=element_text(size=9), 
-         legend.text=element_text(size=7) 
+         legend.title=element_text(size=9),
+         legend.text=element_text(size=7)
      )
 p
 ```
@@ -133,7 +133,7 @@ library(ggnewscale)
 library(ggiraph)
 library(TDbook)
 
-# load data from TDbook, including tree_hmptree, 
+# load data from TDbook, including tree_hmptree,
 # df_tippoint (the abundance and types of microbes),
 # df_ring_heatmap (the abundance of microbes at different body sites),
 # and df_barplot_attr (the abundance of microbes of greatest prevalence)
@@ -143,12 +143,12 @@ dat2 <- df_ring_heatmap
 dat3 <- df_barplot_attr
 
 # adjust the order
-dat2$Sites <- factor(dat2$Sites, 
+dat2$Sites <- factor(dat2$Sites,
                     levels=c("Stool (prevalence)", "Cheek (prevalence)",
                              "Plaque (prevalence)","Tongue (prevalence)",
                              "Nose (prevalence)", "Vagina (prevalence)",
                              "Skin (prevalence)"))
-dat3$Sites <- factor(dat3$Sites, 
+dat3$Sites <- factor(dat3$Sites,
                     levels=c("Stool (prevalence)", "Cheek (prevalence)",
                              "Plaque (prevalence)", "Tongue (prevalence)",
                              "Nose (prevalence)", "Vagina (prevalence)",
@@ -165,67 +165,67 @@ poslist <- c(1.6, 1.4, 1.6, 0.8, 0.1, 0.25, 1.6, 1.6, 1.2, 0.4,
 labdf <- data.frame(node=nodeids, label=nodelab, pos=poslist)
 
 # The circular layout tree.
-p <- ggtree(tree, layout="fan", 
-             mapping = aes(tooltip = round(branch.length,2), data_id=node), 
+p <- ggtree(tree, layout="fan",
+             mapping = aes(tooltip = round(branch.length,2), data_id=node),
              size=0.15, open.angle=5) +
-     geom_hilight(data=nodedf, 
+     geom_hilight(data=nodedf,
                   mapping=aes(node=node, tooltip = node, data_id = node),
                   extendto=6.8, alpha=0.3, fill="grey", color="grey50",
                   size=0.05, to.bottom = TRUE) +
-     geom_cladelab(data=labdf, 
-                   mapping=aes(node=node, 
+     geom_cladelab(data=labdf,
+                   mapping=aes(node=node,
                                label=label,
                                offset.text=pos,
-                               tooltip = label, 
+                               tooltip = label,
                                data_id = label),
                    hjust=0.5,
                    angle="auto",
                    barsize=NA,
-                   horizontal=FALSE, 
+                   horizontal=FALSE,
                    fontsize=1.4,
                    fontface="italic"
                    )
 
 p <- p %<+% dat1 + geom_star_interactive(
-                        mapping=aes(subset=isTip, 
-                                    fill=Phylum, 
-                                    starshape=Type, 
+                        mapping=aes(subset=isTip,
+                                    fill=Phylum,
+                                    starshape=Type,
                                     size=Size,
-                                    tooltip = paste0(Phylum,"\n", label), 
+                                    tooltip = paste0(Phylum,"\n", label),
                                     data_id = label),
                         position="identity",starstroke=0.1) +
         scale_fill_manual(values=c("#FFC125","#87CEFA","#7B68EE","#808080",
                                 "#800080", "#9ACD32","#D15FEE","#FFC0CB",
                                 "#EE6A50","#8DEEEE", "#006400","#800000",
                                 "#B0171F","#191970"),
-                           guide=guide_legend(keywidth = 0.5, 
+                           guide=guide_legend(keywidth = 0.5,
                                         keyheight = 0.5, order=1,
                                         override.aes=list(starshape=15)),
                            na.translate=FALSE)+
         scale_starshape_manual(values=c(15, 1),
-                           guide=guide_legend(keywidth = 0.5, 
+                           guide=guide_legend(keywidth = 0.5,
                                         keyheight = 0.5, order=2),
                            na.translate=FALSE)+
         scale_size_continuous(range = c(1, 2.5),
-                           guide = guide_legend(keywidth = 0.5, 
+                           guide = guide_legend(keywidth = 0.5,
                                         keyheight = 0.5, order=3,
                                         override.aes=list(starshape=15)))
-                                                    
+
 p <- p + new_scale_fill() +
          geom_fruit(data=dat2, geom=geom_tile_interactive,
-                  mapping=aes(y=ID, x=Sites, alpha=Abundance, fill=Sites, 
-                              tooltip = round(Abundance, 2), 
+                  mapping=aes(y=ID, x=Sites, alpha=Abundance, fill=Sites,
+                              tooltip = round(Abundance, 2),
                               data_id = paste0(Sites, ID)),
                   color = "grey50", offset = 0.04,size = 0.02)+
          scale_alpha_continuous(range=c(0, 1),
-                             guide=guide_legend(keywidth = 0.3, 
+                             guide=guide_legend(keywidth = 0.3,
                                              keyheight = 0.3, order=5)) +
          geom_fruit(data=dat3, geom=geom_bar_interactive,
                     mapping=aes(y=ID, x=HigherAbundance, fill=Sites,
-                                tooltip = round(HigherAbundance, 2), 
+                                tooltip = round(HigherAbundance, 2),
                                 data_id = paste0(Sites, ID)),
-                    pwidth=0.38, 
-                    orientation="y", 
+                    pwidth=0.38,
+                    orientation="y",
                     stat="identity",
          ) +
          scale_fill_manual_interactive(
@@ -233,8 +233,8 @@ p <- p + new_scale_fill() +
                    "#800000", "#006400","#800080","#696969"),
            data_id = function(breaks) as.character(breaks),
            tooltip = function(breaks) as.character(breaks),
-           onclick = function(breaks) paste0("alert(\"", as.character(breaks), "\")"),                           
-           guide=guide_legend(keywidth = 0.3, 
+           onclick = function(breaks) paste0("alert(\"", as.character(breaks), "\")"),
+           guide=guide_legend(keywidth = 0.3,
                   keyheight = 0.3, order=4)
            )+
          geom_treescale(fontsize=2, linesize=0.3, x=4.9, y=0.1) +
@@ -269,14 +269,14 @@ The `geom_fruit()` layer supports rectangular layout. Users can either add a `ge
 #| fig-scap: "Illustration of using geom_fruit() in rectangular tree layout"
 #| out-extra: ''
 #| out-width: "100%"
-p + layout_rectangular() + 
+p + layout_rectangular() +
     theme(legend.position=c(.05, .7))
 ```
 
 
 ## Examples for Population Genetics
 
-The `r Biocpkg("ggtree")` [@yu_ggtree:_2017] and `r Biocpkg("ggtreeExtra")` packages are designed as general tools and can be applied to many research fields, such as infectious disease epidemiology, metagenome, population genetics, evolutionary biology, and ecology. We have introduced examples for metagenome research (Figure @fig-psbox and Figure @fig-HMPplot). In this session, we present examples for population genetics by reproducing figure 4 of [@Chowe:_2020] and figure 1 of [@RN46:_2015]. 
+The `r Biocpkg("ggtree")` [@yu_ggtree:_2017] and `r Biocpkg("ggtreeExtra")` packages are designed as general tools and can be applied to many research fields, such as infectious disease epidemiology, metagenome, population genetics, evolutionary biology, and ecology. We have introduced examples for metagenome research (Figure @fig-psbox and Figure @fig-HMPplot). In this session, we present examples for population genetics by reproducing figure 4 of [@Chowe:_2020] and figure 1 of [@RN46:_2015].
 
 
 
@@ -307,7 +307,7 @@ library(tidytree)
 library(ggstar)
 library(TDbook)
 
-# load tr and dat from the TDbook package 
+# load tr and dat from the TDbook package
 dat <- df_Candidaauris_data
 tr <- tree_Candidaauris
 
@@ -343,7 +343,7 @@ dat3 <- dat %>% select(c("ID", "ERG11", "FKS1")) %>%
         melt(id="ID", variable.name="point", value.name="mutation")
 dat3$mutation <- paste(dat3$point, dat3$mutation)
 dat3$mutation[grepl("WT", dat3$mutation)] <- NA
-dat3$mutation <- factor(dat3$mutation, 
+dat3$mutation <- factor(dat3$mutation,
                         levels=c("ERG11 Y132F", "ERG11 K143R",
                                  "ERG11 F126L", "FKS1 S639Y/P/F"))
 
@@ -370,7 +370,7 @@ p <- ggtree(tr=tr, layout="fan", open.angle=15, size=0.2, aes(colour=Clade)) +
                                                         )
                                              )
                            )
-     ) + 
+     ) +
      new_scale_colour()
 
 p1 <- p %<+% dat1 +
@@ -447,7 +447,7 @@ p3 <- p2 +
       ) +
       theme(
           legend.background=element_rect(fill=NA),
-          legend.title=element_text(size=7), 
+          legend.title=element_text(size=7),
           legend.text=element_text(size=5.5),
           legend.spacing.y = unit(0.02, "cm")
       )
@@ -481,7 +481,7 @@ library(TDbook)
 tr <- tree_NJIDqgsS
 metada <- df_NJIDqgsS
 metadata <- metada %>%
-            select(c("id", "country", "country__colour", 
+            select(c("id", "country", "country__colour",
                     "year", "year__colour", "haplotype"))
 metadata$haplotype[nchar(metadata$haplotype) == 0] <- NA
 
@@ -558,7 +558,7 @@ p3 <-p2 +
          guide=guide_legend(keywidth=0.3, keyheight=0.3, ncol=2, order=2)
      ) +
      theme(
-           legend.title=element_text(size=6), 
+           legend.title=element_text(size=6),
            legend.text=element_text(size=4.5),
            legend.spacing.y = unit(0.02, "cm")
            )
@@ -574,12 +574,12 @@ Figure @fig-Styphiplot is a rooted maximum-likelihood tree of *S. Typhi* inferre
 
 <!--
 
-`r Biocpkg("ggtreeExtra")` provides function, `geom_fruit` to align graphs to the tree. But the associated graphs will align in different position. So we also developed `geom_fruit_list` to add multiple layers in the same position. 
+`r Biocpkg("ggtreeExtra")` provides function, `geom_fruit` to align graphs to the tree. But the associated graphs will align in different position. So we also developed `geom_fruit_list` to add multiple layers in the same position.
 
 
 
 
-such as `geom_star` in `r CRANpkg("ggstar")`, which provides the regular polygon layer for easily discernible shapes based on the grammar of `r CRANpkg("ggplot2")`. 
+such as `geom_star` in `r CRANpkg("ggstar")`, which provides the regular polygon layer for easily discernible shapes based on the grammar of `r CRANpkg("ggplot2")`.
 
 -->
 

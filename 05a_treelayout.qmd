@@ -1,0 +1,151 @@
+\newpage
+
+# Tree Layout with treelayout {#sec-treelayout}
+
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+source("setup.R")
+source("software-link.R")
+```
+
+## Introduction
+
+A tree plot needs two coordinates for every node. The `r CRANpkg("treelayout")`
+package computes those coordinates from a tree and returns a table with one row
+per node. It deliberately does not depend on a plotting system: the result is
+just numbers, so anything that can draw segments can draw the tree. The
+`r Biocpkg("ggtree")` package uses `r CRANpkg("treelayout")` as its layout
+engine and turns the coordinates into ggplot2 layers.
+
+Keeping layout separate from rendering has two practical advantages. First, the
+same layout can be inspected, tested, or drawn with ggplot2, base graphics, grid
+or another graphics system. Second, a new layout only needs to produce node
+coordinates; it becomes available to every downstream package automatically.
+
+## Basic usage
+
+```{r}
+#| label: fig-treelayout-basic
+#| fig-width: 7
+#| fig-height: 4
+#| fig-cap: |
+#|   **Coordinates for a rectangular tree layout.** `treelayout::tree_layout()` returns one row per node with its parent, branch length, label, and x/y position.
+#| fig-scap: "Coordinates for a rectangular tree layout"
+library(treelayout)
+library(ape)
+
+set.seed(42)
+tr <- rtree(10)
+d <- treelayout::tree_layout(tr)
+head(d)
+```
+
+The returned table contains `parent`, `node`, `branch.length`, `label`, `isTip`,
+`x`, `y`, `branch` and `angle`. The `x` and `y` columns are the node
+coordinates; the `parent` and `node` columns identify the edges. `treelayout::get_layout()`
+records which layout produced the table.
+
+```{r}
+treelayout::layout_names()
+```
+
+## Drawing without ggplot2
+
+Because the result is a plain table, base graphics can draw the same tree
+directly:
+
+```{r}
+#| label: fig-treelayout-base
+#| fig-width: 7
+#| fig-height: 5
+#| fig-cap: |
+#|   **Drawing a treelayout table with base graphics.** The coordinates returned by `treelayout::tree_layout()` are drawn with `segments()` and `text()`.
+#| fig-scap: "Drawing a treelayout table with base graphics"
+d <- treelayout::tree_layout(tr)
+plot(NA, xlim = range(d$x), ylim = range(d$y), asp = 1,
+     axes = FALSE, xlab = "", ylab = "")
+segments(
+    d$x[match(d$parent, d$node)], d$y[match(d$parent, d$node)],
+    d$x, d$y
+)
+text(d$x[d$isTip], d$y[d$isTip], d$label[d$isTip], pos = 4, cex = .7)
+```
+
+## Layout families
+
+Not every layout is interchangeable. Some layouts keep one tip per evenly
+spaced row, so they can be aligned with tip-associated panels such as a heat
+map; unrooted layouts place tips according to their geometry instead.
+
+```{r}
+#| label: tbl-treelayout-families
+#| tbl-cap: |
+#|   **Layout families in treelayout.**
+#| echo: false
+#| message: false
+layout_families <- data.frame(
+  `Layout` = c(
+    "rectangular, slanted, circular, fan, dendrogram, ellipse, roundrect, tidy",
+    "equal_angle, daylight, ape, tree_and_leaf",
+    "custom external layout function"
+  ),
+  `x encodes` = c(
+    "branch length", "arbitrary coordinates", "arbitrary coordinates"
+  ),
+  `Tips on evenly spaced y` = c("yes", "no", "no"),
+  check.names = FALSE
+)
+knitr::kable(layout_families)
+```
+
+The layout can be selected by name. For example, the circular layout returns
+the same node table in polar coordinates, and `treelayout::get_layout()` reports the name
+that was used:
+
+```{r}
+d_circular <- treelayout::tree_layout(tr, layout = "circular")
+treelayout::get_layout(d_circular)
+head(d_circular)
+```
+
+An external layout function can be supplied as `layout`. It is called on the
+tree and must return two coordinates per node (one row per node):
+
+```{r}
+d_kk <- treelayout::tree_layout(tr, layout = igraph::layout_with_kk)
+head(d_kk)
+```
+
+Common arguments include `ladderize` and `right` to control the order of
+children, `branch.length = "none"` to draw a cladogram, `root.position` to shift
+the root, and `mrsd`/`as.Date` for time-scaled trees.
+
+## From layouts to ggtree
+
+`r Biocpkg("ggtree")` uses the same coordinates. `fortify()` returns the same
+kind of node table with layout columns, and `ggtree()` adds the tree layer on
+top of it:
+
+```{r}
+#| label: fig-treelayout-ggtree
+#| fig-width: 7
+#| fig-height: 4
+#| fig-cap: |
+#|   **The same layout used by ggtree.** `fortify(tree, layout = "circular")` produces node coordinates from treelayout, and `ggtree()` draws the tree layer from them.
+#| fig-scap: "The same layout used by ggtree"
+library(ggtree)
+
+head(fortify(tr, layout = "circular"))
+ggtree(tr, layout = "circular") + geom_tippoint(size = 2)
+```
+
+## Summary {#sec-summary-treelayout}
+
+`r CRANpkg("treelayout")` separates computing tree coordinates from drawing the
+tree. It supports the same layout names used by `r Biocpkg("ggtree")`, accepts
+custom layout functions, and returns a node table that can be used by any
+graphics system. In the rest of the book, `r Biocpkg("ggtree")` calls
+`r CRANpkg("treelayout")` internally, so knowing this layer helps explain both
+built-in layouts and custom coordinate systems.

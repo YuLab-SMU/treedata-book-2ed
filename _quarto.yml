@@ -13,34 +13,37 @@ book:
   chapters:
     - index.qmd
     - 00_author.qmd
-    - part: "Part I: Tree data input, output, and manipulation"
+    - part: "Part I: The ggtree ecosystem and tree data"
       chapters:
         - 01_trees_and_tree_like_structures.qmd
         - 02_treeio_importing_tree.qmd
-        - 03_tidytree.qmd
         - 04_treeio_exporting_tree.qmd
+        - 03_tidytree.qmd
         - 05_seqmagick.qmd
-    - part: "Part II: Tree data visualization and annotation"
+    - part: "Part II: Layout, visualization and core tree objects"
       chapters:
+        - 05a_treelayout.qmd
         - 06_ggtree_layouts.qmd
         - 07_ggtree_aesthetics.qmd
-        - 08_ggtree_tree_objects.qmd
         - 09_ggtree_annotation.qmd
         - 10_ggtree_manipulation.qmd
         - 11_ggtree_tree_with_data.qmd
         - 12_ggtree_with_silhouette.qmd
         - 13_interactive_ggtree.qmd
-        - 14_ggtree_exts.qmd
-        - 15_ggmsa.qmd
-    - part: "Part III: ggtree extensions"
+        - 08_ggtree_tree_objects.qmd
+    - part: "Part III: Extensions"
       chapters:
+        - 14_ggtree_exts.qmd
+        - 14a_ggtreeDendro.qmd
+        - 14b_ggtreeSpace.qmd
+        - 15_ggmsa.qmd
         - 16_ggtree_exts-others.qmd
     - part: "Part IV: Utilities and gallery"
       chapters:
         - 17_ggtree_utilities.qmd
         - 18_ggtree_gallery.qmd
     - part: "Appendix"
-      chapters: 
+      chapters:
         - A-app-faq.qmd
         - A-app-tools.qmd
         - A-app-fig-tab.qmd

@@ -32,9 +32,9 @@ Sequence data that accompany trees—including FASTA, PHYLIP, CLUSTAL, STOCKHOLM
 There are several file formats designed to store phylogenetic trees and the data associated with the nodes and branches. The three commonly used formats are Newick^[http://evolution.genetics.washington.edu/phylip/newick_doc.html], NEXUS [@maddison_nexus:_1997], and Phylip [@felsenstein_phylip_1989]. Some formats (*e.g.*, NHX) are extended from the Newick\index{Newick} format. Newick and NEXUS formats are supported as input by most of the software in evolutionary biology, while some of the software tools output newer standard files (*e.g.*, `r pkg_beast` and `r pkg_mrbayes`) by introducing new rules/data blocks for storing evolutionary inferences. In the other cases (*e.g.*, `r pkg_paml` and `r pkg_r8s`), output log files are only recognized by their own single software.
 
 
-### Newick tree format 
+### Newick tree format
 
-The Newick\index{Newick} tree format is the standard for representing trees in computer-readable form. 
+The Newick\index{Newick} tree format is the standard for representing trees in computer-readable form.
 
 
 (ref:randomTreescap) A sample tree for demonstrating Newick text to encode tree structure.
@@ -115,9 +115,9 @@ Comments can be placed using square brackets. Some blocks can be recognized by m
 
 NEXUS files exported by FigTree or BEAST may quote taxon names in the `TAXA` block and `TRANSLATE` table, and a quoted label may contain spaces. `read.beast()` strips those quotes from tip labels, and therefore also `read.mega()`, `read.mrbayes()` and `read.beast.newick()`. Older versions of `ape::read.nexus()` split such labels on whitespace and built a malformed tree: the warning `data length [...] is not a sub-multiple of the number of rows [...]`, followed by a crash when the tree is plotted, is the signature of this problem (`treeio#66`, `treeio#71`). If you see it, update `ape` and `treeio`. If a group label still fails to match after import, inspect `get.tree(x)$tip.label` before blaming `groupOTU()` (`treeio#47`).
 
-The `DATA` block is widely used to store sequence alignment. For this purpose, the user can store tree and sequence data in Phylip format which are essentially Phylip multiple sequence alignment and Newick tree text, respectively. It is used in `r pkg_phylip`. 
+The `DATA` block is widely used to store sequence alignment. For this purpose, the user can store tree and sequence data in Phylip format which are essentially Phylip multiple sequence alignment and Newick tree text, respectively. It is used in `r pkg_phylip`.
 
-<!-- 
+<!--
 
 ~~and it's also a drawback of NEXUS for most of the software can only parse the tree strucuture without support of the associated data. NEXUS is good for storing specific information for particular program, it can be used for storing annotated trees.~~
 
@@ -149,7 +149,7 @@ x <- c("(((ADH2:0.1[&&NHX:S=human], ADH1:0.11[&&NHX:S=human]):0.05",
 writeLines(x)
 ```
 
-### Jplace format 
+### Jplace format
 
 To store the Next Generation Sequencing (NGS) short reads mapped onto a phylogenetic tree (for metagenomic classification), Matsen [@matsen_format_2012] proposed jplace\index{jplace} format for such phylogenetic placements. Jplace format is based on JSON and contains four keys: `tree`, `fields`, `placements`, `metadata`, and `version`. The `tree` value contains tree text extended from Newick tree format by putting the edge label in brackets (if available) after branch length and putting the edge number in curly braces after the edge label. The `fields` value contains header information of placement data. The value of `placements` is a list of `pqueries`. Each `pquery` contains two keys: `p` for placements and `n` for name or `nm` for names with multiplicity. The value of `p` is a list of placement for `pqueries`.
 
@@ -163,7 +163,7 @@ Here is a jplace sample file:
 	13{14}):13{15},((I:5{16},J:2{17}):30{18},(K:11{19},
 	L:11{20}):2{21}):17{22}):4{23},M:56{24});",
 	"placements": [
-	{"p":[24, -61371.300778, 0.333344, 0.000003, 0.003887], 
+	{"p":[24, -61371.300778, 0.333344, 0.000003, 0.003887],
 	 "n":["AA"]
 	},
 	{"p":[[1, -61312.210786, 0.333335, 0.000001, 0.000003],
@@ -173,26 +173,26 @@ Here is a jplace sample file:
 	},
 	{"p":[[8, -61312.229128, 0.200011, 0.000001, 0.000003],
 	      [9, -61322.229179, 0.200000, 0.000003, 0.000003],
-	      [10, -61342.229223, 0.199992, 0.000003, 0.000003]], 
+	      [10, -61342.229223, 0.199992, 0.000003, 0.000003]],
 	"n":["CC"]
 	}
 	],
 	"metadata": {"info": "a jplace sample file"},
 	"version" : 2,
-	"fields": ["edge_num", "likelihood", "like_weight_ratio", 
+	"fields": ["edge_num", "likelihood", "like_weight_ratio",
 	"distal_length", "pendant_length"
 	]
 }
 ```
 
 
-Jplace is the output format of `r pkg_pplacer`\index{pplacer} [@matsen_pplacer_2010] and Evolutionary Placement Algorithm (`r pkg_epa`\index{EPA}) [@berger_performance_2011]. But these two programs do not contain tools to visualize placement results. `r pkg_pplacer` provides `placeviz` to convert jplace file to phyloXML\index{phyloXML} or Newick formats which can be visualized by `r pkg_archaeopteryx`. 
+Jplace is the output format of `r pkg_pplacer`\index{pplacer} [@matsen_pplacer_2010] and Evolutionary Placement Algorithm (`r pkg_epa`\index{EPA}) [@berger_performance_2011]. But these two programs do not contain tools to visualize placement results. `r pkg_pplacer` provides `placeviz` to convert jplace file to phyloXML\index{phyloXML} or Newick formats which can be visualized by `r pkg_archaeopteryx`.
 
 ### Software outputs
 
-`r pkg_raxml`\index{RAxML} [@stamatakis_raxml_2014] can output Newick format by storing the bootstrap values as internal node labels. Another way that `r pkg_raxml` supports is to place bootstrap value inside square brackets and after branch length. This could not be supported by most of the software that supports Newick format where square brackets will be ignored. 
+`r pkg_raxml`\index{RAxML} [@stamatakis_raxml_2014] can output Newick format by storing the bootstrap values as internal node labels. Another way that `r pkg_raxml` supports is to place bootstrap value inside square brackets and after branch length. This could not be supported by most of the software that supports Newick format where square brackets will be ignored.
 
-`r pkg_beast`\index{BEAST} [@bouckaert_beast_2014] output is based on NEXUS, and it also introduces square brackets in the tree block to store evolutionary evidence inferred by `r pkg_beast`. Inside brackets, curly braces may also be incorporated if feature values have a length of more than 1 (*e.g.*, Highest Probability Density (HPD) or range of substitution rate). These brackets are placed between node and branch length (*i.e.*, after label if exists and before the colon). The bracket is not defined in Newick format and is a reserved character for NEXUS comment. So this information will be ignored for standard NEXUS parsers. 
+`r pkg_beast`\index{BEAST} [@bouckaert_beast_2014] output is based on NEXUS, and it also introduces square brackets in the tree block to store evolutionary evidence inferred by `r pkg_beast`. Inside brackets, curly braces may also be incorporated if feature values have a length of more than 1 (*e.g.*, Highest Probability Density (HPD) or range of substitution rate). These brackets are placed between node and branch length (*i.e.*, after label if exists and before the colon). The bracket is not defined in Newick format and is a reserved character for NEXUS comment. So this information will be ignored for standard NEXUS parsers.
 
 
 Here is a sample `TREE` block of the `r pkg_beast` output:
@@ -241,7 +241,7 @@ writeLines(x)
 ```
 
 
-`r pkg_beast` output can contain many different evolutionary inferences, depending on the analysis models defined in *BEAUTi* for running. For example in molecular clock analysis, it contains `rate`, `length`, `height`, `posterior` and corresponding HPD and range for uncertainty estimation. `Rate` is the estimated evolutionary rate of the branch. `Length` is the length of the branch in years. `Height` is the time from node to root, while `posterior` is the Bayesian clade credibility value. The above example is the output tree of a molecular clock analysis and should contain these inferences. To save space, only the `length` estimation was shown above. Besides, Molecular Evolutionary Genetics Analysis (`r pkg_mega`) [@kumar_mega7_2016] also supports exporting trees in `r pkg_beast` compatible Nexus format (see [session 2.3.2.3](#mega)).
+`r pkg_beast` output can contain many different evolutionary inferences, depending on the analysis models defined in *BEAUTi* for running. For example in molecular clock analysis, it contains `rate`, `length`, `height`, `posterior` and corresponding HPD and range for uncertainty estimation. `Rate` is the estimated evolutionary rate of the branch. `Length` is the length of the branch in years. `Height` is the time from node to root, while `posterior` is the Bayesian clade credibility value. The above example is the output tree of a molecular clock analysis and should contain these inferences. To save space, only the `length` estimation was shown above. Besides, Molecular Evolutionary Genetics Analysis (`r pkg_mega`) [@kumar_mega7_2016] also supports exporting trees in `r pkg_beast` compatible Nexus format (see [session 2.4.2.3](#mega)).
 
 *`r pkg_mrbayes`*\index{MrBayes} [@huelsenbeck_mrbayes_2001] is a program that uses the Markov Chain Monte Carlo\index{Markov Chain Monte Carlo} method to sample from the posterior probability distributions. Its output file annotates nodes and branches separately by two sets of square brackets. For example below, posterior clade probabilities for the node and branch length estimates for the branch:
 
@@ -250,7 +250,7 @@ writeLines(x)
 f <- system.file("extdata/MrBayes/Gq_nxs.tre", package="treeio")
 x <- readLines(f)
 tr <- x[36]
-tr <- gsub("\\[[^\\[]+(prob=\\d+\\.\\d)[^\\[]*\\]:", "[&\\1]:", tr) 
+tr <- gsub("\\[[^\\[]+(prob=\\d+\\.\\d)[^\\[]*\\]:", "[&\\1]:", tr)
 tr <- gsub("\\[[^\\[]+(length_mean=[^,]+)[^\\[]*\\]([,\\)]{1})", "[&\\1]\\2", tr)
 tr <- gsub("\\[[^\\[]+(prob=\\d+\\.\\d)[^\\[]*\\]\\[", "[&\\1]\\[", tr)
 tr <- gsub("\\[[^\\[]+(length_mean=[^,]+)[^\\[]*\\];", "[&\\1];", tr)
@@ -304,7 +304,7 @@ f <- system.file("extdata/HYPHY/ancseq.nex", package="treeio")
 x <- readLines(f)
 x[25:37] <- substring(x[25:37], 1, 73)
 x[4] <- sub("on", "\n\ton",x[4])
-x[11] <- sub("'Node15' ", "'Node15'\n\t\t\t", x[11]) 
+x[11] <- sub("'Node15' ", "'Node15'\n\t\t\t", x[11])
 cat(paste0(x, collapse="\n"))
 ```
 
@@ -317,11 +317,11 @@ Phylogenetic Analysis by Maximum Likelihood (`r pkg_paml`\index{PAML}) [@yang_pa
 `r pkg_baseml`\index{BaseML} outputs *mlb* file that contains input sequence (taxa) alignment and a phylogenetic tree with branch length as well as substitution model and other parameters estimated. The supplementary result file, *rst*, contains sequence alignment (with ancestral sequence if it performs reconstruction of ancestral sequences) and Naive Empirical Bayes (NBE) probabilities that each site in the alignment evolved. `r pkg_codeml` outputs *mlc* file that contains tree structure and estimation of synonymous and non-synonymous substitution rates. `r pkg_codeml`\index{CodeML} also outputs a supplementary result file, *rst*, that is similar to `r pkg_baseml` except that site is defined as a codon instead of a nucleotide. Parsing these files can be tedious and would oftentimes need a number of post-processing steps and require expertise in programming (e.g., with Python^[<http://biopython.org/wiki/PAML>] or Perl^[<http://bioperl.org/howtos/PAML_HOWTO.html>]).
 
 
-Introducing square brackets is quite common for storing extra information, including *RAxML* to store bootstrap value, NHX format for annotation, jplace for edge label, and `r pkg_beast` for evolutionary estimation, *etc*. But the positions to place square brackets are not consistent in different software and the contents employ different rules for storing associated data, these properties make it difficult to parse associated data. For most of the software, they will just ignore square brackets and only parse the tree structure if the file is compatible. Some of them contain invalid characters (e.g., curly braces in `tree` field of jplace format), and even the tree structure can't be parsed by standard parsers. 
+Introducing square brackets is quite common for storing extra information, including *RAxML* to store bootstrap value, NHX format for annotation, jplace for edge label, and `r pkg_beast` for evolutionary estimation, *etc*. But the positions to place square brackets are not consistent in different software and the contents employ different rules for storing associated data, these properties make it difficult to parse associated data. For most of the software, they will just ignore square brackets and only parse the tree structure if the file is compatible. Some of them contain invalid characters (e.g., curly braces in `tree` field of jplace format), and even the tree structure can't be parsed by standard parsers.
 
 It is difficult to extract useful phylogeny/taxon-related information from the different analysis outputs produced by various evolutionary inference software, for displaying on the same phylogenetic tree and for further analysis. `r pkg_figtree`\index{FigTree} supports `r pkg_beast` output, but not for most of the other software outputs that contain evolutionary inferences or associated data. For those output-rich text files (e.g., `r pkg_r8s`, `r pkg_paml`, *etc.*), the tree structure cannot be parsed by any tree viewing software and users need expertise to manually extract the phylogenetic tree and other useful result data from the output file. However, such manual operation is slow and error-prone.
 
-<!-- can't be supported and hard to display on the tree. A very common solution is to modified node labels by putting associated data to node labels and dispaly them as node lables. This is quite restricted and error prone.--> 
+<!-- can't be supported and hard to display on the tree. A very common solution is to modified node labels by putting associated data to node labels and dispaly them as node lables. This is quite restricted and error prone.-->
 
 It was not easy to retrieve phylogenetic trees with evolutionary data from different analysis outputs of commonly used software in the field. Some of them (*e.g.*, `r pkg_paml` output and jplace file) without software or programming library to support parsing the file, while others (*e.g.*, `r pkg_beast` and `r pkg_mrbayes` output) can be parsed without evolutionary inferences as they are stored in square brackets that will be omitted as a comment by most of the software. Although `r pkg_figtree` support visualizing evolutionary statistics inferred by `r pkg_beast` and `r pkg_mrbayes`, extracting these data for further analysis is not supported. Different software packages implement different algorithms for different analyses (*e.g.*, `r pkg_paml` for *d~N~/d~S~*, `r pkg_hyphy` for ancestral sequences, and `r pkg_beast` for skyline analysis). Therefore, in encountering the genomic sequence data, there is a desired need to efficiently and flexibly integrate different analysis inference results for comprehensive understanding, comparison, and further analysis. This motivated us to develop the programming library to parse the phylogenetic trees and data from various sources.
 
@@ -364,7 +364,7 @@ sequence construction (from
 Currently, `r Biocpkg("treeio")` is able to read
 the following file formats: Newick, Nexus, New Hampshire eXtended format (NHX),
 jplace and Phylip as well as the data outputs from the following analysis programs:
-`r pkg_astral`, 
+`r pkg_astral`,
 `r pkg_beast`,
 `r pkg_epa`,
 `r pkg_hyphy`,
@@ -374,8 +374,8 @@ jplace and Phylip as well as the data outputs from the following analysis progra
 `r pkg_phyldog`,
 `r pkg_pplacer`,
 `r pkg_r8s`,
-`r pkg_raxml` and 
-`r pkg_revbayes`, *etc*. 
+`r pkg_raxml` and
+`r pkg_revbayes`, *etc*.
 This is made possible with the several parser functions developed in `r Biocpkg("treeio")` (Table @tbl-treeio-function) [@wang_treeio_2020].
 
 The parser functions are named after their input source, and Table @tbl-treeio-function groups them by what they read rather than listing them alphabetically. Most functions return a `treedata` object that stores the tree together with node- or branch-associated data; the Output column notes the exceptions, such as `read.tree()` and `read.nexus()`, which are re-exported from `r CRANpkg("ape")` and return a `phylo` object without data, and the sequence parsers that return a `DNAbin` or `AAbin` object. Functions marked as helper parse one component of a combined file and are normally called through the main parser, but are exported for users who need that component on its own.
@@ -457,7 +457,7 @@ by `r pkg_codeml` [@yang_paml_2007],
 clade support values (posterior) inferred
 by `r pkg_beast` [@bouckaert_beast_2014] and short read placement
 by `r pkg_epa` [@berger_performance_2011]
-and `r pkg_pplacer` [@matsen_pplacer_2010]. These pieces of 
+and `r pkg_pplacer` [@matsen_pplacer_2010]. These pieces of
 evolutionary evidence can be further analyzed in `R` and used to annotate
 a phylogenetic tree using `r Biocpkg("ggtree")`
 [@yu_ggtree:_2017]. The growth of analysis tools and models introduces
@@ -473,7 +473,7 @@ After parsing, storage of the tree structure with associated data is made
 through an S4 class, `treedata`, defined in the `r CRANpkg('tidytree')` package. These parsed data
 are mapped to the tree branches and nodes inside `treedata` object, so that they
 can be efficiently used to visually annotate the tree
-using `r Biocpkg("ggtree")` [@yu_ggtree:_2017] and `r Biocpkg("ggtreeExtra")` [@ggtreeExtra_2021]. 
+using `r Biocpkg("ggtree")` [@yu_ggtree:_2017] and `r Biocpkg("ggtreeExtra")` [@ggtreeExtra_2021].
 A programmable platform for phylogenetic data parsing, integration, and annotations as such makes us more easily to identify the evolutionary dynamics and correlation patterns (Figure @fig-treeioDiagram) [@wang_treeio_2020].
 
 
@@ -495,19 +495,19 @@ knitr::include_graphics("img/treeio-diagram.png", auto_pdf = TRUE)
 
 ### Overview of `r Biocpkg("treeio")`
 
-The `r Biocpkg("treeio")`\index{treeio} package [@wang_treeio_2020] defined `S4` classes for storing phylogenetic trees with diverse types of associated data or covariates from different sources including analysis outputs from different software packages. It also defined corresponding parser functions for parsing phylogenetic trees with annotation data and stored them as data objects in R for further manipulation or analysis (see Table @tbl-treeio-function). Several accessor functions were defined to facilitate accessing the tree annotation data, including `get.fields` for obtaining annotation features available in the tree object, `get.placements` for obtaining the phylogenetic placement results (*i.e.*, the output of `r pkg_pplacer`, `r pkg_epa`, *etc.*), `get.subs` for obtaining the genetic substitutions from parent node to child node, and `get.tipseq` for getting the tip sequences. 
+The `r Biocpkg("treeio")`\index{treeio} package [@wang_treeio_2020] defined `S4` classes for storing phylogenetic trees with diverse types of associated data or covariates from different sources including analysis outputs from different software packages. It also defined corresponding parser functions for parsing phylogenetic trees with annotation data and stored them as data objects in R for further manipulation or analysis (see Table @tbl-treeio-function). Several accessor functions were defined to facilitate accessing the tree annotation data, including `get.fields` for obtaining annotation features available in the tree object, `get.placements` for obtaining the phylogenetic placement results (*i.e.*, the output of `r pkg_pplacer`, `r pkg_epa`, *etc.*), `get.subs` for obtaining the genetic substitutions from parent node to child node, and `get.tipseq` for getting the tip sequences.
 
 
 The `S3` class, `phylo`, which was defined in `r CRANpkg("ape")`\index{ape} [@paradis_ape_2004] package, is widely used in `R` community and many packages. As `r Biocpkg("treeio")` uses `S4` class, to enable those available R packages to analyze the tree imported by `r Biocpkg("treeio")`, `r Biocpkg("treeio")` provides `as.phylo` function to convert `r Biocpkg("treeio")`-generated tree object to `phylo` object that only contains tree structure without annotation data. In the other way, `r Biocpkg("treeio")` also provides `as.treedata` function to convert `phylo` object with evolutionary analysis result (*e.g.*, bootstrap values calculated by `r CRANpkg("ape")` or ancestral states inferred by `r CRANpkg("phangorn")`\index{phangorn} [@schliep_phangorn_2011] *etc.*) to be stored as a `treedata` `S4` object, making it easy to map the data to the tree structure and to be visualized using `r Biocpkg("ggtree")` [@yu_ggtree:_2017].
 
 
 <!--
-(*e.g.*, `phangorn`  for ancestral state reconstruction and `ape` for divergence time estimation) that implemented evolutionary inferences are supporting `phylo` object. 
+(*e.g.*, `phangorn`  for ancestral state reconstruction and `ape` for divergence time estimation) that implemented evolutionary inferences are supporting `phylo` object.
 -->
 
-To allow integration of different kinds of data in a phylogenetic tree, `r Biocpkg("treeio")` [@wang_treeio_2020] provides `merge_tree` function (details in [section 2.2.1](#sec-merge-tree)) for combining evolutionary statistics/evidence imported from different sources including those common tree files and outputs from analysis programs (Table @tbl-treeio-function). There is other information, such as sampling location, taxonomy information, experimental result, and evolutionary traits, *etc.* that are stored in separate files with the user-defined format. In `r Biocpkg("treeio")`, we could read in these data from the users' files using standard R *IO* functions, and attach them to the tree object by the [full_join](#sec-link-external-data) methods defined in `r CRANpkg("tidytree")` and `r Biocpkg("treeio")` packages (see also the [`%<+%` operator](#sec-attach-operator) defined in `r Biocpkg("ggtree")`). After attaching, the data will become the attributes associated with nodes or branches, which can be compared with other data incorporated or can be visually displayed on the tree [@yu_two_2018].
+To allow integration of different kinds of data in a phylogenetic tree, `r Biocpkg("treeio")` [@wang_treeio_2020] provides `merge_tree` function (details in [section 4.2.1](#sec-merge-tree)) for combining evolutionary statistics/evidence imported from different sources including those common tree files and outputs from analysis programs (Table @tbl-treeio-function). There is other information, such as sampling location, taxonomy information, experimental result, and evolutionary traits, *etc.* that are stored in separate files with the user-defined format. In `r Biocpkg("treeio")`, we could read in these data from the users' files using standard R *IO* functions, and attach them to the tree object by the [full_join](#sec-link-external-data) methods defined in `r CRANpkg("tidytree")` and `r Biocpkg("treeio")` packages (see also the [`%<+%` operator](#sec-attach-operator) defined in `r Biocpkg("ggtree")`). After attaching, the data will become the attributes associated with nodes or branches, which can be compared with other data incorporated or can be visually displayed on the tree [@yu_two_2018].
 
-To facilitate storing complex data associated with the phylogenetic tree, `r Biocpkg("treeio")`\index{treeio} implemented `write.beast` and `write.jtree` functions to export a `treedata` object into a single file (see [Chapter 4](#sec-chapter3)). 
+To facilitate storing complex data associated with the phylogenetic tree, `r Biocpkg("treeio")`\index{treeio} implemented `write.beast` and `write.jtree` functions to export a `treedata` object into a single file (see [Chapter 3](#sec-chapter3)).
 
 ### Function demonstration
 
@@ -526,7 +526,7 @@ beast
 
 Since _`%`_ is not a valid character in _`names`_, all the feature names that contain _`x%`_ will convert to _`0.x`_. For example, _`length_95%_HPD`_ will be changed to _`length_0.95_HPD`_.
 
-Not only tree structure but also all the features inferred by `r pkg_beast`\index{BEAST} will be stored in the `S4` object. These features can be used for tree annotation (Figure @fig-beast). 
+Not only tree structure but also all the features inferred by `r pkg_beast`\index{BEAST} will be stored in the `S4` object. These features can be used for tree annotation (Figure @fig-beast).
 
 #### Parsing IQ-TREE output
 
@@ -537,7 +537,7 @@ Not only tree structure but also all the features inferred by `r pkg_beast`\inde
 Molecular Evolutionary Genetics Analysis (`r pkg_mega`)\index{MEGA} software [@kumar_mega7_2016] supports exporting trees in three distinct formats: Newick, tabular, and Nexus. The Newick file can be parsed using the `read.tree` or `read.newick` functions. MEGA Nexus file is similar to BEAST Nexus and `r Biocpkg("treeio")` [@wang_treeio_2020] provides `read.mega` function to parse the tree.
 
 ```{r}
-file <- system.file("extdata/MEGA7", "mtCDNA_timetree.nex", 
+file <- system.file("extdata/MEGA7", "mtCDNA_timetree.nex",
                     package = "treeio")
 read.mega(file)
 ```
@@ -548,9 +548,9 @@ A MEGA `timetree.nex` may number its tips with a non-consecutive `TRANSLATE` tab
 
 
 ```{r}
-file <- system.file("extdata/MEGA7", "mtCDNA_timetree_tabular.txt", 
+file <- system.file("extdata/MEGA7", "mtCDNA_timetree_tabular.txt",
                     package = "treeio")
-read.mega_tabular(file) 
+read.mega_tabular(file)
 ```
 
 
@@ -684,8 +684,8 @@ branches, *etc.*
 
 
 ```{r fig.width=12, fig.height=10, width=60, warning=FALSE, fig.align="center"}
-raxml_file <- system.file("extdata/RAxML", 
-                          "RAxML_bipartitionsBranchLabels.H3", 
+raxml_file <- system.file("extdata/RAxML",
+                          "RAxML_bipartitionsBranchLabels.H3",
                           package="treeio")
 raxml <- read.raxml(raxml_file)
 raxml
@@ -715,8 +715,7 @@ nhx
 
 Phylip format contains multiple sequence alignment of taxa in Phylip sequence
 format with corresponding Newick tree text that was built from taxon sequences.
-Multiple sequence alignment can be sorted based on the tree structure and displayed at
-the right-hand side of the tree using `r Biocpkg("ggtree")` through the [`msaplot()` function](#sec-msaplot) or in combining with the `r Biocpkg("ggmsa")` package (see also Basic Protocol 5 of [@yu_cp_2020]).
+Multiple sequence alignments can be visualized alongside a phylogenetic tree with the `r Biocpkg("ggmsa")` package (see [@zhou_ggmsa_2022] and Basic Protocol 5 of [@yu_cp_2020]).
 
 ```{r}
 phyfile <- system.file("extdata", "sample.phy", package="treeio")
@@ -746,7 +745,7 @@ In the tibble returned by `get.placements()`, `node` is the node number of the r
 
 The *jtree* is a JSON-based format that was defined in
 this `r Biocpkg("treeio")` package [@wang_treeio_2020] to support tree
-data interchange (see [session 4.3](#sec-write-jtree)).
+data interchange (see [session 3.3](#sec-write-jtree)).
 Phylogenetic tree with associated data can be exported to a single *jtree*
 file using the `write.jtree()` function. The *jtree* can be easily parsed using any
 JSON parser. The *jtree* format contains three keys: tree, data, and meta-data.
@@ -792,7 +791,7 @@ ff <- tibble::tribble(
 
 
 require(kableExtra)
-knitr::kable(ff, booktabs = TRUE) %>% 
+knitr::kable(ff, booktabs = TRUE) %>%
   collapse_rows(columns = 1, latex_hline = "major", valign ="top") %>%
   kable_styling(latex_options = c("striped", "scale_down"),
                 bootstrap_options = c("striped", "hover")) #%>% landscape
@@ -801,7 +800,7 @@ knitr::kable(ff, booktabs = TRUE) %>%
 Here, we used `pml` object which was defined in the `r CRANpkg("phangorn")` package\index{phangorn}, as an example. The `pml()` function computes the likelihood of a phylogenetic tree given a sequence alignment and a model and the `optim.pml()` function optimizes different model parameters. The output is a `pml` object, and it can be converted to a `treedata` object using `as.treedata` provided by `r Biocpkg("treeio")` [@wang_treeio_2020]. The amino acid substitution (ancestral sequence estimated by `pml`) that stored in the `treedata` object can be visualized using `r Biocpkg("ggtree")` as demonstrated in Figure @fig-pmlTree.
 
 
-(ref:pmlTreescap) Converting `pml` object to `treedata` object. 
+(ref:pmlTreescap) Converting `pml` object to `treedata` object.
 
 (ref:pmlTreecap) **Converting `pml` object to `treedata` object.** This allows using `r CRANpkg("tidytree")` to process the tree data as well as using `r Biocpkg("ggtree")` and `r Biocpkg("ggtreeExtra")` to visualize the tree with associated data.
 
@@ -887,4 +886,4 @@ head(beast_tree[["height_median"]])
 Software tools for inferring molecular evolution (*e.g.*, ancestral states, molecular dating\index{molecular dating} and selection pressure, *etc.*) are proliferating, but there is no single data format that is used by all different programs and capable to store different types of phylogenetic data. Most of the software packages have their unique output formats and these formats are not compatible with each other. Parsing software outputs is challenging, which restricts the joint analysis using different tools. The `r Biocpkg("treeio")` package [@wang_treeio_2020] provides a set of functions (Table @tbl-treeio-function) for parsing various types of phylogenetic data files and a set of converters (Table @tbl-treeio-treedata-object) to convert tree-like objects to phylo or treedata objects. These phylogenetic data can be integrated that allow further exploration and comparison. To date, most software tools in the field of molecular evolution are isolated and often not fully compatible with each other's input and output files. These software tools are designed to do their analysis and the outputs are often not readable in other software. No tools have been designed to unify the inference data from different analysis programs. Efficient incorporation of data from different inference methods can enhance the comparison and understanding of the study target, which may help discover new systematic patterns and generate new hypotheses.
 
 
-As phylogenetic trees are growing in their application to identify patterns in an evolutionary context, more different disciplines are employing phylogenetic trees in their research. For example, spatial ecologists may map the geographical positions of the organisms to their phylogenetic trees to understand the biogeography of the species [@schon_age_2015]; disease epidemiologists may incorporate the pathogen sampling time and locations into the phylogenetic analysis to infer the disease transmission dynamics in spatiotemporal space [@he_emergence_2013]; microbiologists may determine the pathogenicity of different pathogen\index{pathogen} strains and map them into their phylogenetic trees to identify the genetic determinants of the pathogenicity [@bosi_comparative_2016]; genomic scientists may use the phylogenetic trees to help taxonomically classify their metagenomic sequence data [@gupta_using_2015]. A robust tool such as `r Biocpkg("treeio")` to import and map different types of data into the phylogenetic tree is important to facilitate these phylogenetics-related research, or `r squote("phylodynamics")`. Such tools could also help integrate different meta-data (time, geography, genotype\index{genotype}, epidemiological information) and analysis results (selective pressure, evolutionary rates) at the highest level and provide a comprehensive understanding of the study organisms. In the field of influenza research, there have been such attempts of studying the phylodynamics\index{phylodynamics} of the influenza virus by mapping different meta-data and analysis results on the same phylogenetic tree and evolutionary timescale [@lam_dissemination_2015]. 
+As phylogenetic trees are growing in their application to identify patterns in an evolutionary context, more different disciplines are employing phylogenetic trees in their research. For example, spatial ecologists may map the geographical positions of the organisms to their phylogenetic trees to understand the biogeography of the species [@schon_age_2015]; disease epidemiologists may incorporate the pathogen sampling time and locations into the phylogenetic analysis to infer the disease transmission dynamics in spatiotemporal space [@he_emergence_2013]; microbiologists may determine the pathogenicity of different pathogen\index{pathogen} strains and map them into their phylogenetic trees to identify the genetic determinants of the pathogenicity [@bosi_comparative_2016]; genomic scientists may use the phylogenetic trees to help taxonomically classify their metagenomic sequence data [@gupta_using_2015]. A robust tool such as `r Biocpkg("treeio")` to import and map different types of data into the phylogenetic tree is important to facilitate these phylogenetics-related research, or `r squote("phylodynamics")`. Such tools could also help integrate different meta-data (time, geography, genotype\index{genotype}, epidemiological information) and analysis results (selective pressure, evolutionary rates) at the highest level and provide a comprehensive understanding of the study organisms. In the field of influenza research, there have been such attempts of studying the phylodynamics\index{phylodynamics} of the influenza virus by mapping different meta-data and analysis results on the same phylogenetic tree and evolutionary timescale [@lam_dissemination_2015].

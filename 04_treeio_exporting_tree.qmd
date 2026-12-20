@@ -48,7 +48,7 @@ format. In my opinion, although [BEAST Nexus
 format](http://beast.community/nexus_metacomments) may not be the best solution,
 it is currently a good approach for storing heterogeneous associated data. The
 beauty of the format is that all the annotated elements are stored within square
-brackets, which are reserved for comments. In this way, existing programs that can read standard Nexus format are able to parse it by ignoring the annotated elements. 
+brackets, which are reserved for comments. In this way, existing programs that can read standard Nexus format are able to parse it by ignoring the annotated elements.
 
 
 ## Exporting Tree Data to *BEAST* Nexus Format
@@ -59,7 +59,7 @@ brackets, which are reserved for comments. In this way, existing programs that c
 The `r Biocpkg("treeio")` package [@wang_treeio_2020] provides the `write.beast()`\index{BEAST} function to export `treedata` object as BEAST Nexus file [@bouckaert_beast_2014].
 With `r Biocpkg("treeio")`, it is easy to convert
 software output to BEAST format if the output can be parsed
-by `r Biocpkg("treeio")` (see [Chapter 2](#chapter1)). 
+by `r Biocpkg("treeio")` (see [Chapter 2](#chapter1)).
 
 Here is an example of converting NHX file to BEAST format:
 
@@ -296,7 +296,7 @@ writeLines(x)
 ```{r}
 library(tidytree)
 N <- Nnode2(phylo)
-fake_data <- tibble(node = 1:N, fake_trait = round(rnorm(N), 2), 
+fake_data <- tibble(node = 1:N, fake_trait = round(rnorm(N), 2),
                     another_trait = round(runif(N), 2))
 fake_tree <- full_join(phylo, fake_data, by = "node")
 # write.beast(fake_tree)
@@ -349,7 +349,7 @@ After merging, the `fake_trait` and `another_trait` stored in `fake_data` will b
 
 Not only Newick tree text can be combined with associated data, but also tree
 data obtained from software output can be combined with external data, as well
-as different tree objects can be merged (for details, see [Chapter 3](#sec-chapter2)).
+as different tree objects can be merged (for details, see [Chapter 4](#sec-chapter2)).
 
 
 ```{r}
@@ -390,7 +390,7 @@ The `r Biocpkg("treeio")` package also supplies
 the `read.beast()` function to parse the output file of the `write.beast()` function. Although
 with `r Biocpkg("treeio")`, the R community has the ability to
 manipulate BEAST Nexus format and process tree data, there is still a lacking
-library/package for parsing BEAST files in other programming languages. 
+library/package for parsing BEAST files in other programming languages.
 
 [JSON](https://www.json.org/) (JavaScript Object Notation) is a lightweight data-interchange format and
 is widely supported in almost all modern programming languages. To make it easy
@@ -401,7 +401,7 @@ exporting a tree with data in the `jtree` format, which is JSON-based and can be
 
 ```{r}
 #| echo: false
-tree3 <- tree_subset(tree2, node=24, levels_back=0) 
+tree3 <- tree_subset(tree2, node=24, levels_back=0)
 ```
 
 ```{r}
@@ -409,7 +409,7 @@ tree3 <- tree_subset(tree2, node=24, levels_back=0)
 # write.jtree(tree2)
 
 # to save space, use a subtree
-tree3 <- tree_subset(tree2, node=24, levels_back=0) 
+tree3 <- tree_subset(tree2, node=24, levels_back=0)
 write.jtree(tree3)
 ```
 
@@ -504,7 +504,7 @@ writeLines(x)
 
 The `jtree` file can be directly imported as a `treedata` object using
 the `read.jtree()` function provided also
-in `r Biocpkg("treeio")` package (see also [session 2.3.2.13](#jtree)).
+in `r Biocpkg("treeio")` package (see also [session 2.4.2.13](#jtree)).
 
 ```{r}
 read.jtree(jtree_file)
@@ -512,4 +512,4 @@ read.jtree(jtree_file)
 
 ## Summary {#sec-summary3}
 
-Phylogenetic tree-associated data is often stored in a separate file and needs the expertise to map the data to the tree structure. Lacking standardization to store and represent phylogeny and associated data makes it difficult for researchers to access and integrate the phylogenetic data into their studies. The `r Biocpkg("treeio")`\index{treeio} package provides functions to import phylogeny with associated data from several sources, including analysis findings from commonly used software and external data such as experimental data, clinical data, or meta-data. These trees and their associated data can be exported into a single file as `BEAST` or `jtree` formats, and the output file can be parsed back to R by `r Biocpkg("treeio")` and the data is easy to access. The input and output utilities supplied by `r Biocpkg("treeio")` package lay the foundation for phylogenetic data integration for downstream comparative study and visualization. It creates the possibility of integrating a tree with associated data from different sources and extends the applications of phylogenetic analysis in different disciplines. 
+Phylogenetic tree-associated data is often stored in a separate file and needs the expertise to map the data to the tree structure. Lacking standardization to store and represent phylogeny and associated data makes it difficult for researchers to access and integrate the phylogenetic data into their studies. The `r Biocpkg("treeio")`\index{treeio} package provides functions to import phylogeny with associated data from several sources, including analysis findings from commonly used software and external data such as experimental data, clinical data, or meta-data. These trees and their associated data can be exported into a single file as `BEAST` or `jtree` formats, and the output file can be parsed back to R by `r Biocpkg("treeio")` and the data is easy to access. The input and output utilities supplied by `r Biocpkg("treeio")` package lay the foundation for phylogenetic data integration for downstream comparative study and visualization. It creates the possibility of integrating a tree with associated data from different sources and extends the applications of phylogenetic analysis in different disciplines.

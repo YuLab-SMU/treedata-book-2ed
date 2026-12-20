@@ -149,10 +149,10 @@ The reason for this issue is that `r CRANpkg("ggplot2")` can't auto-adjust `xlim
 ```r
 library(ggtree)
 ## example tree from https://support.bioconductor.org/p/72398/
-tree <- read.tree(text= paste("(Organism1.006G249400.1:0.03977,", 
+tree <- read.tree(text= paste("(Organism1.006G249400.1:0.03977,",
     "(Organism2.022118m:0.01337,(Organism3.J34265.1:0.00284,",
     "Organism4.G02633.1:0.00468)0.51:0.0104):0.02469);"))
-p <- ggtree(tree) + geom_tiplab()  
+p <- ggtree(tree) + geom_tiplab()
 ```
 
 In this example, the tip labels displayed in Figure @fig-truncatedTip-1 are truncated. This is because the units are in two different spaces (data and pixel). Users can use `xlim` to allocate more spaces for tip labels (Figure @fig-truncatedTip-2).
@@ -164,7 +164,7 @@ p + xlim(0, 0.08)
 Another solution is to set `clip = "off"` to allow drawing outside of the plot panel. We may also need to set `plot.margin` to allocate more spaces for margin (Figure @fig-truncatedTip-3).
 
 ```r
-p + coord_cartesian(clip = 'off') + 
+p + coord_cartesian(clip = 'off') +
   theme_tree2(plot.margin=margin(6, 120, 6, 6))
 ```
 
@@ -192,14 +192,14 @@ library(ggtree)
 tree<-read.tree(text="(Organism1.006G249400.1:0.03977,(Organism2.022118m:0.01337,(Organism3.J34265.1:0.00284,Organism4.G02633.1:0.00468)0.51:0.0104):0.02469);")
 p <- ggtree(tree) + geom_tiplab()
 p2 <- ggtree(tree) + geom_tiplab() + xlim(0, 0.1)
-p3 <- p + coord_cartesian(clip = 'off') + 
+p3 <- p + coord_cartesian(clip = 'off') +
   theme_tree2(plot.margin=margin(6, 140, 6, 6))
 p
 p2
 p3
 ```
 
-The third solution is to use `hexpand()` as demonstrated in [session 16.4.2](#sec-ggexpand). 
+The third solution is to use `hexpand()` as demonstrated in [session 20.4.2](#sec-ggexpand).
 
 
 For rectangular/dendrogram layout trees, users can display tip labels as *y*-axis labels. In this case, no matter how long the labels are, they will not be truncated (see Figure @fig-tiplab-3).
@@ -212,17 +212,17 @@ If you want to modify tip labels of the tree, you can use `treeio::rename_taxa()
 
 ```{r}
 tree <- read.tree(text = "((A, B), (C, D));")
-d <- data.frame(label = LETTERS[1:4], 
+d <- data.frame(label = LETTERS[1:4],
                 label2 = c("sunflower", "tree", "snail", "mushroom"))
 
-## rename_taxa use 1st column as key and 2nd column as value by default                
+## rename_taxa use 1st column as key and 2nd column as value by default
 ## rename_taxa(tree, d)
 rename_taxa(tree, d, label, label2) %>% write.tree
 ```
 
-If the input tree object is a `treedata` instance, you can use `write.beast()` to export the tree with associated data to a BEAST compatible NEXUS file (see [Chapter 4](#sec-chapter3)).
+If the input tree object is a `treedata` instance, you can use `write.beast()` to export the tree with associated data to a BEAST compatible NEXUS file (see [Chapter 3](#sec-chapter3)).
 
-Renaming phylogeny tip labels seems not to be a good idea, since it may introduce problems when mapping the original sequence alignment to the tree. Personally, I recommend storing the new labels as a tip annotation in `treedata` object. 
+Renaming phylogeny tip labels seems not to be a good idea, since it may introduce problems when mapping the original sequence alignment to the tree. Personally, I recommend storing the new labels as a tip annotation in `treedata` object.
 
 ```{r}
 #| label: = F
@@ -275,11 +275,11 @@ d <- data.frame(label = tree$tip.label, genus = genus,
                 species = species, geo = geo)
 
 library(glue)
-d2 <- dplyr::mutate(d, 
+d2 <- dplyr::mutate(d,
   lab = glue("italic({genus})~bolditalic({species})~({geo})"),
   color = c("#E495A5", "#ABB065", "#39BEB1", "#ACA4E2"),
   name = glue("<i style='color:{color}'>{genus} **{species}**</i> ({geo})")
-) 
+)
 
 p1 <- ggtree(tree) %<+% d2 + xlim(NA, 6) +
     geom_tiplab(aes(label=lab), parse=T)
@@ -292,9 +292,9 @@ Using Markdown or HTML to format text may be easier, and this is supported via t
 #| eval: false
 library(ggtext)
 
-p2 <- ggtree(tree) %<+% d2 + 
-  geom_richtext(data=td_filter(isTip), 
-                aes(label=name), label.color=NA) + 
+p2 <- ggtree(tree) %<+% d2 +
+  geom_richtext(data=td_filter(isTip),
+                aes(label=name), label.color=NA) +
   hexpand(.3)
 
 p1
@@ -364,10 +364,10 @@ Users can use the `r CRANpkg("ggrepel")` package to repel overlapping text label
 #| out-width: '100%'
 library(ggrepel)
 library(ggtree)
-raxml_file <- system.file("extdata/RAxML", 
+raxml_file <- system.file("extdata/RAxML",
                     "RAxML_bipartitionsBranchLabels.H3", package="treeio")
 raxml <- read.raxml(raxml_file)
-ggtree(raxml) + geom_label_repel(aes(label=bootstrap, fill=bootstrap)) + 
+ggtree(raxml) + geom_label_repel(aes(label=bootstrap, fill=bootstrap)) +
   theme(legend.position = c(.1, .8)) + scale_fill_viridis_c()
 ```
 
@@ -390,7 +390,7 @@ If you want to only display a subset of *bootstrap* (*e.g.*, bootstrap > 80), yo
 #| out-width: '100%'
 nwk <- system.file("extdata/RAxML","RAxML_bipartitions.H3", package='treeio')
 tr <- read.tree(nwk)
-ggtree(tr) + geom_label2(aes(label=label, 
+ggtree(tr) + geom_label2(aes(label=label,
       subset = !is.na(as.numeric(label)) & as.numeric(label) > 80))
 ```
 
@@ -402,7 +402,7 @@ ggtree(tr) + geom_nodelab(geom='label', aes(label=support, subset=support > 80))
 ```
 
 
-<!-- 
+<!--
 
 Another solution is converting the bootstrap value outside `ggtree`.
 
@@ -424,7 +424,7 @@ Software that writes Newick is free to number internal nodes however it likes, s
 
 ### Plot the same tree as in `plot.phylo()`
 
-By default, `ggtree()` ladderizes the input tree so that the tree will appear less cluttered. This is the reason why the tree visualized by `ggtree()` is different from the one using `plot.phylo()` which displays a non-ladderized tree. To disable the ladderize effect, users can pass the parameter `ladderize = FALSE` to the `ggtree()` function as demonstrated in Figure @fig-ggtreeladderize. 
+By default, `ggtree()` ladderizes the input tree so that the tree will appear less cluttered. This is the reason why the tree visualized by `ggtree()` is different from the one using `plot.phylo()` which displays a non-ladderized tree. To disable the ladderize effect, users can pass the parameter `ladderize = FALSE` to the `ggtree()` function as demonstrated in Figure @fig-ggtreeladderize.
 
 A tree drawn with edge lengths can make very short branches look like polytomies, while viewers that ignore branch lengths show every split as a clean bifurcation. To compare topologies rather than distances, plot with `ggtree(tree, branch.length = "none")` (`ggtree#345`). Negative edge lengths are another data-level cause of odd-looking branches: distance-based methods such as `ape::nj()` can return them, and fixing the distance matrix or plotting topology only is preferable to treating the result as a rendering bug (`ggtree#305`).
 
@@ -456,7 +456,7 @@ x <- rtree(5)
 ## don't know why throw error when combine them in bookdown
 ## it is OK in interactive R terminal
 
-# plot_list(p1, p2, p3, ncol=3, tag_levels = 'A') 
+# plot_list(p1, p2, p3, ncol=3, tag_levels = 'A')
 ```
 
 ```{r}
@@ -469,13 +469,13 @@ x <- rtree(5)
 #| echo: false
 #| out-width: "100%"
 pg <- readRDS("cache-objs/ladderize-example.rds")
-print(pg) 
+print(pg)
 ```
 
-### Specifying the order of the tips 
+### Specifying the order of the tips
 
 
-The `rotateConstr()` function provided in the `r CRANpkg("ape")` package rotates internal branches based on the specified order of the tips, and the order should be followed when plotting the tree (from bottom to top). As `ggtree()` by default ladderizes the input tree, users need to disable by passing `ladderize = FALSE`. Then the order of the tree will be displayed as expected (Figure @fig-rotateConstr). Users can also extract tip order displayed by `ggtree()` using the `get_taxa_name()` function as demonstrated in [session 16.6.1](#sec-tiporder).  
+The `rotateConstr()` function provided in the `r CRANpkg("ape")` package rotates internal branches based on the specified order of the tips, and the order should be followed when plotting the tree (from bottom to top). As `ggtree()` by default ladderizes the input tree, users need to disable by passing `ladderize = FALSE`. Then the order of the tree will be displayed as expected (Figure @fig-rotateConstr). Users can also extract tip order displayed by `ggtree()` using the `get_taxa_name()` function as demonstrated in [session 20.6.1](#sec-tiporder).
 
 
 
@@ -521,9 +521,9 @@ m <- MRCA(x, 75, 76)
 y <- groupClade(x, m)
 
 ## A
-p <- p1 <- ggtree(y, aes(linetype = group)) + 
-  geom_tiplab(size = 2) + 
-  theme(legend.position = 'none') 
+p <- p1 <- ggtree(y, aes(linetype = group)) +
+  geom_tiplab(size = 2) +
+  theme(legend.position = 'none')
 
 ## B
 p$data[p$data$node %in% c(75, 76), "x"] <- mean(p$data$x)
@@ -545,7 +545,7 @@ The `r CRANpkg("ggbreak")` example above truncates the axis of a rectangular tre
 
 Sometimes there are known branches that are not in the tree, but we would like to have them on the tree. Another common scenario is when we have a new sequence species and would like to update the reference tree with this species by inferring its evolutionary position.
 
-Users can use `phytools::bind.tip()` [@revell_phytools_2012] to attach a new tip to a tree. With `r CRANpkg("tidytree")`, it is easy to add an annotation to differentiate newly introduced and original branches and to reflect the uncertainty of the added branch splits off, as demonstrated in Figure @fig-bindTip. 
+Users can use `phytools::bind.tip()` [@revell_phytools_2012] to attach a new tip to a tree. With `r CRANpkg("tidytree")`, it is easy to add an annotation to differentiate newly introduced and original branches and to reflect the uncertainty of the added branch splits off, as demonstrated in Figure @fig-bindTip.
 
 
 
@@ -575,17 +575,17 @@ d$sd[parent(d, 'U')$node] <- 0.05
 
 tr3 <- as.treedata(d)
 ggtree(tr3, aes(linetype=type)) +  geom_tiplab() +
-  geom_errorbarh(aes(xmin=x-sd, xmax=x+sd, y = y - 0.3), 
+  geom_errorbarh(aes(xmin=x-sd, xmax=x+sd, y = y - 0.3),
                 linetype='dashed', height=0.1) +
-  scale_linetype_manual(values = c("newly introduced" = "dashed", 
-                                   "original" = "solid")) + 
-  theme(legend.position=c(.8, .2)) 
-``` 
+  scale_linetype_manual(values = c("newly introduced" = "dashed",
+                                   "original" = "solid")) +
+  theme(legend.position=c(.8, .2))
+```
 
 
 ### Change colors or line types of arbitrarily selected branches
 
-If you want to color or change line types of specific branches, you only need to prepare a data frame with variables of branch setting (e.g., selected and unselected). Applying the Method 1 described in [@yu_two_2018] to map the data onto the tree will make it easy to set colors and line types (Figure @fig-btype).  
+If you want to color or change line types of specific branches, you only need to prepare a data frame with variables of branch setting (e.g., selected and unselected). Applying the Method 1 described in [@yu_two_2018] to map the data onto the tree will make it easy to set colors and line types (Figure @fig-btype).
 
 
 
@@ -644,7 +644,7 @@ p1 <- p + geom_nodepoint(aes(subset = node == 13, x = x - .1),
                         size = 5, colour = 'firebrick', shape = 21)
 
 p2 <- p + geom_nodepoint(aes(subset = node == 13, x = x - branch.length * 0.2),
-                        size = 3, colour = 'firebrick') + 
+                        size = 3, colour = 'firebrick') +
        geom_nodepoint(aes(subset = node == 13, x = x - branch.length * 0.8),
                         size = 5, colour = 'steelblue')
 p1
@@ -673,24 +673,24 @@ library(ggplot2)
 set.seed(2019-05-02)
 x <- rtree(30)
 p <- ggtree(x) + geom_tiplab()
-d <- data.frame(label = x$tip.label, 
+d <- data.frame(label = x$tip.label,
                 value = rnorm(30))
-p2 <- p + geom_facet(panel = "Dot", data = d, 
-            geom = geom_point, mapping = aes(x = value)) 
-            
-p2 <- p2 + theme_bw() + 
-    xlim_tree(5) + xlim_expand(c(-5, 5), 'Dot') 
+p2 <- p + geom_facet(panel = "Dot", data = d,
+            geom = geom_point, mapping = aes(x = value))
+
+p2 <- p2 + theme_bw() +
+    xlim_tree(5) + xlim_expand(c(-5, 5), 'Dot')
 
 # .panel is the internal variable used in `geom_facet` for faceting.
-d <- data.frame(.panel = c('Tree', 'Dot'), 
-                lab = c("Distance", "Dot Units"), 
+d <- data.frame(.panel = c('Tree', 'Dot'),
+                lab = c("Distance", "Dot Units"),
                 x=c(2.5,0), y=-2)
 
-p2 + scale_y_continuous(limits=c(0, 31), 
-                        expand=c(0,0), 
+p2 + scale_y_continuous(limits=c(0, 31),
+                        expand=c(0,0),
                         oob=function(x, ...) x) +
-    geom_text(aes(label=lab), data=d) + 
-    coord_cartesian(clip='off')  + 
+    geom_text(aes(label=lab), data=d) +
+    coord_cartesian(clip='off')  +
     theme(plot.margin=margin(6, 6, 40, 6))
 ```
 
@@ -713,7 +713,7 @@ p$layers <- rev(p$layers)
 Another solution is to use `ggplot()` instead of `ggtree()` and `+ geom_tree()` to add the layer of tree structure at the correct position of the layer stack (Figure @fig-treeLayerOrder).
 
 ```r
-ggplot(x) + geom_hilight(node=7, alpha=1) + geom_tree() + theme_tree()     
+ggplot(x) + geom_hilight(node=7, alpha=1) + geom_tree() + theme_tree()
 ```
 
 
@@ -745,7 +745,7 @@ ggplot(x) + geom_hilight(node=7, alpha=1) + geom_tree() + theme_tree()
 
 ## Enlarge Center Space in Circular/Fan Layout Tree {#sec-faq-enlarge-center-space}
 
-This question for enlarging center space in circular/fan layout tree was asked several times^[<https://groups.google.com/d/msg/bioc-ggtree/gruC4FztU8I/mwavqWCXAQAJ>, <https://groups.google.com/d/msg/bioc-ggtree/UoGQekWHIvw/ZswUUZKSGwAJ> and <https://github.com/GuangchuangYu/ggtree/issues/95>], and a published example can be found in [@barton_broad_2016]. Increasing the percentage of center white space in a circular tree is useful to avoid overlapping tip labels and to increase the readability of the tree by moving all nodes and branches further out. This can be done simply by using `xlim()` or `hexpand()` to allocate more space (Figure @fig-circular-space-1), just like in Figure @fig-layout2-7, or assigning a long root branch that is similar to the "Root Length" parameter in `r pkg_figtree` (Figure @fig-circular-space-2). 
+This question for enlarging center space in circular/fan layout tree was asked several times^[<https://groups.google.com/d/msg/bioc-ggtree/gruC4FztU8I/mwavqWCXAQAJ>, <https://groups.google.com/d/msg/bioc-ggtree/UoGQekWHIvw/ZswUUZKSGwAJ> and <https://github.com/GuangchuangYu/ggtree/issues/95>], and a published example can be found in [@barton_broad_2016]. Increasing the percentage of center white space in a circular tree is useful to avoid overlapping tip labels and to increase the readability of the tree by moving all nodes and branches further out. This can be done simply by using `xlim()` or `hexpand()` to allocate more space (Figure @fig-circular-space-1), just like in Figure @fig-layout2-7, or assigning a long root branch that is similar to the "Root Length" parameter in `r pkg_figtree` (Figure @fig-circular-space-2).
 
 
 
@@ -810,7 +810,7 @@ Only the `x` column of `p$data` needs to be moved; branch lengths are preserved.
 
 ## Remove Blank Margins for Circular Layout Tree {#sec-circular-blank}
 
-For plots in polar coordinates, such as a circular layout tree, it is very common that extra spaces will be generated. 
+For plots in polar coordinates, such as a circular layout tree, it is very common that extra spaces will be generated.
 
 If you are using `Rmarkdown`, you can set the following options for `r CRANpkg("knitr")` to remove extra white space automatically.
 
@@ -877,14 +877,14 @@ ggsave(filename = f, plot = p, width=7, height=7)
 x <- image_read(f, density=300)
 y <- image_trim(x)
 
-panel_border <- theme(panel.border=element_rect(colour='black', 
+panel_border <- theme(panel.border=element_rect(colour='black',
                                             fill=NA, size=2))
 xx <- image_ggplot(x) + panel_border
 yy <- image_ggplot(y) + panel_border
 
 xx
 yy
-``` 
+```
 
 
 ## Edit Tree Graphic Details {#sec-export-edit}

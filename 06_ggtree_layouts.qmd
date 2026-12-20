@@ -23,7 +23,7 @@ source("software-link.R")
 There are many software packages and web tools that are designed for displaying phylogenetic trees, such as `r pkg_treeview` [@page_visualizing_2002], `r pkg_figtree`\index{FigTree}, `r pkg_treedyn` [@chevenet_treedyn:_2006], *Dendroscope* [@huson_dendroscope_2012], `r pkg_evolview`\index{EvolView} [@he_evolview_2016], and `r pkg_itol`\index{iTOL} [@letunic_interactive_2007], *etc*. Only a few of them, such as `r pkg_figtree`, `r pkg_treedyn` and `r pkg_itol`, allow users to annotate the trees with colored branches, highlighted clades with tree features. However, their pre-defined annotating functions are usually limited to some specific phylogenetic data. As phylogenetic trees are becoming more widely used in multidisciplinary studies, there is an increasing need to incorporate various types of phylogenetic covariates and other associated data from different sources into the trees for visualizations and further analyses. For instance, the influenza virus has a wide host range, diverse and dynamic genotypes, and characteristic transmission behaviors that are mostly associated with the virus's evolution and essentially among themselves. Therefore, in addition to standalone applications that focus on each of the specific analysis and data types, researchers studying molecular evolution need a robust and programmable platform that allows the high levels of integration and visualization of many of these different aspects of data (raw or from other primary analyses) over the phylogenetic trees to identify their associations and patterns.
 
 
-To fill this gap, we developed `r Biocpkg("ggtree")`\index{ggtree} [@yu_ggtree:_2017], a package for the R programming language [@rstats] released under the Bioconductor\index{Bioconductor} project [@gentleman_bioconductor_2004]. The `r Biocpkg("ggtree")` is built to work with `treedata` objects (see Chapters [1](#chapter1) and [9](#sec-chapter9)), and display tree graphics with the `r CRANpkg("ggplot2")` package [@wickham_ggplot2_2016] that was based on the grammar of graphics [@wilkinson_grammar_2005]. 
+To fill this gap, we developed `r Biocpkg("ggtree")`\index{ggtree} [@yu_ggtree:_2017], a package for the R programming language [@rstats] released under the Bioconductor\index{Bioconductor} project [@gentleman_bioconductor_2004]. The `r Biocpkg("ggtree")` is built to work with `treedata` objects (see Chapters [2](#chapter1) and [14](#sec-chapter9)), and display tree graphics with the `r CRANpkg("ggplot2")` package [@wickham_ggplot2_2016] that was based on the grammar of graphics [@wilkinson_grammar_2005].
 
 
 The R language is increasingly used in phylogenetics. However, a comprehensive package, designed for viewing and annotating phylogenetic trees, particularly with complex data integration, is not yet available. Most of the R packages in phylogenetics focus on specific statistical analyses rather than viewing and annotating the trees with more generalized phylogeny-associated data. Some packages, including `r CRANpkg("ape")`\index{ape} [@paradis_ape_2004] and `r CRANpkg("phytools")` [@revell_phytools_2012], which are capable of displaying and annotating trees, are developed using the base graphics system of R. In particular, `r CRANpkg("ape")` is one of the fundamental packages for phylogenetic analysis and data processing. However, the base graphics system is relatively difficult to extend and limits the complexity of the tree figure to be displayed. `r CRANpkg("OutbreakTools")` [@jombart_outbreaktools_2014] and `r Biocpkg("phyloseq")` [@mcmurdie_phyloseq_2013] extended `r CRANpkg("ggplot2")` to plot phylogenetic trees. The `r CRANpkg("ggplot2")` system of graphics allows rapid customization and exploration of design solutions. However, these packages were designed for epidemiology and microbiome data respectively and did not aim to provide a general solution for tree visualization\index{visualization} and annotation\index{annotation}. The `r Biocpkg("ggtree")` package also inherits versatile properties of `r CRANpkg("ggplot2")`, and more importantly allows constructing complex tree figures by freely combining multiple layers of annotations (see also [Chapter 9](#sec-chapter5)) using the tree associated data imported from different sources (see detailed in [Chapter 2](#chapter1) and [@wang_treeio_2020]).
@@ -67,8 +67,8 @@ knitr::kable(geoms, booktabs = TRUE) %>%
 ```
 
 
-To view a phylogenetic tree, we first need to parse the tree file into `R`. 
-The `r Biocpkg("treeio")` package is able to parse diverse annotation data from different software outputs into `S4` phylogenetic data objects (see also [Chapter 2](#chapter1)). The `r Biocpkg("ggtree")` package mainly utilizes these `S4` objects to display and annotate the tree. Other R packages defined `S3`/`S4` classes to store phylogenetic trees with domain-specific associated data, including `phylo4` and `phylo4d` defined in the `r CRANpkg("phylobase")` package, `obkdata` defined in the `r CRANpkg("OutbreakTools")` package, and `phyloseq` defined in the `r Biocpkg("phyloseq")` package, *etc*. All these tree objects are also supported in `r Biocpkg("ggtree")` and their specific annotation data can be used to annotate the tree directly in `r Biocpkg("ggtree")` (see also [Chapter 8](#sec-chapter9)). Such compatibility of `r Biocpkg("ggtree")` facilitates the integration of data and analysis results. In addition, `r Biocpkg("ggtree")` also supports other tree-like structures, including [dendrogram](#sec-dendrogram) and [tree graphs](#sec-igraph).
+To view a phylogenetic tree, we first need to parse the tree file into `R`.
+The `r Biocpkg("treeio")` package is able to parse diverse annotation data from different software outputs into `S4` phylogenetic data objects (see also [Chapter 2](#chapter1)). The `r Biocpkg("ggtree")` package mainly utilizes these `S4` objects to display and annotate the tree. Other R packages defined `S3`/`S4` classes to store phylogenetic trees with domain-specific associated data, including `phylo4` and `phylo4d` defined in the `r CRANpkg("phylobase")` package, `obkdata` defined in the `r CRANpkg("OutbreakTools")` package, and `phyloseq` defined in the `r Biocpkg("phyloseq")` package, *etc*. All these tree objects are also supported in `r Biocpkg("ggtree")` and their specific annotation data can be used to annotate the tree directly in `r Biocpkg("ggtree")` (see also [Chapter 14](#sec-chapter9)). Such compatibility of `r Biocpkg("ggtree")` facilitates the integration of data and analysis results. In addition, `r Biocpkg("ggtree")` also supports other tree-like structures, including [dendrogram](#sec-dendrogram) and [tree graphs](#sec-igraph).
 
 
 ### Basic Tree Visualization
@@ -156,7 +156,7 @@ p4
 
 ### Layouts of a phylogenetic tree {#sec-tree-layouts}
 
-Viewing phylogenetic with `r Biocpkg("ggtree")` is quite simple, just pass the tree object to the `ggtree()` function. We have developed several types of layouts for tree presentation (Figure @fig-layout), including *rectangular* (by default), *roundrect* (rounded rectangular), *ellipse*, *slanted*, *circular*, *fan*, *spiral* (Figure @fig-spiral), *crown* (Figure @fig-crown), *unrooted*\index{unrooted} (equal angle, daylight, and TreeAndLeaf-inspired methods), time-scaled, and two-dimensional layouts\index{tree layout}. 
+Viewing phylogenetic with `r Biocpkg("ggtree")` is quite simple, just pass the tree object to the `ggtree()` function. We have developed several types of layouts for tree presentation (Figure @fig-layout), including *rectangular* (by default), *roundrect* (rounded rectangular), *ellipse*, *slanted*, *circular*, *fan*, *spiral* (Figure @fig-spiral), *crown* (Figure @fig-crown), *unrooted*\index{unrooted} (equal angle, daylight, and TreeAndLeaf-inspired methods), time-scaled, and two-dimensional layouts\index{tree layout}.
 
 Set the layout when constructing the tree with `ggtree(tree, layout = "circular")`, or apply a layout layer such as `layout_circular()` to an existing plot. Although the help page for `geom_tree()` still lists a `layout` argument, that is not the way to change the layout of a `ggplot() + geom_tree()` plot (`ggtree#352`). For label placement, note that `geom_tiplab()` uses `offset`, whereas `geom_nodelab()` uses `nudge_x`/`nudge_y` inherited from `geom_text()`; `geom_nodelab()` works in both rectangular and circular layouts.
 
@@ -303,7 +303,7 @@ ggtree(tree) + layout_inward_circular(xlim=15)
 
 `layout_dendrogram()` can be combined with `theme_tree2()` on a time-scaled tree — the axis keeps calendar-year labels on the reversed axis — and with `geom_inset()` to place pies or bars at nodes; both combinations were fixed in recent releases (4.5.1.003 and 4.2.0 respectively: `ggtree#598`, `ggtree#635`). Note that the dendrogram y-axis runs from 0 at the tips upwards to the root height, so an order that looks reversed compared with a rectangular phylogram is correct (`ggtree#689`). If insets or axis labels still misbehave, update `ggtree` before reversing scales by hand.
 
-When starting from an `hclust` object, convert it only if you want a `phylo`: `ape::as.phylo(hclust)` deliberately replaces the clustering heights with equal edge lengths, so a phylogram drawn from it looks uniformly spaced. To keep the original heights, pass the `hclust` object directly to `ggtree(hc, layout = "dendrogram") + theme_dendrogram()` (`ggtree#556`). The `r Biocpkg("ggtreeDendro")` package wraps this pattern in `autoplot()` methods; see [Section 8.3](#sec-dendrogram).
+When starting from an `hclust` object, convert it only if you want a `phylo`: `ape::as.phylo(hclust)` deliberately replaces the clustering heights with equal edge lengths, so a phylogram drawn from it looks uniformly spaced. To keep the original heights, pass the `hclust` object directly to `ggtree(hc, layout = "dendrogram") + theme_dendrogram()` (`ggtree#556`). The `r Biocpkg("ggtreeDendro")` package wraps this pattern in `autoplot()` methods; see [Chapter 16](#sec-dendrogram).
 
 
 
@@ -385,7 +385,7 @@ pp1 <- cowplot::plot_grid(
 require(ggplotify)
 
 pp2 <- cowplot::plot_grid(
-    ggplotify::as.ggplot(p + layout_circular(), scale=1.2, hjust=-.1), 
+    ggplotify::as.ggplot(p + layout_circular(), scale=1.2, hjust=-.1),
     ggplotify::as.ggplot(p + layout_fan(angle=90), scale=1.2),
     ggplotify::as.ggplot(p + layout_inward_circular(xlim=4) + geom_tiplab(hjust=1), scale=1.2, hjust=.1),
     ncol=3, labels = LETTERS[4:6])
@@ -560,7 +560,7 @@ ggtree(tree_crown, layout = "crown", crown.ratio = 0.45) +
 ```
 
 
-**Timescaled layout.** For a timescaled tree\index{time-scaled tree}, the most recent sampling date must be specified via the `mrsd` parameter, and `ggtree()` will scale the tree by sampling (tip) and divergence (internal node) time, and a timescale axis will be displayed under the tree by default. Users can use the `r CRANpkg("deeptime")` package to add geologic timescale (e.g., periods and eras) to a `ggtree()` plot. 
+**Timescaled layout.** For a timescaled tree\index{time-scaled tree}, the most recent sampling date must be specified via the `mrsd` parameter, and `ggtree()` will scale the tree by sampling (tip) and divergence (internal node) time, and a timescale axis will be displayed under the tree by default. Users can use the `r CRANpkg("deeptime")` package to add geologic timescale (e.g., periods and eras) to a `ggtree()` plot.
 
 
 
@@ -572,7 +572,7 @@ ggtree(tree_crown, layout = "crown", crown.ratio = 0.45) +
 #| fig-scap: "Timescaled layout"
 #| out-extra: ''
 #| fig-height: 4.5
-beast_file <- system.file("examples/MCC_FluA_H3.tree", 
+beast_file <- system.file("examples/MCC_FluA_H3.tree",
                           package="ggtree")
 beast_tree <- read.beast(beast_file)
 ggtree(beast_tree, mrsd="2013-01-01") + theme_tree2()
@@ -597,33 +597,33 @@ In this example, we used the previous timescaled tree of H3 human and swine infl
 #| out-width: '100%'
 NAG_file <- system.file("examples/NAG_inHA1.txt", package="ggtree")
 
-NAG.df <- read.table(NAG_file, sep="\t", header=FALSE, 
+NAG.df <- read.table(NAG_file, sep="\t", header=FALSE,
                      stringsAsFactors = FALSE)
 NAG <- NAG.df[,2]
 names(NAG) <- NAG.df[,1]
 
 ## separate the tree by host species
 tip <- as.phylo(beast_tree)$tip.label
-beast_tree <- groupOTU(beast_tree, tip[grep("Swine", tip)], 
+beast_tree <- groupOTU(beast_tree, tip[grep("Swine", tip)],
                        group_name = "host")
 
-p <- ggtree(beast_tree, aes(color=host), mrsd="2013-01-01", 
-            yscale = "label", yscale_mapping = NAG) + 
+p <- ggtree(beast_tree, aes(color=host), mrsd="2013-01-01",
+            yscale = "label", yscale_mapping = NAG) +
   theme_classic() + theme(legend.position='none') +
-  scale_color_manual(values=c("blue", "red"), 
+  scale_color_manual(values=c("blue", "red"),
                      labels=c("human", "swine")) +
   ylab("Number of predicted N-linked glycosylation sites")
 
 ## (optional) add more annotations to help interpretation
 p + geom_nodepoint(color="grey", size=3, alpha=.8) +
   geom_rootpoint(color="black", size=3) +
-  geom_tippoint(size=3, alpha=.5) + 
+  geom_tippoint(size=3, alpha=.5) +
   annotate("point", 1992, 5.6, size=3, color="black") +
   annotate("point", 1992, 5.4, size=3, color="grey") +
   annotate("point", 1991.6, 5.2, size=3, color="blue") +
-  annotate("point", 1992, 5.2, size=3, color="red") + 
+  annotate("point", 1992, 5.2, size=3, color="red") +
   annotate("text", 1992.3, 5.6, hjust=0, size=4, label="Root node") +
-  annotate("text", 1992.3, 5.4, hjust=0, size=4, 
+  annotate("text", 1992.3, 5.4, hjust=0, size=4,
            label="Internal nodes") +
   annotate("text", 1992.3, 5.2, hjust=0, size=4,
            label="Tip nodes (blue: human; red: swine)")
@@ -712,7 +712,7 @@ p4
 ```
 
 
-Treescale is not restricted to evolution distance, `r Biocpkg('treeio')` can rescale the tree with other numerical variables (details described in [session 3.4](#sec-rescale-treeio)), and `r Biocpkg("ggtree")` allows users to specify a numerical variable to serve as branch length for visualization (details described in [session 7.3](#rescale-tree)).
+Treescale is not restricted to evolution distance, `r Biocpkg('treeio')` can rescale the tree with other numerical variables (details described in [session 4.4](#sec-rescale-treeio)), and `r Biocpkg("ggtree")` allows users to specify a numerical variable to serve as branch length for visualization (details described in [session 8.3](#rescale-tree)).
 
 
 ### Displaying nodes/tips {#sec-geom-nodepoint}
@@ -724,11 +724,11 @@ Showing all the internal nodes and tips in the tree can be done by adding a laye
 #| fig-height: 3
 #| fig-align: "center"
 #| eval: false
-ggtree(tree) + 
+ggtree(tree) +
     geom_point(aes(shape=isTip, color=isTip), size=3)
 
-p <- ggtree(tree) + 
-    geom_nodepoint(color="#b5e521", alpha=1/4, size=10) 
+p <- ggtree(tree) +
+    geom_nodepoint(color="#b5e521", alpha=1/4, size=10)
 p + geom_tippoint(color="#FDAC4F", shape=8, size=3)
 ```
 
@@ -772,7 +772,7 @@ p + geom_tiplab(size=3, color="purple")
 
 The `geom_tiplab()` layer not only supports using *text* or *label* geom to display labels, but
 it also supports *image* geom to label tip with image files (see [Chapter 11](#sec-chapter7)). A corresponding
-geom, `geom_nodelab()` is also provided for displaying node labels. 
+geom, `geom_nodelab()` is also provided for displaying node labels.
 
 
 For *circular* and *unrooted* layouts, `r Biocpkg('ggtree')` supports rotating node labels according to the angles of the branches (Figure @fig-tiplab-2).

@@ -12,12 +12,12 @@ library("treeio")
 library("ggtree")
 library("yulab.utils")
 source("software-link.R")
-```                                                                                                                                                                     
+```
 
 
 ## Visualizing and Annotating Tree Using Grammar of Graphics
 
-The `r Biocpkg("ggtree")` [@yu_ggtree:_2017] is designed for a more general-purpose or a specific type of tree visualization and annotation. It supports the grammar of graphics\index{grammar of graphics} implemented in `r CRANpkg("ggplot2")` and users can freely visualize/annotate a tree by combining several annotation layers. 
+The `r Biocpkg("ggtree")` [@yu_ggtree:_2017] is designed for a more general-purpose or a specific type of tree visualization and annotation. It supports the grammar of graphics\index{grammar of graphics} implemented in `r CRANpkg("ggplot2")` and users can freely visualize/annotate a tree by combining several annotation layers.
 
 
 
@@ -34,9 +34,9 @@ treetext <- "(((ADH2:0.1[&&NHX:S=human], ADH1:0.11[&&NHX:S=human]):
   ADH3:0.13[&&NHX:S=yeast], ADH2:0.12[&&NHX:S=yeast],
   ADH1:0.11[&&NHX:S=yeast]):0.1[&&NHX:S=Fungi])[&&NHX:D=N];"
 tree <- read.nhx(textConnection(treetext))
-p = ggtree(tree) + geom_tiplab() + 
-  geom_label(aes(x=branch, label=S), fill='lightgreen') + 
-  geom_label(aes(label=D), fill='steelblue') + 
+p = ggtree(tree) + geom_tiplab() +
+  geom_label(aes(x=branch, label=S), fill='lightgreen') +
+  geom_label(aes(label=D), fill='steelblue') +
   geom_text(aes(label=B), hjust=-.5)
 p <- p + xlim(NA, 0.28)
 ```
@@ -52,9 +52,9 @@ treetext = "(((ADH2:0.1[&&NHX:S=human], ADH1:0.11[&&NHX:S=human]):
 ADH3:0.13[&&NHX:S=yeast], ADH2:0.12[&&NHX:S=yeast],
 ADH1:0.11[&&NHX:S=yeast]):0.1[&&NHX:S=Fungi])[&&NHX:D=N];"
 tree <- read.nhx(textConnection(treetext))
-ggtree(tree) + geom_tiplab() + 
-  geom_label(aes(x=branch, label=S), fill='lightgreen') + 
-  geom_label(aes(label=D), fill='steelblue') + 
+ggtree(tree) + geom_tiplab() +
+  geom_label(aes(x=branch, label=S), fill='lightgreen') +
+  geom_label(aes(label=D), fill='steelblue') +
   geom_text(aes(label=B), hjust=-.5)
 ```
 
@@ -131,7 +131,7 @@ knitr::kable(geoms, booktabs = TRUE) %>%
 
 The `r Biocpkg("ggtree")` [@yu_ggtree:_2017] implements `geom_cladelab()` layer to annotate a selected clade with a bar indicating the clade with a corresponding label\index{geom\textunderscore cladelab}.
 
-The `geom_cladelab()` layer accepts a selected internal node number and labels the corresponding clade automatically (Figure @fig-cladelabel-1). To get the internal node number, please refer to [Chapter 3](#sec-accesor-tidytree). 
+The `geom_cladelab()` layer accepts a selected internal node number and labels the corresponding clade automatically (Figure @fig-cladelabel-1). To get the internal node number, please refer to [Section 4.1.3](#sec-accesor-tidytree).
 
 
 ```{r}
@@ -143,13 +143,13 @@ p + geom_cladelab(node=45, label="test label") +
     geom_cladelab(node=34, label="another clade")
 ```
 
-Users can set the parameter, `align = TRUE`, to align the clade label, `offset`, to adjust the position and color to set the color of the bar and label text, *etc.* (Figure @fig-cladelabel-2). 
+Users can set the parameter, `align = TRUE`, to align the clade label, `offset`, to adjust the position and color to set the color of the bar and label text, *etc.* (Figure @fig-cladelabel-2).
 
 
 ```{r}
-p + geom_cladelab(node=45, label="test label", align=TRUE,  
+p + geom_cladelab(node=45, label="test label", align=TRUE,
                   offset = .2, textcolor='red', barcolor='red') +
-    geom_cladelab(node=34, label="another clade", align=TRUE, 
+    geom_cladelab(node=34, label="another clade", align=TRUE,
                   offset = .2, textcolor='blue', barcolor='blue')
 ```
 
@@ -158,7 +158,7 @@ Users can change the `angle` of the clade label text and relative position from 
 Set `parse = TRUE` to render a clade label as a plotmath expression. `parse` is an argument of `geom_cladelab()`/`geom_cladelabel()`, not an aesthetic, and should be given outside `aes()`. Older releases silently ignored a plain `parse = TRUE` (only `parse = "emoji"` was handled), so the label was drawn as the literal string; current releases forward it in both the standard and the circular-layout text paths (`ggtree#709`).
 
 ```{r}
-p + geom_cladelab(node=45, label="test label", align=TRUE, angle=270, 
+p + geom_cladelab(node=45, label="test label", align=TRUE, angle=270,
             hjust='center', offset.text=.5, barsize=1.5, fontsize=8) +
     geom_cladelab(node=34, label="another clade", align=TRUE, angle=45)
 ```
@@ -166,7 +166,7 @@ p + geom_cladelab(node=45, label="test label", align=TRUE, angle=270,
 Users can also use `geom_label()` to label the text and can set the background color by `fill` parameter (Figure @fig-cladelabel-4).
 
 ```{r}
-p + geom_cladelab(node=34, label="another clade", align=TRUE, 
+p + geom_cladelab(node=34, label="another clade", align=TRUE,
                   geom='label', fill='lightblue')
 ```
 
@@ -197,7 +197,7 @@ p1 = p + geom_cladelab(node=45, label="test label") +
 p2 = p + geom_cladelab(node=45, label="test label", align=T, textcolor='red', barcolor='red') +
     geom_cladelab(node=34, label="another clade", align=T, textcolor='blue', barcolor='blue')
 
-p3 = p + geom_cladelab(node=45, label="test label", align=T, angle=270, 
+p3 = p + geom_cladelab(node=45, label="test label", align=T, angle=270,
   hjust='center', offset.text=.5, barsize=1.5, fontsize=8) +
     geom_cladelab(node=34, label="another clade", align=T, angle=45)
 
@@ -213,29 +213,29 @@ p4
 In addition, `geom_cladelab()` allows users to use the image or phylopic to annotate the clades, and supports using aesthetic mapping to automatically annotate the clade with bar and text label or image (*e.g.*, mapping variable to color the clade labels) (Figure @fig-cladelabaes).
 
 ```{r}
-dat <- data.frame(node = c(45, 34), 
+dat <- data.frame(node = c(45, 34),
             name = c("test label", "another clade"))
-# The node and label is required when geom="text" 
+# The node and label is required when geom="text"
 ## or geom="label" or geom="shadowtext".
-p1 <- p + geom_cladelab(data = dat, 
-        mapping = aes(node = node, label = name, color = name), 
+p1 <- p + geom_cladelab(data = dat,
+        mapping = aes(node = node, label = name, color = name),
         fontsize = 3)
 
-dt <- data.frame(node = c(45, 34), 
-                 image = c("7fb9bea8-e758-4986-afb2-95a2c3bf983d", 
-                          "0174801d-15a6-4668-bfe0-4c421fbe51e8"), 
+dt <- data.frame(node = c(45, 34),
+                 image = c("7fb9bea8-e758-4986-afb2-95a2c3bf983d",
+                          "0174801d-15a6-4668-bfe0-4c421fbe51e8"),
                  name = c("specie A", "specie B"))
 
 # when geom="phylopic" or geom="image", the image of aes is required.
-p2 <- p + geom_cladelab(data = dt, 
-                mapping = aes(node = node, label = name, image = image), 
-                geom = "phylopic", imagecolor = "black", 
+p2 <- p + geom_cladelab(data = dt,
+                mapping = aes(node = node, label = name, image = image),
+                geom = "phylopic", imagecolor = "black",
                 offset=1, offset.text=0.5)
 
 # The color or size of image also can be mapped.
-p3 <- p + geom_cladelab(data = dt, 
-              mapping = aes(node = node, label = name, 
-                          image = image, color = name), 
+p3 <- p + geom_cladelab(data = dt,
+              mapping = aes(node = node, label = name,
+                          image = image, color = name),
               geom = "phylopic", offset = 1, offset.text=0.5)
 ```
 
@@ -257,12 +257,12 @@ p3 <- p + geom_cladelab(data = dt,
 #| fig-show: hold
 #| layout-ncol: 3
 dat <- data.frame(node=c(45, 34), name=c("test label", "another clade"))
-f5 <- p + geom_cladelab(data=dat, mapping=aes(node=node, label=name, color=name), fontsize = 3) 
-dt <- data.frame(node = c(45, 34),                                                                                                                            
+f5 <- p + geom_cladelab(data=dat, mapping=aes(node=node, label=name, color=name), fontsize = 3)
+dt <- data.frame(node = c(45, 34),
                  image = c("7fb9bea8-e758-4986-afb2-95a2c3bf983d", "0174801d-15a6-4668-bfe0-4c421fbe51e8"),
                  name = c("specie A", "specie B"))
 f6 <- p + geom_cladelab(data=dt, mapping = aes(node = node, label = name, image = image), geom = "phylopic", imagecolor = "black", offset=1, offset.text=0.5)
-f7 <- p + geom_cladelab(data=dt, mapping = aes(node = node, label = name, image = image, color = name), geom = "phylopic", offset = 1, offset.text=0.5)  
+f7 <- p + geom_cladelab(data=dt, mapping = aes(node = node, label = name, image = image, color = name), geom = "phylopic", offset = 1, offset.text=0.5)
 f5
 f6
 f7
@@ -277,10 +277,10 @@ The `geom_cladelab()` layer also supports unrooted tree layouts (Figure @fig-str
 #| warning: false
 #| message: false
 #| eval: false
-ggtree(tree, layout="daylight") + 
-  geom_cladelab(node=35, label="test label", angle=0, 
-                  fontsize=8, offset=.5, vjust=.5)  + 
-  geom_cladelab(node=55, label='another clade', 
+ggtree(tree, layout="daylight") +
+  geom_cladelab(node=35, label="test label", angle=0,
+                  fontsize=8, offset=.5, vjust=.5)  +
+  geom_cladelab(node=55, label='another clade',
                   angle=-95, hjust=.5, fontsize=8)
 ```
 
@@ -289,10 +289,10 @@ ggtree(tree, layout="daylight") +
 The `geom_cladelab()` is designed for labeling Monophyletic (Clade) while there are related taxa that do not form a clade. In `r Biocpkg("ggtree")`, we provide another layer, `geom_strip()`, to add a strip/bar to indicate the association with an optional label for Polyphyletic or Paraphyletic (Figure @fig-striplabel-2).
 
 ```{r}
-p + geom_tiplab() + 
-  geom_strip('t10', 't30', barsize=2, color='red', 
-            label="associated taxa", offset.text=.1) + 
-  geom_strip('t1', 't18', barsize=2, color='blue', 
+p + geom_tiplab() +
+  geom_strip('t10', 't30', barsize=2, color='red',
+            label="associated taxa", offset.text=.1) +
+  geom_strip('t1', 't18', barsize=2, color='blue',
             label = "another label", offset.text=.1)
 ```
 
@@ -313,13 +313,13 @@ p + geom_tiplab() +
 #| out-width: '100%'
 
 pg <- ggtree(tree, layout="daylight")
-p5 <- pg + geom_cladelab(node=35, label="test label", angle=0, fontsize=8, offset=.5, vjust=.5)  + 
+p5 <- pg + geom_cladelab(node=35, label="test label", angle=0, fontsize=8, offset=.5, vjust=.5)  +
   geom_cladelab(node=55, label='another clade', angle=-95, hjust=.5, fontsize=8)
 
-p6 <- p + geom_tiplab() + 
-  geom_strip('t10', 't30', barsize=2, color='red', 
-            label="associated taxa", offset.text=.1) + 
-  geom_strip('t1', 't18', barsize=2, color='blue', 
+p6 <- p + geom_tiplab() +
+  geom_strip('t10', 't30', barsize=2, color='red',
+            label="associated taxa", offset.text=.1) +
+  geom_strip('t1', 't18', barsize=2, color='blue',
             label = "another label", offset.text=.1)
 
 p5
@@ -338,11 +338,11 @@ The `r Biocpkg("ggtree")` implements the `geom_hilight()` layer, which accepts a
 #| warning: false
 nwk <- system.file("extdata", "sample.nwk", package="treeio")
 tree <- read.tree(nwk)
-ggtree(tree) + 
+ggtree(tree) +
     geom_hilight(node=21, fill="steelblue", alpha=.6) +
-    geom_hilight(node=17, fill="darkgreen", alpha=.6) 
+    geom_hilight(node=17, fill="darkgreen", alpha=.6)
 
-ggtree(tree, layout="circular") + 
+ggtree(tree, layout="circular") +
     geom_hilight(node=21, fill="steelblue", alpha=.6) +
     geom_hilight(node=23, fill="darkgreen", alpha=.6)
 ```
@@ -358,7 +358,7 @@ The `geom_hilight` layer also supports highlighting clades for unrooted layout t
 #| warning: false
 #| message: false
 ## type can be 'encircle' or 'rect'
-pg + geom_hilight(node=55, linetype = 3) + 
+pg + geom_hilight(node=55, linetype = 3) +
   geom_hilight(node=35, fill='darkgreen', type="rect")
 ```
 
@@ -379,7 +379,7 @@ which is designed to highlight neighboring subclades of a given internal node (F
 #| eval: false
 ggtree(tree) +
   geom_balance(node=16, fill='steelblue', color='white', alpha=0.6, extend=1) +
-  geom_balance(node=19, fill='darkgreen', color='white', alpha=0.6, extend=1) 
+  geom_balance(node=19, fill='darkgreen', color='white', alpha=0.6, extend=1)
 ```
 
 
@@ -398,7 +398,7 @@ ggtree(tree) + geom_hilight(data=d, aes(node=node, fill=type),
 
 ## using data stored in the tree object
 x <- read.nhx(system.file("extdata/NHX/ADH.nhx", package="treeio"))
-ggtree(x) + geom_hilight(mapping=aes(subset = node %in% c(10, 12), 
+ggtree(x) + geom_hilight(mapping=aes(subset = node %in% c(10, 12),
                                     fill = S),
                         type = "gradient", gradient.direction = 'rt',
                         alpha = .8) +
@@ -428,24 +428,24 @@ ggtree(x) + geom_hilight(mapping=aes(subset = node %in% c(10, 12),
 nwk <- system.file("extdata", "sample.nwk", package="treeio")
 tree <- read.tree(nwk)
 p1= ggtree(tree) + geom_hilight(node=21, fill="steelblue", alpha=.6) +
-    geom_hilight(node=17, fill="darkgreen", alpha=.6) 
+    geom_hilight(node=17, fill="darkgreen", alpha=.6)
 
 p2= ggtree(tree, layout="circular") + geom_hilight(node=21, fill="steelblue", alpha=.6) +
     geom_hilight(node=23, fill="darkgreen", alpha=.6)
 
-p3 = pg + geom_hilight(node=55, linetype = 3) + 
+p3 = pg + geom_hilight(node=55, linetype = 3) +
   geom_hilight(node=35, fill='darkgreen', type='rect', linetype = 3)
 
 p4 = ggtree(tree) +
   geom_balance(node=16, fill='steelblue', color='white', alpha=0.6, extend=1) +
-  geom_balance(node=19, fill='darkgreen', color='white', alpha=0.6, extend=1) 
+  geom_balance(node=19, fill='darkgreen', color='white', alpha=0.6, extend=1)
 
 d <- data.frame(node=c(17, 21), type=c("A", "B"))
 p5 <- ggtree(tree) + geom_hilight(data=d, aes(node=node, fill=type), type = "roundrect")
 
 ## using data stored in tree object
 x <- read.nhx(system.file("extdata/NHX/ADH.nhx", package="treeio"))
-p6 <- ggtree(x) + geom_hilight(mapping=aes(subset = node %in% c(10, 12), 
+p6 <- ggtree(x) + geom_hilight(mapping=aes(subset = node %in% c(10, 12),
                                     fill = S),
                         type = "gradient", gradient.direction = 'rt',
                         alpha = .8) +
@@ -485,48 +485,48 @@ The `geom_taxalink()` layout supports aesthetic mapping, which requires a `data.
 #| fig-height: 10
 #| warning: false
 #| out-width: '100%'
-p1 <- ggtree(tree) + geom_tiplab() + geom_taxalink(taxa1='A', taxa2='E') + 
+p1 <- ggtree(tree) + geom_tiplab() + geom_taxalink(taxa1='A', taxa2='E') +
   geom_taxalink(taxa1='F', taxa2='K', color='red', linetype = 'dashed',
     arrow=arrow(length=unit(0.02, "npc")))
 
-p2 <- ggtree(tree, layout="circular") + 
-      geom_taxalink(taxa1='A', taxa2='E', color="grey", alpha=0.5, 
-                offset=0.05, arrow=arrow(length=unit(0.01, "npc"))) + 
-      geom_taxalink(taxa1='F', taxa2='K', color='red', 
+p2 <- ggtree(tree, layout="circular") +
+      geom_taxalink(taxa1='A', taxa2='E', color="grey", alpha=0.5,
+                offset=0.05, arrow=arrow(length=unit(0.01, "npc"))) +
+      geom_taxalink(taxa1='F', taxa2='K', color='red',
                 linetype = 'dashed', alpha=0.5, offset=0.05,
                 arrow=arrow(length=unit(0.01, "npc"))) +
-      geom_taxalink(taxa1="L", taxa2="M", color="blue", alpha=0.5, 
-                offset=0.05, hratio=0.8, 
-                arrow=arrow(length=unit(0.01, "npc"))) + 
+      geom_taxalink(taxa1="L", taxa2="M", color="blue", alpha=0.5,
+                offset=0.05, hratio=0.8,
+                arrow=arrow(length=unit(0.01, "npc"))) +
       geom_tiplab()
 
-# when the tree was created using reverse x, 
+# when the tree was created using reverse x,
 # we can set outward to FALSE, which will generate the inward curve lines.
 p3 <- ggtree(tree, layout="inward_circular", xlim=150) +
-      geom_taxalink(taxa1='A', taxa2='E', color="grey", alpha=0.5, 
+      geom_taxalink(taxa1='A', taxa2='E', color="grey", alpha=0.5,
                     offset=-0.2, outward=FALSE,
                     arrow=arrow(length=unit(0.01, "npc"))) +
-      geom_taxalink(taxa1='F', taxa2='K', color='red', linetype = 'dashed', 
+      geom_taxalink(taxa1='F', taxa2='K', color='red', linetype = 'dashed',
                     alpha=0.5, offset=-0.2, outward=FALSE,
                     arrow=arrow(length=unit(0.01, "npc"))) +
-      geom_taxalink(taxa1="L", taxa2="M", color="blue", alpha=0.5, 
+      geom_taxalink(taxa1="L", taxa2="M", color="blue", alpha=0.5,
                     offset=-0.2, outward=FALSE,
                     arrow=arrow(length=unit(0.01, "npc"))) +
-      geom_tiplab(hjust=1) 
+      geom_tiplab(hjust=1)
 
-dat <- data.frame(from=c("A", "F", "L"), 
-                  to=c("E", "K", "M"), 
-                  h=c(1, 1, 0.1), 
-                  type=c("t1", "t2", "t3"), 
+dat <- data.frame(from=c("A", "F", "L"),
+                  to=c("E", "K", "M"),
+                  h=c(1, 1, 0.1),
+                  type=c("t1", "t2", "t3"),
                   s=c(2, 1, 2))
 p4 <- ggtree(tree, layout="inward_circular", xlim=c(150, 0)) +
-          geom_taxalink(data=dat, 
-                         mapping=aes(taxa1=from, 
-                                     taxa2=to, 
-                                     color=type, 
-                                     size=s), 
+          geom_taxalink(data=dat,
+                         mapping=aes(taxa1=from,
+                                     taxa2=to,
+                                     color=type,
+                                     size=s),
                          ncp=10,
-                         offset=0.15) + 
+                         offset=0.15) +
           geom_tiplab(hjust=1) +
           scale_size_continuous(range=c(1,3))
 
@@ -553,8 +553,8 @@ The `geom_range()` layer supports displaying interval (highest posterior density
 file <- system.file("extdata/MEGA7", "mtCDNA_timetree.nex", package = "treeio")
 x <- read.mega(file)
 p1 <- ggtree(x) + geom_range('reltime_0.95_CI', color='red', size=3, alpha=.3)
-p2 <- ggtree(x) + geom_range('reltime_0.95_CI', color='red', size=3, 
-                              alpha=.3, center='reltime')  
+p2 <- ggtree(x) + geom_range('reltime_0.95_CI', color='red', size=3,
+                              alpha=.3, center='reltime')
 p3 <- p2 + scale_x_range() + theme_tree2()
 ```
 
@@ -575,7 +575,7 @@ file <- system.file("extdata/MEGA7", "mtCDNA_timetree.nex", package = "treeio")
 x <- read.mega(file)
 p1 <- ggtree(x) + geom_range('reltime_0.95_CI', color='red', size=3, alpha=.3)
 p2 <- ggtree(x) + geom_range('reltime_0.95_CI', color='red', size=3, alpha=.3, center='reltime') + coord_cartesian(ylim = c(1, 7))
- 
+
 p3 <- p2 + scale_x_range() + theme_tree2()
 
 p1
@@ -599,7 +599,7 @@ This section is specific to outputs of evolutionary analysis software. Readers f
 [Chapter 2](#chapter1) introduced using `r Biocpkg("treeio")` package [@wang_treeio_2020] to parse different tree formats and commonly used software outputs to obtain phylogeny-associated data. These imported data, as `S4` objects, can be visualized directly using `r Biocpkg("ggtree")`. Figure @fig-ggtreeNHX demonstrates a tree annotated using the information (species classification, duplication event, and bootstrap value) stored in the NHX\index{NHX} file. `r pkg_phyldog` and `pkg_revbayes` output NHX files that can be parsed by `r Biocpkg("treeio")` and visualized by `r Biocpkg("ggtree")` with annotation using their inference data.
 
 
-Furthermore, the evolutionary data from the inference of `r pkg_beast`, `r pkg_mrbayes`, and `r pkg_revbayes`, *d~N~/d~S~* values inferred by `r pkg_codeml`, ancestral sequences\index{ancestral sequences} inferred by `r pkg_hyphy`, `r pkg_codeml`, or `r pkg_baseml` and short read placement by `r pkg_epa` and `r pkg_pplacer` can be used to annotate the tree directly. 
+Furthermore, the evolutionary data from the inference of `r pkg_beast`, `r pkg_mrbayes`, and `r pkg_revbayes`, *d~N~/d~S~* values inferred by `r pkg_codeml`, ancestral sequences\index{ancestral sequences} inferred by `r pkg_hyphy`, `r pkg_codeml`, or `r pkg_baseml` and short read placement by `r pkg_epa` and `r pkg_pplacer` can be used to annotate the tree directly.
 
 
 
@@ -639,14 +639,14 @@ Ancestral sequences inferred by `r pkg_hyphy` can be parsed using `r Biocpkg("tr
 #| fig-scap: "Annotating tree with HyPhy ancestral sequences"
 #| out-extra: ''
 #| out-width: '100%'
-nwk <- system.file("extdata/HYPHY", "labelledtree.tree", 
+nwk <- system.file("extdata/HYPHY", "labelledtree.tree",
                    package="treeio")
-ancseq <- system.file("extdata/HYPHY", "ancseq.nex", 
+ancseq <- system.file("extdata/HYPHY", "ancseq.nex",
                       package="treeio")
 tipfas <- system.file("extdata", "pa.fas", package="treeio")
 hy <- read.hyphy(nwk, ancseq, tipfas)
-ggtree(hy) + 
-  geom_text(aes(x=branch, label=AA_subs), size=2, 
+ggtree(hy) +
+  geom_text(aes(x=branch, label=AA_subs), size=2,
             vjust=-.3, color="firebrick")
 ```
 
@@ -664,22 +664,22 @@ ggtree(hy) +
 #| out-extra: ''
 #| fig-height: 4
 #| out-width: '100%'
-rstfile <- system.file("extdata/PAML_Codeml", "rst", 
+rstfile <- system.file("extdata/PAML_Codeml", "rst",
                        package="treeio")
-mlcfile <- system.file("extdata/PAML_Codeml", "mlc", 
+mlcfile <- system.file("extdata/PAML_Codeml", "mlc",
                        package="treeio")
 ml <- read.codeml(rstfile, mlcfile)
-ggtree(ml, aes(color=dN_vs_dS), branch.length='dN_vs_dS') + 
+ggtree(ml, aes(color=dN_vs_dS), branch.length='dN_vs_dS') +
   scale_color_continuous(name='dN/dS', limits=c(0, 1.5),
                          oob=scales::squish,
                          low='darkgreen', high='red') +
-  geom_text(aes(x=branch, label=AA_subs), 
+  geom_text(aes(x=branch, label=AA_subs),
             vjust=-.5, color='steelblue', size=2) +
   theme_tree2(legend.position=c(.9, .3))
 ```
 
 
-Not only all the tree data parsed by `r Biocpkg("treeio")` can be used to visualize and annotate the phylogenetic tree using `r Biocpkg("ggtree")`, but also other trees and tree-like objects defined in the R community are supported. The `r Biocpkg("ggtree")` plays a unique role in the R ecosystem to facilitate phylogenetic analysis, and it can be easily integrated into other packages and pipelines. For more details of working with other tree-like structures, please refer to [Chapter 8](#sec-chapter9). In addition to direct support of tree objects, `r Biocpkg("ggtree")` also allows users to plot a tree with different types of external data (see also [Chapter 11](#sec-chapter7) and [@yu_two_2018]).
+Not only all the tree data parsed by `r Biocpkg("treeio")` can be used to visualize and annotate the phylogenetic tree using `r Biocpkg("ggtree")`, but also other trees and tree-like objects defined in the R community are supported. The `r Biocpkg("ggtree")` plays a unique role in the R ecosystem to facilitate phylogenetic analysis, and it can be easily integrated into other packages and pipelines. For more details of working with other tree-like structures, please refer to [Chapter 14](#sec-chapter9). In addition to direct support of tree objects, `r Biocpkg("ggtree")` also allows users to plot a tree with different types of external data (see also [Chapter 11](#sec-chapter7) and [@yu_two_2018]).
 
 
 ## Summary {#sec-summary5}

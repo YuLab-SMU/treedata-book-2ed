@@ -52,8 +52,8 @@ tree_types <- data.frame(
                       "MicrobiotaProcess", "ggtree() directly, or as.phylo()",
                       "ggtree() directly, or as.treedata()",
                       "as.phylo() on the edge list"),
-  `Covered in` = c("Chapter 2", "Section 8.3", "Section 8.3", "Chapter 16",
-                    "Section 8.4", "Chapter 8", "Section 8.5"),
+  `Covered in` = c("Chapter 2", "Chapter 16", "Chapter 16", "Chapter 19",
+                    "Section 14.3", "Chapter 14", "Section 14.5"),
   check.names = FALSE
 )
 knitr::kable(tree_types)
@@ -74,7 +74,7 @@ Phylogenetic trees are used to describe genealogical relationships among a group
 
 (ref:phylogenyscap) Components of a phylogenetic tree.
 
-(ref:phylogenycap) **Components of a phylogenetic tree.** External nodes (green circles), also called `r squote("tips")`, represent actual organisms sampled and sequenced (*e.g.*, viruses in infectious disease research). They are the `r squote("taxa")` in the terminology of evolutionary biology. The internal nodes (blue circles) represent hypothetical ancestors for the tips. The root (red circle) is the common ancestor of all species in the tree. The horizontal lines are branches and represent evolutionary changes (gray number) measured in a unit of time or genetic divergence. The bar at the bottom provides the scale of these branch lengths. 
+(ref:phylogenycap) **Components of a phylogenetic tree.** External nodes (green circles), also called `r squote("tips")`, represent actual organisms sampled and sequenced (*e.g.*, viruses in infectious disease research). They are the `r squote("taxa")` in the terminology of evolutionary biology. The internal nodes (blue circles) represent hypothetical ancestors for the tips. The root (red circle) is the common ancestor of all species in the tree. The horizontal lines are branches and represent evolutionary changes (gray number) measured in a unit of time or genetic divergence. The bar at the bottom provides the scale of these branch lengths.
 
 ```{r}
 #| label: fig-phylogeny
@@ -83,18 +83,18 @@ Phylogenetic trees are used to describe genealogical relationships among a group
 #| fig-width: 6
 #| fig-height: 4
 #| fig-cap: |
-#|   **Components of a phylogenetic tree.** External nodes (green circles), also called `r squote("tips")`, represent actual organisms sampled and sequenced (*e.g.*, viruses in infectious disease research). They are the `r squote("taxa")` in the terminology of evolutionary biology. The internal nodes (blue circles) represent hypothetical ancestors for the tips. The root (red circle) is the common ancestor of all species in the tree. The horizontal lines are branches and represent evolutionary changes (gray number) measured in a unit of time or genetic divergence. The bar at the bottom provides the scale of these branch lengths. 
+#|   **Components of a phylogenetic tree.** External nodes (green circles), also called `r squote("tips")`, represent actual organisms sampled and sequenced (*e.g.*, viruses in infectious disease research). They are the `r squote("taxa")` in the terminology of evolutionary biology. The internal nodes (blue circles) represent hypothetical ancestors for the tips. The root (red circle) is the common ancestor of all species in the tree. The horizontal lines are branches and represent evolutionary changes (gray number) measured in a unit of time or genetic divergence. The bar at the bottom provides the scale of these branch lengths.
 #| out-extra: ''
 require(ggtree)
 set.seed(2017-04-22)
 tr <- rtree(10)
-p <- ggtree(tr) + 
-  geom_nodepoint(color='#619CFF', size=3) + 
-  geom_rootpoint(size=3, color='#F8766D') + 
+p <- ggtree(tr) +
+  geom_nodepoint(color='#619CFF', size=3) +
+  geom_rootpoint(size=3, color='#F8766D') +
   geom_tippoint(color='#00BA38', size=3) +
-  geom_text2(aes(subset=(node != parent), 
-                 label=round(branch.length, 2), x=branch), 
-             vjust=-.5, color='grey50', size=3) + geom_treescale() 
+  geom_text2(aes(subset=(node != parent),
+                 label=round(branch.length, 2), x=branch),
+             vjust=-.5, color='grey50', size=3) + geom_treescale()
 
 d <- p$data
 i <- d$isTip

@@ -16,228 +16,12 @@ source("setup.R")
 
 ## Introduction
 
-The previous two chapters drew trees from `phylo` and `treedata` objects. Those are not the only tree classes in R: other packages define their own, each shaped around the data its discipline cares about. This chapter shows that `ggtree()` works with them directly, so a reader whose tree comes from clustering, ecology, microbiome sequencing, or a general graph package does not need to abandon it or convert it by hand. For hierarchical clustering results and decision trees, the `r Biocpkg("ggtreeDendro")` package provides a unified `autoplot()` interface and specialized layers, covered in [Section 8.3](#sec-dendrogram). The chapter closes with tree structures that have no dedicated class at all.
+Earlier chapters drew trees from `phylo` and `treedata` objects. Those are not the only tree classes in R: other packages define their own, each shaped around the data its discipline cares about. This chapter shows that `ggtree()` works with them directly, so a reader whose tree comes from clustering, ecology, microbiome sequencing, or a general graph package does not need to abandon it or convert it by hand. For hierarchical clustering results and decision trees, the `r Biocpkg("ggtreeDendro")` package provides a unified `autoplot()` interface and specialized layers, covered in the chapter [Dendrograms and Decision Trees](#sec-dendrogram). The chapter closes with tree structures that have no dedicated class at all.
 
 ## ggtree for Phylogenetic Tree Objects
 
-The `r Biocpkg("treeio")` packages [@wang_treeio_2020] allow parsing evolutionary inferences from several software outputs and linking external data to the tree structure. It serves as an infrastructure to bring evolutionary data to the R community. The `r Biocpkg("ggtree")` package [@yu_ggtree:_2017] works seamlessly with `r Biocpkg("treeio")` to visualize tree-associated data to annotate the tree. The `r Biocpkg("ggtree")` package is a general tool for tree visualization and annotation and it fits the ecosystem of R packages. Most of the S3/S4 tree objects defined by other R packages are also supported by `r Biocpkg("ggtree")`, including `phylo` ([session 6.2](#visualizing-phylogenetic-tree-with-ggtree)), `multiPhylo` ([session 7.6](#visualize-a-list-of-trees)), `phylo4`, `phylo4d`, `phyloseq`, and `obkData`. With `r Biocpkg("ggtree")`, we are able to generate more complex tree graphs which is not possible or easy to do with other packages. For example, the visualization of the `phyloseq` object in Figure @fig-phyloseq is not supported by the `r Biocpkg("phyloseq")` package. The `r Biocpkg("ggtree")` package also extends the possibility of linking external data to these tree objects [@yu_two_2018].
+The `r Biocpkg("treeio")` packages [@wang_treeio_2020] allow parsing evolutionary inferences from several software outputs and linking external data to the tree structure. It serves as an infrastructure to bring evolutionary data to the R community. The `r Biocpkg("ggtree")` package [@yu_ggtree:_2017] works seamlessly with `r Biocpkg("treeio")` to visualize tree-associated data to annotate the tree. The `r Biocpkg("ggtree")` package is a general tool for tree visualization and annotation and it fits the ecosystem of R packages. Most of the S3/S4 tree objects defined by other R packages are also supported by `r Biocpkg("ggtree")`, including `phylo` ([session 7.2](#visualizing-phylogenetic-tree-with-ggtree)), `multiPhylo` ([session 8.6](#visualize-a-list-of-trees)), `phylo4`, `phylo4d`, `phyloseq`, and `obkData`. With `r Biocpkg("ggtree")`, we are able to generate more complex tree graphs which is not possible or easy to do with other packages. For example, the visualization of the `phyloseq` object in Figure @fig-phyloseq is not supported by the `r Biocpkg("phyloseq")` package. The `r Biocpkg("ggtree")` package also extends the possibility of linking external data to these tree objects [@yu_two_2018].
 
-
-### The phylo4 and phylo4d objects {#sec-phylobase}
-
-The `phylo4` and `phylo4d` are defined in the `r CRANpkg("phylobase")` package. The `phylo4` object is an S4 version of `phylo`, while `phylo4d` extends `phylo4` with a data frame that contains trait data. The `r CRANpkg("phylobase")` package provides a `plot()` method, which is internally called the `treePlot()` function, to display the tree with the data. However, there are some restrictions of the `plot()` method, it can only plot numeric values for tree-associated data as bubbles and cannot generate figure legend. `Phylobase` doesn't implement a visualization method to display categorical values. Using associated data as visual characteristics such as color, size, and shape, is also not supported. Although it is possible to color the tree using associated data, it requires users to extract the data and map them to the color vector manually followed by passing the color vector to the `plot` method. This is tedious and error-prone since the order of the color vector needs to be consistent with the edge list stored in the object.
-
-
-The `r Biocpkg("ggtree")` package supports `phylo4d` object and all the associated data stored in the `phylo4d` object can be used directly to annotate the tree (Figure @fig-fp4d).
-
-
-
-```{r}
-#| warning: false
-#| fig-width: 10
-#| fig-height: 6.2
-#| label: fig-fp4d
-#| fig-cap: |
-#|   **Visualizing `phylo4d` data using ggtree.**
-#| fig-subcap:
-#|   - "Reproduce the output of the plot() method provided in the phylobase package"
-#|   - "Visualize trait data as a heatmap, which is not supported in phylobase"
-#| fig-scap: "(ref:fp4dscap)"
-#| out-width: "90%"
-#| fig-show: hold
-#| layout-ncol: 2
-library(phylobase)
-data(geospiza_raw)
-g1 <- as(geospiza_raw$tree, "phylo4")
-g2 <- phylo4d(g1, geospiza_raw$data, missing.data="warn")
-
-d1 <- data.frame(x = seq(1.1, 2, length.out = 5),
-                lab = names(geospiza_raw$data))
-
-p1 <- ggtree(g2) + geom_tippoint(aes(size = wingL), x = d1$x[1], shape = 1) + 
-    geom_tippoint(aes(size = tarsusL), x = d1$x[2], shape = 1) + 
-    geom_tippoint(aes(size = culmenL), x = d1$x[3], shape = 1) + 
-    geom_tippoint(aes(size = beakD),   x = d1$x[4], shape = 1) + 
-    geom_tippoint(aes(size = gonysW),  x = d1$x[5], shape = 1) + 
-    scale_size_continuous(range = c(3,12), name="") + 
-    geom_text(aes(x = x, y = 0, label = lab), data = d1, angle = 45) +
-    geom_tiplab(offset = 1.3) + xlim(0, 3) +
-    theme(legend.position = c(.1, .75)) + vexpand(.05, -1) 
-
-## users can use `as.treedata(g2)` to convert `g2` to a `treedata` object
-## and use `get_tree_data()` function to extract the associated data 
-
-p2 <- gheatmap(ggtree(g1), data=geospiza_raw$data, colnames_angle=45) + 
-  geom_tiplab(offset=1) + hexpand(.2) + vexpand(.05, -1) + 
-  theme(legend.position = c(.1, .75))
-
-p1
-p2
-```
-
-
-### The phylog object {#sec-phylog}
-
-The `phylog` is defined in the `r CRANpkg("ade4")` package. The package is designed for analyzing ecological data and provides `newick2phylog()`, `hclust2phylog()`, and `taxo2phylog()` functions to create phylogeny from Newick string, hierarchical clustering result, or a taxonomy (see also the `r Biocpkg("MicrobiotaProcess")` package described in [Chapter 16](#sec-chapter11)). The `phylog` object is also supported by `r Biocpkg("ggtree")` as demonstrated in Figure @fig-phylog.
-
-
-
-
-```{r}
-#| fig-width: 7
-#| fig-height: 4.8
-#| label: fig-phylog
-#| fig-cap: |
-#|   **Visualizing a `phylog` tree object.**
-#| fig-scap: "(ref:phylogscap)"
-#| out-width: '100%'
-library(ade4)
-data(taxo.eg)
-tax <- as.taxo(taxo.eg[[1]])
-names(tax) <- c("genus", "family", "order")
-print(tax)
-tax.phy <- taxo2phylog(as.taxo(taxo.eg[[1]]))
-print(tax.phy)
-
-ggtree(tax.phy) + geom_tiplab() + 
-  geom_nodelab(geom='label') + hexpand(.05)
-```
-
-
-### The phyloseq object {#sec-phyloseq}
-
-The `phyloseq` class defined in the `r Biocpkg("phyloseq")` package was designed for storing microbiome data, including a phylogenetic tree, associated sample data, and taxonomy assignment. It can import data from popular pipelines, such as `r pkg_qiime` [@kuczynski_using_2011], `r pkg_mothur` [@schloss_introducing_2009], `r Biocpkg("dada2")` [@callahan_dada2_2016] and `r pkg_pyrotagger` [@kunin_pyrotagger_2010], *etc*. The `r Biocpkg("ggtree")` supports visualizing the phylogenetic tree stored in the `phyloseq` object and related data can be used to annotate the tree as demonstrated in Figures @fig-reproducephyloseq and @fig-phyloseq.
-
-
-
-```{r}
-#| fig-height: 7
-#| fig-width: 9.5
-#| label: fig-reproducephyloseq
-#| message: false
-#| fig-cap: |
-#|   **Visualizing a `phyloseq` tree object.** This example mimics the output of the `plot_tree()` function provided in the `r Biocpkg("phyloseq")` package.
-#| fig-scap: "(ref:reproducephyloseqscap)"
-#| out-extra: ''
-#| warning: false
-#| out-width: '100%'
-library(phyloseq)
-library(scales)
-
-data(GlobalPatterns)
-GP <- prune_taxa(taxa_sums(GlobalPatterns) > 0, GlobalPatterns)
-GP.chl <- subset_taxa(GP, Phylum=="Chlamydiae")
-
-ggtree(GP.chl) + 
-  geom_nodelab(aes(label=label), hjust=-.05, size=3.5) +
-
-  geom_point(aes(x=x+hjust, color=SampleType, shape=Family, 
-                size=Abundance), na.rm=TRUE) +
-  geom_tiplab(aes(label=Genus), hjust=-.35) +                
-  scale_size_continuous(trans=log_trans(5)) +
-  theme(legend.position="right") + hexpand(.4)
-```
-
-
-Figure @fig-reproducephyloseq reproduces the output of the `phyloseq::plot_tree()` function. Users of `r Biocpkg("phyloseq")` will find `r Biocpkg("ggtree")` useful for visualizing microbiome data and for further annotation since `r Biocpkg("ggtree")` supports high-level annotation using the grammar of graphics and can add tree data layers that are not available in `r Biocpkg("phyloseq")`.
-
-
-
-
-```{r}
-#| fig-height: 6.6
-#| fig-width: 7
-#| label: fig-phyloseq
-#| message: false
-#| fig-cap: |
-#|   **Phylogenetic tree with OTU abundance densities.** Tips were colored by Phylum, and the corresponding abundances across different samples were visualized as density ridgelines and sorted according to the tree structure.
-#| fig-scap: "(ref:phyloseqscap)"
-#| out-extra: ''
-#| warning: false
-#| out-width: '100%'
-library(ggridges)
-
-data("GlobalPatterns")
-GP <- GlobalPatterns
-GP <- prune_taxa(taxa_sums(GP) > 600, GP)
-sample_data(GP)$human <- get_variable(GP, "SampleType") %in% 
-  c("Feces", "Skin") 
-
-mergedGP <- merge_samples(GP, "SampleType")
-mergedGP <- rarefy_even_depth(mergedGP,rngseed=394582)
-mergedGP <- tax_glom(mergedGP,"Order") 
-
-melt_simple <- psmelt(mergedGP) %>% 
-  filter(Abundance < 120) %>% 
-  select(OTU, val=Abundance)
-
-ggtree(mergedGP) + 
-  geom_tippoint(aes(color=Phylum), size=1.5) +
-  geom_facet(mapping = aes(x=val,group=label, 
-                           fill=Phylum),
-            data = melt_simple, 
-            geom = geom_density_ridges,
-            panel="Abundance",  
-            color='grey80', lwd=.3) +
-  guides(color = guide_legend(ncol=1))          
-```
-
-
-
-This example uses microbiome data provided in the `r Biocpkg("phyloseq")` package and density ridgeline is employed to visualize species abundance data. The `geom_facet()` layer automatically re-arranges the abundance data according to the tree structure, visualizes the data using the specified `geom` function, *i.e.*, `geom_density_ridges()`, and aligns the density curves with the tree as demonstrated in Figure @fig-phyloseq. Note that data stored in the `phyloseq` object is visible to `ggtree()` and can be used directly in tree visualization (`Phylum` was used to color tips and density ridgelines in this example). The source code of this example was firstly published in the supplemental file of [@yu_two_2018].
-
-
-### The obkData object {#sec-obkdata}
-
-The `okbData` is defined in the `r CRANpkg("OutbreakTools")` package to store incidence-based outbreak data, including meta data of sampling and information of infected individuals such as age and onset of symptoms. The `ggtree` supports the `obkData` object and the information can be used to annotate the tree as shown in the following example.
-
-
-
-
-```r
-#| label: outbreaktools
-#| fig.width: 6.3
-#| fig.height: 7
-#| fig.cap: "(ref:outbreaktoolscap)"
-#| fig.scap: "(ref:outbreaktoolsscap)"
-#| message: FALSE
-#| out.extra: ''
-#| eval: FALSE
-library(OutbreakTools)
-data(FluH1N1pdm2009)
-attach(FluH1N1pdm2009)
-
-x <- new("obkData", 
-         individuals = individuals, 
-         dna = dna,
-         dna.individualID = samples$individualID, 
-         dna.date = samples$date,
-         trees = FluH1N1pdm2009$trees)
-ggtree(x, mrsd="2009-09-30", as.Date=TRUE, right=TRUE) +
-    geom_tippoint(aes(color=location), size=3, alpha=.75) +
-    scale_color_brewer("location", palette="Spectral") +
-    theme_tree2(legend.position='right')
-```
-
-## Dendrograms and Decision Trees {#sec-dendrogram}
-
-Hierarchical clustering is one of the most common sources of trees outside evolutionary biology: `stats::hclust()` and similar functions produce dendrograms that can be visualized directly with `ggtree()`. The same tree-like layout is used by classification and regression trees, where each internal node carries a splitting rule and each tip carries a prediction instead of a cluster label. This section covers both kinds of trees: first the native support of `r Biocpkg("ggtree")` for hierarchy objects, then `r Biocpkg("ggtreeDendro")`, which provides a unified `autoplot()` interface and specialized layers for clustering and decision trees.
-
-### Dendrograms in ggtree
-
-A dendrogram is a tree diagram to display hierarchical clustering and classification/regression trees. In R, we can calculate a hierarchical clustering using the function `hclust()`\index{dendrogram}.
-
-```{r}
-hc <- hclust(dist(mtcars))
-hc
-```
-
-The `hclust` object describes the tree produced by the clustering process. It can be converted to a `dendrogram` object, which stores the tree as deeply-nested lists.
-
-```{r}
-den <- as.dendrogram(hc)
-den
-```
 
 ```{r}
 #| echo: false
@@ -277,179 +61,201 @@ knitr::kable(tree_objects, booktabs = TRUE) %>%
   kable_styling(latex_options = c("striped", "hold_position"), full_width = TRUE)
 ```
 
-The `r Biocpkg("ggtree")` package supports most of the hierarchical clustering objects defined in the R community, including `hclust` and `dendrogram` as well as `agnes`, `diana`, and `twins` that are defined in the `r CRANpkg("cluster")` package, and the `pvclust` object defined in the `r CRANpkg("pvclust")` package (Table @tbl-tree-objects). Users can use `ggtree(object)` to display its tree structure, and use other layers and utilities to customize the graph and of course, add annotations to the tree.
+### The phylo4 and phylo4d objects {#sec-phylobase}
 
-The `r Biocpkg("ggtree")` provides `layout_dendrogram()` to layout the tree top-down, and `theme_dendrogram()` to display tree height (similar to `theme_tree2()` for phylogenetic tree). Figure @fig-ggtreehclust splits the `mtcars` clustering into four subtrees with `cutree()`, finds their most recent common ancestors with `MRCA()`, and colors them with `groupClade()` (see also the example in [@yu_cp_2020]).
+The `phylo4` and `phylo4d` are defined in the `r CRANpkg("phylobase")` package. The `phylo4` object is an S4 version of `phylo`, while `phylo4d` extends `phylo4` with a data frame that contains trait data. The `r CRANpkg("phylobase")` package provides a `plot()` method, which is internally called the `treePlot()` function, to display the tree with the data. However, there are some restrictions of the `plot()` method, it can only plot numeric values for tree-associated data as bubbles and cannot generate figure legend. `Phylobase` doesn't implement a visualization method to display categorical values. Using associated data as visual characteristics such as color, size, and shape, is also not supported. Although it is possible to color the tree using associated data, it requires users to extract the data and map them to the color vector manually followed by passing the color vector to the `plot` method. This is tedious and error-prone since the order of the color vector needs to be consistent with the edge list stored in the object.
+
+
+The `r Biocpkg("ggtree")` package supports `phylo4d` object and all the associated data stored in the `phylo4d` object can be used directly to annotate the tree (Figure @fig-fp4d).
+
+
 
 ```{r}
-MRCA = ggtree:::MRCA.ggtree
-```
-
-```{r}
-#| fig-width: 9
-#| fig-height: 5
-#| label: fig-ggtreehclust
+#| warning: false
+#| fig-width: 10
+#| fig-height: 6.2
+#| label: fig-fp4d
 #| fig-cap: |
-#|   **Visualizing dendrogram.** Use `cutree()` to split the tree into several groups and `groupClade()` to assign this grouping information. The tree was displayed in the classic top-down layout with branches colored by the grouping information and the tips were colored and labeled by the number of cylinders.
-#| fig-scap: "(ref:ggtreehclustscap)"
-#| out-width: '100%'
-clus <- cutree(hc, 4)
-g <- split(names(clus), clus)
+#|   **Visualizing `phylo4d` data using ggtree.**
+#| fig-subcap:
+#|   - "Reproduce the output of the plot() method provided in the phylobase package"
+#|   - "Visualize trait data as a heatmap, which is not supported in phylobase"
+#| fig-scap: "(ref:fp4dscap)"
+#| out-width: "90%"
+#| fig-show: hold
+#| layout-ncol: 2
+library(phylobase)
+data(geospiza_raw)
+g1 <- as(geospiza_raw$tree, "phylo4")
+g2 <- phylo4d(g1, geospiza_raw$data, missing.data="warn")
 
-p <- ggtree(hc, linetype='dashed')
-clades <- sapply(g, function(n) MRCA(p, n))
+d1 <- data.frame(x = seq(1.1, 2, length.out = 5),
+                lab = names(geospiza_raw$data))
 
-p <- groupClade(p, clades, group_name='subtree') + aes(color=subtree)
+p1 <- ggtree(g2) + geom_tippoint(aes(size = wingL), x = d1$x[1], shape = 1) +
+    geom_tippoint(aes(size = tarsusL), x = d1$x[2], shape = 1) +
+    geom_tippoint(aes(size = culmenL), x = d1$x[3], shape = 1) +
+    geom_tippoint(aes(size = beakD),   x = d1$x[4], shape = 1) +
+    geom_tippoint(aes(size = gonysW),  x = d1$x[5], shape = 1) +
+    scale_size_continuous(range = c(3,12), name="") +
+    geom_text(aes(x = x, y = 0, label = lab), data = d1, angle = 45) +
+    geom_tiplab(offset = 1.3) + xlim(0, 3) +
+    theme(legend.position = c(.1, .75)) + vexpand(.05, -1)
 
-d <- data.frame(label = names(clus), 
-                  cyl = mtcars[names(clus), "cyl"])
+## users can use `as.treedata(g2)` to convert `g2` to a `treedata` object
+## and use `get_tree_data()` function to extract the associated data
 
-p %<+% d + 
-  layout_dendrogram() + 
-  geom_tippoint(aes(fill=factor(cyl), x=x+.5), 
-                size=5, shape=21, color='black') + 
-  geom_tiplab(aes(label=cyl), size=3, hjust=.5, color='black') +
-  geom_tiplab(angle=90, hjust=1, offset=-10, show.legend=FALSE) + 
-  scale_color_brewer(palette='Set1', breaks=1:4) +
-  theme_dendrogram(plot.margin=margin(6,6,80,6)) +
-  theme(legend.position=c(.9, .6))
+p2 <- gheatmap(ggtree(g1), data=geospiza_raw$data, colnames_angle=45) +
+  geom_tiplab(offset=1) + hexpand(.2) + vexpand(.05, -1) +
+  theme(legend.position = c(.1, .75))
+
+p1
+p2
 ```
 
-```{r}
-MRCA = tidytree::MRCA
-```
 
-### The ggtreeDendro package {#sec-ggtreeDendro}
+### The phylog object {#sec-phylog}
 
-`r Biocpkg("ggtreeDendro")` provides S3 `autoplot()` methods for clustering results and tree-based models. Each method converts the object to a tree (with associated data when the object carries any) and calls `ggtree()`. The result is an ordinary ggtree object, so any layer, theme, external data and extension discussed in this book can be added to it. Table @tbl-dendro-objects lists the supported classes.
+The `phylog` is defined in the `r CRANpkg("ade4")` package. The package is designed for analyzing ecological data and provides `newick2phylog()`, `hclust2phylog()`, and `taxo2phylog()` functions to create phylogeny from Newick string, hierarchical clustering result, or a taxonomy (see also the `r Biocpkg("MicrobiotaProcess")` package described in [Chapter 19](#sec-chapter11)). The `phylog` object is also supported by `r Biocpkg("ggtree")` as demonstrated in Figure @fig-phylog.
 
-```{r}
-#| echo: false
-#| label: tbl-dendro-objects
-#| tbl-cap: |
-#|   Tree-like objects with `autoplot()` methods in `r Biocpkg("ggtreeDendro")`.
-library(kableExtra)
-dendro_objects <- tibble::tribble(
-  ~Object, ~Package, ~Notes,
-  # Clustering trees
-  "hclust", "stats", "hierarchical clustering; also returned by amap, fastcluster and HGC",
-  "dendrogram", "stats", "nested-list representation of a clustering tree",
-  "agnes, diana, twins", "cluster", "agglomerative, divisive and hybrid clustering",
-  "pvclust", "pvclust", "AU and BP p-values can be labelled on nodes",
-  # Wrappers and compatible classes
-  "linkage", "mdendro", "multiscale linkage; supports other layouts such as circular",
-  "dendro", "ggdendro", "output of ggdendro::dendro_data()",
-  "hdbscan", "dbscan", "hclust object stored in $hc",
-  "hkmeans", "factoextra", "hclust object stored in $hclust",
-  "bclust", "flexclust / e1071", "S4 object from flexclust or S3 object from e1071",
-  # Specialized clustering results
-  "ClusterExperiment", "ClusterExperiment", "dendrogram with merged clusters",
-  "genoMatriXeR, multiLocalZScore", "regioneReloaded", "row or column dendrogram of a matrix",
-  # Decision trees
-  "rpart", "rpart", "classification and regression tree",
-  "party", "partykit", "conditional inference and model tree"
-)
-knitr::kable(dendro_objects, booktabs = TRUE) %>%
-  pack_rows("Clustering trees", 1, 4) %>%
-  pack_rows("Wrappers and compatible classes", 5, 9) %>%
-  pack_rows("Specialized clustering results", 10, 11) %>%
-  pack_rows("Decision trees", 12, 13) %>%
-  kable_styling(latex_options = c("striped", "hold_position"), full_width = TRUE)
-```
+
+
 
 ```{r}
-#| fig-width: 12
-#| fig-height: 6
-#| label: fig-dendro-autoplot
+#| fig-width: 7
+#| fig-height: 4.8
+#| label: fig-phylog
 #| fig-cap: |
-#|   **Visualizing clustering trees with `ggtreeDendro`.** Panel A applies `autoplot()` to the `hclust` object `hc`; panel B applies it to the `dendrogram` object `den` and highlights the four subtrees with `geom_rect_subtree(4)`.
-#| fig-scap: "autoplot() for hclust and dendrogram objects"
+#|   **Visualizing a `phylog` tree object.**
+#| fig-scap: "(ref:phylogscap)"
 #| out-width: '100%'
-library(ggtreeDendro)
-p1 <- autoplot(hc) + geom_tiplab(size = 3)
-p2 <- autoplot(den) + geom_rect_subtree(4)
-aplot::plot_list(p1, p2, ncol = 2, tag_levels = "A")
+library(ade4)
+data(taxo.eg)
+tax <- as.taxo(taxo.eg[[1]])
+names(tax) <- c("genus", "family", "order")
+print(tax)
+tax.phy <- taxo2phylog(as.taxo(taxo.eg[[1]]))
+print(tax.phy)
+
+ggtree(tax.phy) + geom_tiplab() +
+  geom_nodelab(geom='label') + hexpand(.05)
 ```
 
-The default layout for clustering objects is `"dendrogram"`, which draws the tree top-down and adds `theme_dendrogram()`. Passing `layout = "circular"`, `"fan"` or any other ggtree layout changes the drawing; `ladderize` and `hang` are also available. Panel B shows `geom_rect_subtree(4)`, which highlights the four subtrees obtained by cutting the tree into four groups without manually calling `cutree()` or `MRCA()`.
 
-The same interface applies to objects that wrap or inherit from an `hclust` object. For example, `agnes()` and `diana()` from `r CRANpkg("cluster")` return clustering objects that `autoplot()` handles directly (Figure @fig-dendro-cluster).
+### The phyloseq object {#sec-phyloseq}
+
+The `phyloseq` class defined in the `r Biocpkg("phyloseq")` package was designed for storing microbiome data, including a phylogenetic tree, associated sample data, and taxonomy assignment. It can import data from popular pipelines, such as `r pkg_qiime` [@kuczynski_using_2011], `r pkg_mothur` [@schloss_introducing_2009], `r Biocpkg("dada2")` [@callahan_dada2_2016] and `r pkg_pyrotagger` [@kunin_pyrotagger_2010], *etc*. The `r Biocpkg("ggtree")` supports visualizing the phylogenetic tree stored in the `phyloseq` object and related data can be used to annotate the tree as demonstrated in Figures @fig-reproducephyloseq and @fig-phyloseq.
+
+
 
 ```{r}
-#| fig-width: 12
 #| fig-height: 7
-#| label: fig-dendro-cluster
+#| fig-width: 9.5
+#| label: fig-reproducephyloseq
+#| message: false
 #| fig-cap: |
-#|   **Clustering objects from the cluster package.** `autoplot()` draws an `agnes` (A) and a `diana` (B) object with the same interface as `hclust`.
-#| fig-scap: "autoplot() for agnes and diana objects"
+#|   **Visualizing a `phyloseq` tree object.** This example mimics the output of the `plot_tree()` function provided in the `r Biocpkg("phyloseq")` package.
+#| fig-scap: "(ref:reproducephyloseqscap)"
+#| out-extra: ''
+#| warning: false
 #| out-width: '100%'
-library(cluster)
-p1 <- autoplot(agnes(mtcars)) + geom_tiplab(size = 3)
-p2 <- autoplot(diana(mtcars)) + geom_tiplab(size = 3)
-aplot::plot_list(p1, p2, ncol = 2, tag_levels = "A")
+library(phyloseq)
+library(scales)
+
+data(GlobalPatterns)
+GP <- prune_taxa(taxa_sums(GlobalPatterns) > 0, GlobalPatterns)
+GP.chl <- subset_taxa(GP, Phylum=="Chlamydiae")
+
+ggtree(GP.chl) +
+  geom_nodelab(aes(label=label), hjust=-.05, size=3.5) +
+
+  geom_point(aes(x=x+hjust, color=SampleType, shape=Family,
+                size=Abundance), na.rm=TRUE) +
+  geom_tiplab(aes(label=Genus), hjust=-.35) +
+  scale_size_continuous(trans=log_trans(5)) +
+  theme(legend.position="right") + hexpand(.4)
 ```
 
-`autoplot()` also handles `pvclust` objects, on which it annotates the AU and BP p-values when `label_edge = TRUE` and can highlight clusters whose AU p-value passes the threshold when `pvrect = TRUE` (default `alpha = 0.95`). Other supported wrappers include `bclust`, `hdbscan`, `hkmeans`, `dendro`, `linkage`, `ClusterExperiment`, `genoMatriXeR` and `multiLocalZScore` (Table @tbl-dendro-objects). In addition, `plot_wgcna()` draws the gene dendrogram and module colors of a `WGCNA::blockwiseModules()` result with a `gheatmap()` strip.
 
-### Cutting and highlighting subtrees
+Figure @fig-reproducephyloseq reproduces the output of the `phyloseq::plot_tree()` function. Users of `r Biocpkg("phyloseq")` will find `r Biocpkg("ggtree")` useful for visualizing microbiome data and for further annotation since `r Biocpkg("ggtree")` supports high-level annotation using the grammar of graphics and can add tree data layers that are not available in `r Biocpkg("phyloseq")`.
 
-`r Biocpkg("ggtreeDendro")` provides three layers for working with groups. `geom_rect_subtree()` highlights selected subtrees as rectangles, `geom_line_cutree()` draws the line at the height where the tree is cut, and `scale_color_subtree()` colors branches by subtree. All three accept the same group specification: the number of groups `k`, the output of `cutree()`, a `kmeans` object, or a named vector assigning each tip to a group. Figure @fig-dendro-layers shows the rectangle and line/colour layers on the same `mtcars` tree.
+
+
 
 ```{r}
-#| fig-width: 12
-#| fig-height: 6
-#| label: fig-dendro-layers
+#| fig-height: 6.6
+#| fig-width: 7
+#| label: fig-phyloseq
+#| message: false
 #| fig-cap: |
-#|   **Cutting a dendrogram into subtrees.** Panel A highlights the four subtrees with `geom_rect_subtree(4)`. Panel B draws the cut height with `geom_line_cutree(4)` and colors branches by subtree with `scale_color_subtree(4)`.
-#| fig-scap: "Subtree layers in ggtreeDendro"
+#|   **Phylogenetic tree with OTU abundance densities.** Tips were colored by Phylum, and the corresponding abundances across different samples were visualized as density ridgelines and sorted according to the tree structure.
+#| fig-scap: "(ref:phyloseqscap)"
+#| out-extra: ''
+#| warning: false
 #| out-width: '100%'
-p1 <- autoplot(hc) + geom_rect_subtree(4)
-p2 <- autoplot(hc) + geom_line_cutree(4) +
-    scale_color_subtree(4) + geom_tiplab(size = 2.5)
-aplot::plot_list(p1, p2, ncol = 2, tag_levels = "A")
+library(ggridges)
+
+data("GlobalPatterns")
+GP <- GlobalPatterns
+GP <- prune_taxa(taxa_sums(GP) > 600, GP)
+sample_data(GP)$human <- get_variable(GP, "SampleType") %in%
+  c("Feces", "Skin")
+
+mergedGP <- merge_samples(GP, "SampleType")
+mergedGP <- rarefy_even_depth(mergedGP,rngseed=394582)
+mergedGP <- tax_glom(mergedGP,"Order")
+
+melt_simple <- psmelt(mergedGP) %>%
+  filter(Abundance < 120) %>%
+  select(OTU, val=Abundance)
+
+ggtree(mergedGP) +
+  geom_tippoint(aes(color=Phylum), size=1.5) +
+  geom_facet(mapping = aes(x=val,group=label,
+                           fill=Phylum),
+            data = melt_simple,
+            geom = geom_density_ridges,
+            panel="Abundance",
+            color='grey80', lwd=.3) +
+  guides(color = guide_legend(ncol=1))
 ```
 
-Unlike the manual construction in Figure @fig-ggtreehclust, no `MRCA()` or `groupClade()` call is needed; the helpers derive the clade representatives from the tree itself.
 
-### Decision trees
 
-Classification and regression trees fitted by `r CRANpkg("rpart")` and conditional inference or model trees fitted by `r CRANpkg("partykit")` are supported by `autoplot.rpart()` and `autoplot.party()`. The methods label internal nodes with the split rule and tips with the predicted response and the number of observations (Figure @fig-dendro-decision).
+This example uses microbiome data provided in the `r Biocpkg("phyloseq")` package and density ridgeline is employed to visualize species abundance data. The `geom_facet()` layer automatically re-arranges the abundance data according to the tree structure, visualizes the data using the specified `geom` function, *i.e.*, `geom_density_ridges()`, and aligns the density curves with the tree as demonstrated in Figure @fig-phyloseq. Note that data stored in the `phyloseq` object is visible to `ggtree()` and can be used directly in tree visualization (`Phylum` was used to color tips and density ridgelines in this example). The source code of this example was firstly published in the supplemental file of [@yu_two_2018].
 
-```{r}
-#| fig-width: 12
-#| fig-height: 6
-#| label: fig-dendro-decision
-#| fig-cap: |
-#|   **Decision trees with ggtreeDendro.** Panel A shows an `rpart` classification tree of the iris data; panel B shows the same fit converted to a `partykit` `party` object with `as.party()`. Internal nodes carry the split rule and tips carry the predicted species and sample count.
-#| fig-scap: "autoplot() for rpart and party objects"
-#| out-width: '100%'
-library(rpart)
-fit <- rpart(Species ~ ., data = iris, control = rpart.control(cp = 0.2))
-library(partykit)
-p1 <- autoplot(fit)
-p2 <- autoplot(as.party(fit))
-aplot::plot_list(p1, p2, ncol = 2, tag_levels = "A")
+
+### The obkData object {#sec-obkdata}
+
+The `okbData` is defined in the `r CRANpkg("OutbreakTools")` package to store incidence-based outbreak data, including meta data of sampling and information of infected individuals such as age and onset of symptoms. The `ggtree` supports the `obkData` object and the information can be used to annotate the tree as shown in the following example.
+
+
+
+
+```r
+#| label: outbreaktools
+#| fig.width: 6.3
+#| fig.height: 7
+#| fig.cap: "(ref:outbreaktoolscap)"
+#| fig.scap: "(ref:outbreaktoolsscap)"
+#| message: FALSE
+#| out.extra: ''
+#| eval: FALSE
+library(OutbreakTools)
+data(FluH1N1pdm2009)
+attach(FluH1N1pdm2009)
+
+x <- new("obkData",
+         individuals = individuals,
+         dna = dna,
+         dna.individualID = samples$individualID,
+         dna.date = samples$date,
+         trees = FluH1N1pdm2009$trees)
+ggtree(x, mrsd="2009-09-30", as.Date=TRUE, right=TRUE) +
+    geom_tippoint(aes(color=location), size=3, alpha=.75) +
+    scale_color_brewer("location", palette="Spectral") +
+    theme_tree2(legend.position='right')
 ```
-
-For `rpart`, the internal label has the form `variable: left | right`, for example `Petal.Length: < 2.45 | >= 2.45`. For `partykit` trees, multiway splits on factors are expanded with their level names, and the tip prediction is reported as a range for `modelparty` leaves whose fitted values vary. The plot data of the returned ggtree object keeps the original tree statistics: the `rpart` method adds `rpart_node` (the original node id), `split`, `split_label`, `prediction`, `n` and `deviance`, while the `partykit` method adds `party_node`, `split`, `split_label`, `prediction` and `n`. Standard ggtree layers can use these columns directly. Figure @fig-dendro-decision-layers highlights the node that splits *versicolor* from *virginica* and colors the tips by their predicted class.
-
-```{r}
-#| fig-width: 8
-#| fig-height: 5
-#| label: fig-dendro-decision-layers
-#| fig-cap: |
-#|   **Annotating a decision tree with ggtree layers.** The internal node labelled `Petal.Width: < 1.75 | >= 1.75` is highlighted with `geom_hilight()`, and tips are colored by the `prediction` column stored in the plot data.
-#| fig-scap: "ggtree layers on a decision tree"
-#| out-width: '100%'
-p <- autoplot(fit)
-clade <- p$data$node[!p$data$isTip &
-    grepl("Petal.Width", p$data$split_label)]
-p + geom_hilight(node = clade, fill = "steelblue", alpha = 0.2) +
-    geom_tippoint(aes(color = prediction), size = 3) +
-    theme(legend.position = "bottom")
-```
-
-Pass `labels = FALSE` to `autoplot.rpart()` or `autoplot.party()` to suppress the default split-rule and tip-label layers, for example when drawing custom labels. Decision trees default to the `"rectangular"` layout (other ggtree layouts work too); in rectangular layouts, the right margin is sized from the longest tip label so long predictions are not clipped. The converted tree uses unit edge lengths for the layout, so branch lengths reflect the depth of the tree rather than the split thresholds or the model improvement.
 
 ## ggtree for Tree Graph {#sec-igraph}
 
@@ -469,12 +275,94 @@ The tree graph (as  an `igraph` object) can be converted to a `phylo` object usi
 library(igraph)
 g <- graph.tree(40, 3)
 arrow_size <- unit(rep(c(0, 3), times = c(27, 13)), "mm")
-ggtree(g, layout='slanted', arrow = arrow(length=arrow_size)) + 
-  geom_point(size=5, color='steelblue', alpha=.6) + 
+ggtree(g, layout='slanted', arrow = arrow(length=arrow_size)) +
+  geom_point(size=5, color='steelblue', alpha=.6) +
   geom_tiplab(hjust=.5,vjust=2) + layout_dendrogram()
 ```
 
 
+
+## Visualizing Phylogenetic Networks {#sec-phylogenetic-networks}
+
+Phylogenetic networks extend trees to represent reticulate evolutionary events such as hybridization, introgression and horizontal gene transfer. The `r Biocpkg("ggtree")` package suite now supports both **explicit** networks (rooted, directed networks with reticulation/hybrid nodes) and **split** or implicit networks (unrooted networks that summarize conflicting splits), from data input and manipulation to layout and visualization.
+
+### Network data model {#sec-network-data}
+
+The `r CRANpkg("tidytree")` package provides `tidynetwork()` to represent a network as a node table and an edge table. An explicit network has `type = "explicit"`; its edges are classified as `tree`, `hybrid_major` or `hybrid_minor`, and a hybrid node can carry inheritance probabilities in `gamma`. A split network has `type = "split"`, unrooted and undirected edges (`edge_type = "split"`), and a `split_id` column linking edges to the split system stored in `$splits`.
+
+Extended Newick (eNewick) strings can be read with `read_enewick()` and written with `write_enewick()` from `r Biocpkg("treeio")`. Hybrid nodes are encoded by repeated `#H` labels, and inheritance probabilities can be supplied as edge annotations (`[&gamma=...]`). Plain Newick trees are read as networks with no hybrid nodes. `as.tidynetwork()` converts `ape::evonet` and `phangorn::networx` objects into `tidynetwork` objects, and `as.evonet()` and `as.networx()` convert them back.
+
+```{r}
+#| include: false
+library(tidytree)
+library(treeio)
+library(ggtree)
+library(ggplot2)
+```
+
+```{r}
+enewick <- paste0(
+  "(((t2:0.6,t6:0.1)#H1:0.7[&gamma=0.7],t5:0.9):0.4,",
+  "(t3:0.3,(t1:0.8,t4:0.5):0.4):0.3,",
+  "#H1:0.5[&gamma=0.3]);"
+)
+net <- read_enewick(text = enewick)
+net
+```
+
+### Network layout and visualization {#sec-network-layout}
+
+Coordinates for a `tidynetwork` are computed by `treelayout::network_layout()`, which is called by `ggnetwork()` in `r Biocpkg("ggtree")`. For explicit networks, the `tree` and `hybrid_major` edges form the backbone, and the layout can be `"rectangular"` (default) or `"slanted"`; `branch.length = "none"` draws a cladogram. Hybrid-minor edges are drawn by `geom_hybrid_edge()` and can be restyled with standard ggplot2 aesthetics. In the slanted layout both backbone and hybrid connections are drawn as straight segments.
+
+```{r}
+#| label: fig-phylonetwork-explicit
+#| fig-width: 9
+#| fig-height: 4
+#| fig-cap: |
+#|   **Visualizing explicit phylogenetic networks.** A reticulation is represented by the red hybrid-minor edge. Left: rectangular layout (default). Right: slanted layout, where connections are drawn as straight segments.
+#| fig-subcap:
+#|   - "Rectangular layout"
+#|   - "Slanted layout"
+#| fig-show: hold
+#| layout-ncol: 2
+p_rect <- ggnetwork(net) +
+  geom_tiplab(size = 3.5) +
+  geom_tippoint(size = 2, colour = "steelblue") +
+  geom_hybrid_edge(colour = "firebrick", curvature = 0.2)
+p_slanted <- ggnetwork(net, layout = "slanted") +
+  geom_tiplab(size = 3.5) +
+  geom_tippoint(size = 2, colour = "steelblue") +
+  geom_hybrid_edge(colour = "firebrick", curvature = 0)
+p_rect
+p_slanted
+```
+
+For split networks, `network_layout()` uses an equal-angle algorithm and `ggnetwork()` draws all edges with `geom_split_edge()` in a fixed aspect ratio (`coord_fixed()`). In the example below, a neighbor-net is reconstructed from a distance matrix with `phangorn::neighborNet()` [@schliep_phangorn_2011], converted to a `tidynetwork` and plotted; the boxes correspond to incompatible splits. Tip labels are automatically oriented outward by `geom_tiplab()`.
+
+```{r}
+#| label: fig-phylonetworx
+#| fig-width: 7
+#| fig-height: 6
+#| fig-cap: |
+#|   **Visualizing a split network.** A neighbor-net with incompatible splits shown as boxes, drawn with the equal-angle layout. The panel is expanded with `ggexpand()` to make room for tip labels.
+#| fig-scap: "Visualizing a split network"
+set.seed(7)
+n <- 8
+m <- matrix(stats::runif(n * n), n, n)
+m <- (m + t(m)) / 2
+diag(m) <- 0
+dimnames(m) <- list(LETTERS[1:n], LETTERS[1:n])
+netw <- phangorn::neighborNet(stats::as.dist(m))
+split_net <- as.tidynetwork(netw)
+
+ggnetwork(split_net) +
+  geom_split_edge(colour = "steelblue", linewidth = 0.4) +
+  geom_tiplab(size = 3.5) +
+  geom_tippoint(size = 2, colour = "firebrick") +
+  ggexpand(.1) + ggexpand(.1, direction = -1)
+```
+
+Both explicit and split networks return `ggplot` objects (class `"ggnetwork"`) that can be combined with existing `ggtree` annotation layers such as `geom_tiplab()` and `geom_tippoint()`.
 
 ## Other Tree-like Structures {#sec-other-structures}
 
@@ -508,12 +396,12 @@ colnames(w) <- colnames(n)
 edgelist <- rbind(n, w)
 
 y <- as.phylo(edgelist)
-ggtree(y, layout='circular') %<+% GNI2014 + 
-    aes(color=continent) + geom_tippoint(aes(size=population), alpha=.6) + 
+ggtree(y, layout='circular') %<+% GNI2014 +
+    aes(color=continent) + geom_tippoint(aes(size=population), alpha=.6) +
     geom_tiplab(aes(label=country), offset=.05, size=3) +
     xlim(NA, 3)
 ```
 
 ## Summary {#sec-summary9}
 
-The `r Biocpkg("ggtree")` supports various tree objects defined in the R language and extension packages, which makes it very easy to integrate `r Biocpkg("ggtree")` into existing pipelines. Moreover, `r Biocpkg("ggtree")` allows external data integration and exploration of these data on the tree, which will greatly promote the data visualization and result in interpretation in the downstream analysis of existing pipelines. For clustering dendrograms and decision trees, `r Biocpkg("ggtreeDendro")` adds a uniform `autoplot()` interface and dedicated subtree layers on top of that support. Most importantly, the support for converting edge list to a tree object enables more tree-like structures to be incorporated into the framework of `r Biocpkg("treeio")` and `r Biocpkg("ggtree")`. This will enable more tree-like structures and related heterogeneous data in different disciplines to be integrated and visualized through `r Biocpkg("treeio")` and `r Biocpkg("ggtree")`, which facilitates integrated analysis and comparative analysis to discover more systematic patterns and insights.
+The `r Biocpkg("ggtree")` supports various tree objects defined in the R language and extension packages, which makes it very easy to integrate `r Biocpkg("ggtree")` into existing pipelines. Moreover, `r Biocpkg("ggtree")` allows external data integration and exploration of these data on the tree, which will greatly promote the data visualization and result in interpretation in the downstream analysis of existing pipelines. For clustering dendrograms and decision trees, `r Biocpkg("ggtreeDendro")` adds a uniform `autoplot()` interface and dedicated subtree layers on top of that support; see the chapter [Dendrograms and Decision Trees](#sec-dendrogram). Most importantly, the support for converting edge list to a tree object enables more tree-like structures to be incorporated into the framework of `r Biocpkg("treeio")` and `r Biocpkg("ggtree")`. This will enable more tree-like structures and related heterogeneous data in different disciplines to be integrated and visualized through `r Biocpkg("treeio")` and `r Biocpkg("ggtree")`, which facilitates integrated analysis and comparative analysis to discover more systematic patterns and insights.
