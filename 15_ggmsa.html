@@ -423,10 +423,24 @@ Figure&nbsp;15.1: <strong>A basic multiple sequence alignment plot.</strong> Res
 </div>
 </div>
 <p>By default <code>ggmsa()</code> draws each residue as a glyph polygon. Setting <code>font = NULL</code> plots only the background tiles; this is much faster and produces smaller output for large alignments. The input can also be an object returned by <a href="https://bioconductor.org/packages/seqmagick"><strong>seqmagick</strong></a> or a sequence stored in a <code>treedata</code> object, such as a <code>DNAbin</code> or <code>AAbin</code> object.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>When reading a FASTA alignment with <a href="https://bioconductor.org/packages/seqmagick"><strong>seqmagick</strong></a>, pass the sequence type explicitly with <code>seqmagick::fa_read(file, type = "AA")</code> or <code>type = "DNA"</code> when the alignment contains many gaps or only characters that are also valid nucleotides. This avoids ambiguous automatic type detection.</p>
+</div>
+</div>
 </section>
 <section id="sec-ggmsa-colors" class="level2" data-number="15.2">
 <h2 data-number="15.2" class="anchored" data-anchor-id="sec-ggmsa-colors"><span class="header-section-number">15.2</span> Color schemes, fonts, and conservation</h2>
 <p>The <code>available_colors()</code> function lists the available color schemes: ‘Chemistry_NT’, ‘Shapely_NT’, ‘Taylor_NT’ and ‘Zappo_NT’ for nucleotide sequences, and ‘Clustal’, ‘Chemistry_AA’, ‘Shapely_AA’, ‘Taylor_AA’, ‘Zappo_AA’, ‘LETTER’, ‘CN6’ and ‘Hydrophobicity’ for amino acid sequences. The <code>available_fonts()</code> function lists the bundled glyph fonts (‘helvetical’, ‘mono’, ‘TimesNewRoman’, ‘DroidSansMono’ and ‘AlleleMono’). A user-defined color scheme can be supplied through <code>custom_color</code>, a data frame with columns <code>names</code> and <code>color</code>.</p>
+<p>Characters in <code>names</code> are matched literally. An RNA alignment uses <code>U</code> rather than <code>T</code>, and any ambiguity or gap character that should be colored must also be listed; characters absent from the table are left uncolored.</p>
 <p>Setting <code>by_conservation = TRUE</code> adjusts the brightness of each color according to the conservation of its column, so that the most conserved positions are shown with the brightest colors (Figure <a href="#fig-ggmsa-conservation" class="quarto-xref">Figure&nbsp;<span>15.2</span></a>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggmsa</span>(protein_sequences, <span class="at">start =</span> <span class="dv">300</span>, <span class="at">end =</span> <span class="dv">340</span>, <span class="at">char_width =</span> <span class="fl">0.5</span>,</span>
@@ -448,6 +462,7 @@ Figure&nbsp;15.2: <strong>Shading residues by sequence conservation.</strong> Th
 <section id="sec-ggmsa-views" class="level2" data-number="15.3">
 <h2 data-number="15.3" class="anchored" data-anchor-id="sec-ggmsa-views"><span class="header-section-number">15.3</span> Consensus views and position highlighting</h2>
 <p>In a consensus view, a consensus sequence (or a selected reference sequence) is added as the first row and residues can be shown relative to it. Setting <code>consensus_views = TRUE</code> enables the consensus view; <code>ref</code> selects one of the input sequences as the reference, <code>disagreement = TRUE</code> highlights residues that disagree with the consensus (the default), <code>use_dot = TRUE</code> displays matching residues as dots instead of fading them, and <code>ignore_gaps = TRUE</code> excludes gaps when calculating the consensus (Figure <a href="#fig-ggmsa-consensus" class="quarto-xref">Figure&nbsp;<span>15.3</span></a>).</p>
+<p>The consensus is the most frequent character in each column; ties are represented by <code>X</code>, and <code>ignore_gaps = TRUE</code> removes gaps before counting.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggmsa</span>(protein_sequences, <span class="at">start =</span> <span class="dv">300</span>, <span class="at">end =</span> <span class="dv">340</span>, <span class="at">char_width =</span> <span class="fl">0.5</span>,</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>      <span class="at">color =</span> <span class="st">"Chemistry_AA"</span>, <span class="at">seq_name =</span> <span class="cn">TRUE</span>, <span class="at">consensus_views =</span> <span class="cn">TRUE</span>,</span>
@@ -487,6 +502,7 @@ Figure&nbsp;15.4: <strong>Highlighting selected columns.</strong> Positions 310�
 <section id="sec-ggmsa-layers" class="level2" data-number="15.4">
 <h2 data-number="15.4" class="anchored" data-anchor-id="sec-ggmsa-layers"><span class="header-section-number">15.4</span> Annotation layers</h2>
 <p>Because <code>ggmsa()</code> returns a ggplot object, additional layers can be added with <code>+</code>. <code>geom_seqlogo()</code> adds a sequence logo above the alignment and <code>geom_msaBar()</code> adds a conservation bar below it (Figure <a href="#fig-ggmsa-tracks" class="quarto-xref">Figure&nbsp;<span>15.5</span></a>). <code>geom_GC()</code> displays GC content for nucleotide alignments, <code>geom_seed()</code> highlights a seed region in miRNA sequences (with <code>star = TRUE</code> to draw asterisks, Figure <a href="#fig-ggmsa-seed" class="quarto-xref">Figure&nbsp;<span>15.6</span></a>), and <code>geom_helix()</code> visualizes RNA secondary structure as arc diagrams using data read by <code>readSSfile()</code>. Long alignments can be split into blocks with <code>facet_msa()</code>.</p>
+<p>Layers can be added in any order. <code>geom_msaBar()</code> returns a patchwork object, and <code>facet_msa(field = ...)</code> applies the same blocks to the alignment and its attached layers.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggmsa</span>(protein_sequences, <span class="at">start =</span> <span class="dv">221</span>, <span class="at">end =</span> <span class="dv">280</span>, <span class="at">char_width =</span> <span class="fl">0.5</span>,</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>      <span class="at">color =</span> <span class="st">"Chemistry_AA"</span>, <span class="at">seq_name =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
@@ -544,7 +560,7 @@ Figure&nbsp;15.7: <strong>A phylogenetic tree aligned with a multiple sequence a
 </div>
 </div>
 </div>
-<p>The same panel can be added directly with <code>geom_facet(geom = geom_msa, data = tidy_msa(aln, ...), panel = "MSA", ...)</code>. To match the tree tip order, subset or reorder the alignment using the tree tip labels as shown above (or use <code>ggtree::get_taxa_name()</code> for a plotted tree). <code>treeMSA_plot()</code> also supports displaying ancestral sequences stored in the tree data through its <code>ancestral_node</code> argument.</p>
+<p>The same panel can be added directly with <code>geom_facet(geom = geom_msa, data = tidy_msa(aln, ...), panel = "MSA", ...)</code>. <code>geom_facet()</code> is provided by <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a>, not by <a href="https://bioconductor.org/packages/ggmsa"><strong>ggmsa</strong></a>. To match the tree tip order, subset or reorder the alignment using the tree tip labels as shown above (or use <code>ggtree::get_taxa_name()</code> for a plotted tree). <code>treeMSA_plot()</code> also supports displaying ancestral sequences stored in the tree data through its <code>ancestral_node</code> argument.</p>
 </section>
 <section id="sec-ggmsa-other" class="level2" data-number="15.6">
 <h2 data-number="15.6" class="anchored" data-anchor-id="sec-ggmsa-other"><span class="header-section-number">15.6</span> Other sequence graphics</h2>
