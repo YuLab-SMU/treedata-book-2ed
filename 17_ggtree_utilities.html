@@ -414,10 +414,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 Please cite:
 
-Guangchuang Yu, David Smith, Huachen Zhu, Yi Guan, Tommy Tsan-Yuk Lam.
-ggtree: an R package for visualization and annotation of phylogenetic
-trees with their covariates and other associated data. Methods in
-Ecology and Evolution. 2017, 8(1):28-36. doi:10.1111/2041-210X.12628</code></pre>
+S Xu, Z Dai, P Guo, X Fu, S Liu, L Zhou, W Tang, T Feng, M Chen, L
+Zhan, T Wu, E Hu, Y Jiang, X Bo, G Yu. ggtreeExtra: Compact
+visualization of richly annotated phylogenetic data. Molecular Biology
+and Evolution. 2021, 38(9):4039-4042. doi: 10.1093/molbev/msab166</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(reshape2)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -923,7 +923,7 @@ Figure&nbsp;17.5: Setting xlim for user-specific facet panels.
 <h3 data-number="17.4.2" class="anchored" data-anchor-id="sec-ggexpand"><span class="header-section-number">17.4.2</span> Expand plot limit by the ratio of plot range</h3>
 <p>The <a href="https://CRAN.R-project.org/package=ggplot2">ggplot2</a> package cannot automatically adjust plot limits and it is very common that long text was truncated. Users need to adjust x (y) limits manually via the <code>xlim()</code> (<code>ylim()</code>) command (see also <a href="A-app-faq.html#sec-faq-label-truncated">FAQ: Tip label truncated</a>).</p>
 <p>The <code>xlim()</code> (<code>ylim()</code>) is a good solution to this issue. However, we can make it more simple, by expanding the plot panel by a ratio of the axis range without knowing what the exact value is.</p>
-<p>We provide <code>hexpand()</code> function to expand x limit by specifying a fraction of the x range and it works for both directions (<code>direction=1</code> for right-hand side and <code>direction=-1</code> for left-hand side) (Figure <a href="#fig-hexpand" class="quarto-xref">Figure&nbsp;<span>17.6</span></a>). Another version of <code>vexpand()</code> works with similar behavior for <em>y</em>-axis and the <code>ggexpand()</code> function works for both <em>x</em>- and <em>y</em>-axis (Figure <a href="16_ggtree_exts-others.html#fig-phylonetworx" class="quarto-xref">Figure&nbsp;<span>16.2</span></a>).</p>
+<p>We provide <code>hexpand()</code> function to expand x limit by specifying a fraction of the x range and it works for both directions (<code>direction=1</code> for right-hand side and <code>direction=-1</code> for left-hand side) (Figure <a href="#fig-hexpand" class="quarto-xref">Figure&nbsp;<span>17.6</span></a>). Another version of <code>vexpand()</code> works with similar behavior for <em>y</em>-axis and the <code>ggexpand()</code> function works for both <em>x</em>- and <em>y</em>-axis (Figure <a href="16_ggtree_exts-others.html#fig-phylonetworx" class="quarto-xref">Figure&nbsp;<span>16.3</span></a>).</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>x<span class="sc">$</span>tip.label <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">'to make the label longer_'</span>, x<span class="sc">$</span>tip.label)</span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(x) <span class="sc">+</span> <span class="fu">geom_tiplab</span>() <span class="sc">+</span> <span class="fu">hexpand</span>(.<span class="dv">4</span>)</span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(iris, <span class="fu">aes</span>(Sepal.Width, Petal.Width)) <span class="sc">+</span> </span>

@@ -369,7 +369,11 @@ div.csl-indent {
    
   <ul>
   <li><a href="#sec-MicrobiotaProcess" id="toc-sec-MicrobiotaProcess" class="nav-link active" data-scroll-target="#sec-MicrobiotaProcess"><span class="header-section-number">16.1</span> Taxonomy Annotation Using MicrobiotaProcess</a></li>
-  <li><a href="#visualizing-phylogenetic-network-using-tanggle" id="toc-visualizing-phylogenetic-network-using-tanggle" class="nav-link" data-scroll-target="#visualizing-phylogenetic-network-using-tanggle"><span class="header-section-number">16.2</span> Visualizing Phylogenetic Network Using Tanggle</a></li>
+  <li><a href="#sec-phylogenetic-networks" id="toc-sec-phylogenetic-networks" class="nav-link" data-scroll-target="#sec-phylogenetic-networks"><span class="header-section-number">16.2</span> Visualizing Phylogenetic Networks</a>
+  <ul class="collapse">
+  <li><a href="#sec-network-data" id="toc-sec-network-data" class="nav-link" data-scroll-target="#sec-network-data"><span class="header-section-number">16.2.1</span> Network data model</a></li>
+  <li><a href="#sec-network-layout" id="toc-sec-network-layout" class="nav-link" data-scroll-target="#sec-network-layout"><span class="header-section-number">16.2.2</span> Network layout and visualization</a></li>
+  </ul></li>
   <li><a href="#sec-summary11" id="toc-sec-summary11" class="nav-link" data-scroll-target="#sec-summary11"><span class="header-section-number">16.3</span> Summary</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/YuLab-SMU/treedata-book/edit/main/16_ggtree_exts-others.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/YuLab-SMU/treedata-book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/YuLab-SMU/treedata-book/blob/main/16_ggtree_exts-others.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
@@ -432,7 +436,7 @@ div.csl-indent {
 [46] "Sysrecon"          "TransProR"        </code></pre>
 </div>
 </div>
-<p>There are 47 packages in CRAN or Bioconductor that depend on or import <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> and several packages on GitHub that extend <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a>. Here we briefly introduce some extension packages, including <a href="https://bioconductor.org/packages/MicrobiotaProcess"><strong>MicrobiotaProcess</strong></a> and <a href="https://bioconductor.org/packages/tanggle"><strong>tanggle</strong></a>.</p>
+<p>There are 47 packages in CRAN or Bioconductor that depend on or import <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> and several packages on GitHub that extend <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a>. Here we briefly introduce some extension packages, including <a href="https://bioconductor.org/packages/MicrobiotaProcess"><strong>MicrobiotaProcess</strong></a>. We also describe the support for phylogenetic networks provided by the <code>tidytree</code>, <code>treeio</code>, <code>treelayout</code> and <code>ggtree</code> packages.</p>
 <section id="sec-MicrobiotaProcess" class="level2" data-number="16.1">
 <h2 data-number="16.1" class="anchored" data-anchor-id="sec-MicrobiotaProcess"><span class="header-section-number">16.1</span> Taxonomy Annotation Using MicrobiotaProcess</h2>
 <p>The <a href="https://bioconductor.org/packages/MicrobiotaProcess"><strong>MicrobiotaProcess</strong></a> package provides a LEfSe-like algorithm <span class="citation" data-cites="segata_metagenomic_2011">(<a href="#ref-segata_metagenomic_2011" role="doc-biblioref">Segata et al., 2011</a>)</span> to discover microbiome biomarkers by comparing taxon abundance between different classes. It provides several methods to visualize the analysis result. The <code>ggdiffclade</code> is developed based on <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> <span class="citation" data-cites="yu_ggtree:_2017">(<a href="#ref-yu_ggtree:_2017" role="doc-biblioref">Yu et al., 2017</a>)</span>. In addition to the <code>diff_analysis()</code> result, it also supports a data frame that contains a hierarchical relationship (<em>e.g.</em>, <a href="A-app-tools.html#sec-MicrobiotaProcess-taxonomy">taxonomy annotation</a> or KEGG annotation) with another data frame that contains taxa and factor information and/or pvalue. The following example demonstrates how to use data frames (<em>i.e.</em>, analysis results) to visualize the differential taxonomy tree. More details can be found on the vignette of the <a href="https://bioconductor.org/packages/MicrobiotaProcess"><strong>MicrobiotaProcess</strong></a> package.</p>
@@ -482,36 +486,108 @@ Figure&nbsp;16.1: <strong>Visualize differential taxonomy clade.</strong>
 </div>
 <p>The data frame of this example is from the analysis result of <code>diff_analysis()</code> using public datasets <span class="citation" data-cites="kostic2012genomic">(<a href="#ref-kostic2012genomic" role="doc-biblioref"><span class="nocase">Kostic et al.</span>, 2012</a>)</span>. The <code>colors</code> represent the features enriched in the relevant class groups. The size of circle points represents the <code>-log10(pvalue)</code>, <em>i.e.</em>, a larger point indicates a greater significance. In Figure <a href="#fig-CRCdiffclade" class="quarto-xref">Figure&nbsp;<span>16.1</span></a>, we can find that <em>Fusobacterium</em> sequences were enriched in carcinomas, while Firmicutes, Bacteroides, and Clostridiales were greatly reduced in tumors. These results were consistent with the original article <span class="citation" data-cites="kostic2012genomic">(<a href="#ref-kostic2012genomic" role="doc-biblioref"><span class="nocase">Kostic et al.</span>, 2012</a>)</span>. The species of <em>Campylobacter</em> has been proven to be associated with colorectal cancer <span class="citation" data-cites="He289 wu2013dysbiosis amer2017microbiome">(<a href="#ref-amer2017microbiome" role="doc-biblioref">Amer et al., 2017</a>; <a href="#ref-He289" role="doc-biblioref">He et al., 2019</a>; <a href="#ref-wu2013dysbiosis" role="doc-biblioref"><span class="nocase">Wu et al.</span>, 2013</a>)</span>. We can find in Figure <a href="#fig-CRCdiffclade" class="quarto-xref">Figure&nbsp;<span>16.1</span></a> that <em>Campylobacter</em> was enriched in tumors, while its relative abundance is lower than <em>Fusobacterium</em>.</p>
 </section>
-<section id="visualizing-phylogenetic-network-using-tanggle" class="level2" data-number="16.2">
-<h2 data-number="16.2" class="anchored" data-anchor-id="visualizing-phylogenetic-network-using-tanggle"><span class="header-section-number">16.2</span> Visualizing Phylogenetic Network Using Tanggle</h2>
-<p>The <a href="https://bioconductor.org/packages/tanggle"><strong>tanggle</strong></a> package provides functions to display a split network. It extends the <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> package <span class="citation" data-cites="yu_ggtree:_2017">(<a href="#ref-yu_ggtree:_2017" role="doc-biblioref">Yu et al., 2017</a>)</span> to allow the visualization of phylogenetic networks (Figure <a href="#fig-phylonetworx" class="quarto-xref">Figure&nbsp;<span>16.2</span></a>).</p>
+<section id="sec-phylogenetic-networks" class="level2" data-number="16.2">
+<h2 data-number="16.2" class="anchored" data-anchor-id="sec-phylogenetic-networks"><span class="header-section-number">16.2</span> Visualizing Phylogenetic Networks</h2>
+<p>Phylogenetic networks extend trees to represent reticulate evolutionary events such as hybridization, introgression and horizontal gene transfer. The <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> package suite now supports both <strong>explicit</strong> networks (rooted, directed networks with reticulation/hybrid nodes) and <strong>split</strong> or implicit networks (unrooted networks that summarize conflicting splits), from data input and manipulation to layout and visualization.</p>
+<section id="sec-network-data" class="level3" data-number="16.2.1">
+<h3 data-number="16.2.1" class="anchored" data-anchor-id="sec-network-data"><span class="header-section-number">16.2.1</span> Network data model</h3>
+<p>The <a href="https://CRAN.R-project.org/package=tidytree"><strong>tidytree</strong></a> package provides <code>tidynetwork()</code> to represent a network as a node table and an edge table. An explicit network has <code>type = "explicit"</code>; its edges are classified as <code>tree</code>, <code>hybrid_major</code> or <code>hybrid_minor</code>, and a hybrid node can carry inheritance probabilities in <code>gamma</code>. A split network has <code>type = "split"</code>, unrooted and undirected edges (<code>edge_type = "split"</code>), and a <code>split_id</code> column linking edges to the split system stored in <code>$splits</code>.</p>
+<p>Extended Newick (eNewick) strings can be read with <code>read_enewick()</code> and written with <code>write_enewick()</code> from <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a>. Hybrid nodes are encoded by repeated <code>#H</code> labels, and inheritance probabilities can be supplied as edge annotations (<code>[&amp;gamma=...]</code>). Plain Newick trees are read as networks with no hybrid nodes. <code>as.tidynetwork()</code> converts <code>ape::evonet</code> and <code>phangorn::networx</code> objects into <code>tidynetwork</code> objects, and <code>as.evonet()</code> and <code>as.networx()</code> convert them back.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggtree)</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tanggle)</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>file <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"extdata/trees/woodmouse.nxs"</span>, <span class="at">package =</span> <span class="st">"phangorn"</span>)</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>Nnet <span class="ot">&lt;-</span> phangorn<span class="sc">::</span><span class="fu">read.nexus.networx</span>(file)</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsplitnet</span>(Nnet) <span class="sc">+</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tiplab</span>(<span class="fu">aes</span>(<span class="at">color=</span>label), <span class="at">hjust=</span><span class="sc">-</span>.<span class="dv">1</span>)<span class="sc">+</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_nodepoint</span>(<span class="at">color=</span><span class="st">'firebrick'</span>, <span class="at">alpha=</span>.<span class="dv">4</span>) <span class="sc">+</span></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_color_manual</span>(<span class="at">values=</span><span class="fu">rainbow</span>(<span class="dv">15</span>)) <span class="sc">+</span>   </span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">legend.position=</span><span class="st">"none"</span>) <span class="sc">+</span></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggexpand</span>(.<span class="dv">1</span>) <span class="sc">+</span> <span class="fu">ggexpand</span>(.<span class="dv">1</span>, <span class="at">direction=</span><span class="sc">-</span><span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div id="fig-phylonetworx" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="Phylogenetic network">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-phylonetworx-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="16_ggtree_exts-others_files/figure-html/fig-phylonetworx-1.png" class="img-fluid figure-img" data-fig-scap="Phylogenetic network" width="672">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>enewick <span class="ot">&lt;-</span> <span class="fu">paste0</span>(</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"(((t2:0.6,t6:0.1)#H1:0.7[&amp;gamma=0.7],t5:0.9):0.4,"</span>,</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"(t3:0.3,(t1:0.8,t4:0.5):0.4):0.3,"</span>,</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"#H1:0.5[&amp;gamma=0.3]);"</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>net <span class="ot">&lt;-</span> <span class="fu">read_enewick</span>(<span class="at">text =</span> enewick)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>net</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>tidynetwork (explicit)
+  nodes: 11 (tips: 6, hybrid: 1)
+  edges: 11
+  rooted: TRUE, directed: TRUE</code></pre>
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-phylonetworx-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;16.2: <strong>Phylogenetic network</strong>.
+</div>
+</section>
+<section id="sec-network-layout" class="level3" data-number="16.2.2">
+<h3 data-number="16.2.2" class="anchored" data-anchor-id="sec-network-layout"><span class="header-section-number">16.2.2</span> Network layout and visualization</h3>
+<p>Coordinates for a <code>tidynetwork</code> are computed by <code>treelayout::network_layout()</code>, which is called by <code>ggnetwork()</code> in <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a>. For explicit networks, the <code>tree</code> and <code>hybrid_major</code> edges form the backbone, and the layout can be <code>"rectangular"</code> (default) or <code>"slanted"</code>; <code>branch.length = "none"</code> draws a cladogram. Hybrid-minor edges are drawn by <code>geom_hybrid_edge()</code> and can be restyled with standard ggplot2 aesthetics. In the slanted layout both backbone and hybrid connections are drawn as straight segments.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>p_rect <span class="ot">&lt;-</span> <span class="fu">ggnetwork</span>(net) <span class="sc">+</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tiplab</span>(<span class="at">size =</span> <span class="fl">3.5</span>) <span class="sc">+</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tippoint</span>(<span class="at">size =</span> <span class="dv">2</span>, <span class="at">colour =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hybrid_edge</span>(<span class="at">colour =</span> <span class="st">"firebrick"</span>, <span class="at">curvature =</span> <span class="fl">0.2</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>p_slanted <span class="ot">&lt;-</span> <span class="fu">ggnetwork</span>(net, <span class="at">layout =</span> <span class="st">"slanted"</span>) <span class="sc">+</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tiplab</span>(<span class="at">size =</span> <span class="fl">3.5</span>) <span class="sc">+</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tippoint</span>(<span class="at">size =</span> <span class="dv">2</span>, <span class="at">colour =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hybrid_edge</span>(<span class="at">colour =</span> <span class="st">"firebrick"</span>, <span class="at">curvature =</span> <span class="dv">0</span>)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>p_rect</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>p_slanted</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="fig-phylonetwork-explicit" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-phylonetwork-explicit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-phylonetwork-explicit" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-phylonetwork-explicit-1" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-phylonetwork-explicit-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="16_ggtree_exts-others_files/figure-html/fig-phylonetwork-explicit-1.png" class="img-fluid figure-img" data-ref-parent="fig-phylonetwork-explicit" width="864">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-phylonetwork-explicit-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) Rectangular layout
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-phylonetwork-explicit" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-phylonetwork-explicit-2" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-phylonetwork-explicit-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="16_ggtree_exts-others_files/figure-html/fig-phylonetwork-explicit-2.png" class="img-fluid figure-img" data-ref-parent="fig-phylonetwork-explicit" width="864">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-phylonetwork-explicit-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b) Slanted layout
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-phylonetwork-explicit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.2: <strong>Visualizing explicit phylogenetic networks.</strong> A reticulation is represented by the red hybrid-minor edge. Left: rectangular layout (default). Right: slanted layout, where connections are drawn as straight segments.
+</figcaption>
+</figure>
+</div>
+<p>For split networks, <code>network_layout()</code> uses an equal-angle algorithm and <code>ggnetwork()</code> draws all edges with <code>geom_split_edge()</code> in a fixed aspect ratio (<code>coord_fixed()</code>). In the example below, a neighbor-net is reconstructed from a distance matrix with <code>phangorn::neighborNet()</code> <span class="citation" data-cites="schliep_phangorn_2011">(<a href="#ref-schliep_phangorn_2011" role="doc-biblioref">Schliep, 2011</a>)</span>, converted to a <code>tidynetwork</code> and plotted; the boxes correspond to incompatible splits. Tip labels are automatically oriented outward by <code>geom_tiplab()</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">7</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">8</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">matrix</span>(stats<span class="sc">::</span><span class="fu">runif</span>(n <span class="sc">*</span> n), n, n)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> (m <span class="sc">+</span> <span class="fu">t</span>(m)) <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="fu">diag</span>(m) <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="fu">dimnames</span>(m) <span class="ot">&lt;-</span> <span class="fu">list</span>(LETTERS[<span class="dv">1</span><span class="sc">:</span>n], LETTERS[<span class="dv">1</span><span class="sc">:</span>n])</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>netw <span class="ot">&lt;-</span> phangorn<span class="sc">::</span><span class="fu">neighborNet</span>(stats<span class="sc">::</span><span class="fu">as.dist</span>(m))</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>split_net <span class="ot">&lt;-</span> <span class="fu">as.tidynetwork</span>(netw)</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="fu">ggnetwork</span>(split_net) <span class="sc">+</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_split_edge</span>(<span class="at">colour =</span> <span class="st">"steelblue"</span>, <span class="at">linewidth =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tiplab</span>(<span class="at">size =</span> <span class="fl">3.5</span>) <span class="sc">+</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tippoint</span>(<span class="at">size =</span> <span class="dv">2</span>, <span class="at">colour =</span> <span class="st">"firebrick"</span>) <span class="sc">+</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggexpand</span>(.<span class="dv">1</span>) <span class="sc">+</span> <span class="fu">ggexpand</span>(.<span class="dv">1</span>, <span class="at">direction =</span> <span class="sc">-</span><span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-phylonetworx" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="Visualizing a split network">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-phylonetworx-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="16_ggtree_exts-others_files/figure-html/fig-phylonetworx-1.png" class="img-fluid figure-img" data-fig-scap="Visualizing a split network" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-phylonetworx-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.3: <strong>Visualizing a split network.</strong> A neighbor-net with incompatible splits shown as boxes, drawn with the equal-angle layout. The panel is expanded with <code>ggexpand()</code> to make room for tip labels.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Both explicit and split networks return <code>ggplot</code> objects (class <code>"ggnetwork"</code>) that can be combined with existing <code>ggtree</code> annotation layers such as <code>geom_tiplab()</code> and <code>geom_tippoint()</code>.</p>
+</section>
 </section>
 <section id="sec-summary11" class="level2" data-number="16.3">
 <h2 data-number="16.3" class="anchored" data-anchor-id="sec-summary11"><span class="header-section-number">16.3</span> Summary</h2>
@@ -527,6 +603,9 @@ He, Z., Gharaibeh, R. Z., Newsome, R. C., Pope, J. L., Dougherty, M. W., Tomkovi
 </div>
 <div id="ref-kostic2012genomic" class="csl-entry" role="listitem">
 <span class="nocase">Kostic, A. D., Gevers, D., Pedamallu, C. S., Michaud, M., Duke, F., Earl, A. M., Ojesina, A. I., Jung, J., Bass, A. J., Tabernero, J., et al.</span> (2012). Genomic analysis identifies association of fusobacterium with colorectal carcinoma. <em>Genome Research</em>, <em>22</em>(2), 292–298. <a href="https://doi.org/10.1101/gr.126573.111">https://doi.org/10.1101/gr.126573.111</a>
+</div>
+<div id="ref-schliep_phangorn_2011" class="csl-entry" role="listitem">
+Schliep, K. P. (2011). Phangorn: Phylogenetic analysis in <span>R</span>. <em>Bioinformatics</em>, <em>27</em>(4), 592–593. <a href="https://doi.org/10.1093/bioinformatics/btq706">https://doi.org/10.1093/bioinformatics/btq706</a>
 </div>
 <div id="ref-segata_metagenomic_2011" class="csl-entry" role="listitem">
 Segata, N., Izard, J., Waldron, L., Gevers, D., Miropolsky, L., Garrett, W. S., &amp; Huttenhower, C. (2011). Metagenomic biomarker discovery and explanation. <em>Genome Biology</em>, <em>12</em>(6), R60. <a href="https://doi.org/10.1186/gb-2011-12-6-r60">https://doi.org/10.1186/gb-2011-12-6-r60</a>
