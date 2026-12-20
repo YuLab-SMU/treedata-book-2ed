@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1040" viewBox="0 0 1400 1040" font-family="Arial, Helvetica, sans-serif">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5C6773"/></marker></defs>
+<rect x="20" y="20" width="330" height="920" rx="12" ry="12" fill="#F4F9FE" stroke="#3F6FA8" stroke-width="1.6"/>
+<text x="36.0" y="47.0" font-size="17" fill="#1F446B" text-anchor="start" font-weight="bold">Input formats — treeio::read.*()</text>
+<line x1="34" y1="58" x2="336" y2="58" stroke="#3F6FA8" stroke-opacity="0.35" stroke-width="1"/>
+<rect x="36" y="66" width="298" height="250" rx="8" ry="8" fill="#E3EEFA" stroke="#8FB0D4" stroke-width="1.2"/>
+<text x="48.0" y="89.0" font-size="14" fill="#1F446B" text-anchor="start" font-weight="bold">Tree &amp; sequence files</text>
+<text x="48.0" y="116.0" font-size="13" fill="#1F2A33" text-anchor="start" >Newick, NEXUS</text>
+<text x="48.0" y="136.0" font-size="13" fill="#1F2A33" text-anchor="start" >NHX (PHYLDOG, RevBayes)</text>
+<text x="48.0" y="156.0" font-size="13" fill="#1F2A33" text-anchor="start" >phyloXML</text>
+<text x="48.0" y="176.0" font-size="13" fill="#1F2A33" text-anchor="start" >Phylip (MSA + tree)</text>
+<text x="48.0" y="196.0" font-size="13" fill="#1F2A33" text-anchor="start" >jtree (JSON)</text>
+<text x="48.0" y="216.0" font-size="13" fill="#1F2A33" text-anchor="start" >jplace (EPA / pplacer)</text>
+<text x="48.0" y="236.0" font-size="13" fill="#1F2A33" text-anchor="start" >BEAST-style Newick</text>
+<text x="48.0" y="256.0" font-size="13" fill="#1F2A33" text-anchor="start" >eNewick (→ tidynetwork)</text>
+<text x="48.0" y="276.0" font-size="13" fill="#1F2A33" text-anchor="start" >TreeQZA (QIIME 2)</text>
+<text x="48.0" y="296.0" font-size="13" fill="#1F2A33" text-anchor="start" >FASTA (sequences)</text>
+<rect x="36" y="330" width="298" height="386" rx="8" ry="8" fill="#E3EEFA" stroke="#8FB0D4" stroke-width="1.2"/>
+<text x="48.0" y="353.0" font-size="14" fill="#1F446B" text-anchor="start" font-weight="bold">Software outputs (tree + analysis)</text>
+<text x="48.0" y="380.0" font-size="13" fill="#1F2A33" text-anchor="start" >ASTRAL</text>
+<text x="48.0" y="401.0" font-size="13" fill="#1F2A33" text-anchor="start" >BaseML / CodeML (PAML)</text>
+<text x="48.0" y="422.0" font-size="13" fill="#1F2A33" text-anchor="start" >BEAST / BEAST2</text>
+<text x="48.0" y="443.0" font-size="13" fill="#1F2A33" text-anchor="start" >EPA</text>
+<text x="48.0" y="464.0" font-size="13" fill="#1F2A33" text-anchor="start" >HyPhy</text>
+<text x="48.0" y="485.0" font-size="13" fill="#1F2A33" text-anchor="start" >IQ-TREE</text>
+<text x="48.0" y="506.0" font-size="13" fill="#1F2A33" text-anchor="start" >MCMCTree</text>
+<text x="48.0" y="527.0" font-size="13" fill="#1F2A33" text-anchor="start" >MEGA (NEXUS / tabular)</text>
+<text x="48.0" y="548.0" font-size="13" fill="#1F2A33" text-anchor="start" >MrBayes</text>
+<text x="48.0" y="569.0" font-size="13" fill="#1F2A33" text-anchor="start" >Nextstrain JSON</text>
+<text x="48.0" y="590.0" font-size="13" fill="#1F2A33" text-anchor="start" >PHYLDOG</text>
+<text x="48.0" y="611.0" font-size="13" fill="#1F2A33" text-anchor="start" >pplacer</text>
+<text x="48.0" y="632.0" font-size="13" fill="#1F2A33" text-anchor="start" >r8s</text>
+<text x="48.0" y="653.0" font-size="13" fill="#1F2A33" text-anchor="start" >RAxML</text>
+<text x="48.0" y="674.0" font-size="13" fill="#1F2A33" text-anchor="start" >RevBayes</text>
+<text x="48.0" y="695.0" font-size="13" fill="#1F2A33" text-anchor="start" >TreeTime</text>
+<rect x="36" y="730" width="298" height="180" rx="8" ry="8" fill="#E3EEFA" stroke="#8FB0D4" stroke-width="1.2"/>
+<text x="48.0" y="753.0" font-size="14" fill="#1F446B" text-anchor="start" font-weight="bold">External data (user tables)</text>
+<text x="48.0" y="780.0" font-size="13" fill="#1F2A33" text-anchor="start" >sampling metadata, traits,</text>
+<text x="48.0" y="800.0" font-size="13" fill="#1F2A33" text-anchor="start" >taxonomy, clinical and</text>
+<text x="48.0" y="820.0" font-size="13" fill="#1F2A33" text-anchor="start" >experimental data, ...</text>
+<text x="48.0" y="860.0" font-size="13" fill="#1F2A33" text-anchor="start" >Attach with full_join()</text>
+<text x="48.0" y="880.0" font-size="13" fill="#1F2A33" text-anchor="start" >or the %&lt;+% operator</text>
+<rect x="850" y="20" width="520" height="260" rx="12" ry="12" fill="#F5F1FB" stroke="#6E4FA3" stroke-width="1.6"/>
+<text x="866.0" y="47.0" font-size="17" fill="#432C6C" text-anchor="start" font-weight="bold">tidytree</text>
+<line x1="864" y1="58" x2="1356" y2="58" stroke="#6E4FA3" stroke-opacity="0.35" stroke-width="1"/>
+<rect x="866" y="66" width="488" height="88" rx="8" ry="8" fill="#EAE1F8" stroke="#B6A0D6" stroke-width="1.2"/>
+<text x="878.0" y="89.0" font-size="14" fill="#432C6C" text-anchor="start" font-weight="bold">tidy tree data frame (tbl_tree)</text>
+<text x="878.0" y="112.0" font-size="13" fill="#1F2A33" text-anchor="start" >one row per node: node, parent, label, branch.length + data</text>
+<text x="878.0" y="132.0" font-size="13" fill="#1F2A33" text-anchor="start" >as_tibble() · full_join() · filter() · mutate() · arrange()</text>
+<rect x="866" y="166" width="488" height="100" rx="8" ry="8" fill="#EAE1F8" stroke="#B6A0D6" stroke-width="1.2"/>
+<text x="878.0" y="189.0" font-size="14" fill="#432C6C" text-anchor="start" font-weight="bold">tree manipulation and navigation</text>
+<text x="878.0" y="212.0" font-size="13" fill="#1F2A33" text-anchor="start" >tree_subset() · drop.tip() · root() · groupOTU() · groupClade()</text>
+<text x="878.0" y="232.0" font-size="13" fill="#1F2A33" text-anchor="start" >MRCA() · ancestor() · child() · offspring() · get.data()</text>
+<text x="878.0" y="252.0" font-size="13" fill="#1F2A33" text-anchor="start" >also: tidynetwork (nodes + edges) for phylogenetic networks</text>
+<rect x="850" y="320" width="520" height="320" rx="12" ry="12" fill="#F2F8F6" stroke="#3F7E74" stroke-width="1.6"/>
+<text x="866.0" y="347.0" font-size="17" fill="#235149" text-anchor="start" font-weight="bold">Output — treeio::write.*()</text>
+<line x1="864" y1="358" x2="1356" y2="358" stroke="#3F7E74" stroke-opacity="0.35" stroke-width="1"/>
+<rect x="866" y="372" width="488" height="78" rx="8" ry="8" fill="#E1F0EC" stroke="#93BFB5" stroke-width="1.2"/>
+<text x="878.0" y="395.0" font-size="14" fill="#235149" text-anchor="start" font-weight="bold">Tree structure only</text>
+<text x="878.0" y="418.0" font-size="13" fill="#1F2A33" text-anchor="start" >Newick — write.tree()</text>
+<text x="878.0" y="438.0" font-size="13" fill="#1F2A33" text-anchor="start" >NEXUS — write.nexus()</text>
+<rect x="866" y="460" width="488" height="118" rx="8" ry="8" fill="#E1F0EC" stroke="#93BFB5" stroke-width="1.2"/>
+<text x="878.0" y="483.0" font-size="14" fill="#235149" text-anchor="start" font-weight="bold">Tree with associated data</text>
+<text x="878.0" y="506.0" font-size="13" fill="#1F2A33" text-anchor="start" >BEAST NEXUS — write.beast()</text>
+<text x="878.0" y="526.0" font-size="13" fill="#1F2A33" text-anchor="start" >BEAST-style Newick — write.beast.newick()</text>
+<text x="878.0" y="546.0" font-size="13" fill="#1F2A33" text-anchor="start" >jtree (JSON) — write.jtree()</text>
+<text x="878.0" y="566.0" font-size="13" fill="#1F2A33" text-anchor="start" >jplace (JSON) — write.jplace()</text>
+<rect x="866" y="588" width="488" height="44" rx="8" ry="8" fill="#E1F0EC" stroke="#93BFB5" stroke-width="1.2"/>
+<text x="878.0" y="615.0" font-size="13" fill="#1F2A33" text-anchor="start" >Phylogenetic networks: eNewick — write_enewick() (tidynetwork)</text>
+<rect x="850" y="670" width="520" height="340" rx="12" ry="12" fill="#FDF2F2" stroke="#A84A4A" stroke-width="1.6"/>
+<text x="866.0" y="697.0" font-size="17" fill="#742A2A" text-anchor="start" font-weight="bold">ggtree &amp; ggtreeExtra</text>
+<line x1="864" y1="708" x2="1356" y2="708" stroke="#A84A4A" stroke-opacity="0.35" stroke-width="1"/>
+<rect x="866" y="722" width="488" height="84" rx="8" ry="8" fill="#FADDDD" stroke="#D6A1A1" stroke-width="1.2"/>
+<text x="878.0" y="745.0" font-size="14" fill="#742A2A" text-anchor="start" font-weight="bold">ggtree — grammar-of-graphics tree plots</text>
+<text x="878.0" y="768.0" font-size="13" fill="#1F2A33" text-anchor="start" >ggtree(tree) + geom_*() layers: layouts, annotation, facets, scales</text>
+<text x="878.0" y="788.0" font-size="13" fill="#1F2A33" text-anchor="start" >geom_tippoint() · geom_tiplab() · geom_hilight() · geom_facet()</text>
+<rect x="866" y="816" width="488" height="84" rx="8" ry="8" fill="#FFF1CC" stroke="#C48A1A" stroke-width="1.2"/>
+<text x="878.0" y="839.0" font-size="14" fill="#7A5200" text-anchor="start" font-weight="bold">ggtreeExtra — external data layers</text>
+<text x="878.0" y="862.0" font-size="13" fill="#1F2A33" text-anchor="start" >geom_fruit() · geom_fruit_list() add layers to a ggtree plot</text>
+<text x="878.0" y="882.0" font-size="13" fill="#1F2A33" text-anchor="start" >data rings on circular / fan trees; side panels on rectangular trees</text>
+<rect x="866" y="910" width="488" height="84" rx="8" ry="8" fill="#FADDDD" stroke="#D6A1A1" stroke-width="1.2"/>
+<text x="878.0" y="933.0" font-size="14" fill="#742A2A" text-anchor="start" font-weight="bold">Phylogenetic networks</text>
+<text x="878.0" y="956.0" font-size="13" fill="#1F2A33" text-anchor="start" >ggnetwork(tidynetwork) · explicit (eNewick) and split networks</text>
+<text x="878.0" y="976.0" font-size="13" fill="#1F2A33" text-anchor="start" >tidynetwork ← read_enewick(), as.tidynetwork(evonet / networx)</text>
+<rect x="470" y="430" width="280" height="140" rx="16" ry="16" fill="#FFE9C4" stroke="#C07A12" stroke-width="2"/>
+<text x="610.0" y="466.0" font-size="19" fill="#7A4A00" text-anchor="middle" font-weight="bold">treedata (S4)</text>
+<text x="610.0" y="496.0" font-size="13" fill="#1F2A33" text-anchor="middle" >phylo + node / branch data</text>
+<text x="610.0" y="518.0" font-size="13" fill="#1F2A33" text-anchor="middle" >class defined in tidytree</text>
+<text x="610.0" y="540.0" font-size="13" fill="#1F2A33" text-anchor="middle" >subclass jplace: placements</text>
+<rect x="475" y="590" width="240" height="70" rx="8" ry="8" fill="#FFE9C4" stroke="#C07A12" stroke-width="1.2"/>
+<text x="487.0" y="613.0" font-size="13" fill="#7A4A00" text-anchor="start" font-weight="bold">treeio</text>
+<text x="487.0" y="626.0" font-size="11.5" fill="#1F2A33" text-anchor="start" >merge_tree() · rescale_tree()</text>
+<text x="487.0" y="643.0" font-size="11.5" fill="#1F2A33" text-anchor="start" >as.treedata() / as.phylo()</text>
+<rect x="390" y="150" width="180" height="80" rx="16" ry="16" fill="#EAF5E6" stroke="#4F8A3D" stroke-width="2"/>
+<text x="480.0" y="186.0" font-size="16" fill="#2F5A22" text-anchor="middle" font-weight="bold">phylo (ape)</text>
+<text x="480.0" y="202.0" font-size="12" fill="#1F2A33" text-anchor="middle" >tree structure only</text>
+<rect x="390" y="740" width="340" height="200" rx="8" ry="8" fill="#F7F7F7" stroke="#8A8A8A" stroke-width="1.2"/>
+<text x="402.0" y="763.0" font-size="15" fill="#333333" text-anchor="start" font-weight="bold">Other tree objects</text>
+<line x1="400" y1="772" x2="720" y2="772" stroke="#8A8A8A" stroke-opacity="0.6" stroke-width="1"/>
+<text x="402.0" y="790.0" font-size="11.5" fill="#555555" text-anchor="start" font-style="italic">convert with as.treedata() / as.phylo()</text>
+<text x="402.0" y="818.0" font-size="12" fill="#1F2A33" text-anchor="start" >multiPhylo (ape)</text>
+<text x="402.0" y="837.5" font-size="12" fill="#1F2A33" text-anchor="start" >phylo4, phylo4d (phylobase)</text>
+<text x="402.0" y="857.0" font-size="12" fill="#1F2A33" text-anchor="start" >phylog (ade4) · phyloseq</text>
+<text x="402.0" y="876.5" font-size="12" fill="#1F2A33" text-anchor="start" >obkData (OutbreakTools)</text>
+<text x="402.0" y="896.0" font-size="12" fill="#1F2A33" text-anchor="start" >hclust, dendrogram (stats)</text>
+<text x="402.0" y="915.5" font-size="12" fill="#1F2A33" text-anchor="start" >pvclust · igraph · dendro · pml</text>
+<path d="M 334 190 L 390 190" fill="none" stroke="#5C6773" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 334 280 C 400 280 400 465 470 465" fill="none" stroke="#5C6773" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 334 520 C 400 520 400 500 470 500" fill="none" stroke="#5C6773" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 334 800 C 400 800 400 540 470 540" fill="none" stroke="#5C6773" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 480 230 C 480 330 540 330 540 430" fill="none" stroke="#5C6773" stroke-width="1.7" stroke-linecap="round" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<path d="M 750 450 C 800 450 800 240 850 240" fill="none" stroke="#5C6773" stroke-width="1.7" stroke-linecap="round" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<path d="M 750 500 L 850 500" fill="none" stroke="#5C6773" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 720 570 C 800 570 800 760 850 760" fill="none" stroke="#5C6773" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 730 850 L 850 850" fill="none" stroke="#5C6773" stroke-width="1.7" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="442.4" y="307.2" width="135.3" height="21.5" rx="5" ry="5" fill="#FFFFFF" fill-opacity="0.94" stroke="none"/>
+<text x="510.0" y="323.8" font-size="11.5" fill="#3A4650" text-anchor="middle" >as.treedata() / as.phylo()</text>
+<rect x="757.4" y="325.5" width="75.2" height="39.0" rx="5" ry="5" fill="#FFFFFF" fill-opacity="0.94" stroke="none"/>
+<text x="795.0" y="342.0" font-size="11.5" fill="#3A4650" text-anchor="middle" >as_tibble()</text>
+<text x="795.0" y="359.5" font-size="11.5" fill="#3A4650" text-anchor="middle" >as.treedata()</text>
+<rect x="775.2" y="475.2" width="49.6" height="21.5" rx="5" ry="5" fill="#FFFFFF" fill-opacity="0.94" stroke="none"/>
+<text x="800.0" y="491.8" font-size="11.5" fill="#3A4650" text-anchor="middle" >write.*()</text>
+</svg>

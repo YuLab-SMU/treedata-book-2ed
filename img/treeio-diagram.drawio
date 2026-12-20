@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram name="treeio-overview">
+    <mxGraphModel dx="1400" dy="1040" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1040" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="panel_input" value="" style="rounded=1;whiteSpace=wrap;html=1;container=1;pointerEvents=0;fillColor=F4F9FE;strokeColor=3F6FA8;strokeWidth=1.6;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="330" height="920" as="geometry" />
+        </mxCell>
+        <mxCell id="panel_input_title" value="Input formats — treeio::read.*()" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=17;fontColor=1F446B;fontStyle=1;spacing=0;" vertex="1" parent="panel_input">
+          <mxGeometry x="16" y="8" width="298" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="panel_input_rule" value="" style="shape=line;strokeWidth=1;strokeColor=3F6FA8;opacity=35;html=1;" vertex="1" parent="panel_input">
+          <mxGeometry x="14" y="38" width="302" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="box_input_tree" value="" style="rounded=1;whiteSpace=wrap;html=1;container=1;pointerEvents=0;fillColor=E3EEFA;strokeColor=8FB0D4;strokeWidth=1.2;arcSize=8;" vertex="1" parent="panel_input">
+          <mxGeometry x="16" y="46" width="298" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="box_input_tree_title" value="Tree &amp; sequence files" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=14;fontColor=1F446B;fontStyle=1;spacing=0;" vertex="1" parent="box_input_tree">
+          <mxGeometry x="12" y="8" width="274" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="box_input_tree_body" value="Newick, NEXUS&lt;br&gt;NHX (PHYLDOG, RevBayes)&lt;br&gt;phyloXML&lt;br&gt;Phylip (MSA + tree)&lt;br&gt;jtree (JSON)&lt;br&gt;jplace (EPA / pplacer)&lt;br&gt;BEAST-style Newick&lt;br&gt;eNewick (→ tidynetwork)&lt;br&gt;TreeQZA (QIIME 2)&lt;br&gt;FASTA (sequences)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=13;fontColor=1F2A33;fontStyle=0;spacing=0;" vertex="1" parent="box_input_tree">
+          <mxGeometry x="12" y="38" width="274" height="206" as="geometry" />
+        </mxCell>
+        <mxCell id="box_input_software" value="" style="rounded=1;whiteSpace=wrap;html=1;container=1;pointerEvents=0;fillColor=E3EEFA;strokeColor=8FB0D4;strokeWidth=1.2;arcSize=8;" vertex="1" parent="panel_input">
+          <mxGeometry x="16" y="310" width="298" height="386" as="geometry" />
+        </mxCell>
+        <mxCell id="box_input_software_title" value="Software outputs (tree + analysis)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=14;fontColor=1F446B;fontStyle=1;spacing=0;" vertex="1" parent="box_input_software">
+          <mxGeometry x="12" y="8" width="274" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="box_input_software_body" value="ASTRAL&lt;br&gt;BaseML / CodeML (PAML)&lt;br&gt;BEAST / BEAST2&lt;br&gt;EPA&lt;br&gt;HyPhy&lt;br&gt;IQ-TREE&lt;br&gt;MCMCTree&lt;br&gt;MEGA (NEXUS / tabular)&lt;br&gt;MrBayes&lt;br&gt;Nextstrain JSON&lt;br&gt;PHYLDOG&lt;br&gt;pplacer&lt;br&gt;r8s&lt;br&gt;RAxML&lt;br&gt;RevBayes&lt;br&gt;TreeTime" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=13;fontColor=1F2A33;fontStyle=0;spacing=0;" vertex="1" parent="box_input_software">
+          <mxGeometry x="12" y="38" width="274" height="342" as="geometry" />
+        </mxCell>
+        <mxCell id="box_input_external" value="" style="rounded=1;whiteSpace=wrap;html=1;container=1;pointerEvents=0;fillColor=E3EEFA;strokeColor=8FB0D4;strokeWidth=1.2;arcSize=8;" vertex="1" parent="panel_input">
+          <mxGeometry x="16" y="710" width="298" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="box_input_external_title" value="External data (user tables)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=14;fontColor=1F446B;fontStyle=1;spacing=0;" vertex="1" parent="box_input_external">
+          <mxGeometry x="12" y="8" width="274" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="box_input_external_body" value="sampling metadata, traits,&lt;br&gt;taxonomy, clinical and&lt;br&gt;experimental data, ...&lt;br&gt;&lt;br&gt;Attach with full_join()&lt;br&gt;or the %&amp;lt;+% operator" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=13;fontColor=1F2A33;fontStyle=0;spacing=0;" vertex="1" parent="box_input_external">
+          <mxGeometry x="12" y="38" width="274" height="136" as="geometry" />
+        </mxCell>
+        <mxCell id="panel_tidy" value="" style="rounded=1;whiteSpace=wrap;html=1;container=1;pointerEvents=0;fillColor=F5F1FB;strokeColor=6E4FA3;strokeWidth=1.6;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="850" y="20" width="520" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="panel_tidy_title" value="tidytree" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=17;fontColor=432C6C;fontStyle=1;spacing=0;" vertex="1" parent="panel_tidy">
+          <mxGeometry x="16" y="8" width="488" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="panel_tidy_rule" value="" style="shape=line;strokeWidth=1;strokeColor=6E4FA3;opacity=35;html=1;" vertex="1" parent="panel_tidy">
+          <mxGeometry x="14" y="38" width="492" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="box_tidy_data" value="" style="rounded=1;whiteSpace=wrap;html=1;container=1;pointerEvents=0;fillColor=EAE1F8;strokeColor=B6A0D6;strokeWidth=1.2;arcSize=8;" vertex="1" parent="panel_tidy">
+          <mxGeometry x="16" y="46" width="488" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="box_tidy_data_title" value="tidy tree data frame (tbl_tree)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=14;fontColor=432C6C;fontStyle=1;spacing=0;" vertex="1" parent="box_tidy_data">
+          <mxGeometry x="12" y="8" width="464" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="box_tidy_data_body" value="one row per node: node, parent, label, branch.length + data&lt;br&gt;as_tibble() · full_join() · filter() · mutate() · arrange()" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=13;fontColor=1F2A33;fontStyle=0;spacing=0;" vertex="1" parent="box_tidy_data">
+          <mxGeometry x="12" y="34" width="464" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="box_tidy_manip" value="" style="rounded=1;whiteSpace=wrap;html=1;container=1;pointerEvents=0;fillColor=EAE1F8;strokeColor=B6A0D6;strokeWidth=1.2;arcSize=8;" vertex="1" parent="panel_tidy">
+          <mxGeometry x="16" y="146" width="488" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="box_tidy_manip_title" value="tree manipulation and navigation" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=14;fontColor=432C6C;fontStyle=1;spacing=0;" vertex="1" parent="box_tidy_manip">
+          <mxGeometry x="12" y="8" width="464" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="box_tidy_manip_body" value="tree_subset() · drop.tip() · root() · groupOTU() · groupClade()&lt;br&gt;MRCA() · ancestor() · child() · offspring() · get.data()&lt;br&gt;also: tidynetwork (nodes + edges) for phylogenetic networks" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=13;fontColor=1F2A33;fontStyle=0;spacing=0;" vertex="1" parent="box_tidy_manip">
+          <mxGeometry x="12" y="34" width="464" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="panel_output" value="" style="rounded=1;whiteSpace=wrap;html=1;container=1;pointerEvents=0;fillColor=F2F8F6;strokeColor=3F7E74;strokeWidth=1.6;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="850" y="320" width="520" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="panel_output_title" value="Output — treeio::write.*()" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=17;fontColor=235149;fontStyle=1;spacing=0;" vertex="1" parent="panel_output">
+          <mxGeometry x="16" y="8" width="488" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="panel_output_rule" value="" style="shape=line;strokeWidth=1;strokeColor=3F7E74;opacity=35;html=1;" vertex="1" parent="panel_output">
+          <mxGeometry x="14" y="38" width="492" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="box_output_tree" value="" style="rounded=1;whiteSpace=wrap;html=1;container=1;pointerEvents=0;fillColor=E1F0EC;strokeColor=93BFB5;strokeWidth=1.2;arcSize=8;" vertex="1" parent="panel_output">
+          <mxGeometry x="16" y="52" width="488" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="box_output_tree_title" value="Tree structure only" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=14;fontColor=235149;fontStyle=1;spacing=0;" vertex="1" parent="box_output_tree">
+          <mxGeometry x="12" y="8" width="464" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="box_output_tree_body" value="Newick — write.tree()&lt;br&gt;NEXUS — write.nexus()" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=13;fontColor=1F2A33;fontStyle=0;spacing=0;" vertex="1" parent="box_output_tree">
+          <mxGeometry x="12" y="34" width="464" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="box_output_data" value="" style="rounded=1;whiteSpace=wrap;html=1;container=1;pointerEvents=0;fillColor=E1F0EC;strokeColor=93BFB5;strokeWidth=1.2;arcSize=8;" vertex="1" parent="panel_output">
+          <mxGeometry x="16" y="140" width="488" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="box_output_data_title" value="Tree with associated data" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=14;fontColor=235149;fontStyle=1;spacing=0;" vertex="1" parent="box_output_data">
+          <mxGeometry x="12" y="8" width="464" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="box_output_data_body" value="BEAST NEXUS — write.beast()&lt;br&gt;BEAST-style Newick — write.beast.newick()&lt;br&gt;jtree (JSON) — write.jtree()&lt;br&gt;jplace (JSON) — write.jplace()" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=13;fontColor=1F2A33;fontStyle=0;spacing=0;" vertex="1" parent="box_output_data">
+          <mxGeometry x="12" y="34" width="464" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="box_output_net" value="" style="rounded=1;whiteSpace=wrap;html=1;container=1;pointerEvents=0;fillColor=E1F0EC;strokeColor=93BFB5;strokeWidth=1.2;arcSize=8;" vertex="1" parent="panel_output">
+          <mxGeometry x="16" y="268" width="488" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="box_output_net_body" value="Phylogenetic networks: eNewick — write_enewick() (tidynetwork)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=13;fontColor=1F2A33;fontStyle=0;spacing=0;" vertex="1" parent="box_output_net">
+          <mxGeometry x="12" y="15" width="464" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="panel_ggtree" value="" style="rounded=1;whiteSpace=wrap;html=1;container=1;pointerEvents=0;fillColor=FDF2F2;strokeColor=A84A4A;strokeWidth=1.6;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="850" y="670" width="520" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="panel_ggtree_title" value="ggtree &amp; ggtreeExtra" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=17;fontColor=742A2A;fontStyle=1;spacing=0;" vertex="1" parent="panel_ggtree">
+          <mxGeometry x="16" y="8" width="488" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="panel_ggtree_rule" value="" style="shape=line;strokeWidth=1;strokeColor=A84A4A;opacity=35;html=1;" vertex="1" parent="panel_ggtree">
+          <mxGeometry x="14" y="38" width="492" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="box_ggtree_plot" value="" style="rounded=1;whiteSpace=wrap;html=1;container=1;pointerEvents=0;fillColor=FADDDD;strokeColor=D6A1A1;strokeWidth=1.2;arcSize=8;" vertex="1" parent="panel_ggtree">
+          <mxGeometry x="16" y="52" width="488" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="box_ggtree_plot_title" value="ggtree — grammar-of-graphics tree plots" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=14;fontColor=742A2A;fontStyle=1;spacing=0;" vertex="1" parent="box_ggtree_plot">
+          <mxGeometry x="12" y="8" width="464" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="box_ggtree_plot_body" value="ggtree(tree) + geom_*() layers: layouts, annotation, facets, scales&lt;br&gt;geom_tippoint() · geom_tiplab() · geom_hilight() · geom_facet()" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=13;fontColor=1F2A33;fontStyle=0;spacing=0;" vertex="1" parent="box_ggtree_plot">
+          <mxGeometry x="12" y="34" width="464" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="box_ggtree_extra" value="" style="rounded=1;whiteSpace=wrap;html=1;container=1;pointerEvents=0;fillColor=FFF1CC;strokeColor=C48A1A;strokeWidth=1.2;arcSize=8;" vertex="1" parent="panel_ggtree">
+          <mxGeometry x="16" y="146" width="488" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="box_ggtree_extra_title" value="ggtreeExtra — external data layers" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=14;fontColor=7A5200;fontStyle=1;spacing=0;" vertex="1" parent="box_ggtree_extra">
+          <mxGeometry x="12" y="8" width="464" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="box_ggtree_extra_body" value="geom_fruit() · geom_fruit_list() add layers to a ggtree plot&lt;br&gt;data rings on circular / fan trees; side panels on rectangular trees" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=13;fontColor=1F2A33;fontStyle=0;spacing=0;" vertex="1" parent="box_ggtree_extra">
+          <mxGeometry x="12" y="34" width="464" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="box_ggtree_net" value="" style="rounded=1;whiteSpace=wrap;html=1;container=1;pointerEvents=0;fillColor=FADDDD;strokeColor=D6A1A1;strokeWidth=1.2;arcSize=8;" vertex="1" parent="panel_ggtree">
+          <mxGeometry x="16" y="240" width="488" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="box_ggtree_net_title" value="Phylogenetic networks" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=14;fontColor=742A2A;fontStyle=1;spacing=0;" vertex="1" parent="box_ggtree_net">
+          <mxGeometry x="12" y="8" width="464" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="box_ggtree_net_body" value="ggnetwork(tidynetwork) · explicit (eNewick) and split networks&lt;br&gt;tidynetwork ← read_enewick(), as.tidynetwork(evonet / networx)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=13;fontColor=1F2A33;fontStyle=0;spacing=0;" vertex="1" parent="box_ggtree_net">
+          <mxGeometry x="12" y="34" width="464" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="node_treedata" value="" style="rounded=1;whiteSpace=wrap;html=1;container=1;pointerEvents=0;fillColor=FFE9C4;strokeColor=C07A12;strokeWidth=2;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="470" y="430" width="280" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="node_treedata_title" value="treedata (S4)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=19;fontColor=7A4A00;fontStyle=1;spacing=0;" vertex="1" parent="node_treedata">
+          <mxGeometry x="8" y="12" width="264" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="node_treedata_body" value="phylo + node / branch data&lt;br&gt;class defined in tidytree&lt;br&gt;subclass jplace: placements" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=13;fontColor=1F2A33;fontStyle=0;spacing=0;" vertex="1" parent="node_treedata">
+          <mxGeometry x="8" y="50" width="264" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="box_treedata_helpers" value="" style="rounded=1;whiteSpace=wrap;html=1;container=1;pointerEvents=0;fillColor=FFE9C4;strokeColor=C07A12;strokeWidth=1.2;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="475" y="590" width="240" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="box_treedata_helpers_title" value="treeio" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=13;fontColor=7A4A00;fontStyle=1;spacing=0;" vertex="1" parent="box_treedata_helpers">
+          <mxGeometry x="12" y="8" width="216" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="box_treedata_helpers_body" value="merge_tree() · rescale_tree()&lt;br&gt;as.treedata() / as.phylo()" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11.5;fontColor=1F2A33;fontStyle=0;spacing=0;" vertex="1" parent="box_treedata_helpers">
+          <mxGeometry x="12" y="31" width="216" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="node_phylo" value="" style="rounded=1;whiteSpace=wrap;html=1;container=1;pointerEvents=0;fillColor=EAF5E6;strokeColor=4F8A3D;strokeWidth=2;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="390" y="150" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="node_phylo_title" value="phylo (ape)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=16;fontColor=2F5A22;fontStyle=1;spacing=0;" vertex="1" parent="node_phylo">
+          <mxGeometry x="8" y="12" width="164" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="node_phylo_body" value="tree structure only" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=12;fontColor=1F2A33;fontStyle=0;spacing=0;" vertex="1" parent="node_phylo">
+          <mxGeometry x="8" y="42" width="164" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="box_other" value="" style="rounded=1;whiteSpace=wrap;html=1;container=1;pointerEvents=0;fillColor=F7F7F7;strokeColor=8A8A8A;strokeWidth=1.2;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="390" y="740" width="340" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="box_other_title" value="Other tree objects" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=15;fontColor=333333;fontStyle=1;spacing=0;" vertex="1" parent="box_other">
+          <mxGeometry x="12" y="8" width="316" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="box_other_sub" value="convert with as.treedata() / as.phylo()" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=555555;fontStyle=0;spacing=0;" vertex="1" parent="box_other">
+          <mxGeometry x="12" y="36" width="316" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="box_other_body" value="multiPhylo (ape)&lt;br&gt;phylo4, phylo4d (phylobase)&lt;br&gt;phylog (ade4) · phyloseq&lt;br&gt;obkData (OutbreakTools)&lt;br&gt;hclust, dendrogram (stats)&lt;br&gt;pvclust · igraph · dendro · pml" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=12;fontColor=1F2A33;fontStyle=0;spacing=0;" vertex="1" parent="box_other">
+          <mxGeometry x="12" y="64" width="316" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="e_tree_phylo" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;fontColor=#3A4650;labelBorderColor=none;strokeColor=5C6773;strokeWidth=1.7;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=1.0000;exitY=0.4960;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="box_input_tree" target="node_phylo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_tree_tdata" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;fontColor=#3A4650;labelBorderColor=none;strokeColor=5C6773;strokeWidth=1.7;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=1.0000;exitY=0.8560;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.2500;entryDx=0;entryDy=0;" edge="1" parent="1" source="box_input_tree" target="node_treedata">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="400" y="280" />
+              <mxPoint x="400" y="465" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_soft_tdata" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;fontColor=#3A4650;labelBorderColor=none;strokeColor=5C6773;strokeWidth=1.7;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=1.0000;exitY=0.4922;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="box_input_software" target="node_treedata">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="400" y="520" />
+              <mxPoint x="400" y="500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ext_tdata" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;fontColor=#3A4650;labelBorderColor=none;strokeColor=5C6773;strokeWidth=1.7;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=1.0000;exitY=0.3889;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.7857;entryDx=0;entryDy=0;" edge="1" parent="1" source="box_input_external" target="node_treedata">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="360" y="800" />
+              <mxPoint x="360" y="540" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_phylo_tdata" value="as.treedata() / as.phylo()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;fontColor=#3A4650;labelBorderColor=none;strokeColor=5C6773;strokeWidth=1.7;endArrow=block;endFill=1;startArrow=block;startFill=1;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.2500;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_phylo" target="node_treedata">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="330" />
+              <mxPoint x="540" y="330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_tdata_tidy" value="as_tibble()&lt;br&gt;as.treedata()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;fontColor=#3A4650;labelBorderColor=none;strokeColor=5C6773;strokeWidth=1.7;endArrow=block;endFill=1;startArrow=block;startFill=1;exitX=1.0000;exitY=0.1429;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.8462;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_treedata" target="panel_tidy">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="450" />
+              <mxPoint x="800" y="240" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_tdata_output" value="write.*()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;fontColor=#3A4650;labelBorderColor=none;strokeColor=5C6773;strokeWidth=1.7;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5625;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_treedata" target="panel_output">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_tdata_ggtree" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;fontColor=#3A4650;labelBorderColor=none;strokeColor=5C6773;strokeWidth=1.7;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=0.8929;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.2647;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_treedata" target="panel_ggtree">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="570" />
+              <mxPoint x="800" y="760" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_other_ggtree" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;labelBackgroundColor=#FFFFFF;fontSize=11;fontColor=#3A4650;labelBorderColor=none;strokeColor=5C6773;strokeWidth=1.7;endArrow=block;endFill=1;startArrow=none;startFill=0;exitX=1.0000;exitY=0.5500;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5294;entryDx=0;entryDy=0;" edge="1" parent="1" source="box_other" target="panel_ggtree">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
