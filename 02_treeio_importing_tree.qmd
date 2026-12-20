@@ -378,6 +378,8 @@ jplace and Phylip as well as the data outputs from the following analysis progra
 `r pkg_revbayes`, *etc*. 
 This is made possible with the several parser functions developed in `r Biocpkg("treeio")` (Table @tbl-treeio-function) [@wang_treeio_2020].
 
+The parser functions are named after their input source, and Table @tbl-treeio-function groups them by what they read rather than listing them alphabetically. Most functions return a `treedata` object that stores the tree together with node- or branch-associated data; the Output column notes the exceptions, such as `read.tree()` and `read.nexus()`, which are re-exported from `r CRANpkg("ape")` and return a `phylo` object without data, and the sequence parsers that return a `DNAbin` or `AAbin` object. Functions marked as helper parse one component of a combined file and are normally called through the main parser, but are exported for users who need that component on its own.
+
 
 ```{r}
 #| label: tbl-treeio-function
@@ -385,35 +387,61 @@ This is made possible with the several parser functions developed in `r Biocpkg(
 #| echo: false
 #| message: false
 ff <- tibble::tribble(
-  ~`Parser function`, ~Description,
-  "read.astral"			, "parsing output of ASTRAL",
-  "read.beast"      	, "parsing output of BEAST",
-  "read.codeml"     	, "parsing output of CodeML (rst and mlc files)",
-  "read.codeml_mlc" 	, "parsing mlc file (output of CodeML)",
-  "read.fasta"			, "parsing FASTA format sequence file",
-  "read.hyphy"      	, "parsing output of HYPHY",
-  "read.hyphy.seq"  	, "parsing ancestral sequences from HYPHY output",
-  "read.iqtree"			, "parsing IQ-Tree Newick string, with the ability to parse SH-aLRT and UFBoot support values",
-  "read.jplace"     	, "parsing jplace file including the output of EPA and pplacer",
-  "read.jtree"			, "parsing [jtree](#sec-write-jtree) format",
-  "read.mega"			, "parsing MEGA Nexus output",
-  "read.mega_tabular"	, "parsing MEGA tabular output",
-  "read.mrbayes"    	, "parsing output of MrBayes",
-  "read.newick"     	, "parsing Newick string, with the ability to parse node label as support values",
-  "read.nexus"			, "parsing standard NEXUS file (re-exported from ape)",
-  "read.nhx"        	, "parsing NHX file including the output of PHYLDOG and RevBayes",
-  "read.paml_rst"   	, "parsing rst file (output of BaseML or CodeML)",
-  "read.phylip"     	, "parsing phylip file (phylip alignment + Newick string)",
-  "read.phylip.seq" 	, "parsing multiple sequence alignment from phylip file",
-  "read.phylip.tree"	, "parsing newick string from phylip file",
-  "read.phyloxml"		, "parsing phyloXML file",
-  "read.r8s"        	, "parsing output of r8s",
-  "read.raxml"      	, "parsing output of RAxML",
-  "read.tree"			, "parsing newick string (re-exported from ape)"
+  ~`Parser function`, ~`Input / source`, ~Output,
+  # General tree formats
+  "read.newick",       "Newick tree",                                "treedata; node labels retained as labels or support values",
+  "read.tree",         "Newick tree (re-exported from ape)",         "phylo; tree structure only",
+  "read.nexus",        "NEXUS file (re-exported from ape)",          "phylo; tree structure only",
+  "read.nhx",          "NHX (New Hampshire eXtended) file, e.g. PHYLDOG or RevBayes output", "treedata; NHX tags as node/branch data",
+  "read.phyloxml",     "phyloXML file",                              "treedata or treedataList; clade annotations",
+  "read.jtree",        "treeio jtree (JSON) file",                   "treedata; tree with associated data",
+  "read.nextstrain.json", "Nextstrain/Auspice JSON tree",            "treedata; node metadata and branch lengths",
+  "read.treeqza",      "QIIME2 .qza file",                           "phylo, or treedata when node.label = \"support\"",
+  "read.treetime",     "TreeTime annotated NEXUS",                   "treedata; node and branch annotations",
+  # Software outputs: topology, support and placement
+  "read.astral",       "ASTRAL Newick tree",                         "treedata; local posterior support and branch lengths",
+  "read.iqtree",       "IQ-TREE .treefile",                          "treedata; SH-aLRT and UFBoot support",
+  "read.raxml",        "RAxML bipartitions or bootstrap output",     "treedata, or treedataList for multiple trees; bootstrap support",
+  "read.jplace",       "jplace file (EPA, pplacer)",                 "jplace (a treedata object); phylogenetic placements",
+  # Software outputs: time and Bayesian inference
+  "read.beast",        "BEAST tree (MCC) file",                      "treedata; node/branch statistics and HPD intervals",
+  "read.beast.newick", "BEAST-annotated Newick",                     "treedata; BEAST statistics from [&...] tags",
+  "read.mrbayes",      "MrBayes Nexus output",                       "treedata; same parser as read.beast",
+  "read.mcmctree",     "MCMCTree output tree",                       "treedata; node ages (reltime) and 95% CI",
+  "read.r8s",          "r8s output log",                             "multiPhylo; one tree per tree block",
+  # Software outputs: sequence evolution
+  "read.codeml",       "CodeML rst and mlc files",                   "treedata; dN/dS and ancestral sequences/substitutions",
+  "read.codeml_mlc",   "CodeML mlc file (helper for read.codeml)",   "treedata; dN/dS estimates",
+  "read.paml_rst",     "PAML rst file (BaseML or CodeML)",           "treedata; ancestral sequences and substitutions",
+  "read.hyphy",        "HYPHY Newick and ancestral sequence files",  "treedata; ancestral sequences and substitutions",
+  "read.hyphy.seq",    "HYPHY ancestral sequences in Nexus (helper for read.hyphy)", "DNAbin or AAbin",
+  # Software outputs: MEGA
+  "read.mega",         "MEGA Nexus output",                          "treedata; same parser as read.beast",
+  "read.mega_tabular", "MEGA tabular output",                        "treedata; tree with node and branch data",
+  # Sequences and alignments
+  "read.fasta",        "FASTA sequence or alignment file",           "DNAbin or AAbin",
+  "read.phylip",       "PHYLIP file (alignment and Newick tree)",    "treedata; tree with tip sequences",
+  "read.phylip.seq",   "PHYLIP alignment (helper for read.phylip)",  "DNAbin or AAbin",
+  "read.phylip.tree",  "Newick tree in a PHYLIP file (helper for read.phylip)", "phylo or multiPhylo"
   )
 
+# Fail the render if treeio exports a read.*() parser that the table omits.
+missing <- setdiff(
+  grep("^read\\.", getNamespaceExports("treeio"), value = TRUE),
+  ff$`Parser function`
+)
+if (length(missing)) {
+  stop("Parser table is missing: ", paste(missing, collapse = ", "))
+}
+
 library(kableExtra)
-knitr::kable(ff, booktabs = TRUE) %>% 
+knitr::kable(ff, booktabs = TRUE) %>%
+  pack_rows("General tree formats", 1, 9) %>%
+  pack_rows("Software outputs: topology, support and placement", 10, 13) %>%
+  pack_rows("Software outputs: time and Bayesian inference", 14, 18) %>%
+  pack_rows("Software outputs: sequence evolution", 19, 23) %>%
+  pack_rows("Software outputs: MEGA", 24, 25) %>%
+  pack_rows("Sequences and alignments", 26, 29) %>%
   kable_styling(latex_options = c("striped", "scale_down"),
                 bootstrap_options = c("striped", "hover")) #%>% landscape
 ```
