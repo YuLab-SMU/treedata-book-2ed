@@ -475,7 +475,7 @@ END;</code></pre>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
 <pre><code>#NEXUS
-[R-package APE, Sun Dec 20 02:15:14 2026]
+[R-package APE, Sun Dec 20 02:23:19 2026]
 
 BEGIN TAXA;
     DIMENSIONS NTAX = 5;
@@ -665,6 +665,7 @@ to complete each other or compare similar analyses from different software (*e.g
 <p>Phylogenetic trees are commonly used to present evolutionary relationships of species. Information associated with taxon species/strains may be further analyzed in the context of the evolutionary history depicted by the phylogenetic tree. For example, the host information of the influenza virus strains in the tree could be studied to understand the host range of a virus lineage. Moreover, such meta-data (<em>e.g.</em>, isolation host, time, location, <em>etc.</em>) directly associated with taxon strains are also often subjected to further evolutionary or comparative phylogenetic models and analyses, to infer their dynamics associated with the evolutionary or transmission processes of the virus. All these meta-data or other phenotypic or experimental data are stored either as the annotation data associated with the nodes or branches and are often produced in inconsistent format by different analysis programs.</p>
 <p>Getting trees into R is still limited. Newick and Nexus can be imported by several packages, including <a href="https://CRAN.R-project.org/package=ape"><strong>ape</strong></a>, <a href="https://CRAN.R-project.org/package=phylobase"><strong>phylobase</strong></a>. NeXML format can be parsed by <a href="https://CRAN.R-project.org/package=RNeXML"><strong>RNeXML</strong></a>. However, analysis results from widely used software packages in this field are not well supported. SIMMAP output can be parsed by <a href="https://CRAN.R-project.org/package=phyext2"><strong>phyext2</strong></a> and <a href="https://CRAN.R-project.org/package=phytools"><strong>phytools</strong></a>. Although <a href="http://www.christophheibl.de/Rpackages.html"><strong>PHYLOCH</strong></a> can import <a href="http://beast2.org/"><strong>BEAST</strong></a> and <a href="http://nbisweden.github.io/MrBayes/"><strong>MrBayes</strong></a> output, only internal node attributes were parsed and tip attributes were ignored<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a>. Many other software outputs are mainly required programming expertise to import the tree with associated data. Linking external data, including experimental and clinical data, to phylogeny is another obstacle for evolution biologists.</p>
 <p>To fill the gap that most of the tree formats or software outputs cannot be parsed within the same software/platform, an R package <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> <span class="citation" data-cites="wang_treeio_2020">(<a href="#ref-wang_treeio_2020" role="doc-biblioref">Wang et al., 2020</a>)</span> was developed for parsing various tree file formats and outputs from common evolutionary analysis software. The <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> package is developed with the R programming language <span class="citation" data-cites="rstats">(<a href="#ref-rstats" role="doc-biblioref">R Core Team, 2016</a>)</span>. Not only the tree structure can be parsed, but also the associated data and evolutionary inferences, including NHX annotation, clock rate inferences (from <a href="http://beast2.org/"><strong>BEAST</strong></a> or <a href="http://loco.biosci.arizona.edu/r8s/"><strong>r8s</strong></a> <span class="citation" data-cites="sanderson_r8s:_2003">(<a href="#ref-sanderson_r8s:_2003" role="doc-biblioref">Sanderson, 2003</a>)</span> programs), synonymous and non-synonymous substitutions (from <a href="http://abacus.gene.ucl.ac.uk/software/paml.html"><strong>CODEML</strong></a>), and ancestral sequence construction (from <a href="https://veg.github.io/hyphy-site/"><strong>HyPhy</strong></a>, <a href="http://abacus.gene.ucl.ac.uk/software/paml.html"><strong>BASEML</strong></a> or <a href="http://abacus.gene.ucl.ac.uk/software/paml.html"><strong>CODEML</strong></a>), <em>etc.</em>. Currently, <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> is able to read the following file formats: Newick, Nexus, New Hampshire eXtended format (NHX), jplace and Phylip as well as the data outputs from the following analysis programs: <a href="https://github.com/smirarab/ASTRAL"><strong>ASTRAL</strong></a>, <a href="http://beast2.org/"><strong>BEAST</strong></a>, <a href="http://sco.h-its.org/exelixis/web/software/epa/index.html"><strong>EPA</strong></a>, <a href="https://veg.github.io/hyphy-site/"><strong>HyPhy</strong></a>, <a href="https://www.megasoftware.net/"><strong>MEGA</strong></a>, <a href="http://nbisweden.github.io/MrBayes/"><strong>MrBayes</strong></a>, <a href="http://abacus.gene.ucl.ac.uk/software/paml.html"><strong>PAML</strong></a>, <a href="http://pbil.univ-lyon1.fr/software/phyldog/"><strong>PHYLDOG</strong></a>, <a href="http://matsen.fhcrc.org/pplacer/"><strong>PPLACER</strong></a>, <a href="http://loco.biosci.arizona.edu/r8s/"><strong>r8s</strong></a>, <a href="http://evomics.org/learning/phylogenetics/raxml/"><strong>RAxML</strong></a> and <a href="http://revbayes.github.io/intro.html"><strong>RevBayes</strong></a>, <em>etc</em>. This is made possible with the several parser functions developed in <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> (Table <a href="#tbl-treeio-function" class="quarto-xref">Table&nbsp;<span>2.1</span></a>) <span class="citation" data-cites="wang_treeio_2020">(<a href="#ref-wang_treeio_2020" role="doc-biblioref">Wang et al., 2020</a>)</span>.</p>
+<p>The parser functions are named after their input source, and Table <a href="#tbl-treeio-function" class="quarto-xref">Table&nbsp;<span>2.1</span></a> groups them by what they read rather than listing them alphabetically. Most functions return a <code>treedata</code> object that stores the tree together with node- or branch-associated data; the Output column notes the exceptions, such as <code>read.tree()</code> and <code>read.nexus()</code>, which are re-exported from <a href="https://CRAN.R-project.org/package=ape"><strong>ape</strong></a> and return a <code>phylo</code> object without data, and the sequence parsers that return a <code>DNAbin</code> or <code>AAbin</code> object. Functions marked as helper parse one component of a combined file and are normally called through the main parser, but are exported for users who need that component on its own.</p>
 <div class="cell">
 <div id="tbl-treeio-function" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -677,105 +678,173 @@ Table&nbsp;2.1: Parser functions defined in treeio
 <thead>
 <tr class="header">
 <th style="text-align: left;" data-quarto-table-cell-role="th">Parser function</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Description</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Input / source</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Output</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
-<td style="text-align: left;">read.astral</td>
-<td style="text-align: left;">parsing output of ASTRAL</td>
+<tr class="odd" data-grouplength="9">
+<td colspan="3" style="border-bottom: 1px solid"><strong>General tree formats</strong></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">read.beast</td>
-<td style="text-align: left;">parsing output of BEAST</td>
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.newick</td>
+<td style="text-align: left;">Newick tree</td>
+<td style="text-align: left;">treedata; node labels retained as labels or support values</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">read.codeml</td>
-<td style="text-align: left;">parsing output of CodeML (rst and mlc files)</td>
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.tree</td>
+<td style="text-align: left;">Newick tree (re-exported from ape)</td>
+<td style="text-align: left;">phylo; tree structure only</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">read.codeml_mlc</td>
-<td style="text-align: left;">parsing mlc file (output of CodeML)</td>
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.nexus</td>
+<td style="text-align: left;">NEXUS file (re-exported from ape)</td>
+<td style="text-align: left;">phylo; tree structure only</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">read.fasta</td>
-<td style="text-align: left;">parsing FASTA format sequence file</td>
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.nhx</td>
+<td style="text-align: left;">NHX (New Hampshire eXtended) file, e.g. PHYLDOG or RevBayes output</td>
+<td style="text-align: left;">treedata; NHX tags as node/branch data</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">read.hyphy</td>
-<td style="text-align: left;">parsing output of HYPHY</td>
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.phyloxml</td>
+<td style="text-align: left;">phyloXML file</td>
+<td style="text-align: left;">treedata or treedataList; clade annotations</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">read.hyphy.seq</td>
-<td style="text-align: left;">parsing ancestral sequences from HYPHY output</td>
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.jtree</td>
+<td style="text-align: left;">treeio jtree (JSON) file</td>
+<td style="text-align: left;">treedata; tree with associated data</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">read.iqtree</td>
-<td style="text-align: left;">parsing IQ-Tree Newick string, with the ability to parse SH-aLRT and UFBoot support values</td>
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.nextstrain.json</td>
+<td style="text-align: left;">Nextstrain/Auspice JSON tree</td>
+<td style="text-align: left;">treedata; node metadata and branch lengths</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">read.jplace</td>
-<td style="text-align: left;">parsing jplace file including the output of EPA and pplacer</td>
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.treeqza</td>
+<td style="text-align: left;">QIIME2 .qza file</td>
+<td style="text-align: left;">phylo, or treedata when node.label = "support"</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">read.jtree</td>
-<td style="text-align: left;">parsing [jtree](#sec-write-jtree) format</td>
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.treetime</td>
+<td style="text-align: left;">TreeTime annotated NEXUS</td>
+<td style="text-align: left;">treedata; node and branch annotations</td>
+</tr>
+<tr class="odd" data-grouplength="4">
+<td colspan="3" style="border-bottom: 1px solid"><strong>Software outputs: topology, support and placement</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.astral</td>
+<td style="text-align: left;">ASTRAL Newick tree</td>
+<td style="text-align: left;">treedata; local posterior support and branch lengths</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">read.mega</td>
-<td style="text-align: left;">parsing MEGA Nexus output</td>
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.iqtree</td>
+<td style="text-align: left;">IQ-TREE .treefile</td>
+<td style="text-align: left;">treedata; SH-aLRT and UFBoot support</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">read.mega_tabular</td>
-<td style="text-align: left;">parsing MEGA tabular output</td>
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.raxml</td>
+<td style="text-align: left;">RAxML bipartitions or bootstrap output</td>
+<td style="text-align: left;">treedata, or treedataList for multiple trees; bootstrap support</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">read.mrbayes</td>
-<td style="text-align: left;">parsing output of MrBayes</td>
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.jplace</td>
+<td style="text-align: left;">jplace file (EPA, pplacer)</td>
+<td style="text-align: left;">jplace (a treedata object); phylogenetic placements</td>
 </tr>
-<tr class="even">
-<td style="text-align: left;">read.newick</td>
-<td style="text-align: left;">parsing Newick string, with the ability to parse node label as support values</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">read.nexus</td>
-<td style="text-align: left;">parsing standard NEXUS file (re-exported from ape)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">read.nhx</td>
-<td style="text-align: left;">parsing NHX file including the output of PHYLDOG and RevBayes</td>
+<tr class="even" data-grouplength="5">
+<td colspan="3" style="border-bottom: 1px solid"><strong>Software outputs: time and Bayesian inference</strong></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">read.paml_rst</td>
-<td style="text-align: left;">parsing rst file (output of BaseML or CodeML)</td>
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.beast</td>
+<td style="text-align: left;">BEAST tree (MCC) file</td>
+<td style="text-align: left;">treedata; node/branch statistics and HPD intervals</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">read.phylip</td>
-<td style="text-align: left;">parsing phylip file (phylip alignment + Newick string)</td>
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.beast.newick</td>
+<td style="text-align: left;">BEAST-annotated Newick</td>
+<td style="text-align: left;">treedata; BEAST statistics from [&amp;...] tags</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">read.phylip.seq</td>
-<td style="text-align: left;">parsing multiple sequence alignment from phylip file</td>
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.mrbayes</td>
+<td style="text-align: left;">MrBayes Nexus output</td>
+<td style="text-align: left;">treedata; same parser as read.beast</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">read.phylip.tree</td>
-<td style="text-align: left;">parsing newick string from phylip file</td>
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.mcmctree</td>
+<td style="text-align: left;">MCMCTree output tree</td>
+<td style="text-align: left;">treedata; node ages (reltime) and 95% CI</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">read.phyloxml</td>
-<td style="text-align: left;">parsing phyloXML file</td>
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.r8s</td>
+<td style="text-align: left;">r8s output log</td>
+<td style="text-align: left;">multiPhylo; one tree per tree block</td>
 </tr>
-<tr class="even">
-<td style="text-align: left;">read.r8s</td>
-<td style="text-align: left;">parsing output of r8s</td>
+<tr class="even" data-grouplength="5">
+<td colspan="3" style="border-bottom: 1px solid"><strong>Software outputs: sequence evolution</strong></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">read.raxml</td>
-<td style="text-align: left;">parsing output of RAxML</td>
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.codeml</td>
+<td style="text-align: left;">CodeML rst and mlc files</td>
+<td style="text-align: left;">treedata; dN/dS and ancestral sequences/substitutions</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">read.tree</td>
-<td style="text-align: left;">parsing newick string (re-exported from ape)</td>
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.codeml_mlc</td>
+<td style="text-align: left;">CodeML mlc file (helper for read.codeml)</td>
+<td style="text-align: left;">treedata; dN/dS estimates</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.paml_rst</td>
+<td style="text-align: left;">PAML rst file (BaseML or CodeML)</td>
+<td style="text-align: left;">treedata; ancestral sequences and substitutions</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.hyphy</td>
+<td style="text-align: left;">HYPHY Newick and ancestral sequence files</td>
+<td style="text-align: left;">treedata; ancestral sequences and substitutions</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.hyphy.seq</td>
+<td style="text-align: left;">HYPHY ancestral sequences in Nexus (helper for read.hyphy)</td>
+<td style="text-align: left;">DNAbin or AAbin</td>
+</tr>
+<tr class="even" data-grouplength="2">
+<td colspan="3" style="border-bottom: 1px solid"><strong>Software outputs: MEGA</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.mega</td>
+<td style="text-align: left;">MEGA Nexus output</td>
+<td style="text-align: left;">treedata; same parser as read.beast</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.mega_tabular</td>
+<td style="text-align: left;">MEGA tabular output</td>
+<td style="text-align: left;">treedata; tree with node and branch data</td>
+</tr>
+<tr class="odd" data-grouplength="4">
+<td colspan="3" style="border-bottom: 1px solid"><strong>Sequences and alignments</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.fasta</td>
+<td style="text-align: left;">FASTA sequence or alignment file</td>
+<td style="text-align: left;">DNAbin or AAbin</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.phylip</td>
+<td style="text-align: left;">PHYLIP file (alignment and Newick tree)</td>
+<td style="text-align: left;">treedata; tree with tip sequences</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.phylip.seq</td>
+<td style="text-align: left;">PHYLIP alignment (helper for read.phylip)</td>
+<td style="text-align: left;">DNAbin or AAbin</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.phylip.tree</td>
+<td style="text-align: left;">Newick tree in a PHYLIP file (helper for read.phylip)</td>
+<td style="text-align: left;">phylo or multiPhylo</td>
 </tr>
 </tbody>
 </table>
@@ -1226,7 +1295,7 @@ with the following features available:
 <div class="cell-output cell-output-stdout">
 <pre><code>'treedata' S4 object that stored information
 of
-    '/tmp/RtmpuZvfPB/file20e6798b8d4c.jtree'.
+    '/tmp/RtmpLWebK3/file2078236d0716.jtree'.
 
 ...@ phylo:
 
