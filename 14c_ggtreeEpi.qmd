@@ -360,6 +360,57 @@ p2 + inset_map(map_plot, width = 0.45, height = 0.3,
     geom_tip_link(aes(colour = label), linewidth = 0.4)
 ```
 
+## Importation, epidemic curves and transmission clusters
+
+`facet_importation()` counts discrete state transitions into a focal region
+per time bin and aligns them with the tree, providing a direct view of
+inferred introductions. `facet_epi_curve()` adds a case-count epidemic curve
+on the same time axis; mapping `fill` stacks the curve by case status.
+
+```{r}
+#| label: fig-ggtreeEpi-epi-curve
+#| fig-width: 6
+#| fig-height: 8
+#| fig-cap: |
+#|   **Importation events and an epidemic curve aligned with the tree.** The importation panel counts transitions into Southeast Asia; the epidemic curve shows simulated case counts by week and status.
+#| fig-scap: "Importation events and epidemic curve"
+set.seed(3)
+case_dates <- seq(as.Date("2012-01-01"), as.Date("2016-12-01"), by = "week")
+cases <- data.frame(time = case_dates,
+                    cases = round(runif(length(case_dates), 5, 40)),
+                    status = sample(c("confirmed", "probable"),
+                                    length(case_dates), TRUE))
+p + facet_importation("region", region = "Southeast Asia",
+                      binwidth = "year") +
+    facet_epi_curve(cases,
+        mapping = aes(x = time, y = cases, fill = status),
+        binwidth = "year")
+```
+
+For surveillance reporting, `migration_summary()` feeds two further views:
+`geom_migration_chord()` draws a chord diagram whose ribbons scale with the
+number of transitions, and `geom_migration_flowmap()` draws weighted arrows
+between locations on a map.
+
+`snp_clusters()` assigns cases to clusters from a SNP distance matrix; the
+result can be joined to a tree with `%<+%` and highlighted with
+`geom_cluster()`.
+
+```{r}
+#| label: fig-ggtreeEpi-clusters
+#| fig-width: 6
+#| fig-height: 5
+#| fig-cap: |
+#|   **SNP-defined transmission clusters highlighted on a tree.** Each cluster's MRCA clade is highlighted.
+#| fig-scap: "SNP-defined transmission clusters"
+set.seed(1)
+d <- as.matrix(dist(matrix(rnorm(16), nrow = 4)))
+dimnames(d) <- list(letters[1:4], letters[1:4])
+cl <- snp_clusters(d, threshold = 2)
+tr_cl <- ape::read.tree(text = "((a:1,b:1):1,(c:1,d:1):1);")
+ggtree(tr_cl) %<+% cl + geom_cluster(alpha = 0.3)
+```
+
 ## Continuous phylogeography and transmission trees
 
 For continuous phylogeography, `geom_hpd()` adds `sf` polygons (for example
