@@ -37,6 +37,7 @@ book:
         - 14a_ggtreeDendro.qmd
         - 14b_ggtreeSpace.qmd
         - 14c_ggtreeEpi.qmd
+        - 14d_ggtreeClonal.qmd
         - 15_ggmsa.qmd
         - 16_ggtree_exts-others.qmd
     - part: "Part IV: Utilities and gallery"

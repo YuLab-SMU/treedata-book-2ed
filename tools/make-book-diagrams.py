@@ -829,7 +829,7 @@ def fig_ggtreeepi_overview():
 
 
 def fig_extension_chooser():
-    f = Fig("extension-chooser", 1200, 840)
+    f = Fig("extension-chooser", 1200, 930)
 
     f.box("base", 40, 46, 1120, 76, "core", "Start with ggtree itself", [
         "layouts, annotation layers, geom_facet() panels and interactive plots cover many tasks (Chapters 6–14)",
@@ -856,10 +856,17 @@ def fig_extension_chooser():
              "facet_* panels · geom_migration() · inset_map() · geom_hpd() · transmission_tree()",
              "Chapter 18",
          ]),
+        ("Clonal lineage trees",
+         ["lineage tracing, clone phylogenies, clonal evolution",
+          "clone abundance, root distance, branch events, states"],
+         "ext", "ggtreeClonal", [
+             "geom_clone_root() · root_distance() · geom_branch_event() · facet_root_distance() · geom_clone_highlight()",
+             "Chapter 19",
+         ]),
         ("Multiple sequence alignments", "alignment columns next to a tree",
          "ext", "ggmsa", [
              "ggmsa() · geom_msa() · geom_seqlogo() · annotation tracks",
-             "Chapter 19",
+             "Chapter 20",
          ]),
         ("Temporal signal and outliers", "root-to-tip regression, subtree regression, PIC / PGLS",
          "app", "shinyTempSignal", [
@@ -871,13 +878,14 @@ def fig_extension_chooser():
     y0, h, step = 166, 76, 94
     for i, (task, note, cat, pkg, lines) in enumerate(rows):
         y = y0 + i * step
-        f.box(f"t{i + 1}", 40, y, 360, h, "task", task, [note],
+        notes = note if isinstance(note, list) else [note]
+        f.box(f"t{i + 1}", 40, y, 360, h, "task", task, notes,
               tsize=13, bsize=11.2, pad=12)
         f.path([(400, y + h / 2), (480, y + h / 2)], arrow_end=True)
         f.box(f"p{i + 1}", 480, y, 680, h, cat, pkg, lines,
               tsize=14, bsize=11.5, pad=12)
 
-    f.legend(795)
+    f.legend(880)
     return f
 
 

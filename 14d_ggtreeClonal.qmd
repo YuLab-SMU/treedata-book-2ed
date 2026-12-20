@@ -1,0 +1,218 @@
+\newpage
+
+# Visualizing Clonal Lineage Trees with ggtreeClonal {#sec-ggtreeClonal}
+
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+source("setup.R")
+source("software-link.R")
+library(ggtreeClonal)
+```
+
+The `ggtreeClonal` package extends `ggtree` for clonal lineage trees, the
+trees that describe the diversification of lineages, cells or sequences
+within a clone. Examples include lineage tracing, single-cell clone
+phylogenies and clonal evolution; immune repertoire trees are one application
+among others. Branch lengths may be in mutations, substitutions per site or
+time, the root represents the ancestral state of the clone, the tips represent
+observed cells or sequences, and internal nodes may carry discrete states. The
+package follows the same division of labour as the rest of the ecosystem:
+`treeio` reads and writes tree data, `tidytree` manipulates it, `ggtree`
+provides the generic layers, and `ggtreeClonal` adds the clonal-lineage layers
+and helpers.
+
+## Reading trees and clone annotations
+
+Clonal lineage trees can be stored as a tree table with one Newick tree per
+row and read with `treeio::read.treetable()`. Clone annotation can be kept in
+a separate table and read with `read_clonal()`. The example tree table contains
+two trees (`T1` and `T2`), and the annotation table contains one row per tip
+with a clone assignment, a discrete state, a branch event and a numeric
+abundance.
+
+```{r}
+#| label: ggtreeClonal-read
+trees <- treeio::read.treetable(system.file("extdata", "clonal_trees.tsv",
+                                            package = "ggtreeClonal"))
+tr <- trees$T1
+tr2 <- trees$T2
+ann <- read_clonal(system.file("extdata", "clonal_annotation.tsv",
+                               package = "ggtreeClonal"))
+p <- ggtree(tr) %<+% ann
+```
+
+```{r}
+#| label: ggtreeClonal-data
+names(trees)
+tr2
+ann
+```
+
+```{r}
+#| label: fig-ggtreeClonal-tree
+#| echo: false
+#| fig-width: 5
+#| fig-height: 4
+#| fig-cap: |
+#|   **A clonal lineage tree.** The tree `T1` is rooted at the ancestral state of the clone; tips are observed cells or sequences and branch lengths are in branch-length units (here, sequence differences). Tip labels are joined to the clone annotation table.
+#| fig-scap: "A clonal lineage tree"
+p + geom_tiplab() + geom_clone_root()
+```
+
+## Root and root distance
+
+`geom_clone_root()` marks the root of a clonal lineage tree. When `node` is
+supplied it takes precedence; otherwise a node whose tree-data label matches
+`label` is preferred, and the root node is used when no such node exists. With
+`label = NULL` only the node marker is drawn. `root_distance()` computes the
+cumulative branch length from the root to every node and returns a data frame
+with a `distance` column; the unit is inherited from the branch lengths.
+`facet_root_distance()` draws the root distance of every tip in a horizontal
+bar panel aligned with the tree tips.
+
+```{r}
+#| label: ggtreeClonal-root-distance
+head(root_distance(tr))
+```
+
+```{r}
+#| label: fig-ggtreeClonal-root-distance
+#| echo: false
+#| fig-width: 6
+#| fig-height: 4
+#| fig-cap: |
+#|   **Root and root distance.** The root is marked with `geom_clone_root()` and the cumulative branch length from the root to each tip is shown in an aligned panel by `facet_root_distance()`.
+#| fig-scap: "Root and root distance"
+p + geom_tiplab() + geom_clone_root(label = NULL) + facet_root_distance()
+```
+
+## Branch events
+
+`geom_branch_event()` marks a tree-data column of events at the midpoints of
+the branches. Rows with `NA` or an empty string are skipped, and the column may
+also be a list column. Here the `event` column stores a point substitution for
+each affected tip as a generic branch-level annotation.
+
+```{r}
+#| label: fig-ggtreeClonal-event
+#| echo: false
+#| fig-width: 6
+#| fig-height: 4
+#| fig-cap: |
+#|   **Branch events.** Events in the `event` column are marked and labelled at the branch midpoints by `geom_branch_event()`.
+#| fig-scap: "Branch events"
+p + geom_tiplab() + geom_branch_event("event")
+```
+
+## Discrete states and transitions
+
+Discrete traits require a state on internal nodes as well as on tips, for
+example from ancestral state reconstruction. Here we assign a simple two-state
+scenario to the internal nodes of `T1` while keeping the tip states from the
+annotation table: the root and the ancestors of `A`, `B` and `C` are `Old`,
+and the ancestor of `D` and `E` is `New`. Discrete state transitions are drawn
+by `ggtree::geom_transition()`, and `ggtree::transition_summary()` tabulates
+the directed transitions between states.
+
+```{r}
+#| label: ggtreeClonal-state
+d <- p$data
+d$state <- as.character(d$state)
+d$state[d$node == 6] <- "Old"   # root
+d$state[d$node == 7] <- "Old"   # ancestor of A, B and C
+d$state[d$node == 8] <- "Old"   # ancestor of A and B
+d$state[d$node == 9] <- "New"   # ancestor of D and E
+p_state <- p
+p_state$data <- d
+```
+
+```{r}
+#| label: ggtreeClonal-transition-summary
+ggtree::transition_summary(p_state, "state")
+```
+
+```{r}
+#| label: fig-ggtreeClonal-state
+#| echo: false
+#| fig-width: 6
+#| fig-height: 4
+#| fig-cap: |
+#|   **Discrete state transitions.** Arrows mark the branches on which the discrete `state` changes between the parent and the child node, with the new state labelled at the end of each transition. The state column is a generic discrete annotation (here `Old` and `New`).
+#| fig-scap: "Discrete state transitions"
+p_state + geom_tiplab(offset = 0.5) + ggtree::geom_transition("state", label = TRUE) +
+    labs(colour = "State")
+```
+
+## Clone abundance
+
+`clone_size()` counts the tips assigned to each clone, or sums a per-tip
+abundance column when `weight` is supplied, and returns the clone size and
+proportion. `facet_clone_size()` shows the abundance of each tip's clone in a
+horizontal bar panel aligned with the tree tips.
+
+```{r}
+#| label: ggtreeClonal-clone-size
+clone_size(p)
+```
+
+```{r}
+#| label: fig-ggtreeClonal-clone-size
+#| echo: false
+#| fig-width: 6
+#| fig-height: 4
+#| fig-cap: |
+#|   **Clone abundance.** The number of tips in each clone is shown in a panel aligned with the tree tips by `facet_clone_size()`.
+#| fig-scap: "Clone abundance"
+p + geom_tiplab() + facet_clone_size()
+```
+
+## Highlighting and labelling clones
+
+`geom_clone_highlight()` highlights the clade of every clone, using the most
+recent common ancestor (MRCA) of its tips. `geom_clone_label()` labels each
+clone at that ancestor; with `size = TRUE` the label also reports the number
+of tips in the clone.
+
+```{r}
+#| label: fig-ggtreeClonal-highlight
+#| echo: false
+#| fig-width: 6
+#| fig-height: 4
+#| fig-cap: |
+#|   **Clones highlighted and labelled.** The clade of each clone is highlighted by `geom_clone_highlight()` and labelled at its most recent common ancestor by `geom_clone_label()`; `size = TRUE` adds the number of tips in the clone.
+#| fig-scap: "Clones highlighted and labelled"
+p + geom_clone_highlight() + geom_clone_label(size = TRUE) +
+    xlim(0, 7) + labs(fill = "Clone")
+```
+
+## Per-tip metrics
+
+`facet_tip_metric()` adds a horizontal bar panel for any numeric tip column.
+Here the `abundance` column from the annotation table is shown alongside the
+clone-size panel, demonstrating that the panel layers compose with each other
+and with ordinary `ggtree` layers.
+
+```{r}
+#| label: fig-ggtreeClonal-tip-metric
+#| echo: false
+#| fig-width: 9
+#| fig-height: 4
+#| fig-cap: |
+#|   **Per-tip metrics.** `facet_tip_metric()` draws any numeric tip column, here `abundance`, as a horizontal bar panel aligned with the tree tips; it composes with other panels such as `facet_clone_size()`.
+#| fig-scap: "Per-tip metrics"
+p + geom_tiplab() + facet_tip_metric("abundance") + facet_clone_size()
+```
+
+## Summary
+
+`ggtreeClonal` provides clonal-lineage layers on top of the shared `ggtree`
+grammar: the clone root and root distance, branch events, discrete state
+transitions through the `ggtree` core, clone abundance, clone highlighting and
+labelling, and aligned panels for arbitrary per-tip metrics. Because the
+layers compose with ordinary ggplot2 layers and with other extension packages,
+a clonal lineage tree can be annotated with the same grammar used for any
+other treedata object. Tree tables are read and written with
+`treeio::read.treetable()` and `treeio::write.treetable()`, and clone
+annotation tables with `read_clonal()` and `write_clonal()`.

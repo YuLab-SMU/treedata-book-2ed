@@ -33,12 +33,15 @@
 <rect x="890" y="530" width="230" height="74" rx="10" ry="10" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.6"/>
 <text x="1005.0" y="561.0" text-anchor="middle" class="title">ggmsa</text>
 <text x="1005.0" y="580.0" text-anchor="middle" class="sub">multiple sequence alignment</text>
-<rect x="230" y="640" width="330" height="74" rx="10" ry="10" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.6"/>
-<text x="395.0" y="671.0" text-anchor="middle" class="title">ggtreeEpi</text>
-<text x="395.0" y="690.0" text-anchor="middle" class="sub">temporal, geographic &amp; epidemiological layers</text>
-<rect x="640" y="640" width="330" height="74" rx="10" ry="10" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.6"/>
-<text x="805.0" y="671.0" text-anchor="middle" class="title">shinyTempSignal</text>
-<text x="805.0" y="690.0" text-anchor="middle" class="sub">interactive exploration of phylogenetic signals</text>
+<rect x="55" y="640" width="330" height="74" rx="10" ry="10" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.6"/>
+<text x="220.0" y="671.0" text-anchor="middle" class="title">ggtreeEpi</text>
+<text x="220.0" y="690.0" text-anchor="middle" class="sub">temporal, geographic &amp; epidemiological layers</text>
+<rect x="420" y="640" width="345" height="74" rx="10" ry="10" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.6"/>
+<text x="592.5" y="671.0" text-anchor="middle" class="title">ggtreeClonal</text>
+<text x="592.5" y="690.0" text-anchor="middle" class="sub">clonal lineage trees &amp; clonal evolution</text>
+<rect x="800" y="640" width="320" height="74" rx="10" ry="10" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.6"/>
+<text x="960.0" y="671.0" text-anchor="middle" class="title">shinyTempSignal</text>
+<text x="960.0" y="690.0" text-anchor="middle" class="sub">interactive exploration of phylogenetic signals</text>
 <rect x="55" y="760" width="1065" height="52" rx="10" ry="10" fill="#f7f7f7" stroke="#b3b3b3" stroke-width="1.1" stroke-dasharray="5 4"/>
 <text x="587.5" y="780" text-anchor="middle" class="note-title">Built on the R ecosystem</text>
 <text x="587.5" y="799" text-anchor="middle" class="note-sub">ape · phytools · dplyr · tidyr · tibble · ggplot2 · aplot · patchwork · ggiraph · Biostrings · other CRAN / Bioconductor packages</text>
@@ -52,8 +55,9 @@
 <path d="M 692.5 442.0 L 692.5 530.0" fill="none" stroke="#7f7f7f" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
 <path d="M 710.2 442.0 L 710.2 490.0 L 850.0 490.0 L 850.0 567.0 L 890.0 567.0" fill="none" stroke="#7f7f7f" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
 <path d="M 1005.0 124.0 L 1005.0 530.0" fill="none" stroke="#7f7f7f" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
-<path d="M 562.0 442.0 L 562.0 620.0 L 395.0 620.0 L 395.0 640.0" fill="none" stroke="#7f7f7f" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
-<path d="M 562.0 442.0 L 562.0 620.0 L 805.0 620.0 L 805.0 640.0" fill="none" stroke="#7f7f7f" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 562.0 442.0 L 562.0 620.0 L 220.0 620.0 L 220.0 640.0" fill="none" stroke="#7f7f7f" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 562.0 442.0 L 562.0 620.0 L 592.5 620.0 L 592.5 640.0" fill="none" stroke="#7f7f7f" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M 562.0 442.0 L 562.0 620.0 L 960.0 620.0 L 960.0 640.0" fill="none" stroke="#7f7f7f" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
 <line x1="30" y1="872" x2="1170" y2="872" stroke="#e0e0e0" stroke-width="1"/>
 <text x="30" y="893" font-size="11" fill="#222222" font-weight="bold">Legend</text>
 <rect x="84" y="883" width="13" height="13" rx="3" ry="3" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.3"/>

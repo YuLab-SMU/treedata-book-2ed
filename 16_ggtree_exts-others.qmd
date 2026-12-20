@@ -22,7 +22,7 @@ x <- tools::package_dependencies('ggtree', db=db,
 print(x)
 ```
 
-There are `r length(unlist(x))` packages in CRAN or Bioconductor that depend on or import `r Biocpkg("ggtree")` and several packages on GitHub that extend `r Biocpkg("ggtree")`. Here we briefly introduce domain-oriented extension packages, including `r Biocpkg("MicrobiotaProcess")`. Core extension packages such as `r Biocpkg("ggtreeExtra")`, `r Biocpkg("ggtreeDendro")`, `r Biocpkg("ggtreeSpace")`, `ggtreeEpi` and `r Biocpkg("ggmsa")` are covered in their own chapters, and the Shiny application `r CRANpkg("shinyTempSignal")` is introduced in the `ggtreeEpi` chapter.
+There are `r length(unlist(x))` packages in CRAN or Bioconductor that depend on or import `r Biocpkg("ggtree")` and several packages on GitHub that extend `r Biocpkg("ggtree")`. Here we briefly introduce domain-oriented extension packages, including `r Biocpkg("MicrobiotaProcess")`. Core extension packages such as `r Biocpkg("ggtreeExtra")`, `r Biocpkg("ggtreeDendro")`, `r Biocpkg("ggtreeSpace")`, `ggtreeEpi`, `ggtreeClonal` and `r Biocpkg("ggmsa")` are covered in their own chapters, and the Shiny application `r CRANpkg("shinyTempSignal")` is introduced in the `ggtreeEpi` chapter.
 
 Figure @fig-extension-chooser helps pick an extension package from the task at hand.
 

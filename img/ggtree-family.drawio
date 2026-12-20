@@ -36,10 +36,13 @@
           <mxGeometry x="890" y="530" width="230" height="74" as="geometry" />
         </mxCell>
         <mxCell id="ggtreeEpi" value="&lt;b&gt;ggtreeEpi&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;temporal, geographic &amp;amp; epidemiological layers&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=1.5;fontFamily=Helvetica;fontSize=13;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
-          <mxGeometry x="230" y="640" width="330" height="74" as="geometry" />
+          <mxGeometry x="55" y="640" width="330" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="ggtreeClonal" value="&lt;b&gt;ggtreeClonal&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;clonal lineage trees &amp;amp; clonal evolution&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=1.5;fontFamily=Helvetica;fontSize=13;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="420" y="640" width="345" height="74" as="geometry" />
         </mxCell>
         <mxCell id="shinyTempSignal" value="&lt;b&gt;shinyTempSignal&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;interactive exploration of phylogenetic signals&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=1.5;fontFamily=Helvetica;fontSize=13;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
-          <mxGeometry x="640" y="640" width="330" height="74" as="geometry" />
+          <mxGeometry x="800" y="640" width="320" height="74" as="geometry" />
         </mxCell>
         <mxCell id="ecosystem" value="&lt;b&gt;Built on the R ecosystem&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px&quot;&gt;ape · phytools · dplyr · tidyr · tibble · ggplot2 · aplot · patchwork · ggiraph · Biostrings · other CRAN / Bioconductor packages&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;dashed=1;dashPattern=4 4;fillColor=#f7f7f7;strokeColor=#b3b3b3;fontColor=#555555;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
           <mxGeometry x="55" y="760" width="1065" height="52" as="geometry" />
@@ -104,7 +107,15 @@
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="562" y="620" />
-              <mxPoint x="395" y="620" />
+              <mxPoint x="220" y="620" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ggtree_clonal" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#7f7f7f;strokeWidth=1.6;exitX=0.4909;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ggtree" target="ggtreeClonal">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="562" y="620" />
+              <mxPoint x="592.5" y="620" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -112,7 +123,7 @@
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="562" y="620" />
-              <mxPoint x="805" y="620" />
+              <mxPoint x="960" y="620" />
             </Array>
           </mxGeometry>
         </mxCell>
