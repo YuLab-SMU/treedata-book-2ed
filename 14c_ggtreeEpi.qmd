@@ -15,9 +15,22 @@ The `ggtreeEpi` package extends `ggtree` for data that carry time,
 geography and epidemiological annotations\index{ggtreeEpi}. It follows the same
 division of labour as the rest of the ecosystem: `treeio` reads and writes
 time-stamped tree data, `ggtree` provides the generic plotting primitives
-(`facet_plot(align = "x")` and `ggpp`-based insets), and `ggtreeEpi` adds the
+(`geom_facet(align = "x")` and `ggpp`-based insets), and `ggtreeEpi` adds the
 domain-oriented layers. In this chapter we use a Nextstrain JSON file and a
 TreeTime mugration output to demonstrate the workflow.
+
+Figure @fig-ggtreeEpi-overview shows where each layer draws and how the
+time-stamped input and temporal-signal checks fit into the workflow.
+
+```{r}
+#| label: fig-ggtreeEpi-overview
+#| echo: false
+#| out-width: "100%"
+#| fig-cap: |
+#|   **Overview of `ggtreeEpi`.** A time-scaled tree is read from Nextstrain JSON or TreeTime mugration output into a `treedata` object. `ggtreeEpi` adds panels that share the tree x axis (`facet_clade_freq()`, `facet_sampling()`, `facet_timeseries()`), layers on the tree (`geom_migration()`, `geom_mutation()`), and geographic insets (`inset_map()`, `geom_tip_link()`). `shinyTempSignal` provides root-to-tip regression and interactive exploration to check the temporal signal before interpreting the tree. Colours follow the shared legend.
+#| fig-scap: "Overview of ggtreeEpi"
+knitr::include_graphics("img/ggtreeEpi-overview.png", auto_pdf = TRUE)
+```
 
 ## Time-scaled trees from Nextstrain JSON
 
@@ -97,8 +110,8 @@ analysis with PIC or PGLS, use `shinyTempSignal::run_shinyTempSignal()`.
 `facet_clade_freq()` counts tips in each clade within successive time bins and
 plots the proportions in a panel that shares the tree x axis. A tip without a
 clade value inherits the value of its nearest ancestor. `facet_sampling()`
-counts sampled tips per bin in the same way. Both use
-`facet_plot(align = "x")` from `ggtree`.
+counts sampled tips per bin in the same way. Both are built on the
+`geom_facet(align = "x")` layer from `ggtree`.
 
 ```{r}
 #| label: fig-ggtreeEpi-freq
@@ -141,6 +154,26 @@ rt$upper <- rt$mean + 0.25
 q + facet_timeseries(rt,
     mapping = aes(x = date, y = mean, ymin = lower, ymax = upper),
     panel = "Rt")
+```
+
+The same layer accepts case counts, growth rate and effective population
+size (skyline) tables; a ribbon is drawn whenever `ymin` and `ymax` are mapped.
+`facet_coverage()` instead plots the number of sampled tips divided by external
+case counts, binned with the same breaks as the tree.
+
+```{r}
+#| label: fig-ggtreeEpi-coverage
+#| fig-width: 6
+#| fig-height: 8
+#| fig-cap: |
+#|   **Sequencing coverage over time.** Simulated case counts (lower panel) provide the denominator; both panels share the calendar-year x axis with the tree.
+#| fig-scap: "Sequencing coverage over time"
+set.seed(2)
+case_dates <- seq(as.Date("2013-01-01"), as.Date("2016-12-01"), by = "month")
+cases <- data.frame(date = case_dates,
+                    cases = round(runif(length(case_dates), 50, 300)))
+p + facet_sampling(binwidth = "year") +
+    facet_coverage(cases, binwidth = "year")
 ```
 
 ## Discrete state transitions along branches
