@@ -127,9 +127,17 @@ q
 
 The default bar width is 0.8 of the bin width; pass `width` to
 `facet_clade_freq()` or `facet_sampling()` to change the gap between bars.
-For each clade, `facet_clade_freq(smooth = TRUE)` fits a binomial logistic
-regression over time (a natural spline controlled by `df`) and draws smoothed
-frequency trajectories with an approximate confidence ribbon (`level`).
+`facet_clade_freq(smooth = TRUE)` draws smoothed frequency trajectories with
+an approximate confidence ribbon (`level`) instead of stacked bars. By default
+(`smooth_model = "compositional"`) the trajectories are fitted with a
+multinomial logit, implemented as `K - 1` binomial contrasts against a
+reference clade and normalised by a softmax, so the proportions of all clades
+sum to one at every time point. That is the model implied by clade frequencies,
+which are compositional. The natural spline is controlled by `df`, and `df = 1`
+gives a constant log-odds growth model. Use
+`smooth_model = "independent"` to fit each clade against all other clades
+instead; those marginal curves need not sum to one but each describes that
+clade's own trend.
 
 ## Time series aligned with the tree
 
