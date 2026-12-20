@@ -496,11 +496,16 @@ Figure&nbsp;9.1: <strong>Annotating tree using the grammar of graphics.</strong>
 </div>
 </div>
 <p>Here, as an example, we visualized the tree with several layers to display annotation stored in NHX tags, including a layer of <code>geom_tiplab()</code> to display tip labels (gene name in this case), a layer using <code>geom_label()</code> to show species information (<code>S</code> tag) colored by light green, a layer of duplication event information (<code>D</code> tag) colored by steelblue and another layer using <code>geom_text()</code> to show bootstrap value (<code>B</code> tag).</p>
-<p>Layers defined in <a href="https://CRAN.R-project.org/package=ggplot2"><strong>ggplot2</strong></a> can be applied to <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> directly as demonstrated in Figure <a href="#fig-ggtreeNHX" class="quarto-xref">Figure&nbsp;<span>9.1</span></a> of using <code>geom_label()</code> and <code>geom_text()</code>. But <a href="https://CRAN.R-project.org/package=ggplot2"><strong>ggplot2</strong></a> does not provide graphic layers that are specifically designed for phylogenetic tree annotation. For instance, layers for tip labels, tree branch scale legend, highlight, or labeling clade are all unavailable. To make tree annotation more flexible, several layers have been implemented in <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> (Table <a href="06_ggtree_layouts.html#tbl-geoms" class="quarto-xref">Table&nbsp;<span>6.1</span></a>), enabling different ways of annotation on various parts/components of a phylogenetic tree.</p>
+<p>Layers defined in <a href="https://CRAN.R-project.org/package=ggplot2"><strong>ggplot2</strong></a> can be applied to <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> directly as demonstrated in Figure <a href="#fig-ggtreeNHX" class="quarto-xref">Figure&nbsp;<span>9.1</span></a> of using <code>geom_label()</code> and <code>geom_text()</code>. But <a href="https://CRAN.R-project.org/package=ggplot2"><strong>ggplot2</strong></a> does not provide graphic layers that are specifically designed for phylogenetic tree annotation. For instance, layers for tip labels, tree branch scale legend, highlight, or labeling clade are all unavailable. To make tree annotation more flexible, several layers have been implemented in <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> (Table <a href="#tbl-ggtree-geoms" class="quarto-xref">Table&nbsp;<span>9.1</span></a>), enabling different ways of annotation on various parts/components of a phylogenetic tree.</p>
 <div class="cell">
+<div id="tbl-ggtree-geoms" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ggtree-geoms-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;9.1: Geometric layers provided by <code>r Biocpkg("ggtree")</code>.
+</figcaption>
+<div aria-describedby="tbl-ggtree-geoms-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="table caption-top table-sm table-striped small">
-<caption>Geom layers defined in ggtree.</caption>
+<table class="table cell caption-top table-sm table-striped small">
 <thead>
 <tr class="header">
 <th style="text-align: left;" data-quarto-table-cell-role="th">Layer</th>
@@ -508,84 +513,128 @@ Figure&nbsp;9.1: <strong>Annotating tree using the grammar of graphics.</strong>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
-<td style="text-align: left;">geom_balance</td>
-<td style="text-align: left;">Highlights the two direct descendant clades of an internal node</td>
+<tr class="odd" data-grouplength="3">
+<td colspan="2" style="border-bottom: 1px solid"><strong>Tree structure</strong></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">geom_cladelab</td>
-<td style="text-align: left;">Annotates a clade with bar and text label (or image)</td>
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">geom_tree</td>
+<td style="text-align: left;">draw the tree structure; supports multiple layouts</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">geom_facet</td>
-<td style="text-align: left;">Plots associated data in a specific panel (facet) and aligns the plot with the tree</td>
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">geom_rootedge</td>
+<td style="text-align: left;">draw the root edge</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">geom_hilight</td>
-<td style="text-align: left;">Highlights selected clade with rectangular or round shape</td>
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">geom_treescale</td>
+<td style="text-align: left;">add a branch-length scale bar</td>
 </tr>
-<tr class="odd">
-<td style="text-align: left;">geom_inset</td>
-<td style="text-align: left;">Adds insets (subplots) to tree nodes</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">geom_label2</td>
-<td style="text-align: left;">The modified version of geom_label, with subset aesthetic supported</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">geom_nodepoint</td>
-<td style="text-align: left;">Annotates internal nodes with symbolic points</td>
+<tr class="odd" data-grouplength="3">
+<td colspan="2" style="border-bottom: 1px solid"><strong>Nodes and tips</strong></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">geom_point2</td>
-<td style="text-align: left;">The modified version of geom_point, with subset aesthetic supported</td>
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">geom_tippoint</td>
+<td style="text-align: left;">add points at tips</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">geom_range</td>
-<td style="text-align: left;">Bar layer to present uncertainty of evolutionary inference</td>
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">geom_nodepoint</td>
+<td style="text-align: left;">add points at internal nodes</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">geom_rootpoint</td>
-<td style="text-align: left;">Annotates root node with symbolic point</td>
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">geom_rootpoint</td>
+<td style="text-align: left;">add a point at the root</td>
 </tr>
-<tr class="odd">
-<td style="text-align: left;">geom_rootedge</td>
-<td style="text-align: left;">Adds root-edge to a tree</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">geom_segment2</td>
-<td style="text-align: left;">The modified version of geom_segment, with subset aesthetic supported</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">geom_strip</td>
-<td style="text-align: left;">Annotates associated taxa with bar and (optional) text label</td>
+<tr class="odd" data-grouplength="3">
+<td colspan="2" style="border-bottom: 1px solid"><strong>Labels</strong></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">geom_taxalink</td>
-<td style="text-align: left;">Links related taxa</td>
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">geom_tiplab</td>
+<td style="text-align: left;">label tips with text, label boxes, images or phylopic icons</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">geom_text2</td>
-<td style="text-align: left;">The modified version of geom_text, with subset aesthetic supported</td>
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">geom_nodelab</td>
+<td style="text-align: left;">label internal nodes, tips or all nodes</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">geom_tiplab</td>
-<td style="text-align: left;">The layer of tip labels</td>
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">geom_aline</td>
+<td style="text-align: left;">draw guide lines that align tip labels</td>
 </tr>
-<tr class="odd">
-<td style="text-align: left;">geom_tippoint</td>
-<td style="text-align: left;">Annotates external nodes with symbolic points</td>
+<tr class="odd" data-grouplength="4">
+<td colspan="2" style="border-bottom: 1px solid"><strong>Modified ggplot2 layers</strong></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">geom_tree</td>
-<td style="text-align: left;">Tree structure layer, with multiple layouts supported</td>
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">geom_point2</td>
+<td style="text-align: left;">geom_point() with subset aesthetic support</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">geom_treescale</td>
-<td style="text-align: left;">Tree branch scale legend</td>
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">geom_label2</td>
+<td style="text-align: left;">geom_label() with subset aesthetic support</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">geom_text2</td>
+<td style="text-align: left;">geom_text() with subset aesthetic support</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">geom_segment2</td>
+<td style="text-align: left;">geom_segment() with subset aesthetic support</td>
+</tr>
+<tr class="even" data-grouplength="7">
+<td colspan="2" style="border-bottom: 1px solid"><strong>Clade and taxa annotation</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">geom_balance</td>
+<td style="text-align: left;">highlight the two direct descendant clades of an internal node</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">geom_hilight</td>
+<td style="text-align: left;">highlight selected clades with rectangles or round rectangles</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">geom_cladelab</td>
+<td style="text-align: left;">label a clade with a bar and text, image or phylopic</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">geom_strip</td>
+<td style="text-align: left;">annotate associated taxa with a bar and optional text</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">geom_striplab</td>
+<td style="text-align: left;">like geom_strip(), with text, label box, image or phylopic output</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">geom_taxalink</td>
+<td style="text-align: left;">link related taxa</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">geom_tanglelink</td>
+<td style="text-align: left;">draw association links between two trees</td>
+</tr>
+<tr class="even" data-grouplength="2">
+<td colspan="2" style="border-bottom: 1px solid"><strong>Data panels and insets</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">geom_facet</td>
+<td style="text-align: left;">plot associated data in a facet aligned with the tree</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">geom_inset</td>
+<td style="text-align: left;">add insets (subplots) to tree nodes</td>
+</tr>
+<tr class="odd" data-grouplength="2">
+<td colspan="2" style="border-bottom: 1px solid"><strong>Uncertainty and view utilities</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">geom_range</td>
+<td style="text-align: left;">show uncertainty ranges of branch lengths or node values</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">geom_zoom_clade</td>
+<td style="text-align: left;">zoom in on a selected clade beside the full tree</td>
 </tr>
 </tbody>
 </table>
+</div>
+</div>
+</figure>
 </div>
 </div>
 </section>
@@ -605,7 +654,7 @@ Figure&nbsp;9.1: <strong>Annotating tree using the grammar of graphics.</strong>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="09_ggtree_annotation_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="09_ggtree_annotation_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -619,7 +668,7 @@ Figure&nbsp;9.1: <strong>Annotating tree using the grammar of graphics.</strong>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="09_ggtree_annotation_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="09_ggtree_annotation_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -639,7 +688,7 @@ Figure&nbsp;9.1: <strong>Annotating tree using the grammar of graphics.</strong>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="09_ggtree_annotation_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="09_ggtree_annotation_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -655,7 +704,7 @@ Ignoring unknown parameters: `label.size`</code></pre>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="09_ggtree_annotation_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="09_ggtree_annotation_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -815,7 +864,7 @@ Figure&nbsp;9.3: <strong>Labeling clades using aesthetic mapping.</strong>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="09_ggtree_annotation_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="09_ggtree_annotation_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -868,7 +917,7 @@ Figure&nbsp;9.4: <strong>Labeling associated taxa.</strong>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="09_ggtree_annotation_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="480"></p>
+<p><img src="09_ggtree_annotation_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="480"></p>
 </figure>
 </div>
 </div>
@@ -878,7 +927,7 @@ Figure&nbsp;9.4: <strong>Labeling associated taxa.</strong>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="09_ggtree_annotation_files/figure-html/unnamed-chunk-12-2.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="480"></p>
+<p><img src="09_ggtree_annotation_files/figure-html/unnamed-chunk-11-2.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="480"></p>
 </figure>
 </div>
 </div>
@@ -891,7 +940,7 @@ Figure&nbsp;9.4: <strong>Labeling associated taxa.</strong>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="09_ggtree_annotation_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="480"></p>
+<p><img src="09_ggtree_annotation_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="480"></p>
 </figure>
 </div>
 </div>
@@ -912,7 +961,7 @@ Figure&nbsp;9.4: <strong>Labeling associated taxa.</strong>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="09_ggtree_annotation_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="480"></p>
+<p><img src="09_ggtree_annotation_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="480"></p>
 </figure>
 </div>
 </div>
@@ -926,7 +975,7 @@ Figure&nbsp;9.4: <strong>Labeling associated taxa.</strong>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="09_ggtree_annotation_files/figure-html/unnamed-chunk-15-2.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="480"></p>
+<p><img src="09_ggtree_annotation_files/figure-html/unnamed-chunk-14-2.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="480"></p>
 </figure>
 </div>
 </div>
