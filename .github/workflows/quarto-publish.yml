@@ -69,6 +69,9 @@ jobs:
             any::muscle
             any::pwalign
             any::phangorn
+            any::rpart
+            any::partykit
+            any::cluster
             any::gggenes
             any::ggforce
             any::ggtext
@@ -100,6 +103,7 @@ jobs:
             YuLab-SMU/ggfun
             YuLab-SMU/treelayout
             YuLab-SMU/ggtree
+            YuLab-SMU/ggtreeDendro
             YuLab-SMU/ggtreeExtra@master
 
       - name: Install ggmsa

@@ -18,6 +18,7 @@ p_load(kableExtra)
 p_load(tidytree)
 p_load(treeio)
 p_load(ggtree)
+p_load(ggtreeDendro)
 
 p_load(cowplot)
 p_load(patchwork)

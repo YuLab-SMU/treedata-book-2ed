@@ -294,7 +294,7 @@ ggtree(tree) + layout_inward_circular(xlim=15)
 
 `layout_dendrogram()` can be combined with `theme_tree2()` on a time-scaled tree — the axis keeps calendar-year labels on the reversed axis — and with `geom_inset()` to place pies or bars at nodes; both combinations were fixed in recent releases (4.5.1.003 and 4.2.0 respectively: `ggtree#598`, `ggtree#635`). Note that the dendrogram y-axis runs from 0 at the tips upwards to the root height, so an order that looks reversed compared with a rectangular phylogram is correct (`ggtree#689`). If insets or axis labels still misbehave, update `ggtree` before reversing scales by hand.
 
-When starting from an `hclust` object, convert it only if you want a `phylo`: `ape::as.phylo(hclust)` deliberately replaces the clustering heights with equal edge lengths, so a phylogram drawn from it looks uniformly spaced. To keep the original heights, pass the `hclust` object directly to `ggtree(hc, layout = "dendrogram") + theme_dendrogram()` (`ggtree#556`).
+When starting from an `hclust` object, convert it only if you want a `phylo`: `ape::as.phylo(hclust)` deliberately replaces the clustering heights with equal edge lengths, so a phylogram drawn from it looks uniformly spaced. To keep the original heights, pass the `hclust` object directly to `ggtree(hc, layout = "dendrogram") + theme_dendrogram()` (`ggtree#556`). The `r Biocpkg("ggtreeDendro")` package wraps this pattern in `autoplot()` methods; see [Section 8.3](#sec-dendrogram).
 
 
 

@@ -36,19 +36,23 @@ Table @tbl-tree-types summarizes common tree types, how they typically arise in 
 #| message: false
 tree_types <- data.frame(
   `Tree type` = c("Phylogenetic tree", "Clustering dendrogram",
+                  "Decision tree (classification / regression)",
                   "Taxonomy / classification", "Tree-shaped graph",
                   "Other tree-like objects", "Any parent-child edge list"),
   `How it arises` = c("Inferred from sequences by BEAST, MrBayes, RAxML, etc.",
                       "stats::hclust(), cluster::agnes(), etc.",
+                      "rpart::rpart(), partykit::ctree(), etc.",
                       "Microbiome taxonomic ranks",
                       "Tree subgraphs of igraph objects",
                       "phylo4, phylog, phyloseq, obkData, etc.",
                       "Geographic, organizational, and other hierarchies"),
-  `How to use it` = c("Parsed by treeio", "Passed to ggtree() directly",
+  `How to use it` = c("Parsed by treeio",
+                      "ggtree() directly, or ggtreeDendro::autoplot()",
+                      "ggtreeDendro::autoplot()",
                       "MicrobiotaProcess", "ggtree() directly, or as.phylo()",
                       "ggtree() directly, or as.treedata()",
                       "as.phylo() on the edge list"),
-  `Covered in` = c("Chapter 2", "Section 8.3", "Chapter 16",
+  `Covered in` = c("Chapter 2", "Section 8.3", "Section 8.3", "Chapter 16",
                     "Section 8.4", "Chapter 8", "Section 8.5"),
   check.names = FALSE
 )
