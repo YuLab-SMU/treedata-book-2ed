@@ -447,8 +447,9 @@ Attaching package: 'MicrobiotaProcess'</code></pre>
 
 Please cite:
 
-Guangchuang Yu. Using ggtree to visualize data on tree-like structures.
-Current Protocols in Bioinformatics. 2020, 69:e96. doi:10.1002/cpbi.96</code></pre>
+Guangchuang Yu.  Data Integration, Manipulation and Visualization of
+Phylogenetic Trees (1st edition). Chapman and Hall/CRC. 2022,
+doi:10.1201/9781003279242, ISBN: 9781032233574</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The original kostic2012crc is a MPSE object</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(kostic2012crc)</span>
@@ -562,21 +563,21 @@ Figure&nbsp;20.2: <strong>Visualizing Open Tree of Life subtree.</strong> The <c
 NA  11                    
 NA   ¦--12                
 NA   ¦   ¦--13            
-NA   ¦   ¦   ¦--t5        
-NA   ¦   ¦   °--t2        
+NA   ¦   ¦   ¦--t2        
+NA   ¦   ¦   °--t10       
 NA   ¦   °--14            
-NA   ¦       ¦--15        
-NA   ¦       ¦   ¦--t4    
-NA   ¦       ¦   °--t10   
-NA   ¦       °--t3        
+NA   ¦       ¦--t3        
+NA   ¦       °--15        
+NA   ¦           ¦--t5    
+NA   ¦           °--t6    
 NA   °--16                
-NA       ¦--t8            
+NA       ¦--t4            
 NA       °--17            
 NA           ¦--18        
-NA           ¦   ¦--t6    
+NA           ¦   ¦--t9    
 NA           ¦   °--19    
 NA           ¦       ¦--t7
-NA           ¦       °--t9
+NA           ¦       °--t8
 NA           °--t1</code></pre>
 </div>
 </div>
@@ -615,23 +616,23 @@ Figure&nbsp;20.3: <strong>Phylomoji as ASCII text.</strong> The <code>data.tree<
 <span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="fu">invisible</span>(<span class="fu">dev.off</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>NA                                                                                 
-NA                         ########                                                
-NA                         #                                                       
-NA                       ###                                                       
-NA                       # #                                                       
-NA                       # ###                                                     
-NA                       #                                                         
+NA                                                   ##########                    
+NA                                                   #                             
+NA                                     ###############                             
+NA                                     #             #                             
+NA                                     #             ##########################    
+NA                      ################                                           
+NA                      #              #                                           
+NA                      #              #                                           
+NA    ###################              ##                                          
+NA    #                 #                                                          
+NA    #                 #                                                          
+NA    #                 #                                                          
+NA    #                 ################                                           
+NA    #                                                                            
+NA    #                                                                            
+NA    #                                                                            
 NA    ####################                                                         
-NA    #                  #                                                         
-NA    #                  #                      ########################           
-NA    #                  #                      #                                  
-NA    #                  ########################                                  
-NA    #                                         #                                  
-NA    #                                         ###############################    
-NA    #                                                                            
-NA    #                                                                            
-NA    #                                                                            
-NA    ###############################                                              
 NA                                                                                 
 NA </code></pre>
 </div>

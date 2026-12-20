@@ -372,7 +372,10 @@ div.csl-indent {
   <li><a href="#sec-ggmsa-colors" id="toc-sec-ggmsa-colors" class="nav-link" data-scroll-target="#sec-ggmsa-colors"><span class="header-section-number">15.2</span> Color schemes, fonts, and conservation</a></li>
   <li><a href="#sec-ggmsa-views" id="toc-sec-ggmsa-views" class="nav-link" data-scroll-target="#sec-ggmsa-views"><span class="header-section-number">15.3</span> Consensus views and position highlighting</a></li>
   <li><a href="#sec-ggmsa-layers" id="toc-sec-ggmsa-layers" class="nav-link" data-scroll-target="#sec-ggmsa-layers"><span class="header-section-number">15.4</span> Annotation layers</a></li>
-  <li><a href="#sec-ggmsa-tree" id="toc-sec-ggmsa-tree" class="nav-link" data-scroll-target="#sec-ggmsa-tree"><span class="header-section-number">15.5</span> Combining a tree and an alignment</a></li>
+  <li><a href="#sec-ggmsa-tree" id="toc-sec-ggmsa-tree" class="nav-link" data-scroll-target="#sec-ggmsa-tree"><span class="header-section-number">15.5</span> Combining a tree and an alignment</a>
+  <ul class="collapse">
+  <li><a href="#sec-ggmsa-tree-interfaces" id="toc-sec-ggmsa-tree-interfaces" class="nav-link" data-scroll-target="#sec-ggmsa-tree-interfaces"><span class="header-section-number">15.5.1</span> Interfacing with ggtree and ggtreeExtra</a></li>
+  </ul></li>
   <li><a href="#sec-ggmsa-other" id="toc-sec-ggmsa-other" class="nav-link" data-scroll-target="#sec-ggmsa-other"><span class="header-section-number">15.6</span> Other sequence graphics</a></li>
   <li><a href="#sec-summary-ggmsa" id="toc-sec-summary-ggmsa" class="nav-link" data-scroll-target="#sec-summary-ggmsa"><span class="header-section-number">15.7</span> Summary</a></li>
   </ul>
@@ -561,14 +564,55 @@ Figure&nbsp;15.7: <strong>A phylogenetic tree aligned with a multiple sequence a
 </div>
 </div>
 <p>The same panel can be added directly with <code>geom_facet(geom = geom_msa, data = tidy_msa(aln, ...), panel = "MSA", ...)</code>. <code>geom_facet()</code> is provided by <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a>, not by <a href="https://bioconductor.org/packages/ggmsa"><strong>ggmsa</strong></a>. To match the tree tip order, subset or reorder the alignment using the tree tip labels as shown above (or use <code>ggtree::get_taxa_name()</code> for a plotted tree). <code>treeMSA_plot()</code> also supports displaying ancestral sequences stored in the tree data through its <code>ancestral_node</code> argument.</p>
+<section id="sec-ggmsa-tree-interfaces" class="level3" data-number="15.5.1">
+<h3 data-number="15.5.1" class="anchored" data-anchor-id="sec-ggmsa-tree-interfaces"><span class="header-section-number">15.5.1</span> Interfacing with ggtree and ggtreeExtra</h3>
+<p>Because <code>geom_msa()</code> produces graphical layers, it can also be used directly within the tree ecosystems. With <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a>, <code>geom_facet()</code> adds the alignment as a side panel:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggtree</span>(tree_seq_nwk) <span class="sc">+</span> <span class="fu">geom_tiplab</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_facet</span>(<span class="at">geom =</span> geom_msa, <span class="at">data =</span> <span class="fu">tidy_msa</span>(aln, <span class="dv">1</span>, <span class="dv">30</span>),</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">panel =</span> <span class="st">"Alignment"</span>, <span class="at">font =</span> <span class="cn">NULL</span>, <span class="at">color =</span> <span class="st">"Chemistry_AA"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-ggmsa-geom-facet" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ggmsa-geom-facet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="15_ggmsa_files/figure-html/fig-ggmsa-geom-facet-1.png" class="img-fluid figure-img" width="960">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggmsa-geom-facet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.8: <strong>MSA panel added with <code>ggtree::geom_facet()</code>.</strong> The alignment is shown next to the tree with sequence names matching the tip labels.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>With <a href="https://bioconductor.org/packages/ggtreeExtra"><strong>ggtreeExtra</strong></a>, <code>geom_fruit()</code> adds the alignment as an outer panel on a rectangular layout:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggtreeExtra)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggtree</span>(tree_seq_nwk) <span class="sc">+</span> <span class="fu">geom_tiplab</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_fruit</span>(<span class="at">geom =</span> geom_msa, <span class="at">data =</span> <span class="fu">tidy_msa</span>(aln, <span class="dv">1</span>, <span class="dv">30</span>),</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">font =</span> <span class="cn">NULL</span>, <span class="at">color =</span> <span class="st">"Chemistry_AA"</span>, <span class="at">pwidth =</span> <span class="fl">0.3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-ggmsa-geom-fruit" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ggmsa-geom-fruit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="15_ggmsa_files/figure-html/fig-ggmsa-geom-fruit-1.png" class="img-fluid figure-img" width="960">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggmsa-geom-fruit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.9: <strong>MSA panel added with <code>ggtreeExtra::geom_fruit()</code>.</strong> The alignment is placed outside the tree while preserving the tip order.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>The data passed to both functions is the tidy alignment table returned by <code>tidy_msa()</code>; its <code>name</code> column must match the tree tip labels.</p>
+</section>
 </section>
 <section id="sec-ggmsa-other" class="level2" data-number="15.6">
 <h2 data-number="15.6" class="anchored" data-anchor-id="sec-ggmsa-other"><span class="header-section-number">15.6</span> Other sequence graphics</h2>
-<p><a href="https://bioconductor.org/packages/ggmsa"><strong>ggmsa</strong></a> includes several other functions for sequence-related graphics. <code>simplot()</code> plots sequence similarity to a query along the alignment (Figure <a href="#fig-ggmsa-simplot" class="quarto-xref">Figure&nbsp;<span>15.8</span></a>), while <code>seqdiff()</code> identifies differences between two aligned sequences and returns an object that can be plotted. <code>ggSeqBundle()</code> draws sequence bundles, <code>ggmaf()</code> (with <code>read_maf()</code>) visualizes genome MAF alignments, and <code>treeMSA_plot()</code> along with <code>adjust_ally()</code> and <code>extract_seq()</code> handles alignments containing ancestral sequences. These modules are described in detail in the package vignette.</p>
+<p><a href="https://bioconductor.org/packages/ggmsa"><strong>ggmsa</strong></a> includes several other functions for sequence-related graphics. <code>simplot()</code> plots sequence similarity to a query along the alignment (Figure <a href="#fig-ggmsa-simplot" class="quarto-xref">Figure&nbsp;<span>15.10</span></a>), while <code>seqdiff()</code> identifies differences between two aligned sequences and returns an object that can be plotted. <code>ggSeqBundle()</code> draws sequence bundles, <code>ggmaf()</code> (with <code>read_maf()</code>) visualizes genome MAF alignments, and <code>treeMSA_plot()</code> along with <code>adjust_ally()</code> and <code>extract_seq()</code> handles alignments containing ancestral sequences. These modules are described in detail in the package vignette.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>fas <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"extdata"</span>, <span class="st">"GVariation"</span>, <span class="st">"sample_alignment.fa"</span>,</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>                   <span class="at">package =</span> <span class="st">"ggmsa"</span>)</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">simplot</span>(fas, <span class="st">"CF_YL21"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>fas <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"extdata"</span>, <span class="st">"GVariation"</span>, <span class="st">"sample_alignment.fa"</span>,</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>                   <span class="at">package =</span> <span class="st">"ggmsa"</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">simplot</span>(fas, <span class="st">"CF_YL21"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-ggmsa-simplot" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -576,7 +620,7 @@ Figure&nbsp;15.7: <strong>A phylogenetic tree aligned with a multiple sequence a
 <img src="15_ggmsa_files/figure-html/fig-ggmsa-simplot-1.png" class="img-fluid figure-img" width="768">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggmsa-simplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;15.8: <strong>Sequence similarity plot.</strong> Similarity to the query sequence <code>CF_YL21</code> is shown across the alignment for the sample sequences.
+Figure&nbsp;15.10: <strong>Sequence similarity plot.</strong> Similarity to the query sequence <code>CF_YL21</code> is shown across the alignment for the sample sequences.
 </figcaption>
 </figure>
 </div>
