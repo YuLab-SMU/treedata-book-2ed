@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="840" viewBox="0 0 1200 840" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7f7f7f"/></marker></defs>
+<rect width="1200" height="840" fill="#ffffff"/>
+<rect x="40" y="46" width="1120" height="76" rx="10" ry="10" fill="#fff2cc" stroke="#d6b656" stroke-width="1.6"/>
+<text x="54.0" y="72.0" font-size="14" fill="#7a5200" text-anchor="start" font-weight="bold">Start with ggtree itself</text>
+<text x="54.0" y="93.8" font-size="11.5" fill="#333333" text-anchor="start" >layouts, annotation layers, geom_facet() panels and interactive plots cover many tasks (Chapters 6–14)</text>
+<rect x="40" y="166" width="360" height="76" rx="10" ry="10" fill="#ffffff" stroke="#999999" stroke-width="1.6"/>
+<text x="52.0" y="189.0" font-size="13" fill="#222222" text-anchor="start" font-weight="bold">Data on circular or fan trees</text>
+<text x="52.0" y="210.4" font-size="11.2" fill="#333333" text-anchor="start" >rings or side panels aligned to tips</text>
+<path d="M 400.0 204.0 L 480.0 204.0" fill="none" stroke="#7f7f7f" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="480" y="166" width="680" height="76" rx="10" ry="10" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.6"/>
+<text x="492.0" y="190.0" font-size="14" fill="#432c6c" text-anchor="start" font-weight="bold">ggtreeExtra</text>
+<text x="492.0" y="211.8" font-size="11.5" fill="#333333" text-anchor="start" >geom_fruit() · geom_fruit_list() — layers in outer rings or beside a rectangular tree</text>
+<text x="492.0" y="229.6" font-size="11.5" fill="#333333" text-anchor="start" >Chapter 15</text>
+<rect x="40" y="260" width="360" height="76" rx="10" ry="10" fill="#ffffff" stroke="#999999" stroke-width="1.6"/>
+<text x="52.0" y="283.0" font-size="13" fill="#222222" text-anchor="start" font-weight="bold">Dendrograms and decision trees</text>
+<text x="52.0" y="304.4" font-size="11.2" fill="#333333" text-anchor="start" >hclust, dendrogram, rpart, partykit</text>
+<path d="M 400.0 298.0 L 480.0 298.0" fill="none" stroke="#7f7f7f" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="480" y="260" width="680" height="76" rx="10" ry="10" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.6"/>
+<text x="492.0" y="284.0" font-size="14" fill="#432c6c" text-anchor="start" font-weight="bold">ggtreeDendro</text>
+<text x="492.0" y="305.8" font-size="11.5" fill="#333333" text-anchor="start" >autoplot() methods · geom_rect_subtree() · geom_line_cutree()</text>
+<text x="492.0" y="323.6" font-size="11.5" fill="#333333" text-anchor="start" >Chapter 16</text>
+<rect x="40" y="354" width="360" height="76" rx="10" ry="10" fill="#ffffff" stroke="#999999" stroke-width="1.6"/>
+<text x="52.0" y="377.0" font-size="13" fill="#222222" text-anchor="start" font-weight="bold">Morphospace and 2D embeddings</text>
+<text x="52.0" y="398.4" font-size="11.2" fill="#333333" text-anchor="start" >traits, PCA/PCoA, geography, spatial images</text>
+<path d="M 400.0 392.0 L 480.0 392.0" fill="none" stroke="#7f7f7f" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="480" y="354" width="680" height="76" rx="10" ry="10" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.6"/>
+<text x="492.0" y="378.0" font-size="14" fill="#432c6c" text-anchor="start" font-weight="bold">ggtreeSpace</text>
+<text x="492.0" y="399.8" font-size="11.5" fill="#333333" text-anchor="start" >ggtreespace() · geom_treespace() · phylospm() · geom_tscontour()</text>
+<text x="492.0" y="417.6" font-size="11.5" fill="#333333" text-anchor="start" >Chapter 17</text>
+<rect x="40" y="448" width="360" height="76" rx="10" ry="10" fill="#ffffff" stroke="#999999" stroke-width="1.6"/>
+<text x="52.0" y="471.0" font-size="13" fill="#222222" text-anchor="start" font-weight="bold">Time, geography and epidemiology</text>
+<text x="52.0" y="492.4" font-size="11.2" fill="#333333" text-anchor="start" >clade frequencies, sampling, transitions, map insets</text>
+<path d="M 400.0 486.0 L 480.0 486.0" fill="none" stroke="#7f7f7f" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="480" y="448" width="680" height="76" rx="10" ry="10" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.6"/>
+<text x="492.0" y="472.0" font-size="14" fill="#432c6c" text-anchor="start" font-weight="bold">ggtreeEpi</text>
+<text x="492.0" y="493.8" font-size="11.5" fill="#333333" text-anchor="start" >facet_clade_freq() · facet_sampling() · geom_migration() · inset_map()</text>
+<text x="492.0" y="511.6" font-size="11.5" fill="#333333" text-anchor="start" >Chapter 18</text>
+<rect x="40" y="542" width="360" height="76" rx="10" ry="10" fill="#ffffff" stroke="#999999" stroke-width="1.6"/>
+<text x="52.0" y="565.0" font-size="13" fill="#222222" text-anchor="start" font-weight="bold">Multiple sequence alignments</text>
+<text x="52.0" y="586.4" font-size="11.2" fill="#333333" text-anchor="start" >alignment columns next to a tree</text>
+<path d="M 400.0 580.0 L 480.0 580.0" fill="none" stroke="#7f7f7f" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="480" y="542" width="680" height="76" rx="10" ry="10" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.6"/>
+<text x="492.0" y="566.0" font-size="14" fill="#432c6c" text-anchor="start" font-weight="bold">ggmsa</text>
+<text x="492.0" y="587.8" font-size="11.5" fill="#333333" text-anchor="start" >ggmsa() · geom_msa() · geom_seqlogo() · annotation tracks</text>
+<text x="492.0" y="605.6" font-size="11.5" fill="#333333" text-anchor="start" >Chapter 19</text>
+<rect x="40" y="636" width="360" height="76" rx="10" ry="10" fill="#ffffff" stroke="#999999" stroke-width="1.6"/>
+<text x="52.0" y="659.0" font-size="13" fill="#222222" text-anchor="start" font-weight="bold">Temporal signal and outliers</text>
+<text x="52.0" y="680.4" font-size="11.2" fill="#333333" text-anchor="start" >root-to-tip regression, subtree regression, PIC / PGLS</text>
+<path d="M 400.0 674.0 L 480.0 674.0" fill="none" stroke="#7f7f7f" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="480" y="636" width="680" height="76" rx="10" ry="10" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.6"/>
+<text x="492.0" y="660.0" font-size="14" fill="#7a4a00" text-anchor="start" font-weight="bold">shinyTempSignal</text>
+<text x="492.0" y="681.8" font-size="11.5" fill="#333333" text-anchor="start" >rtt_regression() · rtt_plot() · run_shinyTempSignal()</text>
+<text x="492.0" y="699.6" font-size="11.5" fill="#333333" text-anchor="start" >Section 18.2</text>
+<line x1="30" y1="783" x2="1170" y2="783" stroke="#e0e0e0" stroke-width="1"/>
+<text x="30.0" y="804.0" font-size="11" fill="#222222" text-anchor="start" font-weight="bold">Legend</text>
+<rect x="84.0" y="794.0" width="13.0" height="13.0" rx="3" ry="3" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.3"/>
+<text x="102.0" y="806.0" font-size="11" fill="#333333" text-anchor="start" >Data / file I/O</text>
+<rect x="186.2" y="794.0" width="13.0" height="13.0" rx="3" ry="3" fill="#d5e8d4" stroke="#82b366" stroke-width="1.3"/>
+<text x="204.2" y="806.0" font-size="11" fill="#333333" text-anchor="start" >Tree object / data model</text>
+<rect x="342.4" y="794.0" width="13.0" height="13.0" rx="3" ry="3" fill="#fff2cc" stroke="#d6b656" stroke-width="1.3"/>
+<text x="360.4" y="806.0" font-size="11" fill="#333333" text-anchor="start" >ggtree / visualization</text>
+<rect x="480.7" y="794.0" width="13.0" height="13.0" rx="3" ry="3" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.3"/>
+<text x="498.7" y="806.0" font-size="11" fill="#333333" text-anchor="start" >Extension / specialized view</text>
+<rect x="655.6" y="794.0" width="13.0" height="13.0" rx="3" ry="3" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.3"/>
+<text x="673.6" y="806.0" font-size="11" fill="#333333" text-anchor="start" >Interactive application</text>
+<rect x="800.0" y="794.0" width="13.0" height="13.0" rx="3" ry="3" fill="#f7f7f7" stroke="#b3b3b3" stroke-width="1.3"/>
+<text x="818.0" y="806.0" font-size="11" fill="#333333" text-anchor="start" >External R ecosystem</text>
+</svg>

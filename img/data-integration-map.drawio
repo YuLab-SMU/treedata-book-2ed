@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram name="data-integration-map">
+    <mxGraphModel dx="1200" dy="930" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="930" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="start" value="&lt;b&gt;Data to associate with the tree&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#333333&quot;&gt;a table keyed by tip label&lt;br&gt;or node ID: traits, matrix,&lt;br&gt;annotations, plots&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=dae8fc;strokeColor=6c8ebf;strokeWidth=1.6;fontFamily=Helvetica;fontSize=14;fontColor=1f446b;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=14;spacingBottom=4;" vertex="1" parent="1">
+          <mxGeometry x="40.0" y="60.0" width="230.0" height="120.0" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" value="&lt;b&gt;Keep it in the tree object&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11.5px;color:#333333&quot;&gt;full_join() on a treedata / tbl_tree, or merge_tree() for several sources&lt;br&gt;→ treedata: exportable and reusable&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=d5e8d4;strokeColor=82b366;strokeWidth=1.6;fontFamily=Helvetica;fontSize=13;fontColor=2f5a22;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=12;spacingBottom=4;" vertex="1" parent="1">
+          <mxGeometry x="330.0" y="150.0" width="590.0" height="78.0" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" value="&lt;b&gt;Map it onto the plot&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11.5px;color:#333333&quot;&gt;%&amp;lt;+% attaches a table to the ggtree object; map its columns with aes()&lt;br&gt;in geom_tippoint(), geom_tiplab(), geom_hilight(), ...&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=fff2cc;strokeColor=d6b656;strokeWidth=1.6;fontFamily=Helvetica;fontSize=13;fontColor=7a5200;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=12;spacingBottom=4;" vertex="1" parent="1">
+          <mxGeometry x="330.0" y="244.0" width="590.0" height="78.0" as="geometry" />
+        </mxCell>
+        <mxCell id="r3" value="&lt;b&gt;Add aligned data panels&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11.5px;color:#333333&quot;&gt;geom_facet(panel, data, geom, mapping): data reordered by the tree&lt;br&gt;shares tip y in rectangular layouts; align = &amp;quot;x&amp;quot; shares a time axis&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=fff2cc;strokeColor=d6b656;strokeWidth=1.6;fontFamily=Helvetica;fontSize=13;fontColor=7a5200;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=12;spacingBottom=4;" vertex="1" parent="1">
+          <mxGeometry x="330.0" y="338.0" width="590.0" height="78.0" as="geometry" />
+        </mxCell>
+        <mxCell id="r4" value="&lt;b&gt;Add layers around circular or fan trees&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11.5px;color:#333333&quot;&gt;ggtreeExtra::geom_fruit(): outer rings in polar layouts, beside a tree&lt;br&gt;geom_facet() itself works only in Cartesian layouts&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=e1d5e7;strokeColor=9673a6;strokeWidth=1.6;fontFamily=Helvetica;fontSize=13;fontColor=432c6c;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=12;spacingBottom=4;" vertex="1" parent="1">
+          <mxGeometry x="330.0" y="432.0" width="590.0" height="78.0" as="geometry" />
+        </mxCell>
+        <mxCell id="r5" value="&lt;b&gt;Show a matrix as a heatmap&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11.5px;color:#333333&quot;&gt;gheatmap(): shortcut for a tree + matrix, rectangular to circular&lt;br&gt;geom_facet() can also tile a matrix next to the tree&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=fff2cc;strokeColor=d6b656;strokeWidth=1.6;fontFamily=Helvetica;fontSize=13;fontColor=7a5200;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=12;spacingBottom=4;" vertex="1" parent="1">
+          <mxGeometry x="330.0" y="526.0" width="590.0" height="78.0" as="geometry" />
+        </mxCell>
+        <mxCell id="r6" value="&lt;b&gt;Combine plots or insert subplots&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11.5px;color:#333333&quot;&gt;aplot / patchwork arrange whole plots; geom_inset() adds subplots&lt;br&gt;or images at selected nodes&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=fff2cc;strokeColor=d6b656;strokeWidth=1.6;fontFamily=Helvetica;fontSize=13;fontColor=7a5200;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=12;spacingBottom=4;" vertex="1" parent="1">
+          <mxGeometry x="330.0" y="620.0" width="590.0" height="78.0" as="geometry" />
+        </mxCell>
+        <mxCell id="r7" value="&lt;b&gt;Make the plot interactive&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11.5px;color:#333333&quot;&gt;ggiraph: map tooltip and data_id aesthetics, then use interactive layers&lt;br&gt;the plot can always be returned to static output&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=f7f7f7;strokeColor=b3b3b3;strokeWidth=1.6;fontFamily=Helvetica;fontSize=13;fontColor=444444;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=12;spacingBottom=4;" vertex="1" parent="1">
+          <mxGeometry x="330.0" y="714.0" width="590.0" height="78.0" as="geometry" />
+        </mxCell>
+        <mxCell id="rect22" value="" style="rounded=1;whiteSpace=wrap;html=1;arcSize=23;fillColor=dae8fc;strokeColor=6c8ebf;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry x="84.0" y="889.0" width="13.0" height="13.0" as="geometry" />
+        </mxCell>
+        <mxCell id="rect24" value="" style="rounded=1;whiteSpace=wrap;html=1;arcSize=23;fillColor=d5e8d4;strokeColor=82b366;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry x="186.2" y="889.0" width="13.0" height="13.0" as="geometry" />
+        </mxCell>
+        <mxCell id="rect26" value="" style="rounded=1;whiteSpace=wrap;html=1;arcSize=23;fillColor=fff2cc;strokeColor=d6b656;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry x="342.4" y="889.0" width="13.0" height="13.0" as="geometry" />
+        </mxCell>
+        <mxCell id="rect28" value="" style="rounded=1;whiteSpace=wrap;html=1;arcSize=23;fillColor=e1d5e7;strokeColor=9673a6;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry x="480.7" y="889.0" width="13.0" height="13.0" as="geometry" />
+        </mxCell>
+        <mxCell id="rect30" value="" style="rounded=1;whiteSpace=wrap;html=1;arcSize=23;fillColor=ffe6cc;strokeColor=d79b00;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry x="655.6" y="889.0" width="13.0" height="13.0" as="geometry" />
+        </mxCell>
+        <mxCell id="rect32" value="" style="rounded=1;whiteSpace=wrap;html=1;arcSize=23;fillColor=f7f7f7;strokeColor=b3b3b3;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry x="800.0" y="889.0" width="13.0" height="13.0" as="geometry" />
+        </mxCell>
+        <mxCell id="edge8" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=7f7f7f;strokeWidth=1.6;endArrow=none;startArrow=none;endFill=0;startFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="270.0" y="120.0" as="sourcePoint" />
+            <mxPoint x="300.0" y="753.0" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="300.0" y="120.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge9" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=7f7f7f;strokeWidth=1.6;endArrow=block;startArrow=none;endFill=1;startFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="300.0" y="189.0" as="sourcePoint" />
+            <mxPoint x="330.0" y="189.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge10" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=7f7f7f;strokeWidth=1.6;endArrow=block;startArrow=none;endFill=1;startFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="300.0" y="283.0" as="sourcePoint" />
+            <mxPoint x="330.0" y="283.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge11" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=7f7f7f;strokeWidth=1.6;endArrow=block;startArrow=none;endFill=1;startFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="300.0" y="377.0" as="sourcePoint" />
+            <mxPoint x="330.0" y="377.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge12" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=7f7f7f;strokeWidth=1.6;endArrow=block;startArrow=none;endFill=1;startFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="300.0" y="471.0" as="sourcePoint" />
+            <mxPoint x="330.0" y="471.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge13" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=7f7f7f;strokeWidth=1.6;endArrow=block;startArrow=none;endFill=1;startFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="300.0" y="565.0" as="sourcePoint" />
+            <mxPoint x="330.0" y="565.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge14" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=7f7f7f;strokeWidth=1.6;endArrow=block;startArrow=none;endFill=1;startFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="300.0" y="659.0" as="sourcePoint" />
+            <mxPoint x="330.0" y="659.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge15" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=7f7f7f;strokeWidth=1.6;endArrow=block;startArrow=none;endFill=1;startFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="300.0" y="753.0" as="sourcePoint" />
+            <mxPoint x="330.0" y="753.0" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="txt1" value="Chapters 3–4" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=11;fontColor=555555;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="938.0" y="183.9" width="74.0" height="16.5" as="geometry" />
+        </mxCell>
+        <mxCell id="txt2" value="Chapter 11.1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=11;fontColor=555555;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="938.0" y="277.9" width="70.8" height="16.5" as="geometry" />
+        </mxCell>
+        <mxCell id="txt3" value="Chapter 11.2" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=11;fontColor=555555;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="938.0" y="371.9" width="70.8" height="16.5" as="geometry" />
+        </mxCell>
+        <mxCell id="txt4" value="Chapter 15" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=11;fontColor=555555;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="938.0" y="465.9" width="62.4" height="16.5" as="geometry" />
+        </mxCell>
+        <mxCell id="txt5" value="Chapter 11.3" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=11;fontColor=555555;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="938.0" y="559.9" width="70.8" height="16.5" as="geometry" />
+        </mxCell>
+        <mxCell id="txt6" value="Chapter 12" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=11;fontColor=555555;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="938.0" y="653.9" width="62.4" height="16.5" as="geometry" />
+        </mxCell>
+        <mxCell id="txt7" value="Chapter 13" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=11;fontColor=555555;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="938.0" y="747.9" width="62.4" height="16.5" as="geometry" />
+        </mxCell>
+        <mxCell id="txt16" value="Key conventions" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=12;fontColor=222222;fontStyle=1;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="38.0" y="219.0" width="104.1" height="18.0" as="geometry" />
+        </mxCell>
+        <mxCell id="txt17" value="Tip data: first column = tip label" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=11;fontColor=555555;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="38.0" y="243.9" width="160.1" height="16.5" as="geometry" />
+        </mxCell>
+        <mxCell id="txt18" value="Node data: a node column (internal nodes)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=11;fontColor=555555;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="38.0" y="265.9" width="216.5" height="16.5" as="geometry" />
+        </mxCell>
+        <mxCell id="txt19" value="Matrices: rows = tips, columns = variables" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=11;fontColor=555555;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="38.0" y="287.9" width="212.2" height="16.5" as="geometry" />
+        </mxCell>
+        <mxCell id="txt20" value="The key must match tip labels / node IDs exactly" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=11;fontColor=555555;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="38.0" y="309.9" width="244.0" height="16.5" as="geometry" />
+        </mxCell>
+        <mxCell id="txt21" value="Legend" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=11;fontColor=222222;fontStyle=1;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="28.0" y="888.9" width="47.1" height="16.5" as="geometry" />
+        </mxCell>
+        <mxCell id="txt23" value="Data / file I/O" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=11;fontColor=333333;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="100.0" y="890.9" width="72.2" height="16.5" as="geometry" />
+        </mxCell>
+        <mxCell id="txt25" value="Tree object / data model" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=11;fontColor=333333;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="202.2" y="890.9" width="126.2" height="16.5" as="geometry" />
+        </mxCell>
+        <mxCell id="txt27" value="ggtree / visualization" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=11;fontColor=333333;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="358.4" y="890.9" width="108.3" height="16.5" as="geometry" />
+        </mxCell>
+        <mxCell id="txt29" value="Extension / specialized view" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=11;fontColor=333333;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="496.7" y="890.9" width="145.0" height="16.5" as="geometry" />
+        </mxCell>
+        <mxCell id="txt31" value="Interactive application" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=11;fontColor=333333;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="671.6" y="890.9" width="114.4" height="16.5" as="geometry" />
+        </mxCell>
+        <mxCell id="txt33" value="External R ecosystem" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=11;fontColor=333333;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="816.0" y="890.9" width="115.0" height="16.5" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -331,3 +331,27 @@ p2 + inset_map(map_plot, width = 0.45, height = 0.3,
     geom_tiplab() +
     geom_tip_link(aes(colour = label), linewidth = 0.4)
 ```
+
+## Exporting to Auspice and Microreact
+
+`write.nextstrain.json()` exports a `treedata` object as an Auspice v2 JSON
+file (or returns the JSON string when `file = ""`). The `meta` block read from
+an input JSON file is preserved; when it is absent or incomplete, the writer
+completes `colorings`, `filters`, `panels`, `display_defaults` and, when
+latitude and longitude columns are available, `geo_resolutions`.
+
+```{r}
+#| label: ggtreeEpi-export-auspice
+out_json <- tempfile(fileext = ".json")
+write.nextstrain.json(tr, out_json)
+```
+
+For interactive exploration in Microreact, `write.microreact()` writes a
+Newick tree and a tab-separated metadata table that can be uploaded together;
+`read.microreact()` reads the pair back into a `treedata` object.
+
+```{r}
+#| label: ggtreeEpi-export-microreact
+prefix <- tempfile()
+write.microreact(tr, prefix)
+```

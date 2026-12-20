@@ -171,7 +171,7 @@ tipseq_dist <- pwalign::stringDist(tipseq_aln, method = "hamming")
 ## calculate the percentage of differences
 tipseq_d <- as.matrix(tipseq_dist) / width(tipseq_aln[1]) * 100
 
-## convert the matrix to a tidy data frame for facet_plot
+## convert the matrix to a tidy data frame for geom_facet
 dd <- as_tibble(tipseq_d)
 dd$seq1 <- rownames(tipseq_d)
 td <- gather(dd,seq2, dist, -seq1)
@@ -183,7 +183,7 @@ names(g) <- p$data$label
 td$clade <- g[td$seq2] 
 
 ## visualize the sequence differences using dot plot and line plot
-## and align the sequence difference plot to the tree using facet_plot
+## and align the sequence difference plot to the tree using geom_facet
 p2 <- p + geom_facet(panel = "Sequence Distance", 
             data = td, geom = geom_point, alpha = .6, 
             mapping = aes(x = dist, color = clade, shape = clade)) +

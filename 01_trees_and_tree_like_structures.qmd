@@ -24,6 +24,18 @@ Whatever their origin, all trees share the same three ingredients:
 
 The `r CRANpkg("tidytree")` package (Chapter \@ref(sec-chapter2)) represents these ingredients as a tidy data frame of nodes with their positions, parent, branch length, and any associated data, so that the `r CRANpkg("dplyr")` verbs can be used to manipulate trees of any origin. The `r Biocpkg("treeio")` package (Chapter \@ref(chapter1)) provides parsers and converters that bring different tree sources into this model, and `r Biocpkg("ggtree")` (Chapter \@ref(sec-chapter4)) visualizes it with the `r CRANpkg("ggplot2")` grammar of graphics.
 
+Figure @fig-tree-representations shows the same tree in these representations: file text, a `phylo` or `treedata` object, a tidy `tbl_tree` table, and the node coordinates that `ggtree()` computes for plotting.
+
+```{r}
+#| label: fig-tree-representations
+#| echo: false
+#| out-width: "100%"
+#| fig-cap: |
+#|   **One tree, four representations.** The same tree can be held as file text, a `phylo` or `treedata` object, a tidy `tbl_tree` table (one row per node, with one column per variable), or a node table with computed x/y coordinates wrapped in a ggplot object. Arrows name the conversion functions; external tables join the tree object with `full_join()`. Colours follow the shared legend.
+#| fig-scap: "One tree, four representations"
+knitr::include_graphics("img/tree-representations.png", auto_pdf = TRUE)
+```
+
 ## Trees across disciplines
 
 Table @tbl-tree-types summarizes common tree types, how they typically arise in R, and where they are covered in this book.

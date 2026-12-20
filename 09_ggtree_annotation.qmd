@@ -127,6 +127,20 @@ knitr::kable(geoms, booktabs = TRUE) %>%
 
 ## Layers for Tree Annotation
 
+The layers introduced in this chapter annotate different parts of a tree and
+read different levels of tree data. Figure @fig-tree-anatomy-layers maps the
+common components of a tree to the layers that display them.
+
+```{r}
+#| label: fig-tree-anatomy-layers
+#| echo: false
+#| out-width: "100%"
+#| fig-cap: |
+#|   **Tree components, the layers that annotate them, and the data each layer reads.** Numbers mark the branch, internal node, tip, tip label, clade, root and branch-length scale on the tree; the matching rows list representative layers and the data level each one uses. Colours follow the shared legend.
+#| fig-scap: "Tree components and the layers that annotate them"
+knitr::include_graphics("img/tree-anatomy-layers.png", auto_pdf = TRUE)
+```
+
 ### Colored strips
 
 The `r Biocpkg("ggtree")` [@yu_ggtree:_2017] implements `geom_cladelab()` layer to annotate a selected clade with a bar indicating the clade with a corresponding label\index{geom\textunderscore cladelab}.
@@ -686,4 +700,3 @@ Not only all the tree data parsed by `r Biocpkg("treeio")` can be used to visual
 
 
 The `r Biocpkg("ggtree")` package implements the grammar of graphics for annotating phylogenetic trees. Users can use the `r CRANpkg("ggplot2")` syntax to combine different annotation layers to produce complex tree annotation. If you are familiar with `r CRANpkg("ggplot2")`, tree annotation with a high level of customization can be intuitive and flexible using `r Biocpkg("ggtree")`. The `r Biocpkg("ggtree")` can collect information in the `treedata` object or link external data to the structure of the tree. This will enable us to use the phylogenetic tree for data integration analysis and comparative studies, and will greatly expand the application of the phylogenetic tree in different fields.
-

@@ -31,20 +31,32 @@ INK = "#1F2A33"
 ARROW = "#5C6773"
 
 STYLE = {
-    "input": dict(fill="#F4F9FE", stroke="#3F6FA8", title="#1F446B",
-                  sub_fill="#E3EEFA", sub_stroke="#8FB0D4"),
-    "tidy": dict(fill="#F5F1FB", stroke="#6E4FA3", title="#432C6C",
-                 sub_fill="#EAE1F8", sub_stroke="#B6A0D6"),
-    "output": dict(fill="#F2F8F6", stroke="#3F7E74", title="#235149",
-                   sub_fill="#E1F0EC", sub_stroke="#93BFB5"),
-    "ggtree": dict(fill="#FDF2F2", stroke="#A84A4A", title="#742A2A",
-                   sub_fill="#FADDDD", sub_stroke="#D6A1A1"),
-    "extra": dict(fill="#FFF1CC", stroke="#C48A1A", title="#7A5200"),
-    "neutral": dict(fill="#F7F7F7", stroke="#8A8A8A", title="#333333",
-                    sub_fill="#EFEFEF", sub_stroke="#BDBDBD"),
-    "treedata": dict(fill="#FFE9C4", stroke="#C07A12", title="#7A4A00"),
-    "phylo": dict(fill="#EAF5E6", stroke="#4F8A3D", title="#2F5A22"),
+    "input": dict(fill="#dae8fc", stroke="#6c8ebf", title="#1f446b",
+                  sub_fill="#eef5fd", sub_stroke="#9dbde0"),
+    "tidy": dict(fill="#d5e8d4", stroke="#82b366", title="#2f5a22",
+                 sub_fill="#eef6ed", sub_stroke="#a9cf99"),
+    "output": dict(fill="#dae8fc", stroke="#6c8ebf", title="#1f446b",
+                   sub_fill="#eef5fd", sub_stroke="#9dbde0"),
+    "ggtree": dict(fill="#fff2cc", stroke="#d6b656", title="#7a5200",
+                   sub_fill="#fff9e6", sub_stroke="#e6cf8b"),
+    "extra": dict(fill="#e1d5e7", stroke="#9673a6", title="#432c6c",
+                  sub_fill="#f1eaf5", sub_stroke="#b9a3c7"),
+    "neutral": dict(fill="#f7f7f7", stroke="#b3b3b3", title="#444444",
+                    sub_fill="#ffffff", sub_stroke="#cccccc"),
+    "treedata": dict(fill="#d5e8d4", stroke="#82b366", title="#2f5a22",
+                     sub_fill="#eef6ed", sub_stroke="#a9cf99"),
+    "phylo": dict(fill="#eef6ed", stroke="#82b366", title="#2f5a22",
+                  sub_fill="#eef6ed", sub_stroke="#a9cf99"),
 }
+
+# Shared semantic legend (same labels and colours as the other book diagrams)
+LEGEND = [
+    ("input", "Data / file I/O"),
+    ("tidy", "Tree object / data model"),
+    ("ggtree", "ggtree / visualization"),
+    ("extra", "Extension / specialized view"),
+    ("neutral", "External R ecosystem"),
+]
 
 # ---------------------------------------------------------------------------
 # layout spec
@@ -378,7 +390,7 @@ def svg_box(b):
 
 
 def build_svg():
-    W, H = 1400, 1040
+    W, H = 1400, 1090
     parts = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
@@ -414,6 +426,21 @@ def build_svg():
     for x, y, text, size, anchor, fill, italic in FREE_TEXT:
         parts.append(svg_text(x, y, text, size, False, fill, anchor=anchor,
                               italic=italic))
+    # shared legend
+    ly = 1058
+    parts.append(
+        f'<line x1="30" y1="{ly - 12}" x2="{W - 30}" y2="{ly - 12}" '
+        f'stroke="#e0e0e0" stroke-width="1"/>')
+    parts.append(svg_text(30, ly + 9, "Legend", 11, True, INK))
+    xx = 84
+    for cat, label in LEGEND:
+        st = STYLE[cat]
+        parts.append(
+            f'<rect x="{xx:.1f}" y="{ly - 1}" width="13" height="13" '
+            f'rx="3" ry="3" fill="{st["fill"]}" stroke="{st["stroke"]}" '
+            f'stroke-width="1.3"/>')
+        parts.append(svg_text(xx + 18, ly + 11, label, 11, False, "#333333"))
+        xx += 18 + text_width(label, 11) + 20
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
 
@@ -428,10 +455,10 @@ def drawio_color(c):
 def build_drawio():
     mxfile = ET.Element("mxfile", host="drawio", version="26.0.0")
     diagram = ET.SubElement(mxfile, "diagram", name="treeio-overview")
-    model = ET.SubElement(diagram, "mxGraphModel", dx="1400", dy="1040",
+    model = ET.SubElement(diagram, "mxGraphModel", dx="1400", dy="1090",
                           grid="0", gridSize="10", guides="1", tooltips="1",
                           connect="1", arrows="1", fold="1", page="1",
-                          pageScale="1", pageWidth="1400", pageHeight="1040",
+                          pageScale="1", pageWidth="1400", pageHeight="1090",
                           math="0", shadow="0")
     root = ET.SubElement(model, "root")
     ET.SubElement(root, "mxCell", id="0")
@@ -563,6 +590,19 @@ def build_drawio():
     for i, (x, y, text, size, anchor, fill, italic) in enumerate(FREE_TEXT):
         add_text(f"free_text_{i}", "1", x - 90 if anchor == "end" else x,
                  y - size, 90, 18, esc(text), size, False, fill, "right")
+
+    # shared legend
+    ly = 1058
+    add_text("legend_title", "1", 28, 1056, 50, 16, "Legend", 11, True, INK)
+    xx = 84
+    for i, (cat, label) in enumerate(LEGEND, start=1):
+        st = STYLE[cat]
+        add_rect(f"legend_{i}", xx, ly - 1, 13, 13, st["fill"], st["stroke"],
+                 parent="1", sw="1.3")
+        add_text(f"legend_{i}_t", "1", xx + 16, 1055,
+                 text_width(label, 11) + 8, 16, esc(label), 11, False,
+                 "#333333")
+        xx += 18 + text_width(label, 11) + 20
 
     ET.indent(mxfile, space="  ")
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'

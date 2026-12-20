@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <mxfile host="drawio" version="26.0.0">
   <diagram name="ggtree-family">
-    <mxGraphModel dx="1200" dy="850" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="850" math="0" shadow="0">
+    <mxGraphModel dx="1200" dy="915" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="915" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -17,7 +17,7 @@
         <mxCell id="treelayout" value="&lt;b&gt;treelayout&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;tree layout coordinates&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=1.5;fontFamily=Helvetica;fontSize=13;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
           <mxGeometry x="380" y="200" width="230" height="74" as="geometry" />
         </mxCell>
-        <mxCell id="ggplot2" value="&lt;b&gt;ggplot2&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;grammar of graphics&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=1.5;fontFamily=Helvetica;fontSize=13;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+        <mxCell id="ggplot2" value="&lt;b&gt;ggplot2&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;grammar of graphics&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#f7f7f7;strokeColor=#b3b3b3;strokeWidth=1.5;fontFamily=Helvetica;fontSize=13;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
           <mxGeometry x="700" y="200" width="230" height="74" as="geometry" />
         </mxCell>
         <mxCell id="ggtree" value="&lt;b&gt;ggtree&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;tree visualization, annotation&lt;br&gt;&amp;amp; interactive graphics&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;fontFamily=Helvetica;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
@@ -115,6 +115,48 @@
               <mxPoint x="805" y="620" />
             </Array>
           </mxGeometry>
+        </mxCell>
+        <mxCell id="legend_rule" value="" style="shape=line;strokeWidth=1;strokeColor=#e0e0e0;html=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="872" width="1140" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_title" value="Legend" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#222222;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="28" y="878" width="50" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry x="84" y="883" width="13" height="13" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_1_t" value="Data / file I/O" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#333333;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="100" y="881" width="86" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry x="186.18" y="883" width="13" height="13" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_2_t" value="Tree object / data model" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#333333;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="202.18" y="881" width="140" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry x="342.38" y="883" width="13" height="13" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_3_t" value="ggtree / visualization" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#333333;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="358.38" y="881" width="124" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_4" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry x="480.66" y="883" width="13" height="13" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_4_t" value="Extension / specialized view" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#333333;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="496.66" y="881" width="160" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_5" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry x="655.61" y="883" width="13" height="13" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_5_t" value="Interactive application" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#333333;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="671.61" y="881" width="130" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_6" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f7f7f7;strokeColor=#b3b3b3;strokeWidth=1.3;" vertex="1" parent="1">
+          <mxGeometry x="800" y="883" width="13" height="13" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_6_t" value="External R ecosystem" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#333333;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="816" y="881" width="130" height="16" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
