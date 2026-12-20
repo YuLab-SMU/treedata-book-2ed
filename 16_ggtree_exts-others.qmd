@@ -22,7 +22,7 @@ x <- tools::package_dependencies('ggtree', db=db,
 print(x)                                
 ```
 
-There are `r length(unlist(x))` packages in CRAN or Bioconductor that depend on or import `r Biocpkg("ggtree")` and several packages on GitHub that extend `r Biocpkg("ggtree")`. Here we briefly introduce some extension packages, including `r Biocpkg("MicrobiotaProcess")` and `r Biocpkg("tanggle")`.
+There are `r length(unlist(x))` packages in CRAN or Bioconductor that depend on or import `r Biocpkg("ggtree")` and several packages on GitHub that extend `r Biocpkg("ggtree")`. Here we briefly introduce some extension packages, including `r Biocpkg("MicrobiotaProcess")`. We also describe the support for phylogenetic networks provided by the `tidytree`, `treeio`, `treelayout` and `ggtree` packages.
 
 
 
@@ -79,36 +79,87 @@ ggdiffclade(obj=taxa,
 The data frame of this example is from the analysis result of `diff_analysis()` using public datasets [@kostic2012genomic]. The `colors` represent the features enriched in the relevant class groups. The size of circle points represents the `-log10(pvalue)`, *i.e.*, a larger point indicates a greater significance. In Figure @fig-CRCdiffclade, we can find that *Fusobacterium* sequences were enriched in carcinomas, while Firmicutes, Bacteroides, and Clostridiales were greatly reduced in tumors. These results were consistent with the original article [@kostic2012genomic]. The species of *Campylobacter* has been proven to be associated with colorectal cancer [@He289; @wu2013dysbiosis; @amer2017microbiome]. We can find in Figure @fig-CRCdiffclade that *Campylobacter* was enriched in tumors, while its relative abundance is lower than *Fusobacterium*.  
 
 
-## Visualizing Phylogenetic Network Using Tanggle
+## Visualizing Phylogenetic Networks {#sec-phylogenetic-networks}
 
-The `r Biocpkg("tanggle")` package provides functions to display a split network. It extends the `r Biocpkg("ggtree")` package [@yu_ggtree:_2017] to allow the visualization of phylogenetic networks (Figure @fig-phylonetworx). 
+Phylogenetic networks extend trees to represent reticulate evolutionary events such as hybridization, introgression and horizontal gene transfer. The `r Biocpkg("ggtree")` package suite now supports both **explicit** networks (rooted, directed networks with reticulation/hybrid nodes) and **split** or implicit networks (unrooted networks that summarize conflicting splits), from data input and manipulation to layout and visualization.
 
+### Network data model {#sec-network-data}
 
+The `r CRANpkg("tidytree")` package provides `tidynetwork()` to represent a network as a node table and an edge table. An explicit network has `type = "explicit"`; its edges are classified as `tree`, `hybrid_major` or `hybrid_minor`, and a hybrid node can carry inheritance probabilities in `gamma`. A split network has `type = "split"`, unrooted and undirected edges (`edge_type = "split"`), and a `split_id` column linking edges to the split system stored in `$splits`.
+
+Extended Newick (eNewick) strings can be read with `read_enewick()` and written with `write_enewick()` from `r Biocpkg("treeio")`. Hybrid nodes are encoded by repeated `#H` labels, and inheritance probabilities can be supplied as edge annotations (`[&gamma=...]`). Plain Newick trees are read as networks with no hybrid nodes. `as.tidynetwork()` converts `ape::evonet` and `phangorn::networx` objects into `tidynetwork` objects, and `as.evonet()` and `as.networx()` convert them back.
 
 ```{r}
-#| fig-width: 7
-#| fig-height: 7
-#| label: fig-phylonetworx
-#| message: false
-#| fig-cap: |
-#|   **Phylogenetic network**.
-#| fig-scap: "Phylogenetic network"
-#| out-extra: ''
-#| warning: false
-library(ggplot2)
+#| include: false
+library(tidytree)
+library(treeio)
 library(ggtree)
-library(tanggle)
+library(ggplot2)
+```
 
-file <- system.file("extdata/trees/woodmouse.nxs", package = "phangorn")
-Nnet <- phangorn::read.nexus.networx(file)
+```{r}
+enewick <- paste0(
+  "(((t2:0.6,t6:0.1)#H1:0.7[&gamma=0.7],t5:0.9):0.4,",
+  "(t3:0.3,(t1:0.8,t4:0.5):0.4):0.3,",
+  "#H1:0.5[&gamma=0.3]);"
+)
+net <- read_enewick(text = enewick)
+net
+```
 
-ggsplitnet(Nnet) +
-    geom_tiplab(aes(color=label), hjust=-.1)+
-    geom_nodepoint(color='firebrick', alpha=.4) +
-    scale_color_manual(values=rainbow(15)) +   
-    theme(legend.position="none") +
-    ggexpand(.1) + ggexpand(.1, direction=-1)
-```                 
+### Network layout and visualization {#sec-network-layout}
+
+Coordinates for a `tidynetwork` are computed by `treelayout::network_layout()`, which is called by `ggnetwork()` in `r Biocpkg("ggtree")`. For explicit networks, the `tree` and `hybrid_major` edges form the backbone, and the layout can be `"rectangular"` (default) or `"slanted"`; `branch.length = "none"` draws a cladogram. Hybrid-minor edges are drawn by `geom_hybrid_edge()` and can be restyled with standard ggplot2 aesthetics. In the slanted layout both backbone and hybrid connections are drawn as straight segments.
+
+```{r}
+#| label: fig-phylonetwork-explicit
+#| fig-width: 9
+#| fig-height: 4
+#| fig-cap: |
+#|   **Visualizing explicit phylogenetic networks.** A reticulation is represented by the red hybrid-minor edge. Left: rectangular layout (default). Right: slanted layout, where connections are drawn as straight segments.
+#| fig-subcap:
+#|   - "Rectangular layout"
+#|   - "Slanted layout"
+#| fig-show: hold
+#| layout-ncol: 2
+p_rect <- ggnetwork(net) +
+  geom_tiplab(size = 3.5) +
+  geom_tippoint(size = 2, colour = "steelblue") +
+  geom_hybrid_edge(colour = "firebrick", curvature = 0.2)
+p_slanted <- ggnetwork(net, layout = "slanted") +
+  geom_tiplab(size = 3.5) +
+  geom_tippoint(size = 2, colour = "steelblue") +
+  geom_hybrid_edge(colour = "firebrick", curvature = 0)
+p_rect
+p_slanted
+```
+
+For split networks, `network_layout()` uses an equal-angle algorithm and `ggnetwork()` draws all edges with `geom_split_edge()` in a fixed aspect ratio (`coord_fixed()`). In the example below, a neighbor-net is reconstructed from a distance matrix with `phangorn::neighborNet()` [@schliep_phangorn_2011], converted to a `tidynetwork` and plotted; the boxes correspond to incompatible splits. Tip labels are automatically oriented outward by `geom_tiplab()`.
+
+```{r}
+#| label: fig-phylonetworx
+#| fig-width: 7
+#| fig-height: 6
+#| fig-cap: |
+#|   **Visualizing a split network.** A neighbor-net with incompatible splits shown as boxes, drawn with the equal-angle layout. The panel is expanded with `ggexpand()` to make room for tip labels.
+#| fig-scap: "Visualizing a split network"
+set.seed(7)
+n <- 8
+m <- matrix(stats::runif(n * n), n, n)
+m <- (m + t(m)) / 2
+diag(m) <- 0
+dimnames(m) <- list(LETTERS[1:n], LETTERS[1:n])
+netw <- phangorn::neighborNet(stats::as.dist(m))
+split_net <- as.tidynetwork(netw)
+
+ggnetwork(split_net) +
+  geom_split_edge(colour = "steelblue", linewidth = 0.4) +
+  geom_tiplab(size = 3.5) +
+  geom_tippoint(size = 2, colour = "firebrick") +
+  ggexpand(.1) + ggexpand(.1, direction = -1)
+```
+
+Both explicit and split networks return `ggplot` objects (class `"ggnetwork"`) that can be combined with existing `ggtree` annotation layers such as `geom_tiplab()` and `geom_tippoint()`.
 
 
 ## Summary {#sec-summary11}

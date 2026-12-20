@@ -57,7 +57,7 @@ Although phylogenetic trees are the primary running example of this book, the `r
 
 + Part I (Tree data input, output and manipulation) begins with an overview of trees and tree-like structures and the unified tree data model, and then describes the `r Biocpkg("treeio")` package for tree data input and output, the `r CRANpkg("tidytree")` package for tree data manipulation, and the `r CRANpkg("seqmagick")` package for sequence data input, output and manipulation.
 + Part II (Tree data visualization and annotation) introduces tree visualization and annotation using the grammar of graphic syntax implemented in the `r Biocpkg("ggtree")` package, covering layouts and tree components, aesthetics, tree objects of different classes, annotation layers, visual exploration, and presenting tree-associated data on and alongside the tree, interactively, with `r Biocpkg("ggtreeExtra")`, and visual exploration of multiple sequence alignments with `r Biocpkg("ggmsa")`.
-+ Part III (ggtree extensions) introduces other extensions including `r Biocpkg("MicrobiotaProcess")` and `r Biocpkg("tanggle")` *etc*.
++ Part III (ggtree extensions) introduces other extensions including `r Biocpkg("MicrobiotaProcess")` and the phylogenetic network support provided by the `tidytree`-`treeio`-`ggtree` package suite.
 + Part IV (Utilities and gallery) describes utilities provided by the `r Biocpkg("ggtree")` package suite and presents a set of reproducible examples.
 
 Phylogenetics-specific passages are marked with domain notes, so readers working with other kinds of tree data can follow the general workflow and skip the evolutionary details.

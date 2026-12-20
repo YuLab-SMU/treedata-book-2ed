@@ -115,7 +115,7 @@ Appendix
 
 ### 原 Ch12 `12_ggtree_exts-others.qmd` → 新 Ch14（整章原样）
 
-MicrobiotaProcess {#sec-MicrobiotaProcess}、tanggle 网络可视化原样，章号 12→14。
+MicrobiotaProcess {#sec-MicrobiotaProcess}、phylogenetic network 可视化（rewritten to use the ggtree family support），章号 12→14。
 
 ### 原 Ch13 `13_ggtree_utilities.qmd` → 新 Ch15（整章原样）
 
