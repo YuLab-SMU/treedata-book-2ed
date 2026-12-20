@@ -111,6 +111,8 @@ ggtreespace(tr, td) +
 
 Multivariate trait data can be projected to two dimensions before plotting. `ggtreespace()` accepts `prcomp()` and `princomp()` objects directly and labels the axes with the percentage of variance explained. Alternatively, any two-column score matrix with rownames matching the tree tip labels can be supplied.
 
+`tidydr::dr()` provides a uniform interface to many dimensionality reduction methods. `ggtreespace()` accepts the resulting `DrResult` object directly, using its first two dimensions; the axis labels use the method name and, when `eigenvalue_type` is known, the percentage of variance explained.
+
 ```{r}
 #| label: fig-ggtreeSpace-pca
 #| fig-width: 6
@@ -125,10 +127,13 @@ ggtreespace(tr, pca) +
     geom_tippoint()
 ```
 
-For PCoA or MDS, use the first two axes of the score matrix:
+For PCoA or MDS, use `tidydr::dr()` or the first two axes of the score matrix:
 
 ```{r}
 #| eval: false
+ggtreespace(tr, tidydr::dr(traits, stats::princomp)) + geom_tippoint()
+ggtreespace(tr, tidydr::dr(dist(traits), ape::pcoa)) + geom_tippoint()
+
 scores <- cmdscale(dist(traits), k = 2)
 colnames(scores) <- c("PCoA1", "PCoA2")
 ggtreespace(tr, scores) + geom_tippoint()
