@@ -1,0 +1,221 @@
+\newpage
+
+# Visualizing Temporal, Geographic and Epidemiological Data with ggtreeEpi {#sec-ggtreeEpi}
+
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+source("setup.R")
+source("software-link.R")
+library(ggtreeEpi)
+```
+
+The `ggtreeEpi` package extends `ggtree` for data that carry time,
+geography and epidemiological annotations\index{ggtreeEpi}. It follows the same
+division of labour as the rest of the ecosystem: `treeio` reads and writes
+time-stamped tree data, `ggtree` provides the generic plotting primitives
+(`facet_plot(align = "x")` and `ggpp`-based insets), and `ggtreeEpi` adds the
+domain-oriented layers. In this chapter we use a Nextstrain JSON file and a
+TreeTime mugration output to demonstrate the workflow.
+
+## Time-scaled trees from Nextstrain JSON
+
+`read.nextstrain.json()` in `treeio` can derive branch lengths from the
+divergence (`branch.length = "div"`, the default) or from the decimal sampling
+years (`branch.length = "num_date"`). The latter returns a time-scaled tree.
+The Auspice `meta` block is kept in `@info$meta`, and branch mutations from
+`branch_attrs` are preserved as a list column.
+
+```{r}
+#| label: ggtreeEpi-read
+file <- system.file("extdata", "nextstrain.json", "minimal_v2.json",
+                    package = "treeio")
+tr <- read.nextstrain.json(file, branch.length = "num_date")
+mrsd <- treelayout::decimal2Date(max(tr@data$num_date))
+p <- ggtree(tr, mrsd = mrsd, as.Date = TRUE) +
+    geom_tippoint(aes(color = region), size = 1.8) +
+    theme_tree2()
+```
+
+```{r}
+#| label: fig-ggtreeEpi-tree
+#| echo: false
+#| fig-width: 6
+#| fig-height: 5
+#| fig-cap: |
+#|   **Time-scaled tree read from a Nextstrain JSON file.** Tips are coloured by `region`. Branch lengths are derived from the `num_date` node attribute and the x axis shows calendar years.
+#| fig-scap: "Time-scaled tree from Nextstrain JSON"
+p
+```
+
+## Clade frequencies and sampling over time
+
+`facet_clade_freq()` counts tips in each clade within successive time bins and
+plots the proportions in a panel that shares the tree x axis. A tip without a
+clade value inherits the value of its nearest ancestor. `facet_sampling()`
+counts sampled tips per bin in the same way. Both use
+`facet_plot(align = "x")` from `ggtree`.
+
+```{r}
+#| label: fig-ggtreeEpi-freq
+#| fig-width: 6
+#| fig-height: 8
+#| fig-cap: |
+#|   **Clade frequencies and sampling over time.** The tree is read from a Nextstrain JSON file and two x-aligned panels are stacked below it. `facet_clade_freq()` shows the proportion of each region per year and `facet_sampling()` shows the number of sampled tips.
+#| fig-scap: "Clade frequencies and sampling over time"
+q <- p + facet_clade_freq(clade = "region", binwidth = "year") +
+    facet_sampling(binwidth = "year")
+q
+```
+
+The default bar width is 0.8 of the bin width; pass `width` to
+`facet_clade_freq()` or `facet_sampling()` to change the gap between bars.
+
+## Time series aligned with the tree
+
+Any time series whose x values use the same scale as the tree can be attached
+to the plot with `facet_timeseries()`. When `ymin` and `ymax` are mapped, a
+ribbon is drawn behind the line by default, for example for an Rt estimate
+with a credible interval.
+
+```{r}
+#| label: fig-ggtreeEpi-timeseries
+#| fig-width: 6
+#| fig-height: 11
+#| fig-cap: |
+#|   **An Rt time series aligned with the tree.** The ribbon shows a simulated credible interval (mean +/- 0.25). The time series panel shares the calendar-year x axis with the tree and the two annotation panels.
+#| fig-scap: "An Rt time series aligned with the tree"
+set.seed(1)
+dates <- seq(as.Date("2012-01-01"), as.Date("2016-09-01"), by = "month")
+rt <- data.frame(date = dates, mean = runif(length(dates), 0.6, 1.8))
+rt$lower <- rt$mean - 0.25
+rt$upper <- rt$mean + 0.25
+
+q + facet_timeseries(rt,
+    mapping = aes(x = date, y = mean, ymin = lower, ymax = upper),
+    panel = "Rt")
+```
+
+## Discrete state transitions along branches
+
+`geom_migration()` draws an arrow along every branch on which the discrete
+state changes between the parent and the child node. The state must be present
+on internal nodes as well as on tips, as it is for the node attributes of a
+Nextstrain JSON tree or for the output of ancestral state reconstruction. The
+current implementation supports the rectangular layout.
+
+```{r}
+#| label: fig-ggtreeEpi-migration
+#| fig-width: 6
+#| fig-height: 5
+#| fig-cap: |
+#|   **Discrete state transitions along branches.** Arrows mark branches where the `region` state differs between parent and child.
+#| fig-scap: "Discrete state transitions along branches"
+p + geom_migration("region")
+```
+
+Use `geom = "curve"` (with `curvature`) to draw curved arrows and
+`label = TRUE` to annotate the new state at the end of each transition.
+
+## Mutation labels
+
+The `branch_attrs` list-column produced by `read.nextstrain.json()` stores the
+mutations on each branch. `geom_mutation()` extracts them and places the
+mutation labels at branch midpoints. A single gene can be selected with
+`gene`; without it, labels are prefixed by the gene name.
+
+```{r}
+#| label: fig-ggtreeEpi-mutation
+#| fig-width: 6
+#| fig-height: 5
+#| fig-cap: |
+#|   **Mutation labels on branches.** Labels are read from the `branch_attrs` column of a Nextstrain JSON tree.
+#| fig-scap: "Mutation labels on branches"
+file_mut <- system.file("extdata", "nextstrain.json", "mutations_v2.json",
+                        package = "treeio")
+ggtree(read.nextstrain.json(file_mut)) + geom_mutation()
+```
+
+## TreeTime mugration output
+
+`read.treetime.mugration()` reads the output directory of
+`treetime mugration`. It parses the annotated tree for the ancestral state and,
+when `confidence.csv` is present, attaches the marginal state probabilities as
+columns named `prob_<state>`. The attribute, alphabet and input files are
+recorded in `@info$mugration`.
+
+```{r}
+#| label: ggtreeEpi-mugration
+dir <- system.file("extdata", "treetime_mugration", package = "treeio")
+mug <- read.treetime.mugration(dir)
+tidytree::as_tibble(mug)[, c("node", "label", "country",
+                              "prob_brazil", "prob_china", "prob_usa")]
+```
+
+The probability columns can be passed directly to `ggtree::nodepie()` and the
+resulting pies can be placed on the tree with the `geom_inset()` layer.
+
+```{r}
+#| label: fig-ggtreeEpi-mugration
+#| fig-width: 6
+#| fig-height: 5
+#| fig-cap: |
+#|   **TreeTime mugration output.** Pie charts at the nodes show the marginal probabilities of the three states (brazil, china and usa); the state on each branch is the one read from the annotated tree.
+#| fig-scap: "TreeTime mugration output"
+d <- mug@data
+cols <- grep("^prob_", names(d), value = TRUE)
+state_cols <- c(brazil = "#F8766D", china = "#00BFC4", usa = "#C77CFF")
+## tips are observed states; draw pies only at internal nodes
+internal <- !as.integer(d$node) %in% seq_len(ape::Ntip(mug@phylo))
+pies <- nodepie(d[internal, ], cols = cols,
+    color = stats::setNames(state_cols, paste0("prob_", names(state_cols))),
+    outline.color = "grey40")
+
+ggtree(mug) + geom_tippoint(aes(colour = country), size = 2.2) +
+    scale_colour_manual(values = state_cols) +
+    geom_tiplab(size = 3.5, offset = 0.05) +
+    geom_inset(pies, width = 0.09, height = 0.09)
+```
+
+## Map inset and tip links
+
+`inset_map()` places a geographic map in the plotting panel. Its map argument
+can be an `sf`/`sfc` object, a coordinate data frame or a ggplot object; here
+we use a plain world map built with `ggplot2::map_data()`. A map does not
+belong to a particular node, so the inset is placed at a panel position such
+as `"bottomleft"`, `"topright"` or `"right"`; alternatively, supply `node` to
+anchor it at a tree node. Setting `reserve = "right"` expands the x axis to
+keep a side-by-side layout with the tree on the left and the map on the
+right. The inset geometry is recorded on the plot, so `geom_tip_link()` can
+connect tips to their longitudes/latitudes with a single call. The coordinates
+must be in the same coordinate system as the map; when the map is an `sf`
+object with a CRS and tip coordinates are longitude/latitude, they are
+transformed to the map CRS automatically (disable with `crs = NA`).
+
+```{r}
+#| label: fig-ggtreeEpi-map
+#| fig-width: 7
+#| fig-height: 5
+#| fig-cap: |
+#|   **Map inset and tip links.** The tree has tips in Sydney, Cape Town, London and New York. Each tip is linked to its location on the world map placed to the right of the tree (`reserve = "right"`).
+#| fig-scap: "Map inset and tip links"
+tr2 <- ape::read.tree(text = "((a:1,b:1):1,(c:1,d:1):1);")
+locs <- data.frame(
+    label = tr2$tip.label,
+    lon = c(151, 18, -0.1, -74),
+    lat = c(-33, -34, 51.5, 40.7)
+)
+p2 <- ggtree(tr2, mrsd = as.Date("2020-01-01"), as.Date = TRUE) %<+% locs
+
+world <- ggplot2::map_data("world")
+map_plot <- ggplot(world, aes(long, lat, group = group)) +
+    geom_polygon(fill = "grey85", colour = "white", linewidth = 0.15) +
+    coord_fixed() + theme_void() +
+    theme(plot.background = element_rect(fill = "white", colour = "grey60"))
+
+p2 + inset_map(map_plot, width = 0.45, height = 0.3,
+               position = "right", reserve = "right") +
+    geom_tiplab() +
+    geom_tip_link(aes(colour = label), linewidth = 0.4)
+```
