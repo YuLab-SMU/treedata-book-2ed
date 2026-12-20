@@ -135,6 +135,10 @@ alignments, `geom_seed()` highlights a seed region in miRNA sequences (with
 visualizes RNA secondary structure as arc diagrams using data read by
 `readSSfile()`. Long alignments can be split into blocks with `facet_msa()`.
 
+For large alignments, use `geom_seqlogo(height = ...)` to set the logo height
+explicitly. By default the layer height grows with the number of sequences,
+which can dominate the plot when many sequences are displayed.
+
 Layers can be added in any order. `geom_msaBar()` returns a patchwork object,
 and `facet_msa(field = ...)` applies the same blocks to the alignment and its
 attached layers.
