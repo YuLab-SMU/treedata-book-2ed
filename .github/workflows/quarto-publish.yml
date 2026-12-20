@@ -100,7 +100,7 @@ jobs:
             YuLab-SMU/ggfun
             YuLab-SMU/treelayout
             YuLab-SMU/ggtree
-            YuLab-SMU/ggtreeExtra@devel
+            YuLab-SMU/ggtreeExtra@master
 
       - name: Install ggmsa
         env:
