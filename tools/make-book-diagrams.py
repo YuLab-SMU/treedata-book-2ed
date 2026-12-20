@@ -635,16 +635,15 @@ def fig_tree_anatomy_layers():
 
 
 def fig_ggtreeepi_overview():
-    f = Fig("ggtreeEpi-overview", 1200, 780)
+    f = Fig("ggtreeEpi-overview", 1200, 875)
     purple = PALETTE["ext"]["title"]
-    orange = PALETTE["app"]["title"]
     branch_color = "#4a4a4a"
 
     # -- tree panel --------------------------------------------------------
-    f.rect(40, 60, 620, 300, "#fffdf5", PALETTE["core"]["stroke"],
+    f.rect(40, 60, 660, 300, "#fffdf5", PALETTE["core"]["stroke"],
            sw=1.4, rx=10)
     f.text(56, 84, "Time-scaled tree", 13, PALETTE["core"]["title"], bold=True)
-    f.text(644, 84, "(tips coloured by region)", 10.5, MUTED, anchor="end")
+    f.text(684, 84, "(tips coloured by region)", 10.5, MUTED, anchor="end")
 
     t_edges = [
         [(90, 160), (90, 290)],
@@ -680,87 +679,152 @@ def fig_ggtreeepi_overview():
     # -- facets sharing the tree x axis -----------------------------------
     grid_x = [110, 220, 330, 440, 550]
     for gx in grid_x:
-        f.path([(gx, 360), (gx, 625)], color="#e4e4e4", sw=1, dash="2 3")
+        f.path([(gx, 360), (gx, 720)], color="#e4e4e4", sw=1, dash="2 3")
 
-    # x mapping for bins: 110 .. 550
-    f.text(40, 378, "facet_clade_freq() — clade frequencies over time",
+    # clade frequencies
+    f.text(40, 382, "facet_clade_freq() — clade frequencies over time",
            11, purple, bold=True)
-    f.rect(40, 388, 620, 60, "#faf8fc", PALETTE["ext"]["sub_stroke"],
+    f.rect(40, 392, 660, 52, "#faf8fc", PALETTE["ext"]["sub_stroke"],
            sw=1.2, rx=6)
-    bin_w = 76
     stacks = [
-        [30, 14, 6], [22, 20, 10], [14, 18, 18], [10, 20, 24], [8, 16, 30],
-        [6, 12, 34],
+        [24, 10, 4], [18, 14, 8], [12, 14, 12], [8, 16, 16],
+        [6, 12, 22], [5, 10, 24],
     ]
     for i, hs in enumerate(stacks):
         bx = 120 + i * 80
-        y_top = 446
+        y_top = 440
         for h, c in zip(hs, ["#D55E00", "#0072B2", "#009E73"]):
             y_top -= h
-            f.rect(bx, y_top, bin_w, h, c, "none", sw=0, rx=0, opacity=0.85)
+            f.rect(bx, y_top, 76, h, c, "none", sw=0, rx=0, opacity=0.85)
 
-    f.text(40, 464, "facet_sampling() — sampled tips per bin",
+    # sampling
+    f.text(40, 458, "facet_sampling() — sampled tips per bin",
            11, purple, bold=True)
-    f.rect(40, 474, 620, 50, "#faf8fc", PALETTE["ext"]["sub_stroke"],
+    f.rect(40, 468, 660, 42, "#faf8fc", PALETTE["ext"]["sub_stroke"],
            sw=1.2, rx=6)
-    for i, h in enumerate([18, 28, 22, 34, 20, 26]):
-        f.rect(120 + i * 80, 522 - h, 46, h, "#6c8ebf", "none", sw=0,
+    for i, h in enumerate([12, 20, 16, 26, 14, 18]):
+        f.rect(120 + i * 80, 508 - h, 46, h, "#6c8ebf", "none", sw=0,
                opacity=0.8)
 
-    f.text(40, 550, "facet_timeseries() — any time series on the tree x axis",
+    # arbitrary time series
+    f.text(40, 526, "facet_timeseries() — any time series on the tree x axis",
            11, purple, bold=True)
-    f.rect(40, 560, 620, 60, "#faf8fc", PALETTE["ext"]["sub_stroke"],
+    f.rect(40, 536, 660, 44, "#faf8fc", PALETTE["ext"]["sub_stroke"],
            sw=1.2, rx=6)
-    pts = [(120, 602), (180, 592), (240, 598), (300, 584), (360, 590),
-           (420, 578), (480, 588), (540, 580)]
+    pts = [(120, 566), (180, 558), (240, 562), (300, 552), (360, 558),
+           (420, 548), (480, 556), (540, 550)]
     f.path(pts, color="#0072B2", sw=2)
     for px, py in pts[::2]:
         f.circle(px, py, 2.4, "#0072B2")
 
+    # mutation frequencies and entropy
+    f.text(40, 596,
+           "facet_mutation_freq() · facet_entropy() — mutations over time",
+           11, purple, bold=True)
+    f.rect(40, 606, 660, 44, "#faf8fc", PALETTE["ext"]["sub_stroke"],
+           sw=1.2, rx=6)
+    mut_stacks = [[10, 5, 3], [14, 6, 2], [8, 8, 4], [12, 5, 5]]
+    for i, hs in enumerate(mut_stacks):
+        bx = 100 + i * 36
+        y_top = 645
+        for h, c in zip(hs, ["#CC79A7", "#009E73", "#0072B2"]):
+            y_top -= h
+            f.rect(bx, y_top, 26, h, c, "none", sw=0, opacity=0.85)
+    ent = [(330, 632), (380, 620), (430, 628), (480, 616), (530, 626),
+           (580, 620), (620, 622)]
+    f.path(ent, color="#D55E00", sw=2)
+    for px, py in ent[::2]:
+        f.circle(px, py, 2.2, "#D55E00")
+
+    # sequencing coverage
+    f.text(40, 666,
+           "facet_coverage() — sampled tips / external case counts",
+           11, purple, bold=True)
+    f.rect(40, 676, 660, 44, "#faf8fc", PALETTE["ext"]["sub_stroke"],
+           sw=1.2, rx=6)
+    for i, h in enumerate([22, 30, 18, 34, 26, 20]):
+        f.rect(120 + i * 80, 714 - h, 40, h, "#b3b3b3", "none", sw=0,
+               opacity=0.45)
+    cov = [(140, 700), (220, 692), (300, 704), (380, 690), (460, 696),
+           (540, 700)]
+    f.path(cov, color="#0072B2", sw=2)
+    for px, py in cov:
+        f.circle(px, py, 2.2, "#0072B2")
+
     for i, gx in enumerate(grid_x):
-        f.text(gx, 642, str(2012 + i), 10, MUTED, anchor="middle")
+        f.text(gx, 742, str(2012 + i), 10, MUTED, anchor="middle")
 
     # -- right column ------------------------------------------------------
-    f.box("input", 680, 60, 480, 115, "input", "Time-stamped input", [
+    f.box("input", 720, 60, 440, 100, "input", "Time-stamped input", [
         "read.nextstrain.json() (treeio): tree + branch_attrs",
         "read.treetime.mugration(): node states + prob_<state>",
         "→ one treedata object",
     ], tsize=13, bsize=11.2, pad=12)
 
-    f.box("rtt", 680, 195, 480, 125, "app",
+    f.box("rtt", 720, 176, 440, 130, "app",
           "shinyTempSignal: check temporal signal", [
               "rtt_regression() · rtt_plot(): rate, root date, outliers",
-              "run_shinyTempSignal(): outlier removal, subtree",
-              "regression, and phylogenetic signal with PIC / PGLS",
+              "run_shinyTempSignal(): outliers, subtree regression, PIC / PGLS",
+              "Do this before trusting a time-scaled tree.",
           ], tsize=13, bsize=11.2, pad=12)
-    f.text(680, 336, "Check temporal signal before trusting a time-scaled tree.",
-           10.5, MUTED, italic=True)
 
-    f.box("map", 680, 340, 480, 195, "ext", "Geographic insets", [
-        'inset_map(map, position = "right", reserve = "right")',
-        "geom_tip_link(): segments from tips to map locations",
-    ], tsize=13, bsize=11.2, pad=12)
-    # small map/link schematic inside the box
-    f.text(710, 452, "tips", 9.5, MUTED, italic=True)
-    for i, ty in enumerate([466, 484, 502]):
-        f.circle(716, ty, 4, tip_cols[i])
-    f.rect(870, 452, 250, 68, "#eef6ed", "#82b366", sw=1.2, rx=8)
-    f.text(870, 446, "map", 9.5, MUTED, italic=True)
-    map_dots = [(920, 478), (990, 468), (1040, 492), (960, 500)]
+    # map inset with HPD polygons
+    f.box("map", 720, 322, 440, 170, "ext",
+          "Geographic insets and HPD polygons", [
+              'inset_map(map, position = "right", reserve = "right")',
+              "geom_tip_link() links tips to the map; geom_hpd() adds HPD polygons",
+          ], tsize=13, bsize=11.2, pad=12)
+    f.text(750, 398, "tips", 9.5, MUTED, italic=True)
+    for i, ty in enumerate([412, 432, 452]):
+        f.circle(756, ty, 4, tip_cols[i])
+    f.text(880, 398, "map", 9.5, MUTED, italic=True)
+    f.rect(880, 404, 230, 66, "#eef6ed", "#82b366", sw=1.2, rx=8)
+    f.rect(930, 408, 70, 26, "#ffe6cc", "#d79b00", sw=1, rx=10, opacity=0.65)
+    f.text(965, 425, "HPD", 9, "#7a4a00", bold=True, anchor="middle")
+    map_dots = [(1018, 442), (1055, 454), (1008, 460)]
     for i, (dx, dy) in enumerate(map_dots):
         f.circle(dx, dy, 4, tip_cols[i % 3])
-    for ty, (dx, dy) in zip([466, 484, 502],
-                            [map_dots[0], map_dots[2], map_dots[3]]):
-        f.path([(724, ty), (dx, dy)], color="#9a9a9a", sw=1, dash="3 3")
+    for ty, (dx, dy) in zip([412, 432, 452], map_dots):
+        f.path([(764, ty), (dx, dy)], color="#9a9a9a", sw=1, dash="3 3")
 
-    f.text(680, 580,
-           "facet_* panels share the x axis of the tree; geom_* layers draw on",
-           10.5, MUTED)
-    f.text(680, 600, "the tree; inset_map() records the map geometry that",
-           10.5, MUTED)
-    f.text(680, 620, "geom_tip_link() connects to.", 10.5, MUTED)
+    # migration summary
+    f.box("migration", 720, 508, 440, 150, "ext", "Migration summary", [
+        'migration_summary(tr, "region") → transition counts',
+        "geom_migration_matrix() tiles them as a transition matrix",
+        "geom_migration() supports circular, fan and inward circular layouts",
+    ], tsize=13, bsize=11.2, pad=12)
+    shades = ["#f1eaf5", "#d9c6e6", "#b48cc9", "#9673a6", "#7a5a8a"]
+    mat = [[3, 1, 0], [2, 4, 1], [0, 2, 3]]
+    for r in range(3):
+        for c in range(3):
+            f.rect(748 + c * 16, 600 + r * 16, 14, 14, shades[mat[r][c]],
+                   "#9673a6", sw=0.6, rx=2)
+    f.text(810, 628, "transition matrix", 10, MUTED, italic=True)
 
-    f.legend(740)
+    # transmission tree
+    f.box("transmission", 720, 674, 440, 118, "ext",
+          "Transmission trees", [
+              "transmission_tree(cases) converts case / infector / time columns",
+              "into a phylo tree that plots with ggtree()",
+          ], tsize=13, bsize=11.2, pad=12)
+    tr_edges = [
+        [(748, 764), (790, 764)],
+        [(790, 750), (790, 778)],
+        [(790, 750), (826, 744)],
+        [(790, 750), (826, 758)],
+        [(790, 778), (826, 772)],
+        [(790, 778), (826, 786)],
+    ]
+    for seg in tr_edges:
+        f.path(seg, color=branch_color, sw=1.4)
+    for cx, cy in [(748, 764), (790, 764)]:
+        f.circle(cx, cy, 3, branch_color)
+    for (cx, cy), c in zip([(826, 744), (826, 758), (826, 772), (826, 786)],
+                           tip_cols):
+        f.circle(cx, cy, 3.5, c)
+    f.text(850, 770, "case / infector / time → phylo", 10, MUTED, italic=True)
+
+    f.legend(844)
     return f
 
 
@@ -787,9 +851,9 @@ def fig_extension_chooser():
              "ggtreespace() · geom_treespace() · phylospm() · geom_tscontour()",
              "Chapter 17",
          ]),
-        ("Time, geography and epidemiology", "clade frequencies, sampling, transitions, map insets",
+        ("Time, geography and epidemiology", "sampling, mutations, migration, maps, transmission trees",
          "ext", "ggtreeEpi", [
-             "facet_clade_freq() · facet_sampling() · geom_migration() · inset_map()",
+             "facet_* panels · geom_migration() · inset_map() · geom_hpd() · transmission_tree()",
              "Chapter 18",
          ]),
         ("Multiple sequence alignments", "alignment columns next to a tree",

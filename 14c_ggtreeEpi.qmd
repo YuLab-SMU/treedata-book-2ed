@@ -27,7 +27,7 @@ time-stamped input and temporal-signal checks fit into the workflow.
 #| echo: false
 #| out-width: "100%"
 #| fig-cap: |
-#|   **Overview of `ggtreeEpi`.** A time-scaled tree is read from Nextstrain JSON or TreeTime mugration output into a `treedata` object. `ggtreeEpi` adds panels that share the tree x axis (`facet_clade_freq()`, `facet_sampling()`, `facet_timeseries()`), layers on the tree (`geom_migration()`, `geom_mutation()`), and geographic insets (`inset_map()`, `geom_tip_link()`). `shinyTempSignal` provides root-to-tip regression and interactive exploration to check the temporal signal before interpreting the tree. Colours follow the shared legend.
+#|   **Overview of `ggtreeEpi`.** A time-scaled tree is read from Nextstrain JSON or TreeTime mugration output into a `treedata` object. `ggtreeEpi` adds panels that share the tree x axis (`facet_clade_freq()`, `facet_sampling()`, `facet_timeseries()`, `facet_mutation_freq()`, `facet_entropy()`, `facet_coverage()`), layers on the tree (`geom_migration()`, `geom_mutation()`), migration summaries and transition matrices (`migration_summary()`, `geom_migration_matrix()`), geographic insets and HPD polygons (`inset_map()`, `geom_tip_link()`, `geom_hpd()`), and converts case, infector and time columns into transmission trees (`transmission_tree()`). `shinyTempSignal` provides root-to-tip regression and interactive exploration to check the temporal signal before interpreting the tree. Colours follow the shared legend.
 #| fig-scap: "Overview of ggtreeEpi"
 knitr::include_graphics("img/ggtreeEpi-overview.png", auto_pdf = TRUE)
 ```

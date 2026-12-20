@@ -84,7 +84,7 @@ ggtree_family <- data.frame(
     "Add data layers around trees in circular, fan or rectangular layouts",
     "autoplot() methods and subtree layers for dendrograms and decision trees",
     "Phylomorphospace and trees embedded in arbitrary two-dimensional spaces",
-    "Temporal, geographic and epidemiological annotation layers (clade frequencies, sampling, time series, state transitions, map insets)",
+    "Temporal, geographic and epidemiological annotation layers (clade frequencies, sampling, coverage, time series, mutations, state transitions, map insets, HPD polygons, transmission trees)",
     "Visualize and explore multiple sequence alignments with annotation",
     "Interactive Shiny application and functions for exploring temporal and other phylogenetic signals"
   ),
@@ -97,7 +97,7 @@ ggtree_family <- data.frame(
     "geom_fruit(), position_*()",
     "autoplot(), geom_rect_subtree(), geom_line_cutree(), scale_color_subtree()",
     "ggtreespace(), geom_treespace(), geom_tscontour(), geom_tsdensity(), phylospm()",
-    "facet_clade_freq(), facet_sampling(), facet_timeseries(), geom_migration(), geom_mutation(), inset_map()",
+    "facet_clade_freq(), facet_sampling(), facet_coverage(), geom_migration(), geom_mutation(), inset_map(), geom_hpd(), transmission_tree()",
     "ggmsa(), geom_msa(), geom_seqlogo()",
     "run_shinyTempSignal(), rtt_regression(), rtt_plot()"
   ),
