@@ -414,23 +414,25 @@ div.csl-indent {
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(x)                                </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>$ggtree
- [1] "cardelino"         "cogeqc"            "enrichplot"       
- [4] "ggmsa"             "ggtreeDendro"      "ggtreeExtra"      
- [7] "ggtreeSpace"       "gINTomics"         "lefser"           
-[10] "LinTInd"           "LymphoSeq"         "miaViz"           
-[13] "microbiomeMarker"  "MicrobiotaProcess" "orthogene"        
-[16] "philr"             "scBubbletree"      "scDotPlot"        
-[19] "singleCellTK"      "sitePath"          "systemPipeTools"  
-[22] "tanggle"           "treeclimbR"        "treekoR"          
-[25] "BioVizSeq"         "DAISIEprep"        "ddtlcm"           
-[28] "delimtools"        "dowser"            "EvoPhylo"         
-[31] "harrietr"          "mycolorsTB"        "numbat"           
-[34] "Rclade"            "RevGadgets"        "scistreer"        
-[37] "shinyTempSignal"   "STraTUS"           "Sysrecon"         
-[40] "TransProR"        </code></pre>
+ [1] "cardelino"         "cellmig"           "cogeqc"           
+ [4] "crumblr"           "DspikeIn"          "enrichplot"       
+ [7] "ggmsa"             "ggtreeDendro"      "ggtreeExtra"      
+[10] "ggtreeSpace"       "gINTomics"         "iSEEtree"         
+[13] "lefser"            "LymphoSeq"         "MetaboDynamics"   
+[16] "miaViz"            "MicrobiotaProcess" "mitology"         
+[19] "orthogene"         "philr"             "scBubbletree"     
+[22] "scDotPlot"         "SEMPLR"            "singleCellTK"     
+[25] "sitePath"          "strainspy"         "SVP"              
+[28] "systemPipeTools"   "tanggle"           "treeclimbR"       
+[31] "treekoR"           "BioVizSeq"         "DAISIEprep"       
+[34] "ddtlcm"            "delimtools"        "dowser"           
+[37] "EvoPhylo"          "harrietr"          "mycolorsTB"       
+[40] "numbat"            "Rclade"            "RevGadgets"       
+[43] "scistreer"         "shinyTempSignal"   "STraTUS"          
+[46] "Sysrecon"          "TransProR"        </code></pre>
 </div>
 </div>
-<p>There are 40 packages in CRAN or Bioconductor that depend on or import <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> and several packages on GitHub that extend <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a>. Here we briefly introduce some extension packages, including <a href="https://bioconductor.org/packages/MicrobiotaProcess"><strong>MicrobiotaProcess</strong></a> and <a href="https://bioconductor.org/packages/tanggle"><strong>tanggle</strong></a>.</p>
+<p>There are 47 packages in CRAN or Bioconductor that depend on or import <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> and several packages on GitHub that extend <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a>. Here we briefly introduce some extension packages, including <a href="https://bioconductor.org/packages/MicrobiotaProcess"><strong>MicrobiotaProcess</strong></a> and <a href="https://bioconductor.org/packages/tanggle"><strong>tanggle</strong></a>.</p>
 <section id="sec-MicrobiotaProcess" class="level2" data-number="16.1">
 <h2 data-number="16.1" class="anchored" data-anchor-id="sec-MicrobiotaProcess"><span class="header-section-number">16.1</span> Taxonomy Annotation Using MicrobiotaProcess</h2>
 <p>The <a href="https://bioconductor.org/packages/MicrobiotaProcess"><strong>MicrobiotaProcess</strong></a> package provides a LEfSe-like algorithm <span class="citation" data-cites="segata_metagenomic_2011">(<a href="#ref-segata_metagenomic_2011" role="doc-biblioref">Segata et al., 2011</a>)</span> to discover microbiome biomarkers by comparing taxon abundance between different classes. It provides several methods to visualize the analysis result. The <code>ggdiffclade</code> is developed based on <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> <span class="citation" data-cites="yu_ggtree:_2017">(<a href="#ref-yu_ggtree:_2017" role="doc-biblioref">Yu et al., 2017</a>)</span>. In addition to the <code>diff_analysis()</code> result, it also supports a data frame that contains a hierarchical relationship (<em>e.g.</em>, <a href="A-app-tools.html#sec-MicrobiotaProcess-taxonomy">taxonomy annotation</a> or KEGG annotation) with another data frame that contains taxa and factor information and/or pvalue. The following example demonstrates how to use data frames (<em>i.e.</em>, analysis results) to visualize the differential taxonomy tree. More details can be found on the vignette of the <a href="https://bioconductor.org/packages/MicrobiotaProcess"><strong>MicrobiotaProcess</strong></a> package.</p>
