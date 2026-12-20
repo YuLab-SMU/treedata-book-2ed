@@ -52,6 +52,13 @@ produces smaller output for large alignments. The input can also be an object
 returned by `r Biocpkg("seqmagick")` or a sequence stored in a `treedata`
 object, such as a `DNAbin` or `AAbin` object.
 
+::: {.callout-note}
+When reading a FASTA alignment with `r Biocpkg("seqmagick")`, pass the
+sequence type explicitly with `seqmagick::fa_read(file, type = "AA")` or
+`type = "DNA"` when the alignment contains many gaps or only characters that
+are also valid nucleotides. This avoids ambiguous automatic type detection.
+:::
+
 ## Color schemes, fonts, and conservation {#sec-ggmsa-colors}
 
 The `available_colors()` function lists the available color schemes:
@@ -62,6 +69,10 @@ The `available_fonts()` function lists the bundled glyph fonts
 ('helvetical', 'mono', 'TimesNewRoman', 'DroidSansMono' and 'AlleleMono').
 A user-defined color scheme can be supplied through `custom_color`, a data
 frame with columns `names` and `color`.
+
+Characters in `names` are matched literally. An RNA alignment uses `U` rather
+than `T`, and any ambiguity or gap character that should be colored must also
+be listed; characters absent from the table are left uncolored.
 
 Setting `by_conservation = TRUE` adjusts the brightness of each color
 according to the conservation of its column, so that the most conserved
@@ -87,6 +98,9 @@ input sequences as the reference, `disagreement = TRUE` highlights residues
 that disagree with the consensus (the default), `use_dot = TRUE` displays
 matching residues as dots instead of fading them, and `ignore_gaps = TRUE`
 excludes gaps when calculating the consensus (Figure @fig-ggmsa-consensus).
+
+The consensus is the most frequent character in each column; ties are
+represented by `X`, and `ignore_gaps = TRUE` removes gaps before counting.
 
 ```{r}
 #| label: fig-ggmsa-consensus
@@ -123,6 +137,10 @@ alignments, `geom_seed()` highlights a seed region in miRNA sequences (with
 `star = TRUE` to draw asterisks, Figure @fig-ggmsa-seed), and `geom_helix()`
 visualizes RNA secondary structure as arc diagrams using data read by
 `readSSfile()`. Long alignments can be split into blocks with `facet_msa()`.
+
+Layers can be added in any order. `geom_msaBar()` returns a patchwork object,
+and `facet_msa(field = ...)` applies the same blocks to the alignment and its
+attached layers.
 
 ```{r}
 #| label: fig-ggmsa-tracks
@@ -170,6 +188,8 @@ treeMSA_plot(ggtree(tree_seq_nwk), tidy_msa(aln, 1, 30),
 
 The same panel can be added directly with
 `geom_facet(geom = geom_msa, data = tidy_msa(aln, ...), panel = "MSA", ...)`.
+`geom_facet()` is provided by `r Biocpkg("ggtree")`, not by
+`r Biocpkg("ggmsa")`.
 To match the tree tip order, subset or reorder the alignment using the tree
 tip labels as shown above (or use `ggtree::get_taxa_name()` for a plotted
 tree). `treeMSA_plot()` also supports displaying ancestral sequences stored
