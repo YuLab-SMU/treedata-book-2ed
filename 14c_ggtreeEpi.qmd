@@ -196,6 +196,34 @@ p + geom_migration("region")
 
 Use `geom = "curve"` (with `curvature`) to draw curved arrows and
 `label = TRUE` to annotate the new state at the end of each transition.
+Transitions can be restricted to those with a minimum support probability
+using `prob` and `min_prob`.
+
+`migration_summary()` counts the directed transitions between states and
+`geom_migration_matrix()` draws the resulting matrix as a tile layer. The
+migration and mutation layers also support circular, fan and inward circular
+layouts.
+
+```{r}
+#| label: fig-ggtreeEpi-migration-matrix
+#| fig-width: 5
+#| fig-height: 4
+#| fig-cap: |
+#|   **Transition matrix.** The number of branches changing from one region to another is shown as a tile matrix.
+#| fig-scap: "Transition matrix"
+ms <- migration_summary(tr, "region")
+ggplot() + geom_migration_matrix(ms) + theme_bw()
+```
+
+```{r}
+#| label: fig-ggtreeEpi-migration-circular
+#| fig-width: 6
+#| fig-height: 6
+#| fig-cap: |
+#|   **Transitions on a circular tree.** Discrete state changes are drawn along the branches in the circular layout.
+#| fig-scap: "Transitions on a circular tree"
+ggtree(tr, layout = "circular") + geom_migration("region")
+```
 
 ## Mutation labels
 
