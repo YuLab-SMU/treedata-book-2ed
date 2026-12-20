@@ -183,6 +183,39 @@ file_mut <- system.file("extdata", "nextstrain.json", "mutations_v2.json",
 ggtree(read.nextstrain.json(file_mut)) + geom_mutation()
 ```
 
+## Mutation frequencies and entropy
+
+`treeio::mutation_states()` reconstructs the allele at every variable site for
+every tip by walking from the root and applying the mutations stored in
+`branch_attrs`. `facet_mutation_freq()` then plots the frequency of each
+alternative allele over time, and `facet_entropy()` plots the Shannon entropy
+of each site (in bits by default) over time. Both panels share the tree x axis.
+
+```{r}
+#| label: fig-ggtreeEpi-mut-freq
+#| fig-width: 6
+#| fig-height: 6
+#| fig-cap: |
+#|   **Mutation frequencies over time.** Allele frequencies are derived from the branch mutations of a Nextstrain JSON tree and shown in a panel aligned with the tree.
+#| fig-scap: "Mutation frequencies over time"
+tr_mut <- read.nextstrain.json(file_mut, branch.length = "num_date")
+mrsd_mut <- treelayout::decimal2Date(max(tr_mut@data$num_date))
+p_mut <- ggtree(tr_mut, mrsd = mrsd_mut, as.Date = TRUE) +
+    geom_tippoint(aes(colour = country), size = 2) +
+    theme_tree2()
+p_mut + facet_mutation_freq(binwidth = "month")
+```
+
+```{r}
+#| label: fig-ggtreeEpi-entropy
+#| fig-width: 6
+#| fig-height: 6
+#| fig-cap: |
+#|   **Site entropy over time.** Shannon entropy is computed for every variable site in each time bin and shown in a panel aligned with the tree.
+#| fig-scap: "Site entropy over time"
+p_mut + facet_entropy(binwidth = "month")
+```
+
 ## TreeTime mugration output
 
 `read.treetime.mugration()` reads the output directory of
