@@ -85,7 +85,7 @@ ggtree_family <- data.frame(
     "autoplot() methods and subtree layers for dendrograms and decision trees",
     "Phylomorphospace and trees embedded in arbitrary two-dimensional spaces",
     "Temporal, geographic and epidemiological annotation layers (clade frequencies, sampling, coverage, time series, mutations, state transitions, map insets, HPD polygons, transmission trees)",
-    "Clonal lineage layers (clone root, root distance, branch events, discrete state transitions, clone abundance, highlights and labels)",
+    "Clonal lineage layers (clone root, root distance, branch events, discrete state transitions, clone abundance, highlights and labels); tip-aligned layers are drawn beside the tree with ggtreeExtra::geom_fruit()",
     "Visualize and explore multiple sequence alignments with annotation",
     "Interactive Shiny application and functions for exploring temporal and other phylogenetic signals"
   ),
@@ -99,7 +99,7 @@ ggtree_family <- data.frame(
     "autoplot(), geom_rect_subtree(), geom_line_cutree(), scale_color_subtree()",
     "ggtreespace(), geom_treespace(), geom_tscontour(), geom_tsdensity(), phylospm()",
     "facet_clade_freq(), facet_sampling(), facet_coverage(), geom_migration(), geom_mutation(), inset_map(), geom_hpd(), transmission_tree()",
-    "geom_clone_root(), root_distance(), facet_root_distance(), geom_branch_event(), facet_tip_metric(), clone_size(), facet_clone_size(), geom_clone_highlight(), geom_clone_label(), read_clonal(), write_clonal()",
+    "geom_clone_root(), root_distance(), geom_root_distance(), geom_tip_metric(), geom_branch_event(), clone_size(), geom_clone_size(), geom_clone_highlight(), geom_clone_label(), read_clonal(), write_clonal()",
     "ggmsa(), geom_msa(), geom_seqlogo()",
     "run_shinyTempSignal(), rtt_regression(), rtt_plot()"
   ),

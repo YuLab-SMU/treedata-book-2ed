@@ -69,8 +69,10 @@ supplied it takes precedence; otherwise a node whose tree-data label matches
 `label = NULL` only the node marker is drawn. `root_distance()` computes the
 cumulative branch length from the root to every node and returns a data frame
 with a `distance` column; the unit is inherited from the branch lengths.
-`facet_root_distance()` draws the root distance of every tip in a horizontal
-bar panel aligned with the tree tips.
+`geom_root_distance()` draws the root distance of every tip in a horizontal bar
+layer alongside the tree tips. The layer is drawn with
+`ggtreeExtra::geom_fruit()` rather than a facet, so it works with rectangular,
+circular and other tree layouts.
 
 ```{r}
 #| label: ggtreeClonal-root-distance
@@ -83,9 +85,9 @@ head(root_distance(tr))
 #| fig-width: 6
 #| fig-height: 4
 #| fig-cap: |
-#|   **Root and root distance.** The root is marked with `geom_clone_root()` and the cumulative branch length from the root to each tip is shown in an aligned panel by `facet_root_distance()`.
+#|   **Root and root distance.** The root is marked with `geom_clone_root()` and the cumulative branch length from the root to each tip is shown by `geom_root_distance()` as a layer alongside the tree tips, drawn with `ggtreeExtra::geom_fruit()` rather than a facet (rectangular, circular and other layouts are supported).
 #| fig-scap: "Root and root distance"
-p + geom_tiplab() + geom_clone_root(label = NULL) + facet_root_distance()
+p + geom_tiplab() + geom_clone_root(label = NULL) + geom_root_distance()
 ```
 
 ## Branch events
@@ -149,8 +151,10 @@ p_state + geom_tiplab(offset = 0.5) + ggtree::geom_transition("state", label = T
 
 `clone_size()` counts the tips assigned to each clone, or sums a per-tip
 abundance column when `weight` is supplied, and returns the clone size and
-proportion. `facet_clone_size()` shows the abundance of each tip's clone in a
-horizontal bar panel aligned with the tree tips.
+proportion. `geom_clone_size()` shows the abundance of each tip's clone in a
+horizontal bar layer alongside the tree tips, drawn with
+`ggtreeExtra::geom_fruit()` rather than a facet (rectangular, circular and
+other layouts are supported).
 
 ```{r}
 #| label: ggtreeClonal-clone-size
@@ -163,9 +167,9 @@ clone_size(p)
 #| fig-width: 6
 #| fig-height: 4
 #| fig-cap: |
-#|   **Clone abundance.** The number of tips in each clone is shown in a panel aligned with the tree tips by `facet_clone_size()`.
+#|   **Clone abundance.** The number of tips in each clone is shown by `geom_clone_size()` as a layer alongside the tree tips, drawn with `ggtreeExtra::geom_fruit()` rather than a facet.
 #| fig-scap: "Clone abundance"
-p + geom_tiplab() + facet_clone_size()
+p + geom_tiplab() + geom_clone_size()
 ```
 
 ## Highlighting and labelling clones
@@ -189,10 +193,12 @@ p + geom_clone_highlight() + geom_clone_label(size = TRUE) +
 
 ## Per-tip metrics
 
-`facet_tip_metric()` adds a horizontal bar panel for any numeric tip column.
-Here the `abundance` column from the annotation table is shown alongside the
-clone-size panel, demonstrating that the panel layers compose with each other
-and with ordinary `ggtree` layers.
+`geom_tip_metric()` adds a horizontal bar layer for any numeric tip column.
+The layer is drawn alongside the tree tips with `ggtreeExtra::geom_fruit()`
+rather than a facet, so it works with rectangular, circular and other tree
+layouts. Here the `abundance` column from the annotation table is shown
+alongside the clone-size layer, demonstrating that the layers compose with
+each other and with ordinary `ggtree` layers.
 
 ```{r}
 #| label: fig-ggtreeClonal-tip-metric
@@ -200,9 +206,9 @@ and with ordinary `ggtree` layers.
 #| fig-width: 9
 #| fig-height: 4
 #| fig-cap: |
-#|   **Per-tip metrics.** `facet_tip_metric()` draws any numeric tip column, here `abundance`, as a horizontal bar panel aligned with the tree tips; it composes with other panels such as `facet_clone_size()`.
+#|   **Per-tip metrics.** `geom_tip_metric()` draws any numeric tip column, here `abundance`, as a horizontal bar layer alongside the tree tips, using `ggtreeExtra::geom_fruit()` rather than a facet; it composes with other layers such as `geom_clone_size()`.
 #| fig-scap: "Per-tip metrics"
-p + geom_tiplab() + facet_tip_metric("abundance") + facet_clone_size()
+p + geom_tiplab() + geom_tip_metric("abundance") + geom_clone_size()
 ```
 
 ## Summary
@@ -210,7 +216,8 @@ p + geom_tiplab() + facet_tip_metric("abundance") + facet_clone_size()
 `ggtreeClonal` provides clonal-lineage layers on top of the shared `ggtree`
 grammar: the clone root and root distance, branch events, discrete state
 transitions through the `ggtree` core, clone abundance, clone highlighting and
-labelling, and aligned panels for arbitrary per-tip metrics. Because the
+labelling, and layers drawn alongside the tree tips for arbitrary per-tip
+metrics. Because the
 layers compose with ordinary ggplot2 layers and with other extension packages,
 a clonal lineage tree can be annotated with the same grammar used for any
 other treedata object. Tree tables are read and written with

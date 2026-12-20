@@ -860,7 +860,7 @@ def fig_extension_chooser():
          ["lineage tracing, clone phylogenies, clonal evolution",
           "clone abundance, root distance, branch events, states"],
          "ext", "ggtreeClonal", [
-             "geom_clone_root() · root_distance() · geom_branch_event() · facet_root_distance() · geom_clone_highlight()",
+             "geom_clone_root() · root_distance() · geom_branch_event() · geom_root_distance() · geom_clone_highlight()",
              "Chapter 19",
          ]),
         ("Multiple sequence alignments", "alignment columns next to a tree",
