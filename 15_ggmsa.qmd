@@ -71,6 +71,11 @@ Characters in `names` are matched literally. An RNA alignment uses `U` rather
 than `T`, and any ambiguity or gap character that should be colored must also
 be listed; characters absent from the table are left uncolored.
 
+When glyphs are drawn, the foreground color of each residue is chosen from its
+background color using the WCAG contrast ratio, so dark cells receive light
+glyphs and light cells receive dark glyphs. With `font = NULL` no glyphs are
+drawn and no foreground color is needed.
+
 Setting `by_conservation = TRUE` adjusts the brightness of each color
 according to the conservation of its column, so that the most conserved
 positions are shown with the brightest colors
