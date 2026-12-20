@@ -47,7 +47,7 @@ I am so excited to have this book published. The book is meant as a guide for da
 
 The development of the `r Biocpkg("ggtree")` package started during my PhD study at the University of Hong Kong. I joined the State Key Laboratory of Emerging Infectious Diseases (SKLEID) under the supervision of Yi Guan and Tommy Lam. I was asked to provide assistance to modify the newick tree string to incorporate some additional information, such as amino acid substitutions, in the internal node labels of the phylogeny for visualization. I wrote an R script to do it and soon realized that most phylogenetic tree visualization software can only display one type of data through node labels. Basically, we cannot display two data variables at the same time for comparative analysis. In order to produce tree graphs displaying different types of branch/node associated information, such as bootstrap values and substitutions, people mostly relied on post-processing image software. This situation motivates me to develop `r Biocpkg("ggtree")`. First of all, I think a good user interface must fully support the `r CRANpkg("ggplot2")` syntax, which allows us to draw graphs by superimposing layers. In this way, simple graphs are simple, and complex graphs are just a combination of simple layers, which are easy to generate.
 
-After several years of development, `r Biocpkg("ggtree")` has evolved into a package family rather than a single plotting package. The family includes `r CRANpkg("treelayout")` for computing tree layouts; `r CRANpkg("tidytree")` for manipulating tree with data using the tidy interface; `r Biocpkg("treeio")` for importing and exporting tree with richly annotated data; `r Biocpkg("ggtree")` for tree visualization and annotation; `r Biocpkg("ggtreeDendro")` for visualising hierarchical clustering dendrograms and decision trees; `r Biocpkg("ggtreeExtra")` for presenting data with a phylogeny side-by-side for a rectangular layout or in outer rings for a circular layout; `r Biocpkg("ggtreeSpace")` for visualizing phylomorphospace; `r CRANpkg("seqmagick")` for sequence data input, output and manipulation; and `r Biocpkg("ggmsa")` for visual exploration of multiple sequence alignments. The `r Biocpkg("ggtree")` is a general tool that supports different types of tree and tree-like structures and can be applied to different disciplines to help researchers presenting and interpreting data in the evolutionary or hierarchical context.
+After several years of development, `r Biocpkg("ggtree")` has evolved into a package family rather than a single plotting package. The family includes `r CRANpkg("treelayout")` for computing tree layouts; `r CRANpkg("tidytree")` for manipulating tree with data using the tidy interface; `r Biocpkg("treeio")` for importing and exporting tree with richly annotated data; `r Biocpkg("ggtree")` for tree visualization and annotation; `r Biocpkg("ggtreeDendro")` for visualising hierarchical clustering dendrograms and decision trees; `r Biocpkg("ggtreeExtra")` for presenting data with a phylogeny side-by-side for a rectangular layout or in outer rings for a circular layout; `r Biocpkg("ggtreeSpace")` for visualizing phylomorphospace; `ggtreeEpi` for visualizing temporal, geographic and epidemiological data on trees; `r CRANpkg("seqmagick")` for sequence data input, output and manipulation; `r Biocpkg("ggmsa")` for visual exploration of multiple sequence alignments; and `r CRANpkg("shinyTempSignal")` for interactively exploring temporal and other phylogenetic signals. The `r Biocpkg("ggtree")` is a general tool that supports different types of tree and tree-like structures and can be applied to different disciplines to help researchers presenting and interpreting data in the evolutionary or hierarchical context.
 
 
 
@@ -60,7 +60,7 @@ Each package in the family has a focused responsibility, but they share a common
 #| echo: false
 #| out-width: "100%"
 #| fig-cap: |
-#|   **The ggtree package family.** The packages build on a shared tree data model and the ggplot2 grammar of graphics. Infrastructure packages provide tree data, layouts and sequence tools; `ggtree` provides the visualization grammar; extension packages add specialized layers and views. All components build on the wider R ecosystem.
+#|   **The ggtree package family.** The packages build on a shared tree data model and the ggplot2 grammar of graphics. Infrastructure packages provide tree data, layouts and sequence tools; `ggtree` provides the visualization grammar; extension packages add specialized layers and views (`ggtreeEpi` adds temporal, geographic and epidemiological layers, and `shinyTempSignal`, shown in orange, is a Shiny application for interactive exploration of temporal and other phylogenetic signals). All components build on the wider R ecosystem.
 #| fig-scap: "The ggtree package family"
 knitr::include_graphics("img/ggtree-family.png", auto_pdf = TRUE)
 ```
@@ -73,7 +73,8 @@ knitr::include_graphics("img/ggtree-family.png", auto_pdf = TRUE)
 #| message: false
 ggtree_family <- data.frame(
   Package = c("treelayout", "tidytree", "treeio", "seqmagick",
-              "ggtree", "ggtreeExtra", "ggtreeDendro", "ggtreeSpace", "ggmsa"),
+              "ggtree", "ggtreeExtra", "ggtreeDendro", "ggtreeSpace",
+              "ggtreeEpi", "ggmsa", "shinyTempSignal"),
   `Main responsibility` = c(
     "Compute node coordinates for tree layouts without depending on a plotting system",
     "Tidy tree data model and manipulation (tbl_tree, joins, node operations)",
@@ -83,7 +84,9 @@ ggtree_family <- data.frame(
     "Add data layers around trees in circular, fan or rectangular layouts",
     "autoplot() methods and subtree layers for dendrograms and decision trees",
     "Phylomorphospace and trees embedded in arbitrary two-dimensional spaces",
-    "Visualize and explore multiple sequence alignments with annotation"
+    "Temporal, geographic and epidemiological annotation layers (clade frequencies, sampling, time series, state transitions, map insets)",
+    "Visualize and explore multiple sequence alignments with annotation",
+    "Interactive Shiny application and functions for exploring temporal and other phylogenetic signals"
   ),
   `Representative functions or objects` = c(
     "tree_layout(), get_layout(), layout_names(), network_layout()",
@@ -94,18 +97,20 @@ ggtree_family <- data.frame(
     "geom_fruit(), position_*()",
     "autoplot(), geom_rect_subtree(), geom_line_cutree(), scale_color_subtree()",
     "ggtreespace(), geom_treespace(), geom_tscontour(), geom_tsdensity(), phylospm()",
-    "ggmsa(), geom_msa(), geom_seqlogo()"
+    "facet_clade_freq(), facet_sampling(), facet_timeseries(), geom_migration(), geom_mutation(), inset_map()",
+    "ggmsa(), geom_msa(), geom_seqlogo()",
+    "run_shinyTempSignal(), rtt_regression(), rtt_plot()"
   ),
   check.names = FALSE
 )
 knitr::kable(ggtree_family)
 ```
 
-The packages form a small stack rather than a collection of unrelated tools: `seqmagick` and `treeio` bring sequence and tree data into R; `tidytree` provides a tidy data model for that data; `treelayout` computes coordinates for many tree layouts independently of the rendering system; `ggtree` adds the grammar-of-graphics interface and annotation layers on top of `ggplot2`; and `ggtreeExtra`, `ggtreeDendro`, `ggtreeSpace` and `ggmsa` extend the grammar for particular views. Domain packages such as `r Biocpkg("MicrobiotaProcess")` and many other packages in the R ecosystem build on the same interfaces.
+The packages form a small stack rather than a collection of unrelated tools: `seqmagick` and `treeio` bring sequence and tree data into R; `tidytree` provides a tidy data model for that data; `treelayout` computes coordinates for many tree layouts independently of the rendering system; `ggtree` adds the grammar-of-graphics interface and annotation layers on top of `ggplot2`; `ggtreeExtra`, `ggtreeDendro`, `ggtreeSpace`, `ggtreeEpi` and `ggmsa` extend the grammar for particular views; and `shinyTempSignal` wraps the same model in an interactive Shiny application for exploring temporal and other phylogenetic signals. Domain packages such as `r Biocpkg("MicrobiotaProcess")` and many other packages in the R ecosystem build on the same interfaces.
 
 This architecture is possible because the family is built on the broader R ecosystem, not outside it. Tree objects from `r CRANpkg("ape")`, `r Biocpkg("treeio")` and other phylogenetic packages can be converted to or from `phylo` and `treedata`; tree data is stored in tidy data frames so that `r CRANpkg("dplyr")`, `r CRANpkg("tidyr")` and `r CRANpkg("tibble")` verbs apply directly; and plots are ordinary `r CRANpkg("ggplot2")` objects, so scales, themes, facets, `r CRANpkg("aplot")` and `r CRANpkg("patchwork")` composition, and layers from other ggplot2 extensions can be added without conversion. Tree layout is separated from rendering in `r CRANpkg("treelayout")`, so the same coordinates can be used by ggplot2, base graphics or another graphics system; sequence tools such as `r CRANpkg("seqmagick")` and `r Biocpkg("ggmsa")` connect alignments to trees; and `r CRANpkg("ggiraph")` provides an interactive path when a static figure is not enough.
 
-You do not need to install or use every package. Most users start with `r Biocpkg("treeio")` for reading data, `r CRANpkg("tidytree")` for data manipulation, and `r Biocpkg("ggtree")` for plotting, and then add `r Biocpkg("ggtreeExtra")`, `r Biocpkg("ggtreeDendro")`, `r Biocpkg("ggtreeSpace")`, `r Biocpkg("ggmsa")` or any other R package when the task requires it. The shared interfaces also make it straightforward to write new extension packages: provide an `autoplot()` method or a ggplot2 layer that returns a `ggtree` or `ggplot` object, and it will compose with the rest of the ecosystem.
+You do not need to install or use every package. Most users start with `r Biocpkg("treeio")` for reading data, `r CRANpkg("tidytree")` for data manipulation, and `r Biocpkg("ggtree")` for plotting, and then add `r Biocpkg("ggtreeExtra")`, `r Biocpkg("ggtreeDendro")`, `r Biocpkg("ggtreeSpace")`, `ggtreeEpi`, `r Biocpkg("ggmsa")`, `r CRANpkg("shinyTempSignal")` or any other R package when the task requires it. The shared interfaces also make it straightforward to write new extension packages: provide an `autoplot()` method or a ggplot2 layer that returns a `ggtree` or `ggplot` object, and it will compose with the rest of the ecosystem.
 
 
 ## Structure of the book {.unnumbered}
@@ -115,7 +120,7 @@ Although phylogenetic trees are the primary running example of this book, the `r
 
 + Part I (The ggtree ecosystem and tree data) introduces the package family and the unified tree data model, and then describes `r Biocpkg("treeio")` for tree data input and output, `r CRANpkg("tidytree")` for tree data manipulation, and `r CRANpkg("seqmagick")` for sequence data manipulation.
 + Part II (Layout, visualization and core tree objects) introduces tree visualization and annotation using the grammar of graphics implemented in `r Biocpkg("ggtree")`. It starts with the layout engine `r CRANpkg("treelayout")`, then covers layouts and tree components, aesthetics, annotation layers, visual exploration, presenting tree-associated data, images and sub-plots, interactive graphics, and trees and tree-like objects from other packages, including phylogenetic networks.
-+ Part III (Extensions) covers extension packages in dedicated chapters: `r Biocpkg("ggtreeExtra")`, `r Biocpkg("ggtreeDendro")`, `r Biocpkg("ggtreeSpace")`, `r Biocpkg("ggmsa")`, and domain-oriented packages such as `r Biocpkg("MicrobiotaProcess")`.
++ Part III (Extensions) covers extension packages in dedicated chapters: `r Biocpkg("ggtreeExtra")`, `r Biocpkg("ggtreeDendro")`, `r Biocpkg("ggtreeSpace")`, `ggtreeEpi` (including a section on `r CRANpkg("shinyTempSignal")`), `r Biocpkg("ggmsa")`, and domain-oriented packages such as `r Biocpkg("MicrobiotaProcess")`.
 + Part IV (Utilities and gallery) describes utilities provided by the `r Biocpkg("ggtree")` package suite and presents a set of reproducible examples.
 
 Phylogenetics-specific passages are marked with domain notes, so readers working with other kinds of tree data can follow the general workflow and skip the evolutionary details.
