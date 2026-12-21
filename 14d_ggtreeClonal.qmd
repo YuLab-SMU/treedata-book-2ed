@@ -191,6 +191,118 @@ p + geom_clone_highlight() + geom_clone_label(size = TRUE) +
     xlim(0, 7) + labs(fill = "Clone")
 ```
 
+## Clones shared across groups or patients
+
+A clone that appears in several patients, diseases or samples is a different
+object from a clone that is private to one of them. `clone_shared()` counts, for
+every clone, in how many distinct values of a group column it occurs among the
+tree tips, and returns one row per clone with the number of groups, the joined
+group labels and the clone size. A clone with several sequences from the same
+patient counts once for that patient, which makes the measure domain-neutral:
+public CDR3 clones across diseases, genotypes shared by two patients, a barcode
+found in several samples. `min_groups` sets how many groups a clone must occur
+in to be reported.
+
+`geom_clone_shared()` draws the same distinction as a bar track: tips whose
+clone is shared are coloured by clone and every other tip is grey. `label`
+adds the clone id beside each shared tip, `connect = TRUE` draws
+`ggtree::geom_taxalink()` curves between tips of one shared clone that sit in
+different groups, and `matrix = TRUE` attaches the clone-by-group
+presence/absence matrix to the returned plot as `attr(p, "shared_matrix")`
+without drawing it.
+
+```{r}
+#| label: ggtreeClonal-clone-shared
+d_group <- p$data
+d_group$group <- c("P1", "P2", "P1", "P2", "P1")[match(d_group$label, ann$label)]
+d_group$group[!d_group$isTip] <- NA
+p_group <- p
+p_group$data <- d_group
+
+clone_shared(p_group)
+clone_shared(p_group, min_groups = 3)
+
+q <- p_group + geom_clone_shared(matrix = TRUE)
+attr(q, "shared_matrix")
+```
+
+```{r}
+#| label: fig-ggtreeClonal-clone-shared
+#| echo: false
+#| fig-width: 7
+#| fig-height: 4
+#| fig-cap: |
+#|   **Clones shared across patients.** Tips of a clone that occurs in both patients are coloured by clone and labelled with the clone id, tips of a clone seen in one patient only stay grey, and curves join the tips of a shared clone that come from different patients.
+#| fig-scap: "Clones shared across patients"
+p_group + geom_tiplab() + xlim(0, 11) +
+    geom_clone_shared(connect = TRUE, name = "Shared clone",
+                      palette = c(cl1 = "#E69F00", cl3 = "#009E73"))
+```
+
+## Clone assignment and posterior uncertainty
+
+The clone of a tip is usually the outcome of a clustering or assignment step,
+and that step leaves a probability behind. `geom_clone_assignment()` draws one
+bar per tip beside the tree, coloured by clone. With `mode = "ml"` (the
+default) the bar carries the maximum-a-posteriori clone, or the `clone` column
+of the tree data when no posterior is supplied; `mode = "stack"` replaces it
+with a stacked bar of the per-tip clone probabilities, and `mode = "both"`
+keeps both tracks, with the stack offset past the maximum-likelihood bar.
+`chain` may name a column that separates heavy and light chains: the effective
+label then becomes `<clone>__<chain>` and each chain receives its own colour.
+The package consumes the clone labels and the probabilities; it does not
+compute a posterior, cluster tips or pair chains.
+
+Probabilities reach the layer in any of three shapes: a matrix whose row names
+are tip labels and whose columns are clones, a data frame whose first column
+holds the tip labels and whose remaining columns hold one clone each, or a
+named list whose names are clones and whose elements hold the per-tip
+probabilities in tip-label order. Rows are put into tip-label order for the
+matrix and data frame forms, so the three shapes describe the same assignment.
+Here the probabilities are a stand-in for the output of such a clustering step,
+one row per tip and one column per clone.
+
+```{r}
+#| label: ggtreeClonal-posterior
+set.seed(2024)
+clones <- sort(unique(ann$clone))
+post <- matrix(runif(nrow(ann) * length(clones)), nrow = nrow(ann),
+               dimnames = list(ann$label, clones))
+post <- post / rowSums(post)
+round(post, 2)
+```
+
+```{r}
+#| label: ggtreeClonal-posterior-shapes
+post_df <- data.frame(label = rownames(post), post, check.names = FALSE)
+post_list <- lapply(clones, function(cl) post[, cl])
+names(post_list) <- clones
+
+layer_rows <- function(x) {
+    q <- p + geom_clone_assignment(mode = "stack", posterior = x)
+    d <- q$layers[[length(q$layers)]]$data
+    d <- d[order(d$label, d$.gc_clone), c("label", "value", ".gc_clone")]
+    d[1:3, ]
+}
+shapes <- list(matrix = post, data.frame = post_df, named.list = post_list)
+do.call(rbind, lapply(names(shapes),
+                      function(nm) cbind(shape = nm, layer_rows(shapes[[nm]]))))
+```
+
+```{r}
+#| label: fig-ggtreeClonal-assignment
+#| echo: false
+#| fig-width: 7
+#| fig-height: 4
+#| fig-cap: |
+#|   **Clone assignment and its uncertainty.** The maximum-a-posteriori clone of each tip is the outer bar and the stacked probabilities of the three clones are the inner one, so a tip that is confidently assigned and a tip that is split between two clones are told apart beside the tree.
+#| fig-scap: "Clone assignment and its uncertainty"
+p + geom_tiplab() + xlim(0, 11) +
+    geom_clone_assignment(mode = "both", posterior = post, name = "Clone",
+                          palette = c(cl1 = "#E69F00", cl2 = "#56B4E9",
+                                      cl3 = "#009E73"))
+```
+
 ## Per-tip metrics
 
 `geom_tip_metric()` adds a horizontal bar layer for any numeric tip column.
@@ -211,13 +323,285 @@ each other and with ordinary `ggtree` layers.
 p + geom_tiplab() + geom_tip_metric("abundance") + geom_clone_size()
 ```
 
+## Multi-modal per-tip tracks
+
+A clonal tree is often annotated from more than one assay: expression, VDJ
+gene usage, a CNV score and the clone label itself live in the same table and
+have to be read together. `geom_clone_multiome()` takes such a table and draws
+one track per column beside the tips, so the modalities appear side by side
+without faceting and each track stays aligned to its own tip. Numeric columns
+are drawn with `numeric_geom` (bars by default) and character, factor and
+logical columns with `discrete_geom` (points by default), with the modality
+value mapped to colour and fill. `columns` gives the order in which the tracks
+are stacked, `label_columns` writes the value of a track next to it, `gap` sets
+the spacing between consecutive tracks, and `palette` is keyed by column name.
+
+The first column of the table holds the tip labels and the remaining columns
+hold the modalities. When `data = NULL` the tip rows of the tree data are used
+instead and the structural columns are skipped. Here a per-tip receptor score
+joins the abundance and the discrete state already in the annotation table.
+
+```{r}
+#| label: ggtreeClonal-multiome-data
+multiome <- data.frame(ann, score = c(0.92, 0.71, 0.64, 0.88, 0.55))
+multiome
+```
+
+```{r}
+#| label: fig-ggtreeClonal-multiome
+#| echo: false
+#| fig-width: 9
+#| fig-height: 4
+#| fig-cap: |
+#|   **Multi-modal per-tip tracks.** Three modalities from one table are drawn as separate tracks beside the tips by `geom_clone_multiome()`: the numeric `abundance` and `score` columns as bars, the discrete `state` column as points, with the abundance value also written beside its track.
+#| fig-scap: "Multi-modal per-tip tracks"
+p + geom_tiplab() + xlim(0, 14) +
+    geom_clone_multiome(multiome, columns = c("abundance", "score", "state"),
+                        label_columns = "abundance",
+                        palette = list(abundance = "#E69F00",
+                                       score = "#56B4E9",
+                                       state = c(Old = "grey40", New = "black")))
+```
+
+## Ancestral-state uncertainty
+
+The state of an internal node is an estimate, and a marginal or joint posterior
+from an ancestral state reconstruction carries the uncertainty that a single
+label hides. `geom_state_uncertainty()` draws a pie at each internal node from
+a wide table: the column named by `node` holds tree node numbers, the remaining
+columns hold one state probability each, and `width` and `height` size the
+inset. Probabilities are normalised to sum to one per row, and `palette` maps
+each state (column name) to a colour.
+
+The probabilities come from the caller. The package does not reconstruct
+ancestral states, run stochastic mapping or perform any Bayesian inference; it
+only displays the probabilities of a completed analysis, for example a
+reconstruction run in another package. The normalised pies are returned with
+the plot as `attr(plot, "state_pies")` and can be inspected or reused.
+
+```{r}
+#| label: ggtreeClonal-state-uncertainty
+#| message: false
+set.seed(11)
+nodes <- sort(unique(p$data$node[!p$data$isTip]))
+st <- matrix(runif(length(nodes) * 2), nrow = length(nodes),
+             dimnames = list(NULL, c("Old", "New")))
+prob <- data.frame(node = nodes, round(st / rowSums(st), 2))
+prob
+
+q <- p + geom_state_uncertainty(prob)
+names(attr(q, "state_pies"))
+```
+
+```{r}
+#| label: fig-ggtreeClonal-state-uncertainty
+#| echo: false
+#| fig-width: 6
+#| fig-height: 4
+#| fig-cap: |
+#|   **Ancestral-state uncertainty.** A pie at every internal node shows the caller-supplied probability of each discrete state, so a node that is well supported and a node that is split between two states are told apart at a glance.
+#| fig-scap: "Ancestral-state uncertainty"
+p + geom_tiplab() + xlim(0, 9) +
+    geom_state_uncertainty(prob, width = 0.16, height = 0.16,
+                           palette = c(Old = "#E69F00", New = "#56B4E9"))
+```
+
+## Clone prevalence over time
+
+Clones wax and wane, and the prevalence (or cancer cell fraction) of a clone at
+each timepoint is a per-tip quantity as soon as the tip is assigned to a clone.
+`geom_clone_prevalence()` takes a long table with one clone, timepoint and value
+per row, expands each clone to all of its tips through the `clone` column of
+the tree data, and draws that clone's series in the track of every one of its
+tips, so the clone-to-tip relationship stays visible. This is a tree-aware
+alternative to a fishplot or a timescape: time is encoded inside each tip's own
+track and the origin of a clone is the tree node of that clone. The function
+draws the values it is given; it never estimates a fraction, interpolates
+timepoints or models treatment response.
+
+Two limits of the track matter when reading the figure. With `geom = "line"`
+or `geom = "area"` the series is normalised by `ggtreeExtra::geom_fruit()` and
+the offset is then ignored, so those tracks start at the left edge of the tree
+instead of beside the tips (the function warns about it); `geom = "stack"`
+(the default), or `facet = TRUE`, is what puts a track beside the tips.
+With `facet = TRUE` every timepoint becomes its own track and each track is
+normalised separately, so bar lengths are comparable within a timepoint but not
+across timepoints.
+
+```{r}
+#| label: ggtreeClonal-prevalence-data
+long <- expand.grid(clone = sort(unique(ann$clone)), timepoint = c(0, 1, 2))
+long$prev <- round(0.1 + 0.25 * long$timepoint + runif(nrow(long), 0, 0.15), 2)
+long <- long[order(long$clone, long$timepoint), ]
+long
+```
+
+```{r}
+#| label: fig-ggtreeClonal-prevalence
+#| echo: false
+#| message: false
+#| fig-width: 6
+#| fig-height: 4
+#| fig-cap: |
+#|   **Clone prevalence beside the tips.** Each tip carries the prevalence series of its own clone as one stacked bar, so a clone that expands over time is read at the tips it contains rather than on a separate time axis.
+#| fig-scap: "Clone prevalence beside the tips"
+p + geom_tiplab() + xlim(0, 9) +
+    geom_clone_prevalence(long, palette = c(cl1 = "#E69F00", cl2 = "#56B4E9",
+                                            cl3 = "#009E73"))
+```
+
+```{r}
+#| label: fig-ggtreeClonal-prevalence-facet
+#| echo: false
+#| message: false
+#| fig-width: 7
+#| fig-height: 4
+#| fig-cap: |
+#|   **One track per timepoint.** With `facet = TRUE` each timepoint is a separate track; bar lengths are comparable within a timepoint and the sequence of panels shows how the clone changes over time.
+#| fig-scap: "One track per timepoint"
+p + geom_tiplab() + xlim(0, 9) +
+    geom_clone_prevalence(long, facet = TRUE)
+```
+
+## Events beside the tips
+
+Treatment, sampling and CNV calls happen to a clone at a time, so they belong
+beside the tips they were observed on rather than in a separate panel under the
+tree. `geom_tip_event()` takes a long table with one event per row — the tip
+label, a position and an event type — and draws every row as a point on that
+tip's track, coloured and shaped by the event type. `track = "below"` (the
+default) places the band at the positive offset beside the tips and
+`track = "above"` on the other side, `label_event = TRUE` writes the event type
+next to each point, and `name` is the legend title. Date and POSIXct positions
+are converted to numeric before drawing, and the values are used as the track
+coordinates, so the track never shares the tree's x scale.
+
+```{r}
+#| label: ggtreeClonal-tip-event-data
+ev <- data.frame(label = c("A", "A", "B", "C", "D", "E"),
+                 time = c(0, 2, 1, 2, 1, 3),
+                 event = c("treatment", "sampling", "sampling",
+                           "cnv", "sampling", "treatment"))
+ev
+```
+
+```{r}
+#| label: fig-ggtreeClonal-tip-event
+#| echo: false
+#| fig-width: 7
+#| fig-height: 4
+#| fig-cap: |
+#|   **Events beside the tips.** Each treatment, sampling and CNV call is a point on the track of the tip it belongs to, positioned at its time and labelled with the event type, so the history of a clone is read along its own tips.
+#| fig-scap: "Events beside the tips"
+p + geom_tiplab() + xlim(0, 9) +
+    geom_tip_event(ev, label_event = TRUE, name = "Event",
+                   palette = c(treatment = "#E69F00", sampling = "#56B4E9",
+                               cnv = "#009E73"))
+```
+
+## A common tip order
+
+Several tracks and several annotation tables describe the same tips, and they
+only agree if they are read in the same order. `tip_order()` returns the tip
+labels of a `ggtree` plot in ascending `y`, which is the order the tips are
+drawn in; it is the canonical order of the chapter, independent of the layout
+and of the order in which the layers were added. `align_tip_tracks()` applies
+that order to everything else: the `data` of every layer that carries a `label`
+column is reordered, and a list of annotation tables given as `annotations` is
+reordered the same way, with factor levels reordered too. `order_by` sorts by a
+tree-data column instead of by `y`, and `enforce = FALSE` leaves the layer data
+alone and only reorders the tables.
+
+Only rows move. The tree's `y` coordinate is a tree coordinate and is
+deliberately left untouched: fruit layers are merged with the tree data by
+label when the plot is built, so a row order can be shared across tracks and
+tables without moving a single tip. Labels that do not appear in the order are
+kept at the end of the table in their original relative order, and no row is
+dropped.
+
+```{r}
+#| label: ggtreeClonal-tip-order
+tip_order(p)
+
+q <- p + geom_tip_metric("abundance")
+q$layers[[length(q$layers)]]$data$label
+
+q2 <- align_tip_tracks(q, order_by = "abundance")
+q2$layers[[length(q2$layers)]]$data$label
+
+align_tip_tracks(q, order = tip_order(p), annotations = list(ann))$annotations[[1]]$label
+```
+
+```{r}
+#| label: fig-ggtreeClonal-tip-order
+#| echo: false
+#| fig-width: 7
+#| fig-height: 4
+#| fig-cap: |
+#|   **Tracks and annotations in one tip order.** The abundance track and the clone-size track read the tips in the order returned by `tip_order()`, the annotation table is reordered to the same order by `align_tip_tracks()`, and the tree itself is left as it was.
+#| fig-scap: "Tracks and annotations in one tip order"
+aligned <- align_tip_tracks(p + geom_tiplab() + xlim(0, 10) +
+                                geom_tip_metric("abundance") + geom_clone_size(),
+                            order_by = "abundance")
+aligned
+```
+
+## Tuning the layers
+
+The layers share a small set of arguments that adjust how they are drawn
+without changing what they compute. `nudge` moves the event labels of
+`geom_branch_event()` outward by a fraction of the x range: in a circular
+layout the arc between two angles shrinks with the radius, so labels on deep
+nodes crowd near the centre and a larger `nudge` buys them room. `name` sets
+the legend title of `geom_clone_assignment()`, `geom_clone_shared()`,
+`geom_clone_prevalence()` and `geom_tip_event()`, which keeps the two legends
+of a combined plot apart. A `palette` given to one of those layers opens a new
+scale for that layer through `ggnewscale`, so a layer and the layer added after
+it can come from different sets of clones without one palette swallowing the
+other's values.
+
+```{r}
+#| label: ggtreeClonal-tune-scales
+q <- p_group +
+    geom_clone_assignment(mode = "ml", name = "Assigned clone",
+                          palette = c(cl1 = "#E69F00", cl2 = "#56B4E9",
+                                      cl3 = "#009E73")) +
+    geom_clone_shared(name = "Shared clone",
+                      palette = c(cl1 = "#E69F00", cl3 = "#009E73"))
+vapply(q$scales$scales, function(s) paste(s$aesthetics, collapse = "/"),
+       character(1))
+```
+
+```{r}
+#| label: fig-ggtreeClonal-tune
+#| echo: false
+#| fig-width: 7
+#| fig-height: 5
+#| fig-cap: |
+#|   **Tuning a circular clonal tree.** The event labels are pushed outward with `nudge` so the deep nodes do not crowd, and the two legends carry the titles given by `name`, one for the clone assigned to each tip and one for the events observed on it.
+#| fig-scap: "Tuning a circular clonal tree"
+pc <- ggtree(tr, layout = "circular") %<+% ann
+pc$data$group <- d_group$group[match(pc$data$node, d_group$node)]
+
+pc + geom_tiplab() +
+    geom_branch_event("event", nudge = 0.12) +
+    geom_clone_assignment(mode = "ml", name = "Clone",
+                          palette = c(cl1 = "#E69F00", cl2 = "#56B4E9",
+                                      cl3 = "#009E73")) +
+    geom_tip_event(ev, track = "above", name = "Event",
+                   palette = c(treatment = "#E69F00", sampling = "#56B4E9",
+                               cnv = "#009E73"))
+```
+
 ## Summary
 
 `ggtreeClonal` provides clonal-lineage layers on top of the shared `ggtree`
 grammar: the clone root and root distance, branch events, discrete state
 transitions through the `ggtree` core, clone abundance, clone highlighting and
-labelling, and layers drawn alongside the tree tips for arbitrary per-tip
-metrics. Because the
+labelling, clone assignment with its posterior uncertainty, clones shared
+across groups, ancestral-state uncertainty, clone prevalence over time, events
+beside the tips, multi-modal per-tip tracks, and layers drawn alongside the
+tree tips for arbitrary per-tip metrics. Because the
 layers compose with ordinary ggplot2 layers and with other extension packages,
 a clonal lineage tree can be annotated with the same grammar used for any
 other treedata object. Tree tables are read and written with
