@@ -19,6 +19,19 @@ time-stamped tree data, `ggtree` provides the generic plotting primitives
 domain-oriented layers. In this chapter we use a Nextstrain JSON file and a
 TreeTime mugration output to demonstrate the workflow.
 
+::: {.callout-note}
+## Scope of this chapter
+
+This chapter covers tree-linked layers and panels for time-stamped, geographic
+and epidemiological data: time-scaled trees from Nextstrain JSON and TreeTime
+output, root-to-tip regression through `shinyTempSignal`, clade frequencies,
+sampling, coverage and time series, migration and mutation layers, map insets
+and HPD polygons, transmission trees, and Auspice/Microreact export. Tree
+inference, phylogeographic reconstruction and molecular-clock modelling behind
+these inputs, as well as the Shiny application interface, are covered by their
+own documentation and the package vignette rather than here.
+:::
+
 Figure @fig-ggtreeEpi-overview shows where each layer draws and how the
 time-stamped input and temporal-signal checks fit into the workflow.
 
@@ -493,3 +506,11 @@ Newick tree and a tab-separated metadata table that can be uploaded together;
 prefix <- tempfile()
 write.microreact(tr, prefix)
 ```
+
+::: {.callout-tip}
+## Package vignette
+
+The full `ggtreeEpi` reference is in the package vignette
+(`vignette("ggtreeEpi")`); `shinyTempSignal` documents the interactive temporal-
+and phylogenetic-signal analysis in its own vignette (`vignette("shinyTempSignal")`).
+:::

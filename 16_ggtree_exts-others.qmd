@@ -22,7 +22,20 @@ x <- tools::package_dependencies('ggtree', db=db,
 print(x)
 ```
 
-There are `r length(unlist(x))` packages in CRAN or Bioconductor that depend on or import `r Biocpkg("ggtree")` and several packages on GitHub that extend `r Biocpkg("ggtree")`. Here we briefly introduce domain-oriented extension packages, including `r Biocpkg("MicrobiotaProcess")`. Core extension packages such as `r Biocpkg("ggtreeExtra")`, `r Biocpkg("ggtreeDendro")`, `r Biocpkg("ggtreeSpace")`, `ggtreeEpi`, `ggtreeClonal` and `r Biocpkg("ggmsa")` are covered in their own chapters, and the Shiny application `r CRANpkg("shinyTempSignal")` is introduced in the `ggtreeEpi` chapter.
+There are `r length(unlist(x))` packages in CRAN or Bioconductor that depend on or import `r Biocpkg("ggtree")` and several packages on GitHub that extend `r Biocpkg("ggtree")`. Here we briefly introduce the microbiome-oriented extension package `r Biocpkg("MicrobiotaProcess")`, which is part of the family. Core extension packages such as `r Biocpkg("ggtreeExtra")`, `r Biocpkg("ggtreeDendro")`, `r Biocpkg("ggtreeSpace")`, `ggtreeEpi`, `ggtreeClonal` and `r Biocpkg("ggmsa")` are covered in their own chapters, and the Shiny application `r CRANpkg("shinyTempSignal")` is introduced in the `ggtreeEpi` chapter.
+
+::: {.callout-note}
+## Scope of this chapter
+
+This chapter introduces other extensions and treats the tree-related slice of
+`MicrobiotaProcess`: extracting the taxonomy tree from an `MPSE` object
+(`mp_extract_taxatree()`) and drawing a differential taxonomy clade view
+(`ggdiffclade()`). The rest of the `MicrobiotaProcess` workflow — differential
+abundance testing with `diff_analysis()`, diversity, ordination and biomarker
+analysis — is a general microbiome analysis and is documented in the package
+vignette; `diff_analysis()` appears here only as the source of the differential
+table used by `ggdiffclade()`.
+:::
 
 Figure @fig-extension-chooser helps pick an extension package from the task at hand.
 
@@ -95,3 +108,12 @@ The data frame of this example is from the analysis result of `diff_analysis()` 
 
 
 The `r Biocpkg("ggtree")` is designed to support the grammar of graphics, allowing users to quickly explore phylogenetic data through visualization. When users have special needs and `r Biocpkg("ggtree")` does not provide them, it is highly recommended to develop extension packages to implement these missing functions. This is a good mechanism, and we also hope that `r Biocpkg("ggtree")` users can become a `r Biocpkg("ggtree")` community. In this way, more functions for special needs can be developed and shared among users. Everyone will benefit from it, and it's exciting that this is happening.
+
+::: {.callout-tip}
+## Package vignette
+
+The complete `MicrobiotaProcess` workflow, including `diff_analysis()` and the
+visualizations outside the tree, is in the `MicrobiotaProcess` vignette
+(`vignette("MicrobiotaProcess")`). The tree-related APIs are described in this
+section and in the earlier chapters of this book.
+:::

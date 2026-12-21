@@ -23,6 +23,19 @@ associated data. It produces `r CRANpkg("ggplot2")` objects and supports color
 schemes, glyph fonts, consensus views, and additional annotation layers that
 can be combined with trees and other plots.
 
+::: {.callout-note}
+## Scope of this chapter
+
+This chapter covers alignment views and the parts of `ggmsa` that connect to a
+tree: `ggmsa()`, `geom_msa()`, colour schemes and fonts, conservation and
+consensus views, position highlighting, annotation layers, sequence logos,
+and combining a tree with an alignment. Sequence file input, output and
+manipulation are covered in the `seqmagick` chapter; other sequence graphics
+and alignment utilities (`simplot()`, `seqdiff()`, `ggSeqBundle()`, `ggmaf()`,
+`treeMSA_plot()`, `adjust_ally()`, `extract_seq()`) are introduced briefly here
+and documented in detail in the package vignette.
+:::
+
 ## Getting started {#sec-ggmsa-getting-started}
 
 `ggmsa()` accepts a FASTA file or an alignment object such as a
@@ -266,3 +279,10 @@ providing a grammar-of-graphics interface for multiple sequence alignments. It a
 sequence objects used throughout this book, returns ggplot objects that can be
 combined with trees and other plots, and offers consensus views, annotation
 layers and additional sequence graphics.
+
+::: {.callout-tip}
+## Package vignette
+
+The full `ggmsa` reference and detailed documentation of the remaining
+sequence graphics are in the package vignette (`vignette("ggmsa")`).
+:::

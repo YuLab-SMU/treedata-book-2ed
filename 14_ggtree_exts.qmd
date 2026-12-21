@@ -15,6 +15,12 @@ source("setup.R")
 
 In the ggtree ecosystem, `r Biocpkg("ggtreeExtra")` builds on `r Biocpkg("ggtree")` and `r CRANpkg("tidytree")` to align ggplot2 layers with the tree structure, especially on circular, fan and rectangular layouts. `r Biocpkg("ggtree")` [@yu_ggtree:_2017] provides programmable visualization and annotation of [phylogenetic trees](#sec-chapter5) and [other tree-like structures](#sec-chapter9). It supports visualizing tree data in multiple layers or with the tree side-by-side (see also [Chapter 11](#sec-chapter7) and [@yu_two_2018]). Although `r Biocpkg("ggtree")` supports [many layouts](#sec-tree-layouts), the `geom_facet()` layer only works with `rectangular`, `roundrect`, `ellipse`, and `slanted` layouts to present tree data on different panels. There is no direct support in `r Biocpkg("ggtree")` to present data on the outer rings of a tree in `circular`, `fan`, and `radial` layouts. To solve this issue, we developed the `r Biocpkg("ggtreeExtra")` package, which allows users to align associated graph layers in outer rings of circular layout tree. In addition, it also works with a `rectangular` tree layout (Figure @fig-HMPplot2)\index{ggtreeExtra}.
 
+::: {.callout-note}
+## Scope of this chapter
+
+This chapter covers the tree-aligned layers of `ggtreeExtra`: `geom_fruit()` and `geom_fruit_list()` for drawing layers beside or around the tree, the `position_*()` adjustments they use, and the per-layer axes and grids. The ggplot2 geoms placed in a ring are the trailing layer and are documented in `ggplot2`; the tidy-tree helpers re-exported from `ggtree` (`td_filter()`, `td_unnest()`) are covered in the [ggtree utilities chapter](#sec-chapter12). The full function reference is in the `ggtreeExtra` vignette.
+:::
+
 
 ## Aligning Graphs to the Tree Based on a Tree Structure {#sec-geom-fruit1}
 
@@ -585,4 +591,8 @@ such as `geom_star` in `r CRANpkg("ggstar")`, which provides the regular polygon
 
 Compared to `geom_facet()`, `geom_fruit()` layer provided in `r Biocpkg("ggtreeExtra")` is a better implementation of Method 2 proposed by [@yu_two_2018]. The `geom_facet()` and `geom_fruit()` have the same design philosophy and have a similar user interface. They rely on other geometric layers to visualize the tree-associated data. These dependent layers are provided by `r CRANpkg("ggplot2")` and its extension packages, including `r Biocpkg("ggtree")`. As more and more layers are implemented by the `r CRANpkg("ggplot2")` community, the types of data and graphics that `geom_facet()` and `geom_fruit()` can present will also increase.
 
+::: {.callout-tip}
+## Package vignette
 
+The full `ggtreeExtra` reference and further examples are in the package vignette (`vignette("ggtreeExtra")`).
+:::

@@ -829,7 +829,7 @@ def fig_ggtreeepi_overview():
 
 
 def fig_extension_chooser():
-    f = Fig("extension-chooser", 1200, 930)
+    f = Fig("extension-chooser", 1200, 1010)
 
     f.box("base", 40, 46, 1120, 76, "core", "Start with ggtree itself", [
         "layouts, annotation layers, geom_facet() panels and interactive plots cover many tasks (Chapters 6–14)",
@@ -868,6 +868,12 @@ def fig_extension_chooser():
              "ggmsa() · geom_msa() · geom_seqlogo() · annotation tracks",
              "Chapter 20",
          ]),
+        ("Microbiome taxonomy and biomarkers",
+         "differential taxonomy, LEfSe-like biomarker discovery",
+         "ext", "MicrobiotaProcess", [
+             "diff_analysis() · ggdiffclade() · mp_extract_taxatree()",
+             "Chapter 21",
+         ]),
         ("Temporal signal and outliers", "root-to-tip regression, subtree regression, PIC / PGLS",
          "app", "shinyTempSignal", [
              "rtt_regression() · rtt_plot() · run_shinyTempSignal()",
@@ -885,7 +891,101 @@ def fig_extension_chooser():
         f.box(f"p{i + 1}", 480, y, 680, h, cat, pkg, lines,
               tsize=14, bsize=11.5, pad=12)
 
-    f.legend(880)
+    f.legend(966)
+    return f
+
+
+def fig_ggtree_family():
+    """The package family map (index.qmd figure).
+
+    Everything is laid out symmetrically around the ggtree box at x = 600,
+    with the extensions fed from a single trunk through the gap between the
+    two middle boxes of the row above.
+    """
+    f = Fig("ggtree-family", 1200, 925)
+
+    style = dict(tsize=15, bsize=11, align="center", pad=17,
+                 title_color=INK)
+
+    # inputs
+    f.box("treeio", 75, 50, 240, 74, "input", "treeio",
+          ["tree I/O & treedata"], **style)
+    f.box("seqmagick", 885, 50, 240, 74, "input", "seqmagick",
+          ["sequence I/O & manipulation"], **style)
+    # tree data / layout
+    f.box("tidytree", 300, 200, 260, 74, "object", "tidytree",
+          ["tidy tree data model"], **style)
+    f.box("treelayout", 640, 200, 260, 74, "object", "treelayout",
+          ["tree layout coordinates"], **style)
+    # core
+    f.box("ggtree", 435, 350, 330, 92, "core", "ggtree",
+          ["tree visualization, annotation", "& interactive graphics"],
+          tsize=15, bsize=11, align="center", pad=26, title_color=INK)
+    # extensions and applications, row 1
+    f.box("ggtreeDendro", 75, 534, 240, 74, "ext", "ggtreeDendro",
+          ["dendrograms & decision trees"], **style)
+    f.box("ggtreeExtra", 345, 534, 240, 74, "ext", "ggtreeExtra",
+          ["data layers around trees"], **style)
+    f.box("ggtreeSpace", 615, 534, 240, 74, "ext", "ggtreeSpace",
+          ["phylomorphospace & 2D embeddings"], **style)
+    f.box("ggmsa", 885, 534, 240, 74, "ext", "ggmsa",
+          ["multiple sequence alignment"], **style)
+    # applications, row 2 (four application packages)
+    row2 = dict(tsize=15, bsize=11, align="center", pad=17,
+                title_color=INK)
+    f.box("ggtreeEpi", 75, 662, 240, 84, "ext", "ggtreeEpi",
+          ["temporal, geographic &", "epidemiological layers"], **row2)
+    f.box("ggtreeClonal", 345, 662, 240, 84, "ext", "ggtreeClonal",
+          ["clonal lineage trees &", "clonal evolution"], **row2)
+    f.box("MicrobiotaProcess", 615, 662, 240, 84, "ext", "MicrobiotaProcess",
+          ["microbiome biomarkers &", "differential taxonomy"], **row2)
+    f.box("shinyTempSignal", 885, 662, 240, 84, "app", "shinyTempSignal",
+          ["interactive exploration of", "phylogenetic signals"], **row2)
+    # R ecosystem strip
+    f.box("ecosystem", 75, 790, 1050, 52, "eco",
+          "Built on the R ecosystem",
+          ["ape · phytools · dplyr · tidyr · tibble · ggplot2 · aplot · "
+           "patchwork · ggiraph · Biostrings · other CRAN / Bioconductor packages"],
+          tsize=12, bsize=10.5, align="center", pad=8, dashed=True,
+          title_color=PALETTE["eco"]["title"], fill="#f7f7f7",
+          stroke="#b3b3b3")
+
+    # edges
+    f.arrow("e_treeio_tidytree", "treeio", "tidytree",
+            [(195, 124), (195, 160), (430, 160), (430, 200)])
+    f.arrow("e_tidytree_treelayout", "tidytree", "treelayout",
+            [(560, 237), (640, 237)])
+    f.arrow("e_tidytree_ggtree", "tidytree", "ggtree",
+            [(520, 274), (520, 350)])
+    f.arrow("e_treelayout_ggtree", "treelayout", "ggtree",
+            [(680, 274), (680, 350)])
+    f.arrow("e_seqmagick_ggmsa", "seqmagick", "ggmsa",
+            [(1005, 124), (1005, 530)])
+
+    f.arrow("e_ggtree_dendro", "ggtree", "ggtreeDendro",
+            [(445, 442), (445, 485), (195, 485), (195, 534)])
+    f.arrow("e_ggtree_extra", "ggtree", "ggtreeExtra",
+            [(465, 442), (465, 534)])
+    f.arrow("e_ggtree_space", "ggtree", "ggtreeSpace",
+            [(735, 442), (735, 534)])
+    f.arrow("e_ggtree_ggmsa", "ggtree", "ggmsa",
+            [(765, 400), (870, 400), (870, 571), (885, 571)])
+    f.arrow("e_ggtree_epi", "ggtree", "ggtreeEpi",
+            [(600, 442), (600, 638), (195, 638), (195, 662)])
+    f.arrow("e_ggtree_clonal", "ggtree", "ggtreeClonal",
+            [(600, 442), (600, 638), (465, 638), (465, 662)])
+    f.arrow("e_ggtree_microbiota", "ggtree", "MicrobiotaProcess",
+            [(600, 442), (600, 638), (735, 638), (735, 662)])
+    f.arrow("e_ggtree_shinytemp", "ggtree", "shinyTempSignal",
+            [(600, 442), (600, 638), (1005, 638), (1005, 662)])
+
+    # group headings: general-purpose extensions vs application packages
+    group_color = "#3a3a3a"
+    f.text(50, 482, "General-purpose", 12, group_color, bold=True)
+    f.text(50, 498, "extensions", 12, group_color, bold=True)
+    f.text(50, 634, "Application packages", 12, group_color, bold=True)
+
+    f.legend(894)
     return f
 
 
@@ -898,6 +998,7 @@ BUILDERS = {
     "tree-anatomy-layers": fig_tree_anatomy_layers,
     "ggtreeEpi-overview": fig_ggtreeepi_overview,
     "extension-chooser": fig_extension_chooser,
+    "ggtree-family": fig_ggtree_family,
 }
 
 

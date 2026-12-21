@@ -23,6 +23,20 @@ package follows the same division of labour as the rest of the ecosystem:
 provides the generic layers, and `ggtreeClonal` adds the clonal-lineage layers
 and helpers.
 
+::: {.callout-note}
+## Scope of this chapter
+
+This chapter covers clonal-lineage layers on top of the `ggtree` grammar and
+the tree and clone annotation helpers that feed them: clone roots and root
+distances, branch events, discrete state transitions, clone abundance,
+highlighting and labelling, clone assignment with posterior uncertainty,
+clones shared across groups, ancestral-state uncertainty, prevalence over
+time, tip-aligned tracks and tip ordering. How clones are obtained — clustering,
+clone assignment, chain pairing, CNV calling — belongs to the upstream
+methods; `ggtreeClonal` consumes the resulting tree and annotation tables. The
+full function reference is in the `ggtreeClonal` vignette.
+:::
+
 ## Reading trees and clone annotations
 
 Clonal lineage trees can be stored as a tree table with one Newick tree per
@@ -607,3 +621,11 @@ a clonal lineage tree can be annotated with the same grammar used for any
 other treedata object. Tree tables are read and written with
 `treeio::read.treetable()` and `treeio::write.treetable()`, and clone
 annotation tables with `read_clonal()` and `write_clonal()`.
+
+::: {.callout-tip}
+## Package vignette
+
+The full `ggtreeClonal` reference and further examples are in the package
+vignette (`vignette("ggtreeClonal")`); the shared tree data model and generic
+tree layers are described in earlier chapters of this book.
+:::

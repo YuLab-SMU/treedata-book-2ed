@@ -15,6 +15,12 @@ Hierarchical clustering is one of the most common sources of trees outside evolu
 
 In the ggtree ecosystem, `r Biocpkg("ggtreeDendro")` extends `r Biocpkg("ggtree")` with `autoplot()` methods and subtree layers for dendrograms and decision trees. It builds on the base `phylo`/`treedata` model and returns ordinary `ggtree` objects, so it composes with the annotation layers introduced earlier and with other extension packages such as `r Biocpkg("ggtreeExtra")`.
 
+::: {.callout-note}
+## Scope of this chapter
+
+This chapter covers trees that come from hierarchical clustering and classification or regression models: `hclust`, `dendrogram` and compatible clustering objects, `rpart` and `partykit` decision trees, their `autoplot()` methods, and the subtree layers `geom_rect_subtree()`, `geom_line_cutree()` and `scale_color_subtree()`. It does not cover the clustering or model-fitting procedures themselves, which belong to the packages that produce the objects. The full function reference is in the `ggtreeDendro` vignette.
+:::
+
 ## Dendrograms in ggtree
 
 A dendrogram is a tree diagram to display hierarchical clustering and classification/regression trees. In R, we can calculate a hierarchical clustering using the function `hclust()`\index{dendrogram}.
@@ -205,3 +211,9 @@ p + geom_hilight(node = clade, fill = "steelblue", alpha = 0.2) +
 ```
 
 Pass `labels = FALSE` to `autoplot.rpart()` or `autoplot.party()` to suppress the default split-rule and tip-label layers, for example when drawing custom labels. Decision trees default to the `"rectangular"` layout (other ggtree layouts work too); in rectangular layouts, the right margin is sized from the longest tip label so long predictions are not clipped. The converted tree uses unit edge lengths for the layout, so branch lengths reflect the depth of the tree rather than the split thresholds or the model improvement.
+
+::: {.callout-tip}
+## Package vignette
+
+Further examples for the supported object classes and the full `ggtreeDendro` reference are in the package vignette (`vignette("ggtreeDendro")`).
+:::

@@ -13,6 +13,12 @@ library(ggtreeSpace)
 
 The `r Biocpkg("ggtreeSpace")` package extends `r Biocpkg("ggtree")` for phylomorphospace visualization\index{ggtreeSpace}\index{phylomorphospace}. A phylomorphospace places the nodes of a phylogenetic tree in a two-dimensional trait space, so that branches trace evolutionary changes in morphology or ecology. `ggtreeSpace` keeps the same grammar as `ggtree`: trait coordinates are stored in the tree data, the result is an ordinary `ggtree` object, and standard layers such as `geom_tippoint()`, `geom_tiplab()` and `%<+%` work as usual.
 
+::: {.callout-note}
+## Scope of this chapter
+
+This chapter covers placing a tree in a two-dimensional space: trait-space phylomorphospaces, trees embedded in maps, images or single-cell embeddings, trait landscapes and point density, PCA/PCoA projections, ancestral-state uncertainty, the phylogenetic scatterplot matrix, and interactive exploration. The analysis that produces the coordinates — trait reconstruction, ordination or embedding — is used as input; `ggtreeSpace` reconstructs ancestral traits when only tip values are supplied and otherwise displays what it is given. The full function reference is in the `ggtreeSpace` vignette.
+:::
+
 ## Basic phylomorphospace
 
 ```{r}
@@ -325,3 +331,9 @@ p_sc <- p_sc %<+% state
 p_sc +
     geom_tippoint(aes(color = state), size = 2)
 ```
+
+::: {.callout-tip}
+## Package vignette
+
+The full `ggtreeSpace` reference and further examples are in the package vignette (`vignette("ggtreeSpace")`).
+:::
