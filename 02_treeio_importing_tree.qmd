@@ -396,6 +396,8 @@ ff <- tibble::tribble(
   "read.phyloxml",     "phyloXML file",                              "treedata or treedataList; clade annotations",
   "read.jtree",        "treeio jtree (JSON) file",                   "treedata; tree with associated data",
   "read.nextstrain.json", "Nextstrain/Auspice JSON tree",            "treedata; node metadata and branch lengths",
+  "read.microreact",   "Microreact Newick tree + metadata TSV/CSV",  "treedata; metadata attached to tips by ID",
+  "read.treetable",    "Delimited tree table (one Newick tree per row)", "treedataList; one treedata per row, table metadata in @info",
   "read.treeqza",      "QIIME2 .qza file",                           "phylo, or treedata when node.label = \"support\"",
   "read.treetime",     "TreeTime annotated NEXUS",                   "treedata; node and branch annotations",
   # Software outputs: topology, support and placement
@@ -409,6 +411,7 @@ ff <- tibble::tribble(
   "read.mrbayes",      "MrBayes Nexus output",                       "treedata; same parser as read.beast",
   "read.mcmctree",     "MCMCTree output tree",                       "treedata; node ages (reltime) and 95% CI",
   "read.r8s",          "r8s output log",                             "multiPhylo; one tree per tree block",
+  "read.treetime.mugration", "TreeTime mugration output directory",  "treedata; node states and prob_<state> columns",
   # Software outputs: sequence evolution
   "read.codeml",       "CodeML rst and mlc files",                   "treedata; dN/dS and ancestral sequences/substitutions",
   "read.codeml_mlc",   "CodeML mlc file (helper for read.codeml)",   "treedata; dN/dS estimates",
@@ -436,12 +439,12 @@ if (length(missing)) {
 
 library(kableExtra)
 knitr::kable(ff, booktabs = TRUE) %>%
-  pack_rows("General tree formats", 1, 9) %>%
-  pack_rows("Software outputs: topology, support and placement", 10, 13) %>%
-  pack_rows("Software outputs: time and Bayesian inference", 14, 18) %>%
-  pack_rows("Software outputs: sequence evolution", 19, 23) %>%
-  pack_rows("Software outputs: MEGA", 24, 25) %>%
-  pack_rows("Sequences and alignments", 26, 29) %>%
+  pack_rows("General tree formats", 1, 11) %>%
+  pack_rows("Software outputs: topology, support and placement", 12, 15) %>%
+  pack_rows("Software outputs: time and Bayesian inference", 16, 21) %>%
+  pack_rows("Software outputs: sequence evolution", 22, 26) %>%
+  pack_rows("Software outputs: MEGA", 27, 28) %>%
+  pack_rows("Sequences and alignments", 29, 32) %>%
   kable_styling(latex_options = c("striped", "scale_down"),
                 bootstrap_options = c("striped", "hover")) #%>% landscape
 ```

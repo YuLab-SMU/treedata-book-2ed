@@ -106,7 +106,9 @@ jobs:
             YuLab-SMU/ggtree
             YuLab-SMU/ggtreeDendro
             YuLab-SMU/ggtreeExtra@master
+            YuLab-SMU/ggtreeSpace
             YuLab-SMU/ggtreeEpi
+            YuLab-SMU/ggtreeClonal
             YuLab-SMU/shinyTempSignal
 
       - name: Install ggmsa
