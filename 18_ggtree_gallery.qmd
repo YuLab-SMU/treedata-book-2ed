@@ -367,6 +367,10 @@ get_genes <- function(data, genome) {
     filter(data, molecule == genome) %>% pull(gene)
 }
 
+# geom_facet() now uses `align` for panel alignment ("y"/"x"), so pass
+# geom_motif()'s gene-label alignment ("left") via a wrapper layer function.
+geom_motif_left <- function(...) geom_motif(..., align = "left")
+
 g <- unique(example_genes[,1])
 n <- length(g)
 d <- matrix(nrow = n, ncol = n)
@@ -386,8 +390,8 @@ tree <- ape::bionj(d)
 p <- ggtree(tree, branch.length='none') + 
     geom_tiplab() + xlim_tree(5.5) + 
     geom_facet(mapping = aes(xmin = start, xmax = end, fill = gene),
-               data = example_genes, geom = geom_motif, panel = 'Alignment',
-               on = 'genE', label = 'gene', align = 'left') +
+               data = example_genes, geom = geom_motif_left, panel = 'Alignment',
+               on = 'genE', label = 'gene') +
     scale_fill_brewer(palette = "Set3") + 
     scale_x_continuous(expand=c(0,0)) +
     theme(strip.text=element_blank(),
