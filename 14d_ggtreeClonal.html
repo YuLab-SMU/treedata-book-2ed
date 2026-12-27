@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Master ggtree package suite to handle tree with data.">
+
+<title>19&nbsp; Visualizing Clonal Lineage Trees with ggtreeClonal – Data Integration, Manipulation and Visualization of Phylogenetic Trees</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./15_ggmsa.html" rel="next">
+<link href="./14c_ggtreeEpi.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./14_ggtree_exts.html">Part III: Extensions</a></li><li class="breadcrumb-item"><a href="./14d_ggtreeClonal.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Visualizing Clonal Lineage Trees with ggtreeClonal</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Data Integration, Manipulation and Visualization of Phylogenetic Trees</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/YuLab-SMU/treedata-book" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./00_author.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About the Author</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I: The ggtree ecosystem and tree data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01_trees_and_tree_like_structures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Trees and Tree-like Structures</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02_treeio_importing_tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Importing Tree with Data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04_treeio_exporting_tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Exporting tree with data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03_tidytree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Manipulating Tree with Data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05_seqmagick.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Sequence Data with seqmagick</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II: Layout, visualization and core tree objects</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05a_treelayout.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Tree Layout with treelayout</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06_ggtree_layouts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Tree Visualization: Layouts and Components</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07_ggtree_aesthetics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Tree Aesthetics: Color, Scale, and Theme</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09_ggtree_annotation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Tree Annotation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10_ggtree_manipulation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Visual Exploration of Trees</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11_ggtree_tree_with_data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Plotting tree with data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12_ggtree_with_silhouette.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Annotating Trees with Images and Sub-plots</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13_interactive_ggtree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Interactive <code>ggtree</code></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08_ggtree_tree_objects.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Tree and Tree-like Objects in R</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III: Extensions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14_ggtree_exts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">ggtreeExtra for Presenting Data on a Circular Layout</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14a_ggtreeDendro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Dendrograms and Decision Trees</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14b_ggtreeSpace.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Visualizing Phylomorphospace with ggtreeSpace</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14c_ggtreeEpi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Visualizing Temporal, Geographic and Epidemiological Data with ggtreeEpi</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14d_ggtreeClonal.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Visualizing Clonal Lineage Trees with ggtreeClonal</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15_ggmsa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Visualizing Multiple Sequence Alignments with ggmsa</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./16_ggtree_exts-others.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Other ggtree Extensions and Domain Packages</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV: Utilities and gallery</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./17_ggtree_utilities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">ggtree Utilities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./18_ggtree_gallery.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Gallery of Reproducible Examples</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Appendix</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./A-app-faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Frequently Asked Questions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./A-app-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Related Tools</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./A-app-fig-tab.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Figures and Tables</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#reading-trees-and-clone-annotations" id="toc-reading-trees-and-clone-annotations" class="nav-link active" data-scroll-target="#reading-trees-and-clone-annotations"><span class="header-section-number">19.1</span> Reading trees and clone annotations</a></li>
+  <li><a href="#root-and-root-distance" id="toc-root-and-root-distance" class="nav-link" data-scroll-target="#root-and-root-distance"><span class="header-section-number">19.2</span> Root and root distance</a></li>
+  <li><a href="#branch-events" id="toc-branch-events" class="nav-link" data-scroll-target="#branch-events"><span class="header-section-number">19.3</span> Branch events</a></li>
+  <li><a href="#discrete-states-and-transitions" id="toc-discrete-states-and-transitions" class="nav-link" data-scroll-target="#discrete-states-and-transitions"><span class="header-section-number">19.4</span> Discrete states and transitions</a></li>
+  <li><a href="#clone-abundance" id="toc-clone-abundance" class="nav-link" data-scroll-target="#clone-abundance"><span class="header-section-number">19.5</span> Clone abundance</a></li>
+  <li><a href="#highlighting-and-labelling-clones" id="toc-highlighting-and-labelling-clones" class="nav-link" data-scroll-target="#highlighting-and-labelling-clones"><span class="header-section-number">19.6</span> Highlighting and labelling clones</a></li>
+  <li><a href="#clones-shared-across-groups-or-patients" id="toc-clones-shared-across-groups-or-patients" class="nav-link" data-scroll-target="#clones-shared-across-groups-or-patients"><span class="header-section-number">19.7</span> Clones shared across groups or patients</a></li>
+  <li><a href="#clone-assignment-and-posterior-uncertainty" id="toc-clone-assignment-and-posterior-uncertainty" class="nav-link" data-scroll-target="#clone-assignment-and-posterior-uncertainty"><span class="header-section-number">19.8</span> Clone assignment and posterior uncertainty</a></li>
+  <li><a href="#per-tip-metrics" id="toc-per-tip-metrics" class="nav-link" data-scroll-target="#per-tip-metrics"><span class="header-section-number">19.9</span> Per-tip metrics</a></li>
+  <li><a href="#multi-modal-per-tip-tracks" id="toc-multi-modal-per-tip-tracks" class="nav-link" data-scroll-target="#multi-modal-per-tip-tracks"><span class="header-section-number">19.10</span> Multi-modal per-tip tracks</a></li>
+  <li><a href="#ancestral-state-uncertainty" id="toc-ancestral-state-uncertainty" class="nav-link" data-scroll-target="#ancestral-state-uncertainty"><span class="header-section-number">19.11</span> Ancestral-state uncertainty</a></li>
+  <li><a href="#clone-prevalence-over-time" id="toc-clone-prevalence-over-time" class="nav-link" data-scroll-target="#clone-prevalence-over-time"><span class="header-section-number">19.12</span> Clone prevalence over time</a></li>
+  <li><a href="#events-beside-the-tips" id="toc-events-beside-the-tips" class="nav-link" data-scroll-target="#events-beside-the-tips"><span class="header-section-number">19.13</span> Events beside the tips</a></li>
+  <li><a href="#a-common-tip-order" id="toc-a-common-tip-order" class="nav-link" data-scroll-target="#a-common-tip-order"><span class="header-section-number">19.14</span> A common tip order</a></li>
+  <li><a href="#tuning-the-layers" id="toc-tuning-the-layers" class="nav-link" data-scroll-target="#tuning-the-layers"><span class="header-section-number">19.15</span> Tuning the layers</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">19.16</span> Summary</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/YuLab-SMU/treedata-book/edit/main/14d_ggtreeClonal.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/YuLab-SMU/treedata-book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/YuLab-SMU/treedata-book/blob/main/14d_ggtreeClonal.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./14_ggtree_exts.html">Part III: Extensions</a></li><li class="breadcrumb-item"><a href="./14d_ggtreeClonal.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Visualizing Clonal Lineage Trees with ggtreeClonal</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-ggtreeClonal" class="quarto-section-identifier"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Visualizing Clonal Lineage Trees with ggtreeClonal</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div style="page-break-after: always;"></div>
+<p>The <code>ggtreeClonal</code> package extends <code>ggtree</code> for clonal lineage trees, the trees that describe the diversification of lineages, cells or sequences within a clone. Examples include lineage tracing, single-cell clone phylogenies and clonal evolution; immune repertoire trees are one application among others. Branch lengths may be in mutations, substitutions per site or time, the root represents the ancestral state of the clone, the tips represent observed cells or sequences, and internal nodes may carry discrete states. The package follows the same division of labour as the rest of the ecosystem: <code>treeio</code> reads and writes tree data, <code>tidytree</code> manipulates it, <code>ggtree</code> provides the generic layers, and <code>ggtreeClonal</code> adds the clonal-lineage layers and helpers.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Scope of this chapter
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This chapter covers clonal-lineage layers on top of the <code>ggtree</code> grammar and the tree and clone annotation helpers that feed them: clone roots and root distances, branch events, discrete state transitions, clone abundance, highlighting and labelling, clone assignment with posterior uncertainty, clones shared across groups, ancestral-state uncertainty, prevalence over time, tip-aligned tracks and tip ordering. How clones are obtained — clustering, clone assignment, chain pairing, CNV calling — belongs to the upstream methods; <code>ggtreeClonal</code> consumes the resulting tree and annotation tables. The full function reference is in the <code>ggtreeClonal</code> vignette.</p>
+</div>
+</div>
+<section id="reading-trees-and-clone-annotations" class="level2" data-number="19.1">
+<h2 data-number="19.1" class="anchored" data-anchor-id="reading-trees-and-clone-annotations"><span class="header-section-number">19.1</span> Reading trees and clone annotations</h2>
+<p>Clonal lineage trees can be stored as a tree table with one Newick tree per row and read with <code>treeio::read.treetable()</code>. Clone annotation can be kept in a separate table and read with <code>read_clonal()</code>. The example tree table contains two trees (<code>T1</code> and <code>T2</code>), and the annotation table contains one row per tip with a clone assignment, a discrete state, a branch event and a numeric abundance.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>trees <span class="ot">&lt;-</span> treeio<span class="sc">::</span><span class="fu">read.treetable</span>(<span class="fu">system.file</span>(<span class="st">"extdata"</span>, <span class="st">"clonal_trees.tsv"</span>,</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>                                            <span class="at">package =</span> <span class="st">"ggtreeClonal"</span>))</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>tr <span class="ot">&lt;-</span> trees<span class="sc">$</span>T1</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>tr2 <span class="ot">&lt;-</span> trees<span class="sc">$</span>T2</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>ann <span class="ot">&lt;-</span> <span class="fu">read_clonal</span>(<span class="fu">system.file</span>(<span class="st">"extdata"</span>, <span class="st">"clonal_annotation.tsv"</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>                               <span class="at">package =</span> <span class="st">"ggtreeClonal"</span>))</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(tr) <span class="sc">%&lt;+%</span> ann</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(trees)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "T1" "T2"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>tr2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>'treedata' S4 object'.
+
+...@ phylo:
+
+Phylogenetic tree with 3 tips and 2 internal nodes.
+
+Tip labels:
+  F, G, H
+
+Rooted; includes branch length(s).</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>ann</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  label clone state event abundance
+1     A   cl1   Old A123G         5
+2     B   cl1   New B456T         3
+3     C   cl2   Old               2
+4     D   cl3   New C789A         4
+5     E   cl3   Old               1</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-ggtreeClonal-tree" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="A clonal lineage tree">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ggtreeClonal-tree-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="14d_ggtreeClonal_files/figure-html/fig-ggtreeClonal-tree-1.png" class="img-fluid figure-img" data-fig-scap="A clonal lineage tree" width="480">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggtreeClonal-tree-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.1: <strong>A clonal lineage tree.</strong> The tree <code>T1</code> is rooted at the ancestral state of the clone; tips are observed cells or sequences and branch lengths are in branch-length units (here, sequence differences). Tip labels are joined to the clone annotation table.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="root-and-root-distance" class="level2" data-number="19.2">
+<h2 data-number="19.2" class="anchored" data-anchor-id="root-and-root-distance"><span class="header-section-number">19.2</span> Root and root distance</h2>
+<p><code>geom_clone_root()</code> marks the root of a clonal lineage tree. When <code>node</code> is supplied it takes precedence; otherwise a node whose tree-data label matches <code>label</code> is preferred, and the root node is used when no such node exists. With <code>label = NULL</code> only the node marker is drawn. <code>root_distance()</code> computes the cumulative branch length from the root to every node and returns a data frame with a <code>distance</code> column; the unit is inherited from the branch lengths. <code>geom_root_distance()</code> draws the root distance of every tip in a horizontal bar layer alongside the tree tips. The layer is drawn with <code>ggtreeExtra::geom_fruit()</code> rather than a facet, so it works with rectangular, circular and other tree layouts.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">root_distance</span>(tr))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  node parent label isTip distance
+1    1      8     A  TRUE        4
+2    2      8     B  TRUE        5
+3    3      7     C  TRUE        3
+4    4      9     D  TRUE        3
+5    5      9     E  TRUE        4
+6    6      6  &lt;NA&gt; FALSE        0</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-ggtreeClonal-root-distance" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="Root and root distance">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ggtreeClonal-root-distance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="14d_ggtreeClonal_files/figure-html/fig-ggtreeClonal-root-distance-1.png" class="img-fluid figure-img" data-fig-scap="Root and root distance" width="576">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggtreeClonal-root-distance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.2: <strong>Root and root distance.</strong> The root is marked with <code>geom_clone_root()</code> and the cumulative branch length from the root to each tip is shown by <code>geom_root_distance()</code> as a layer alongside the tree tips, drawn with <code>ggtreeExtra::geom_fruit()</code> rather than a facet (rectangular, circular and other layouts are supported).
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="branch-events" class="level2" data-number="19.3">
+<h2 data-number="19.3" class="anchored" data-anchor-id="branch-events"><span class="header-section-number">19.3</span> Branch events</h2>
+<p><code>geom_branch_event()</code> marks a tree-data column of events at the midpoints of the branches. Rows with <code>NA</code> or an empty string are skipped, and the column may also be a list column. Here the <code>event</code> column stores a point substitution for each affected tip as a generic branch-level annotation.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-ggtreeClonal-event" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="Branch events">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ggtreeClonal-event-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="14d_ggtreeClonal_files/figure-html/fig-ggtreeClonal-event-1.png" class="img-fluid figure-img" data-fig-scap="Branch events" width="576">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggtreeClonal-event-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.3: <strong>Branch events.</strong> Events in the <code>event</code> column are marked and labelled at the branch midpoints by <code>geom_branch_event()</code>.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="discrete-states-and-transitions" class="level2" data-number="19.4">
+<h2 data-number="19.4" class="anchored" data-anchor-id="discrete-states-and-transitions"><span class="header-section-number">19.4</span> Discrete states and transitions</h2>
+<p>Discrete traits require a state on internal nodes as well as on tips, for example from ancestral state reconstruction. Here we assign a simple two-state scenario to the internal nodes of <code>T1</code> while keeping the tip states from the annotation table: the root and the ancestors of <code>A</code>, <code>B</code> and <code>C</code> are <code>Old</code>, and the ancestor of <code>D</code> and <code>E</code> is <code>New</code>. Discrete state transitions are drawn by <code>ggtree::geom_transition()</code>, and <code>ggtree::transition_summary()</code> tabulates the directed transitions between states.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> p<span class="sc">$</span>data</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>state <span class="ot">&lt;-</span> <span class="fu">as.character</span>(d<span class="sc">$</span>state)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>state[d<span class="sc">$</span>node <span class="sc">==</span> <span class="dv">6</span>] <span class="ot">&lt;-</span> <span class="st">"Old"</span>   <span class="co"># root</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>state[d<span class="sc">$</span>node <span class="sc">==</span> <span class="dv">7</span>] <span class="ot">&lt;-</span> <span class="st">"Old"</span>   <span class="co"># ancestor of A, B and C</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>state[d<span class="sc">$</span>node <span class="sc">==</span> <span class="dv">8</span>] <span class="ot">&lt;-</span> <span class="st">"Old"</span>   <span class="co"># ancestor of A and B</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>state[d<span class="sc">$</span>node <span class="sc">==</span> <span class="dv">9</span>] <span class="ot">&lt;-</span> <span class="st">"New"</span>   <span class="co"># ancestor of D and E</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>p_state <span class="ot">&lt;-</span> p</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>p_state<span class="sc">$</span>data <span class="ot">&lt;-</span> d</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>ggtree<span class="sc">::</span><span class="fu">transition_summary</span>(p_state, <span class="st">"state"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  from  to count proportion
+1  Old New     2  0.6666667
+2  New Old     1  0.3333333</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-ggtreeClonal-state" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="Discrete state transitions">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ggtreeClonal-state-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="14d_ggtreeClonal_files/figure-html/fig-ggtreeClonal-state-1.png" class="img-fluid figure-img" data-fig-scap="Discrete state transitions" width="576">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggtreeClonal-state-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.4: <strong>Discrete state transitions.</strong> Arrows mark the branches on which the discrete <code>state</code> changes between the parent and the child node, with the new state labelled at the end of each transition. The state column is a generic discrete annotation (here <code>Old</code> and <code>New</code>).
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="clone-abundance" class="level2" data-number="19.5">
+<h2 data-number="19.5" class="anchored" data-anchor-id="clone-abundance"><span class="header-section-number">19.5</span> Clone abundance</h2>
+<p><code>clone_size()</code> counts the tips assigned to each clone, or sums a per-tip abundance column when <code>weight</code> is supplied, and returns the clone size and proportion. <code>geom_clone_size()</code> shows the abundance of each tip’s clone in a horizontal bar layer alongside the tree tips, drawn with <code>ggtreeExtra::geom_fruit()</code> rather than a facet (rectangular, circular and other layouts are supported).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">clone_size</span>(p)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  clone size proportion
+1   cl1    2        0.4
+2   cl3    2        0.4
+3   cl2    1        0.2</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-ggtreeClonal-clone-size" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="Clone abundance">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ggtreeClonal-clone-size-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="14d_ggtreeClonal_files/figure-html/fig-ggtreeClonal-clone-size-1.png" class="img-fluid figure-img" data-fig-scap="Clone abundance" width="576">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggtreeClonal-clone-size-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.5: <strong>Clone abundance.</strong> The number of tips in each clone is shown by <code>geom_clone_size()</code> as a layer alongside the tree tips, drawn with <code>ggtreeExtra::geom_fruit()</code> rather than a facet.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="highlighting-and-labelling-clones" class="level2" data-number="19.6">
+<h2 data-number="19.6" class="anchored" data-anchor-id="highlighting-and-labelling-clones"><span class="header-section-number">19.6</span> Highlighting and labelling clones</h2>
+<p><code>geom_clone_highlight()</code> highlights the clade of every clone, using the most recent common ancestor (MRCA) of its tips. <code>geom_clone_label()</code> labels each clone at that ancestor; with <code>size = TRUE</code> the label also reports the number of tips in the clone.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-ggtreeClonal-highlight" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="Clones highlighted and labelled">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ggtreeClonal-highlight-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="14d_ggtreeClonal_files/figure-html/fig-ggtreeClonal-highlight-1.png" class="img-fluid figure-img" data-fig-scap="Clones highlighted and labelled" width="576">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggtreeClonal-highlight-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.6: <strong>Clones highlighted and labelled.</strong> The clade of each clone is highlighted by <code>geom_clone_highlight()</code> and labelled at its most recent common ancestor by <code>geom_clone_label()</code>; <code>size = TRUE</code> adds the number of tips in the clone.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="clones-shared-across-groups-or-patients" class="level2" data-number="19.7">
+<h2 data-number="19.7" class="anchored" data-anchor-id="clones-shared-across-groups-or-patients"><span class="header-section-number">19.7</span> Clones shared across groups or patients</h2>
+<p>A clone that appears in several patients, diseases or samples is a different object from a clone that is private to one of them. <code>clone_shared()</code> counts, for every clone, in how many distinct values of a group column it occurs among the tree tips, and returns one row per clone with the number of groups, the joined group labels and the clone size. A clone with several sequences from the same patient counts once for that patient, which makes the measure domain-neutral: public CDR3 clones across diseases, genotypes shared by two patients, a barcode found in several samples. <code>min_groups</code> sets how many groups a clone must occur in to be reported.</p>
+<p><code>geom_clone_shared()</code> draws the same distinction as a bar track: tips whose clone is shared are coloured by clone and every other tip is grey. <code>label</code> adds the clone id beside each shared tip, <code>connect = TRUE</code> draws <code>ggtree::geom_taxalink()</code> curves between tips of one shared clone that sit in different groups, and <code>matrix = TRUE</code> attaches the clone-by-group presence/absence matrix to the returned plot as <code>attr(p, "shared_matrix")</code> without drawing it.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>d_group <span class="ot">&lt;-</span> p<span class="sc">$</span>data</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>d_group<span class="sc">$</span>group <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"P1"</span>, <span class="st">"P2"</span>, <span class="st">"P1"</span>, <span class="st">"P2"</span>, <span class="st">"P1"</span>)[<span class="fu">match</span>(d_group<span class="sc">$</span>label, ann<span class="sc">$</span>label)]</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>d_group<span class="sc">$</span>group[<span class="sc">!</span>d_group<span class="sc">$</span>isTip] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>p_group <span class="ot">&lt;-</span> p</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>p_group<span class="sc">$</span>data <span class="ot">&lt;-</span> d_group</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="fu">clone_shared</span>(p_group)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  clone n_groups groups tips size
+1   cl1        2  P1,P2    2    2
+2   cl3        2  P1,P2    2    2</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">clone_shared</span>(p_group, <span class="at">min_groups =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] clone    n_groups groups   tips     size    
+&lt;0 rows&gt; (or 0-length row.names)</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>q <span class="ot">&lt;-</span> p_group <span class="sc">+</span> <span class="fu">geom_clone_shared</span>(<span class="at">matrix =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">attr</span>(q, <span class="st">"shared_matrix"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    P1 P2
+cl1  1  1
+cl3  1  1</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-ggtreeClonal-clone-shared" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="Clones shared across patients">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ggtreeClonal-clone-shared-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="14d_ggtreeClonal_files/figure-html/fig-ggtreeClonal-clone-shared-1.png" class="img-fluid figure-img" data-fig-scap="Clones shared across patients" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggtreeClonal-clone-shared-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.7: <strong>Clones shared across patients.</strong> Tips of a clone that occurs in both patients are coloured by clone and labelled with the clone id, tips of a clone seen in one patient only stay grey, and curves join the tips of a shared clone that come from different patients.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="clone-assignment-and-posterior-uncertainty" class="level2" data-number="19.8">
+<h2 data-number="19.8" class="anchored" data-anchor-id="clone-assignment-and-posterior-uncertainty"><span class="header-section-number">19.8</span> Clone assignment and posterior uncertainty</h2>
+<p>The clone of a tip is usually the outcome of a clustering or assignment step, and that step leaves a probability behind. <code>geom_clone_assignment()</code> draws one bar per tip beside the tree, coloured by clone. With <code>mode = "ml"</code> (the default) the bar carries the maximum-a-posteriori clone, or the <code>clone</code> column of the tree data when no posterior is supplied; <code>mode = "stack"</code> replaces it with a stacked bar of the per-tip clone probabilities, and <code>mode = "both"</code> keeps both tracks, with the stack offset past the maximum-likelihood bar. <code>chain</code> may name a column that separates heavy and light chains: the effective label then becomes <code>&lt;clone&gt;__&lt;chain&gt;</code> and each chain receives its own colour. The package consumes the clone labels and the probabilities; it does not compute a posterior, cluster tips or pair chains.</p>
+<p>Probabilities reach the layer in any of three shapes: a matrix whose row names are tip labels and whose columns are clones, a data frame whose first column holds the tip labels and whose remaining columns hold one clone each, or a named list whose names are clones and whose elements hold the per-tip probabilities in tip-label order. Rows are put into tip-label order for the matrix and data frame forms, so the three shapes describe the same assignment. Here the probabilities are a stand-in for the output of such a clustering step, one row per tip and one column per clone.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2024</span>)</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>clones <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">unique</span>(ann<span class="sc">$</span>clone))</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>post <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">runif</span>(<span class="fu">nrow</span>(ann) <span class="sc">*</span> <span class="fu">length</span>(clones)), <span class="at">nrow =</span> <span class="fu">nrow</span>(ann),</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>               <span class="at">dimnames =</span> <span class="fu">list</span>(ann<span class="sc">$</span>label, clones))</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>post <span class="ot">&lt;-</span> post <span class="sc">/</span> <span class="fu">rowSums</span>(post)</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(post, <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   cl1  cl2  cl3
+A 0.34 0.29 0.37
+B 0.19 0.25 0.56
+C 0.40 0.18 0.42
+D 0.33 0.42 0.25
+E 0.45 0.12 0.44</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>post_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">label =</span> <span class="fu">rownames</span>(post), post, <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>post_list <span class="ot">&lt;-</span> <span class="fu">lapply</span>(clones, <span class="cf">function</span>(cl) post[, cl])</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(post_list) <span class="ot">&lt;-</span> clones</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>layer_rows <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>    q <span class="ot">&lt;-</span> p <span class="sc">+</span> <span class="fu">geom_clone_assignment</span>(<span class="at">mode =</span> <span class="st">"stack"</span>, <span class="at">posterior =</span> x)</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>    d <span class="ot">&lt;-</span> q<span class="sc">$</span>layers[[<span class="fu">length</span>(q<span class="sc">$</span>layers)]]<span class="sc">$</span>data</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>    d <span class="ot">&lt;-</span> d[<span class="fu">order</span>(d<span class="sc">$</span>label, d<span class="sc">$</span>.gc_clone), <span class="fu">c</span>(<span class="st">"label"</span>, <span class="st">"value"</span>, <span class="st">".gc_clone"</span>)]</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>    d[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, ]</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>shapes <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">matrix =</span> post, <span class="at">data.frame =</span> post_df, <span class="at">named.list =</span> post_list)</span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a><span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(shapes),</span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>                      <span class="cf">function</span>(nm) <span class="fu">cbind</span>(<span class="at">shape =</span> nm, <span class="fu">layer_rows</span>(shapes[[nm]]))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       shape label     value .gc_clone
+1     matrix     A 0.3429747       cl1
+2     matrix     A 0.2874384       cl2
+3     matrix     A 0.3695869       cl3
+4 data.frame     A 0.3429747       cl1
+5 data.frame     A 0.2874384       cl2
+6 data.frame     A 0.3695869       cl3
+7 named.list     A 0.3429747       cl1
+8 named.list     A 0.2874384       cl2
+9 named.list     A 0.3695869       cl3</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-ggtreeClonal-assignment" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="Clone assignment and its uncertainty">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ggtreeClonal-assignment-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="14d_ggtreeClonal_files/figure-html/fig-ggtreeClonal-assignment-1.png" class="img-fluid figure-img" data-fig-scap="Clone assignment and its uncertainty" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggtreeClonal-assignment-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.8: <strong>Clone assignment and its uncertainty.</strong> The maximum-a-posteriori clone of each tip is the outer bar and the stacked probabilities of the three clones are the inner one, so a tip that is confidently assigned and a tip that is split between two clones are told apart beside the tree.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="per-tip-metrics" class="level2" data-number="19.9">
+<h2 data-number="19.9" class="anchored" data-anchor-id="per-tip-metrics"><span class="header-section-number">19.9</span> Per-tip metrics</h2>
+<p><code>geom_tip_metric()</code> adds a horizontal bar layer for any numeric tip column. The layer is drawn alongside the tree tips with <code>ggtreeExtra::geom_fruit()</code> rather than a facet, so it works with rectangular, circular and other tree layouts. Here the <code>abundance</code> column from the annotation table is shown alongside the clone-size layer, demonstrating that the layers compose with each other and with ordinary <code>ggtree</code> layers.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-ggtreeClonal-tip-metric" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="Per-tip metrics">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ggtreeClonal-tip-metric-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="14d_ggtreeClonal_files/figure-html/fig-ggtreeClonal-tip-metric-1.png" class="img-fluid figure-img" data-fig-scap="Per-tip metrics" width="864">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggtreeClonal-tip-metric-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.9: <strong>Per-tip metrics.</strong> <code>geom_tip_metric()</code> draws any numeric tip column, here <code>abundance</code>, as a horizontal bar layer alongside the tree tips, using <code>ggtreeExtra::geom_fruit()</code> rather than a facet; it composes with other layers such as <code>geom_clone_size()</code>.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="multi-modal-per-tip-tracks" class="level2" data-number="19.10">
+<h2 data-number="19.10" class="anchored" data-anchor-id="multi-modal-per-tip-tracks"><span class="header-section-number">19.10</span> Multi-modal per-tip tracks</h2>
+<p>A clonal tree is often annotated from more than one assay: expression, VDJ gene usage, a CNV score and the clone label itself live in the same table and have to be read together. <code>geom_clone_multiome()</code> takes such a table and draws one track per column beside the tips, so the modalities appear side by side without faceting and each track stays aligned to its own tip. Numeric columns are drawn with <code>numeric_geom</code> (bars by default) and character, factor and logical columns with <code>discrete_geom</code> (points by default), with the modality value mapped to colour and fill. <code>columns</code> gives the order in which the tracks are stacked, <code>label_columns</code> writes the value of a track next to it, <code>gap</code> sets the spacing between consecutive tracks, and <code>palette</code> is keyed by column name.</p>
+<p>The first column of the table holds the tip labels and the remaining columns hold the modalities. When <code>data = NULL</code> the tip rows of the tree data are used instead and the structural columns are skipped. Here a per-tip receptor score joins the abundance and the discrete state already in the annotation table.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>multiome <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(ann, <span class="at">score =</span> <span class="fu">c</span>(<span class="fl">0.92</span>, <span class="fl">0.71</span>, <span class="fl">0.64</span>, <span class="fl">0.88</span>, <span class="fl">0.55</span>))</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>multiome</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  label clone state event abundance score
+1     A   cl1   Old A123G         5  0.92
+2     B   cl1   New B456T         3  0.71
+3     C   cl2   Old               2  0.64
+4     D   cl3   New C789A         4  0.88
+5     E   cl3   Old               1  0.55</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-ggtreeClonal-multiome" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="Multi-modal per-tip tracks">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ggtreeClonal-multiome-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="14d_ggtreeClonal_files/figure-html/fig-ggtreeClonal-multiome-1.png" class="img-fluid figure-img" data-fig-scap="Multi-modal per-tip tracks" width="864">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggtreeClonal-multiome-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.10: <strong>Multi-modal per-tip tracks.</strong> Three modalities from one table are drawn as separate tracks beside the tips by <code>geom_clone_multiome()</code>: the numeric <code>abundance</code> and <code>score</code> columns as bars, the discrete <code>state</code> column as points, with the abundance value also written beside its track.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="ancestral-state-uncertainty" class="level2" data-number="19.11">
+<h2 data-number="19.11" class="anchored" data-anchor-id="ancestral-state-uncertainty"><span class="header-section-number">19.11</span> Ancestral-state uncertainty</h2>
+<p>The state of an internal node is an estimate, and a marginal or joint posterior from an ancestral state reconstruction carries the uncertainty that a single label hides. <code>geom_state_uncertainty()</code> draws a pie at each internal node from a wide table: the column named by <code>node</code> holds tree node numbers, the remaining columns hold one state probability each, and <code>width</code> and <code>height</code> size the inset. Probabilities are normalised to sum to one per row, and <code>palette</code> maps each state (column name) to a colour.</p>
+<p>The probabilities come from the caller. The package does not reconstruct ancestral states, run stochastic mapping or perform any Bayesian inference; it only displays the probabilities of a completed analysis, for example a reconstruction run in another package. The normalised pies are returned with the plot as <code>attr(plot, "state_pies")</code> and can be inspected or reused.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">11</span>)</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>nodes <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">unique</span>(p<span class="sc">$</span>data<span class="sc">$</span>node[<span class="sc">!</span>p<span class="sc">$</span>data<span class="sc">$</span>isTip]))</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>st <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">runif</span>(<span class="fu">length</span>(nodes) <span class="sc">*</span> <span class="dv">2</span>), <span class="at">nrow =</span> <span class="fu">length</span>(nodes),</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">dimnames =</span> <span class="fu">list</span>(<span class="cn">NULL</span>, <span class="fu">c</span>(<span class="st">"Old"</span>, <span class="st">"New"</span>)))</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>prob <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">node =</span> nodes, <span class="fu">round</span>(st <span class="sc">/</span> <span class="fu">rowSums</span>(st), <span class="dv">2</span>))</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>prob</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  node  Old  New
+1    6 0.81 0.19
+2    7 0.00 1.00
+3    8 0.86 0.14
+4    9 0.05 0.95</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>q <span class="ot">&lt;-</span> p <span class="sc">+</span> <span class="fu">geom_state_uncertainty</span>(prob)</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(<span class="fu">attr</span>(q, <span class="st">"state_pies"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "6" "7" "8" "9"</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-ggtreeClonal-state-uncertainty" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="Ancestral-state uncertainty">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ggtreeClonal-state-uncertainty-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="14d_ggtreeClonal_files/figure-html/fig-ggtreeClonal-state-uncertainty-1.png" class="img-fluid figure-img" data-fig-scap="Ancestral-state uncertainty" width="576">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggtreeClonal-state-uncertainty-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.11: <strong>Ancestral-state uncertainty.</strong> A pie at every internal node shows the caller-supplied probability of each discrete state, so a node that is well supported and a node that is split between two states are told apart at a glance.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="clone-prevalence-over-time" class="level2" data-number="19.12">
+<h2 data-number="19.12" class="anchored" data-anchor-id="clone-prevalence-over-time"><span class="header-section-number">19.12</span> Clone prevalence over time</h2>
+<p>Clones wax and wane, and the prevalence (or cancer cell fraction) of a clone at each timepoint is a per-tip quantity as soon as the tip is assigned to a clone. <code>geom_clone_prevalence()</code> takes a long table with one clone, timepoint and value per row, expands each clone to all of its tips through the <code>clone</code> column of the tree data, and draws that clone’s series in the track of every one of its tips, so the clone-to-tip relationship stays visible. This is a tree-aware alternative to a fishplot or a timescape: time is encoded inside each tip’s own track and the origin of a clone is the tree node of that clone. The function draws the values it is given; it never estimates a fraction, interpolates timepoints or models treatment response.</p>
+<p>Two limits of the track matter when reading the figure. With <code>geom = "line"</code> or <code>geom = "area"</code> the series is normalised by <code>ggtreeExtra::geom_fruit()</code> and the offset is then ignored, so those tracks start at the left edge of the tree instead of beside the tips (the function warns about it); <code>geom = "stack"</code> (the default), or <code>facet = TRUE</code>, is what puts a track beside the tips. With <code>facet = TRUE</code> every timepoint becomes its own track and each track is normalised separately, so bar lengths are comparable within a timepoint but not across timepoints.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>long <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">clone =</span> <span class="fu">sort</span>(<span class="fu">unique</span>(ann<span class="sc">$</span>clone)), <span class="at">timepoint =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>))</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>long<span class="sc">$</span>prev <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fl">0.1</span> <span class="sc">+</span> <span class="fl">0.25</span> <span class="sc">*</span> long<span class="sc">$</span>timepoint <span class="sc">+</span> <span class="fu">runif</span>(<span class="fu">nrow</span>(long), <span class="dv">0</span>, <span class="fl">0.15</span>), <span class="dv">2</span>)</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>long <span class="ot">&lt;-</span> long[<span class="fu">order</span>(long<span class="sc">$</span>clone, long<span class="sc">$</span>timepoint), ]</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>long</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  clone timepoint prev
+1   cl1         0 0.23
+4   cl1         1 0.42
+7   cl1         2 0.71
+2   cl2         0 0.12
+5   cl2         1 0.49
+8   cl2         2 0.69
+3   cl3         0 0.13
+6   cl3         1 0.48
+9   cl3         2 0.67</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-ggtreeClonal-prevalence" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="Clone prevalence beside the tips">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ggtreeClonal-prevalence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="14d_ggtreeClonal_files/figure-html/fig-ggtreeClonal-prevalence-1.png" class="img-fluid figure-img" data-fig-scap="Clone prevalence beside the tips" width="576">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggtreeClonal-prevalence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.12: <strong>Clone prevalence beside the tips.</strong> Each tip carries the prevalence series of its own clone as one stacked bar, so a clone that expands over time is read at the tips it contains rather than on a separate time axis.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: Removed 5 rows containing missing values or values outside the scale range
+(`geom_col()`).</code></pre>
+</div>
+<div class="cell-output-display">
+<div id="fig-ggtreeClonal-prevalence-facet" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="One track per timepoint">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ggtreeClonal-prevalence-facet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="14d_ggtreeClonal_files/figure-html/fig-ggtreeClonal-prevalence-facet-1.png" class="img-fluid figure-img" data-fig-scap="One track per timepoint" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggtreeClonal-prevalence-facet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.13: <strong>One track per timepoint.</strong> With <code>facet = TRUE</code> each timepoint is a separate track; bar lengths are comparable within a timepoint and the sequence of panels shows how the clone changes over time.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="events-beside-the-tips" class="level2" data-number="19.13">
+<h2 data-number="19.13" class="anchored" data-anchor-id="events-beside-the-tips"><span class="header-section-number">19.13</span> Events beside the tips</h2>
+<p>Treatment, sampling and CNV calls happen to a clone at a time, so they belong beside the tips they were observed on rather than in a separate panel under the tree. <code>geom_tip_event()</code> takes a long table with one event per row — the tip label, a position and an event type — and draws every row as a point on that tip’s track, coloured and shaped by the event type. <code>track = "below"</code> (the default) places the band at the positive offset beside the tips and <code>track = "above"</code> on the other side, <code>label_event = TRUE</code> writes the event type next to each point, and <code>name</code> is the legend title. Date and POSIXct positions are converted to numeric before drawing, and the values are used as the track coordinates, so the track never shares the tree’s x scale.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>ev <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">label =</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>, <span class="st">"D"</span>, <span class="st">"E"</span>),</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>                 <span class="at">time =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">3</span>),</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>                 <span class="at">event =</span> <span class="fu">c</span>(<span class="st">"treatment"</span>, <span class="st">"sampling"</span>, <span class="st">"sampling"</span>,</span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>                           <span class="st">"cnv"</span>, <span class="st">"sampling"</span>, <span class="st">"treatment"</span>))</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>ev</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  label time     event
+1     A    0 treatment
+2     A    2  sampling
+3     B    1  sampling
+4     C    2       cnv
+5     D    1  sampling
+6     E    3 treatment</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-ggtreeClonal-tip-event" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="Events beside the tips">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ggtreeClonal-tip-event-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="14d_ggtreeClonal_files/figure-html/fig-ggtreeClonal-tip-event-1.png" class="img-fluid figure-img" data-fig-scap="Events beside the tips" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggtreeClonal-tip-event-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.14: <strong>Events beside the tips.</strong> Each treatment, sampling and CNV call is a point on the track of the tip it belongs to, positioned at its time and labelled with the event type, so the history of a clone is read along its own tips.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="a-common-tip-order" class="level2" data-number="19.14">
+<h2 data-number="19.14" class="anchored" data-anchor-id="a-common-tip-order"><span class="header-section-number">19.14</span> A common tip order</h2>
+<p>Several tracks and several annotation tables describe the same tips, and they only agree if they are read in the same order. <code>tip_order()</code> returns the tip labels of a <code>ggtree</code> plot in ascending <code>y</code>, which is the order the tips are drawn in; it is the canonical order of the chapter, independent of the layout and of the order in which the layers were added. <code>align_tip_tracks()</code> applies that order to everything else: the <code>data</code> of every layer that carries a <code>label</code> column is reordered, and a list of annotation tables given as <code>annotations</code> is reordered the same way, with factor levels reordered too. <code>order_by</code> sorts by a tree-data column instead of by <code>y</code>, and <code>enforce = FALSE</code> leaves the layer data alone and only reorders the tables.</p>
+<p>Only rows move. The tree’s <code>y</code> coordinate is a tree coordinate and is deliberately left untouched: fruit layers are merged with the tree data by label when the plot is built, so a row order can be shared across tracks and tables without moving a single tip. Labels that do not appear in the order are kept at the end of the table in their original relative order, and no row is dropped.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tip_order</span>(p)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "D" "E" "C" "A" "B"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>q <span class="ot">&lt;-</span> p <span class="sc">+</span> <span class="fu">geom_tip_metric</span>(<span class="st">"abundance"</span>)</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>q<span class="sc">$</span>layers[[<span class="fu">length</span>(q<span class="sc">$</span>layers)]]<span class="sc">$</span>data<span class="sc">$</span>label</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "A" "B" "C" "D" "E"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>q2 <span class="ot">&lt;-</span> <span class="fu">align_tip_tracks</span>(q, <span class="at">order_by =</span> <span class="st">"abundance"</span>)</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>q2<span class="sc">$</span>layers[[<span class="fu">length</span>(q2<span class="sc">$</span>layers)]]<span class="sc">$</span>data<span class="sc">$</span>label</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "E" "C" "B" "D" "A"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">align_tip_tracks</span>(q, <span class="at">order =</span> <span class="fu">tip_order</span>(p), <span class="at">annotations =</span> <span class="fu">list</span>(ann))<span class="sc">$</span>annotations[[<span class="dv">1</span>]]<span class="sc">$</span>label</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "D" "E" "C" "A" "B"</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-ggtreeClonal-tip-order" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="Tracks and annotations in one tip order">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ggtreeClonal-tip-order-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="14d_ggtreeClonal_files/figure-html/fig-ggtreeClonal-tip-order-1.png" class="img-fluid figure-img" data-fig-scap="Tracks and annotations in one tip order" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggtreeClonal-tip-order-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.15: <strong>Tracks and annotations in one tip order.</strong> The abundance track and the clone-size track read the tips in the order returned by <code>tip_order()</code>, the annotation table is reordered to the same order by <code>align_tip_tracks()</code>, and the tree itself is left as it was.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="tuning-the-layers" class="level2" data-number="19.15">
+<h2 data-number="19.15" class="anchored" data-anchor-id="tuning-the-layers"><span class="header-section-number">19.15</span> Tuning the layers</h2>
+<p>The layers share a small set of arguments that adjust how they are drawn without changing what they compute. <code>nudge</code> moves the event labels of <code>geom_branch_event()</code> outward by a fraction of the x range: in a circular layout the arc between two angles shrinks with the radius, so labels on deep nodes crowd near the centre and a larger <code>nudge</code> buys them room. <code>name</code> sets the legend title of <code>geom_clone_assignment()</code>, <code>geom_clone_shared()</code>, <code>geom_clone_prevalence()</code> and <code>geom_tip_event()</code>, which keeps the two legends of a combined plot apart. A <code>palette</code> given to one of those layers opens a new scale for that layer through <code>ggnewscale</code>, so a layer and the layer added after it can come from different sets of clones without one palette swallowing the other’s values.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>q <span class="ot">&lt;-</span> p_group <span class="sc">+</span></span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_clone_assignment</span>(<span class="at">mode =</span> <span class="st">"ml"</span>, <span class="at">name =</span> <span class="st">"Assigned clone"</span>,</span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>                          <span class="at">palette =</span> <span class="fu">c</span>(<span class="at">cl1 =</span> <span class="st">"#E69F00"</span>, <span class="at">cl2 =</span> <span class="st">"#56B4E9"</span>,</span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>                                      <span class="at">cl3 =</span> <span class="st">"#009E73"</span>)) <span class="sc">+</span></span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_clone_shared</span>(<span class="at">name =</span> <span class="st">"Shared clone"</span>,</span>
+<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a>                      <span class="at">palette =</span> <span class="fu">c</span>(<span class="at">cl1 =</span> <span class="st">"#E69F00"</span>, <span class="at">cl3 =</span> <span class="st">"#009E73"</span>))</span>
+<span id="cb44-7"><a href="#cb44-7" aria-hidden="true" tabindex="-1"></a><span class="fu">vapply</span>(q<span class="sc">$</span>scales<span class="sc">$</span>scales, <span class="cf">function</span>(s) <span class="fu">paste</span>(s<span class="sc">$</span>aesthetics, <span class="at">collapse =</span> <span class="st">"/"</span>),</span>
+<span id="cb44-8"><a href="#cb44-8" aria-hidden="true" tabindex="-1"></a>       <span class="fu">character</span>(<span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "y/ymin/ymax/yend/yintercept/ymin_final/ymax_final/lower/middle/upper/y0"
+[2] "fill_ggnewscale_1"                                                      
+[3] "fill"                                                                   </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-ggtreeClonal-tune" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="Tuning a circular clonal tree">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ggtreeClonal-tune-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="14d_ggtreeClonal_files/figure-html/fig-ggtreeClonal-tune-1.png" class="img-fluid figure-img" data-fig-scap="Tuning a circular clonal tree" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggtreeClonal-tune-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.16: <strong>Tuning a circular clonal tree.</strong> The event labels are pushed outward with <code>nudge</code> so the deep nodes do not crowd, and the two legends carry the titles given by <code>name</code>, one for the clone assigned to each tip and one for the events observed on it.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="summary" class="level2" data-number="19.16">
+<h2 data-number="19.16" class="anchored" data-anchor-id="summary"><span class="header-section-number">19.16</span> Summary</h2>
+<p><code>ggtreeClonal</code> provides clonal-lineage layers on top of the shared <code>ggtree</code> grammar: the clone root and root distance, branch events, discrete state transitions through the <code>ggtree</code> core, clone abundance, clone highlighting and labelling, clone assignment with its posterior uncertainty, clones shared across groups, ancestral-state uncertainty, clone prevalence over time, events beside the tips, multi-modal per-tip tracks, and layers drawn alongside the tree tips for arbitrary per-tip metrics. Because the layers compose with ordinary ggplot2 layers and with other extension packages, a clonal lineage tree can be annotated with the same grammar used for any other treedata object. Tree tables are read and written with <code>treeio::read.treetable()</code> and <code>treeio::write.treetable()</code>, and clone annotation tables with <code>read_clonal()</code> and <code>write_clonal()</code>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Package vignette
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The full <code>ggtreeClonal</code> reference and further examples are in the package vignette (<code>vignette("ggtreeClonal")</code>); the shared tree data model and generic tree layers are described in earlier chapters of this book.</p>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./14c_ggtreeEpi.html" class="pagination-link" aria-label="Visualizing Temporal, Geographic and Epidemiological Data with ggtreeEpi">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Visualizing Temporal, Geographic and Epidemiological Data with ggtreeEpi</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./15_ggmsa.html" class="pagination-link" aria-label="Visualizing Multiple Sequence Alignments with ggmsa">
+        <span class="nav-page-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Visualizing Multiple Sequence Alignments with ggmsa</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/YuLab-SMU/treedata-book/edit/main/14d_ggtreeClonal.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/YuLab-SMU/treedata-book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/YuLab-SMU/treedata-book/blob/main/14d_ggtreeClonal.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div></div></footer></body></html>

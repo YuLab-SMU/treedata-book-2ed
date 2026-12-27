@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Master ggtree package suite to handle tree with data.">
+
+<title>17&nbsp; Visualizing Phylomorphospace with ggtreeSpace – Data Integration, Manipulation and Visualization of Phylogenetic Trees</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./14c_ggtreeEpi.html" rel="next">
+<link href="./14a_ggtreeDendro.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link href="site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<link href="site_libs/girafe-css-0.9.7/girafe.css" rel="stylesheet">
+<script src="site_libs/girafe-binding-0.9.9/girafe.js"></script>
+<link href="site_libs/liberation-sans-0.6.1/css/liberation-sans.css" rel="stylesheet">
+<link href="site_libs/liberation-serif-0.6.1/css/liberation-serif.css" rel="stylesheet">
+<link href="site_libs/liberation-mono-0.6.1/css/liberation-mono.css" rel="stylesheet">
+
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./14_ggtree_exts.html">Part III: Extensions</a></li><li class="breadcrumb-item"><a href="./14b_ggtreeSpace.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Visualizing Phylomorphospace with ggtreeSpace</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Data Integration, Manipulation and Visualization of Phylogenetic Trees</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/YuLab-SMU/treedata-book" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./00_author.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About the Author</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I: The ggtree ecosystem and tree data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01_trees_and_tree_like_structures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Trees and Tree-like Structures</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02_treeio_importing_tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Importing Tree with Data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04_treeio_exporting_tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Exporting tree with data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03_tidytree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Manipulating Tree with Data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05_seqmagick.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Sequence Data with seqmagick</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II: Layout, visualization and core tree objects</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05a_treelayout.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Tree Layout with treelayout</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06_ggtree_layouts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Tree Visualization: Layouts and Components</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07_ggtree_aesthetics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Tree Aesthetics: Color, Scale, and Theme</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09_ggtree_annotation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Tree Annotation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10_ggtree_manipulation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Visual Exploration of Trees</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11_ggtree_tree_with_data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Plotting tree with data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12_ggtree_with_silhouette.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Annotating Trees with Images and Sub-plots</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13_interactive_ggtree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Interactive <code>ggtree</code></span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08_ggtree_tree_objects.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Tree and Tree-like Objects in R</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III: Extensions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14_ggtree_exts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">ggtreeExtra for Presenting Data on a Circular Layout</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14a_ggtreeDendro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Dendrograms and Decision Trees</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14b_ggtreeSpace.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Visualizing Phylomorphospace with ggtreeSpace</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14c_ggtreeEpi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Visualizing Temporal, Geographic and Epidemiological Data with ggtreeEpi</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14d_ggtreeClonal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Visualizing Clonal Lineage Trees with ggtreeClonal</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15_ggmsa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Visualizing Multiple Sequence Alignments with ggmsa</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./16_ggtree_exts-others.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Other ggtree Extensions and Domain Packages</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV: Utilities and gallery</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./17_ggtree_utilities.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">ggtree Utilities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./18_ggtree_gallery.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Gallery of Reproducible Examples</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Appendix</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./A-app-faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Frequently Asked Questions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./A-app-tools.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Related Tools</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./A-app-fig-tab.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Figures and Tables</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./B-references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#basic-phylomorphospace" id="toc-basic-phylomorphospace" class="nav-link active" data-scroll-target="#basic-phylomorphospace"><span class="header-section-number">17.1</span> Basic phylomorphospace</a></li>
+  <li><a href="#embedding-a-tree-in-any-two-dimensional-space" id="toc-embedding-a-tree-in-any-two-dimensional-space" class="nav-link" data-scroll-target="#embedding-a-tree-in-any-two-dimensional-space"><span class="header-section-number">17.2</span> Embedding a tree in any two-dimensional space</a></li>
+  <li><a href="#phylomorphospace-as-a-layer" id="toc-phylomorphospace-as-a-layer" class="nav-link" data-scroll-target="#phylomorphospace-as-a-layer"><span class="header-section-number">17.3</span> Phylomorphospace as a layer</a></li>
+  <li><a href="#trait-landscapes-and-point-density" id="toc-trait-landscapes-and-point-density" class="nav-link" data-scroll-target="#trait-landscapes-and-point-density"><span class="header-section-number">17.4</span> Trait landscapes and point density</a></li>
+  <li><a href="#pca-and-pcoa-projections" id="toc-pca-and-pcoa-projections" class="nav-link" data-scroll-target="#pca-and-pcoa-projections"><span class="header-section-number">17.5</span> PCA and PCoA projections</a></li>
+  <li><a href="#ancestral-state-uncertainty" id="toc-ancestral-state-uncertainty" class="nav-link" data-scroll-target="#ancestral-state-uncertainty"><span class="header-section-number">17.6</span> Ancestral-state uncertainty</a></li>
+  <li><a href="#phylogenetic-scatterplot-matrix" id="toc-phylogenetic-scatterplot-matrix" class="nav-link" data-scroll-target="#phylogenetic-scatterplot-matrix"><span class="header-section-number">17.7</span> Phylogenetic scatterplot matrix</a></li>
+  <li><a href="#interactive-exploration-with-ggiraph" id="toc-interactive-exploration-with-ggiraph" class="nav-link" data-scroll-target="#interactive-exploration-with-ggiraph"><span class="header-section-number">17.8</span> Interactive exploration with ggiraph</a></li>
+  <li><a href="#tree-on-a-spatial-or-tissue-image" id="toc-tree-on-a-spatial-or-tissue-image" class="nav-link" data-scroll-target="#tree-on-a-spatial-or-tissue-image"><span class="header-section-number">17.9</span> Tree on a spatial or tissue image</a></li>
+  <li><a href="#geographic-phylogeography" id="toc-geographic-phylogeography" class="nav-link" data-scroll-target="#geographic-phylogeography"><span class="header-section-number">17.10</span> Geographic phylogeography</a></li>
+  <li><a href="#lineage-tree-on-a-single-cell-embedding" id="toc-lineage-tree-on-a-single-cell-embedding" class="nav-link" data-scroll-target="#lineage-tree-on-a-single-cell-embedding"><span class="header-section-number">17.11</span> Lineage tree on a single-cell embedding</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/YuLab-SMU/treedata-book/edit/main/14b_ggtreeSpace.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/YuLab-SMU/treedata-book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/YuLab-SMU/treedata-book/blob/main/14b_ggtreeSpace.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./14_ggtree_exts.html">Part III: Extensions</a></li><li class="breadcrumb-item"><a href="./14b_ggtreeSpace.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Visualizing Phylomorphospace with ggtreeSpace</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-ggtreeSpace" class="quarto-section-identifier"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Visualizing Phylomorphospace with ggtreeSpace</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div style="page-break-after: always;"></div>
+<p>The <a href="https://bioconductor.org/packages/ggtreeSpace"><strong>ggtreeSpace</strong></a> package extends <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> for phylomorphospace visualization. A phylomorphospace places the nodes of a phylogenetic tree in a two-dimensional trait space, so that branches trace evolutionary changes in morphology or ecology. <code>ggtreeSpace</code> keeps the same grammar as <code>ggtree</code>: trait coordinates are stored in the tree data, the result is an ordinary <code>ggtree</code> object, and standard layers such as <code>geom_tippoint()</code>, <code>geom_tiplab()</code> and <code>%&lt;+%</code> work as usual.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Scope of this chapter
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This chapter covers placing a tree in a two-dimensional space: trait-space phylomorphospaces, trees embedded in maps, images or single-cell embeddings, trait landscapes and point density, PCA/PCoA projections, ancestral-state uncertainty, the phylogenetic scatterplot matrix, and interactive exploration. The analysis that produces the coordinates — trait reconstruction, ordination or embedding — is used as input; <code>ggtreeSpace</code> reconstructs ancestral traits when only tip values are supplied and otherwise displays what it is given. The full function reference is in the <code>ggtreeSpace</code> vignette.</p>
+</div>
+</div>
+<section id="basic-phylomorphospace" class="level2" data-number="17.1">
+<h2 data-number="17.1" class="anchored" data-anchor-id="basic-phylomorphospace"><span class="header-section-number">17.1</span> Basic phylomorphospace</h2>
+<p>The <code>ggtreespace()</code> function accepts a tree and a two-column trait matrix or data frame. When the trait data provides one row per tip, ancestral traits are reconstructed for internal nodes with <code>phytools::fastAnc()</code>; when it provides one row per node, the values are used directly. A vector of two column names can also be used with a <code>treedata</code> object.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>tr <span class="ot">&lt;-</span> <span class="fu">rtree</span>(<span class="dv">15</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>td <span class="ot">&lt;-</span> <span class="fu">fastBM</span>(tr, <span class="at">nsim =</span> <span class="dv">2</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggtreespace</span>(tr, td) <span class="sc">+</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tippoint</span>(<span class="at">size =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-ggtreeSpace-basic" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="Basic phylomorphospace">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ggtreeSpace-basic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="14b_ggtreeSpace_files/figure-html/fig-ggtreeSpace-basic-1.png" class="img-fluid figure-img" data-fig-scap="Basic phylomorphospace" width="576">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggtreeSpace-basic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.1: <strong>Basic phylomorphospace.</strong> The tree is drawn in the space of two simulated traits. Tip points are added with the standard <code>geom_tippoint()</code> layer.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="embedding-a-tree-in-any-two-dimensional-space" class="level2" data-number="17.2">
+<h2 data-number="17.2" class="anchored" data-anchor-id="embedding-a-tree-in-any-two-dimensional-space"><span class="header-section-number">17.2</span> Embedding a tree in any two-dimensional space</h2>
+<p>Because <code>ggtreespace()</code> only puts the trait coordinates into the standard <code>x</code>/<code>y</code> columns of the tree data, the same idea works directly with pure <code>ggtree()</code> syntax. If a tree carries two coordinate columns (for example, longitude and latitude, UMAP coordinates, or pixel coordinates), map them to <code>x</code> and <code>y</code> in <code>geom_tree()</code>. No custom layout function is needed; the <code>layout = "slanted"</code> setting draws straight segments between parent and child coordinates.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>trd <span class="ot">&lt;-</span> <span class="fu">fortify</span>(tr)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>trd<span class="sc">$</span>lon <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="fu">nrow</span>(trd), <span class="dv">100</span>, <span class="dv">120</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>trd<span class="sc">$</span>lat <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="fu">nrow</span>(trd), <span class="dv">20</span>, <span class="dv">30</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(trd, <span class="fu">aes</span>(<span class="at">x =</span> lon, <span class="at">y =</span> lat)) <span class="sc">+</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tree</span>(<span class="fu">aes</span>(<span class="at">x =</span> lon, <span class="at">y =</span> lat), <span class="at">layout =</span> <span class="st">"slanted"</span>) <span class="sc">+</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tippoint</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-ggtreeSpace-embed" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="Tree embedded in an arbitrary two-dimensional space">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ggtreeSpace-embed-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="14b_ggtreeSpace_files/figure-html/fig-ggtreeSpace-embed-1.png" class="img-fluid figure-img" data-fig-scap="Tree embedded in an arbitrary two-dimensional space" width="576">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggtreeSpace-embed-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.2: <strong>Tree embedded in an arbitrary two-dimensional space.</strong> Coordinate columns are attached to the tree data and mapped directly through <code>geom_tree(aes(x = ..., y = ...), layout = "slanted")</code>.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>The same syntax can be used to overlay a tree on a geographic map, a tissue image, a single-cell embedding, or any other two-dimensional coordinate system.</p>
+</section>
+<section id="phylomorphospace-as-a-layer" class="level2" data-number="17.3">
+<h2 data-number="17.3" class="anchored" data-anchor-id="phylomorphospace-as-a-layer"><span class="header-section-number">17.3</span> Phylomorphospace as a layer</h2>
+<p>To add a phylomorphospace to an existing <code>ggplot</code> object instead of starting from a <code>ggtree</code> plot, use <code>geom_treespace()</code>, which returns a standard <code>geom_tree()</code> layer.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_treespace</span>(tr, td) <span class="sc">+</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_treespace</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="14b_ggtreeSpace_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="trait-landscapes-and-point-density" class="level2" data-number="17.4">
+<h2 data-number="17.4" class="anchored" data-anchor-id="trait-landscapes-and-point-density"><span class="header-section-number">17.4</span> Trait landscapes and point density</h2>
+<p>The <code>geom_tscontour()</code> layer interpolates a trait over the morphospace and draws filled contours, which is useful for showing a trait surface or an environmental gradient across the space. The older name <code>geom_tsheatmap()</code> is kept as a deprecated alias.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>tdex <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">z =</span> <span class="fu">fastBM</span>(tr, <span class="at">nsim =</span> <span class="dv">1</span>, <span class="at">bounds =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="cn">Inf</span>)),</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">node =</span> <span class="fu">seq_len</span>(<span class="fu">Ntip</span>(tr))</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu">ggtreespace</span>(tr, td) <span class="sc">%&lt;+%</span> tdex <span class="sc">+</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tippoint</span>() <span class="sc">+</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tscontour</span>(<span class="at">trait =</span> <span class="st">"z"</span>, <span class="at">resolution =</span> <span class="fl">0.05</span>, <span class="at">bins =</span> <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: Removed 3573 rows containing non-finite outside the scale range
+(`stat_contour_filled()`).</code></pre>
+</div>
+<div class="cell-output-display">
+<div id="fig-ggtreeSpace-contour" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="Trait contour in phylomorphospace">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ggtreeSpace-contour-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="14b_ggtreeSpace_files/figure-html/fig-ggtreeSpace-contour-1.png" class="img-fluid figure-img" data-fig-scap="Trait contour in phylomorphospace" width="576">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggtreeSpace-contour-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.3: <strong>Trait contour in phylomorphospace.</strong> The trait <code>z</code> is interpolated over the morphospace and displayed with filled contours.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>For the density of observed tips in trait space, use <code>geom_tsdensity()</code>, a standard <code>geom_density_2d_filled()</code> layer. Filtering with <code>isTip</code> keeps only observed tips rather than internal estimates.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggtreespace</span>(tr, td) <span class="sc">+</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tsdensity</span>(<span class="at">data =</span> <span class="cf">function</span>(d) d[d<span class="sc">$</span>isTip, ]) <span class="sc">+</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tippoint</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-ggtreeSpace-density" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="Tip density in phylomorphospace">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ggtreeSpace-density-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="14b_ggtreeSpace_files/figure-html/fig-ggtreeSpace-density-1.png" class="img-fluid figure-img" data-fig-scap="Tip density in phylomorphospace" width="576">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggtreeSpace-density-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.4: <strong>Tip density in phylomorphospace.</strong> Filled density contours show where observed tips concentrate in the two-trait space.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="pca-and-pcoa-projections" class="level2" data-number="17.5">
+<h2 data-number="17.5" class="anchored" data-anchor-id="pca-and-pcoa-projections"><span class="header-section-number">17.5</span> PCA and PCoA projections</h2>
+<p>Multivariate trait data can be projected to two dimensions before plotting. <code>ggtreespace()</code> accepts <code>prcomp()</code> and <code>princomp()</code> objects directly and labels the axes with the percentage of variance explained. Alternatively, any two-column score matrix with rownames matching the tree tip labels can be supplied.</p>
+<p><code>tidydr::dr()</code> provides a uniform interface to many dimensionality reduction methods. <code>ggtreespace()</code> accepts the resulting <code>DrResult</code> object directly, using its first two dimensions; the axis labels use the method name and, when <code>eigenvalue_type</code> is known, the percentage of variance explained.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>traits <span class="ot">&lt;-</span> <span class="fu">fastBM</span>(tr, <span class="at">nsim =</span> <span class="dv">5</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>pca <span class="ot">&lt;-</span> <span class="fu">prcomp</span>(traits, <span class="at">scale. =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggtreespace</span>(tr, pca) <span class="sc">+</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tippoint</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-ggtreeSpace-pca" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="Phylomorphospace of PCA scores">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ggtreeSpace-pca-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="14b_ggtreeSpace_files/figure-html/fig-ggtreeSpace-pca-1.png" class="img-fluid figure-img" data-fig-scap="Phylomorphospace of PCA scores" width="576">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggtreeSpace-pca-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.5: <strong>Phylomorphospace of PCA scores.</strong> The first two principal components summarize five simulated traits, and the axis labels report the variance explained.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>For PCoA or MDS, use <code>tidydr::dr()</code> or the first two axes of the score matrix:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggtreespace</span>(tr, tidydr<span class="sc">::</span><span class="fu">dr</span>(traits, stats<span class="sc">::</span>princomp)) <span class="sc">+</span> <span class="fu">geom_tippoint</span>()</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggtreespace</span>(tr, tidydr<span class="sc">::</span><span class="fu">dr</span>(<span class="fu">dist</span>(traits), ape<span class="sc">::</span>pcoa)) <span class="sc">+</span> <span class="fu">geom_tippoint</span>()</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>scores <span class="ot">&lt;-</span> <span class="fu">cmdscale</span>(<span class="fu">dist</span>(traits), <span class="at">k =</span> <span class="dv">2</span>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(scores) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"PCoA1"</span>, <span class="st">"PCoA2"</span>)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="fu">ggtreespace</span>(tr, scores) <span class="sc">+</span> <span class="fu">geom_tippoint</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="ancestral-state-uncertainty" class="level2" data-number="17.6">
+<h2 data-number="17.6" class="anchored" data-anchor-id="ancestral-state-uncertainty"><span class="header-section-number">17.6</span> Ancestral-state uncertainty</h2>
+<p>The coordinate of an internal node is an estimate. With <code>ci = TRUE</code>, <code>ggtreespace()</code> calls <code>phytools::fastAnc(..., vars = TRUE, CI = TRUE)</code> for each trait and adds horizontal and vertical error bars for the 95% confidence intervals. The bounds are also stored in the plot data as <code>xmin</code>, <code>xmax</code>, <code>ymin</code> and <code>ymax</code>, so they can be reused or restyled with standard <code>ggplot2</code> layers. The tips have no uncertainty here because their trait values are observed.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggtreespace</span>(tr, td, <span class="at">ci =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tippoint</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-ggtreeSpace-ci" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="Ancestral estimates with confidence intervals">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ggtreeSpace-ci-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="14b_ggtreeSpace_files/figure-html/fig-ggtreeSpace-ci-1.png" class="img-fluid figure-img" data-fig-scap="Ancestral estimates with confidence intervals" width="576">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggtreeSpace-ci-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.6: <strong>Ancestral estimates with confidence intervals.</strong> Setting <code>ci = TRUE</code> adds horizontal and vertical error bars showing the 95% confidence intervals of the reconstructed internal-node coordinates.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="phylogenetic-scatterplot-matrix" class="level2" data-number="17.7">
+<h2 data-number="17.7" class="anchored" data-anchor-id="phylogenetic-scatterplot-matrix"><span class="header-section-number">17.7</span> Phylogenetic scatterplot matrix</h2>
+<p>For multiple traits, <code>phylospm()</code> summarizes all pairwise phylomorphospaces in one matrix. The diagonal, upper and lower panels can be configured independently with <code>diag</code>, <code>upper</code> and <code>lower</code>. Here the diagonal shows trait histograms, the upper triangle shows correlations, and the lower triangle shows phylomorphospaces.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>tr_spm <span class="ot">&lt;-</span> <span class="fu">rtree</span>(<span class="dv">10</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>td_spm <span class="ot">&lt;-</span> <span class="fu">fastBM</span>(tr_spm, <span class="at">nsim =</span> <span class="dv">4</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">phylospm</span>(tr_spm, td_spm,</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">diag =</span> <span class="st">"histogram"</span>,</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">upper =</span> <span class="st">"cor"</span>,</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">lower =</span> <span class="st">"treespace"</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Preparing phylogenetic scatterplot matrix, please wait...</code></pre>
+</div>
+<div class="cell-output-display">
+<div id="fig-ggtreeSpace-phylospm" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="Phylogenetic scatterplot matrix">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ggtreeSpace-phylospm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="14b_ggtreeSpace_files/figure-html/fig-ggtreeSpace-phylospm-1.png" class="img-fluid figure-img" data-fig-scap="Phylogenetic scatterplot matrix" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggtreeSpace-phylospm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.7: <strong>Phylogenetic scatterplot matrix.</strong> Pairwise phylomorphospaces are placed below the diagonal, correlations above it, and trait histograms on the diagonal.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Tree-associated tip data can be used to colour points in the phylomorphospace panels by supplying <code>mapping</code>. Data can be attached to the tree with <code>tidytree::full_join()</code> (or used in a <code>ggtreespace()</code> workflow with <code>%&lt;+%</code>).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>tip_data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">node =</span> <span class="fu">seq_len</span>(<span class="fu">Ntip</span>(tr_spm)),</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">group =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>), <span class="at">each =</span> <span class="dv">5</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>tr_grouped <span class="ot">&lt;-</span> tidytree<span class="sc">::</span><span class="fu">full_join</span>(tr_spm, tip_data, <span class="at">by =</span> <span class="st">"node"</span>)</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="fu">phylospm</span>(tr_grouped, td_spm,</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">diag =</span> <span class="st">"density"</span>,</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">upper =</span> <span class="st">"cor"</span>,</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">lower =</span> <span class="st">"treespace"</span>,</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">mapping =</span> <span class="fu">aes</span>(<span class="at">color =</span> group)</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Preparing phylogenetic scatterplot matrix, please wait...</code></pre>
+</div>
+<div class="cell-output-display">
+<div id="fig-ggtreeSpace-phylospm-group" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="Grouped phylogenetic scatterplot matrix">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ggtreeSpace-phylospm-group-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="14b_ggtreeSpace_files/figure-html/fig-ggtreeSpace-phylospm-group-1.png" class="img-fluid figure-img" data-fig-scap="Grouped phylogenetic scatterplot matrix" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggtreeSpace-phylospm-group-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.8: <strong>Grouped phylogenetic scatterplot matrix.</strong> Tips are coloured by a group attached to the tree data.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>The <code>facet</code> argument forwards a faceting specification to <code>ggplot2::facet_wrap()</code> in the panels. It is most useful with non-tree panels such as density and correlation panels:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">phylospm</span>(tr_grouped, td_spm,</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">diag =</span> <span class="st">"density"</span>,</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">upper =</span> <span class="st">"cor"</span>,</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">lower =</span> <span class="st">"none"</span>,</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">facet =</span> <span class="sc">~</span> group</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Preparing phylogenetic scatterplot matrix, please wait...</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="14b_ggtreeSpace_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="interactive-exploration-with-ggiraph" class="level2" data-number="17.8">
+<h2 data-number="17.8" class="anchored" data-anchor-id="interactive-exploration-with-ggiraph"><span class="header-section-number">17.8</span> Interactive exploration with ggiraph</h2>
+<p><code>ggtreespace()</code> returns a <code>ggtree</code> object and therefore inherits ggtree’s ggiraph-based interactive mode. Map <code>tooltip</code> and <code>data_id</code> in <code>mapping</code>, turn interactive mode on, and print the plot as an HTML widget. Call <code>ggtree_unset_interactive()</code> before exporting a static figure.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggtree_set_interactive</span>()</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>p_int <span class="ot">&lt;-</span> <span class="fu">ggtreespace</span>(</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    tr, td,</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">mapping =</span> <span class="fu">aes</span>(<span class="at">tooltip =</span> node, <span class="at">data_id =</span> node)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>p_int</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="girafe html-widget html-fill-item" id="htmlwidget-c6e12f4c52b7f36e26c3" style="width:100%;height:338px;"></div>
+<script type="application/json" data-for="htmlwidget-c6e12f4c52b7f36e26c3">{"x":{"html":"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' class='ggiraph-svg' role='graphics-document' id='svg_fbfc52d82635d988' viewBox='0 0 504 504'>\n <defs id='svg_fbfc52d82635d988_defs'>\n  <clipPath id='svg_fbfc52d82635d988_c1'>\n   <rect x='0' y='0' width='504' height='504'/>\n  <\/clipPath>\n  <clipPath id='svg_fbfc52d82635d988_c2'>\n   <rect x='0' y='6.96' width='504' height='490.09'/>\n  <\/clipPath>\n  <clipPath id='svg_fbfc52d82635d988_c3'>\n   <rect x='30.83' y='12.44' width='467.69' height='453.73'/>\n  <\/clipPath>\n <\/defs>\n <g id='svg_fbfc52d82635d988_rootg' class='ggiraph-svg-rootg'>\n  <g clip-path='url(#svg_fbfc52d82635d988_c1)'>\n   <rect x='0' y='0' width='504' height='504' fill='#FFFFFF' fill-opacity='1' stroke='#FFFFFF' stroke-opacity='1' stroke-width='0.75' stroke-linejoin='round' stroke-linecap='round' class='ggiraph-svg-bg'/>\n  <\/g>\n  <g clip-path='url(#svg_fbfc52d82635d988_c2)'>\n   <rect x='0' y='6.96' width='504' height='490.09' fill='#FFFFFF' fill-opacity='1' stroke='none'/>\n  <\/g>\n  <g clip-path='url(#svg_fbfc52d82635d988_c3)'>\n   <polyline points='30.83,427.08 498.52,427.08' fill='none' stroke='#EBEBEB' stroke-opacity='1' stroke-width='0.53' stroke-linejoin='round' stroke-linecap='butt'/>\n   <polyline points='30.83,318.41 498.52,318.41' fill='none' stroke='#EBEBEB' stroke-opacity='1' stroke-width='0.53' stroke-linejoin='round' stroke-linecap='butt'/>\n   <polyline points='30.83,209.73 498.52,209.73' fill='none' stroke='#EBEBEB' stroke-opacity='1' stroke-width='0.53' stroke-linejoin='round' stroke-linecap='butt'/>\n   <polyline points='30.83,101.06 498.52,101.06' fill='none' stroke='#EBEBEB' stroke-opacity='1' stroke-width='0.53' stroke-linejoin='round' stroke-linecap='butt'/>\n   <polyline points='122.84,466.16 122.84,12.44' fill='none' stroke='#EBEBEB' stroke-opacity='1' stroke-width='0.53' stroke-linejoin='round' stroke-linecap='butt'/>\n   <polyline points='231.51,466.16 231.51,12.44' fill='none' stroke='#EBEBEB' stroke-opacity='1' stroke-width='0.53' stroke-linejoin='round' stroke-linecap='butt'/>\n   <polyline points='340.18,466.16 340.18,12.44' fill='none' stroke='#EBEBEB' stroke-opacity='1' stroke-width='0.53' stroke-linejoin='round' stroke-linecap='butt'/>\n   <polyline points='448.85,466.16 448.85,12.44' fill='none' stroke='#EBEBEB' stroke-opacity='1' stroke-width='0.53' stroke-linejoin='round' stroke-linecap='butt'/>\n   <polyline points='30.83,372.74 498.52,372.74' fill='none' stroke='#EBEBEB' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='butt'/>\n   <polyline points='30.83,264.07 498.52,264.07' fill='none' stroke='#EBEBEB' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='butt'/>\n   <polyline points='30.83,155.40 498.52,155.40' fill='none' stroke='#EBEBEB' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='butt'/>\n   <polyline points='30.83,46.73 498.52,46.73' fill='none' stroke='#EBEBEB' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='butt'/>\n   <polyline points='68.50,466.16 68.50,12.44' fill='none' stroke='#EBEBEB' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='butt'/>\n   <polyline points='177.17,466.16 177.17,12.44' fill='none' stroke='#EBEBEB' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='butt'/>\n   <polyline points='285.85,466.16 285.85,12.44' fill='none' stroke='#EBEBEB' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='butt'/>\n   <polyline points='394.52,466.16 394.52,12.44' fill='none' stroke='#EBEBEB' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='butt'/>\n   <line id='svg_fbfc52d82635d988_e1' x1='223.34' y1='239.39' x2='243.97' y2='257.45' stroke='#000000' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='round' title='1' data-id='1'/>\n   <line id='svg_fbfc52d82635d988_e2' x1='223.34' y1='239.39' x2='117.44' y2='33.06' stroke='#000000' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='round' title='2' data-id='2'/>\n   <line id='svg_fbfc52d82635d988_e3' x1='214.58' y1='265.85' x2='155.39' y2='332.65' stroke='#000000' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='round' title='3' data-id='3'/>\n   <line id='svg_fbfc52d82635d988_e4' x1='286.72' y1='342.54' x2='382.29' y2='444.85' stroke='#000000' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='round' title='4' data-id='4'/>\n   <line id='svg_fbfc52d82635d988_e5' x1='286.72' y1='342.54' x2='52.08' y2='297.69' stroke='#000000' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='round' title='5' data-id='5'/>\n   <line id='svg_fbfc52d82635d988_e6' x1='289.41' y1='338.73' x2='321.09' y2='318.89' stroke='#000000' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='round' title='6' data-id='6'/>\n   <line id='svg_fbfc52d82635d988_e7' x1='256.74' y1='239.92' x2='245.73' y2='213.33' stroke='#000000' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='round' title='7' data-id='7'/>\n   <line id='svg_fbfc52d82635d988_e8' x1='256.74' y1='239.92' x2='283.88' y2='256.58' stroke='#000000' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='round' title='8' data-id='8'/>\n   <line id='svg_fbfc52d82635d988_e9' x1='317.94' y1='399.88' x2='338.59' y2='431.91' stroke='#000000' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='round' title='9' data-id='9'/>\n   <line id='svg_fbfc52d82635d988_e10' x1='291.84' y1='380.41' x2='278.07' y2='342.08' stroke='#000000' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='round' title='10' data-id='10'/>\n   <line id='svg_fbfc52d82635d988_e11' x1='291.84' y1='380.41' x2='269.9' y2='380.05' stroke='#000000' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='round' title='11' data-id='11'/>\n   <line id='svg_fbfc52d82635d988_e12' x1='405.64' y1='401.99' x2='477.26' y2='445.54' stroke='#000000' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='round' title='12' data-id='12'/>\n   <line id='svg_fbfc52d82635d988_e13' x1='405.64' y1='401.99' x2='474.46' y2='425.65' stroke='#000000' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='round' title='13' data-id='13'/>\n   <line id='svg_fbfc52d82635d988_e14' x1='394.27' y1='396.12' x2='375.67' y2='383.15' stroke='#000000' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='round' title='14' data-id='14'/>\n   <line id='svg_fbfc52d82635d988_e15' x1='263.53' y1='315.16' x2='194.89' y2='276.59' stroke='#000000' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='round' title='15' data-id='15'/>\n   <line id='svg_fbfc52d82635d988_e16' x1='235.57' y1='276.25' x2='235.57' y2='276.25' stroke='#000000' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='round' title='16' data-id='16'/>\n   <line id='svg_fbfc52d82635d988_e17' x1='235.57' y1='276.25' x2='214.58' y2='265.85' stroke='#000000' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='round' title='17' data-id='17'/>\n   <line id='svg_fbfc52d82635d988_e18' x1='214.58' y1='265.85' x2='223.34' y2='239.39' stroke='#000000' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='round' title='18' data-id='18'/>\n   <line id='svg_fbfc52d82635d988_e19' x1='235.57' y1='276.25' x2='259.97' y2='288.33' stroke='#000000' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='round' title='19' data-id='19'/>\n   <line id='svg_fbfc52d82635d988_e20' x1='259.97' y1='288.33' x2='289.41' y2='338.73' stroke='#000000' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='round' title='20' data-id='20'/>\n   <line id='svg_fbfc52d82635d988_e21' x1='289.41' y1='338.73' x2='286.72' y2='342.54' stroke='#000000' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='round' title='21' data-id='21'/>\n   <line id='svg_fbfc52d82635d988_e22' x1='259.97' y1='288.33' x2='259.43' y2='273.74' stroke='#000000' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='round' title='22' data-id='22'/>\n   <line id='svg_fbfc52d82635d988_e23' x1='259.43' y1='273.74' x2='256.74' y2='239.92' stroke='#000000' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='round' title='23' data-id='23'/>\n   <line id='svg_fbfc52d82635d988_e24' x1='259.43' y1='273.74' x2='263.53' y2='315.16' stroke='#000000' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='round' title='24' data-id='24'/>\n   <line id='svg_fbfc52d82635d988_e25' x1='263.53' y1='315.16' x2='312.33' y2='377.45' stroke='#000000' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='round' title='25' data-id='25'/>\n   <line id='svg_fbfc52d82635d988_e26' x1='312.33' y1='377.45' x2='317.94' y2='399.88' stroke='#000000' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='round' title='26' data-id='26'/>\n   <line id='svg_fbfc52d82635d988_e27' x1='317.94' y1='399.88' x2='291.84' y2='380.41' stroke='#000000' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='round' title='27' data-id='27'/>\n   <line id='svg_fbfc52d82635d988_e28' x1='312.33' y1='377.45' x2='394.27' y2='396.12' stroke='#000000' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='round' title='28' data-id='28'/>\n   <line id='svg_fbfc52d82635d988_e29' x1='394.27' y1='396.12' x2='405.64' y2='401.99' stroke='#000000' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='round' title='29' data-id='29'/>\n  <\/g>\n  <g clip-path='url(#svg_fbfc52d82635d988_c1)'>\n   <polyline points='30.83,466.16 30.83,12.44' fill='none' stroke='#000000' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='butt'/>\n   <polyline points='35.08,19.80 30.83,12.44 26.57,19.80' fill='none' stroke='#000000' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='butt'/>\n   <path d='M 18.460780 373.774093 L 18.460780 373.086593 L 20.609217 373.086593 L 20.609217 373.774093 L 18.460780 373.774093 Z ' fill='#4D4D4D' fill-opacity='1' fill-rule='nonzero' stroke='none'/>\n   <path d='M 21.670545 375.767843 L 21.670545 375.110421 L 23.213123 375.110421 L 23.213123 370.452609 L 21.846717 371.427999 L 21.846717 370.697530 L 23.277577 369.713546 L 23.990858 369.713546 L 23.990858 375.110421 L 25.464686 375.110421 L 25.464686 375.767843 L 21.670545 375.767843 Z ' fill='#4D4D4D' fill-opacity='1' fill-rule='nonzero' stroke='none'/>\n   <path d='M 25.550623 264.067954 L 25.550623 264.067954 L 25.548948 264.239657 L 25.543920 264.405860 L 25.535541 264.566563 L 25.523811 264.721766 L 25.508729 264.871469 L 25.490295 265.015672 L 25.468510 265.154375 L 25.443373 265.287579 L 25.414885 265.415282 L 25.383045 265.537485 L 25.383045 265.537485 L 25.349143 265.653844 L 25.312748 265.765735 L 25.273862 265.873157 L 25.232483 265.976110 L 25.188612 266.074594 L 25.142248 266.168610 L 25.093393 266.258157 L 25.042045 266.343235 L 24.988205 266.423844 L 24.931873 266.499985 L 24.931873 266.499985 L 24.874123 266.570969 L 24.814311 266.637829 L 24.752436 266.700563 L 24.688498 266.759172 L 24.622498 266.813657 L 24.554436 266.864016 L 24.484311 266.910250 L 24.412123 266.952360 L 24.337873 266.990344 L 24.261561 267.024204 L 24.261561 267.024204 L 24.183702 267.054411 L 24.104811 267.081438 L 24.024889 267.105286 L 23.943936 267.125954 L 23.861952 267.143442 L 23.778936 267.157750 L 23.694889 267.168879 L 23.609811 267.176829 L 23.523702 267.181598 L 23.436561 267.183188 L 23.436561 267.183188 L 23.348647 267.181598 L 23.261936 267.176829 L 23.176428 267.168879 L 23.092123 267.157750 L 23.009022 267.143442 L 22.927123 267.125954 L 22.846428 267.105286 L 22.766936 267.081438 L 22.688647 267.054411 L 22.611561 267.024204 L 22.611561 267.024204 L 22.536065 266.990344 L 22.462545 266.952360 L 22.391002 266.910250 L 22.321436 266.864016 L 22.253846 266.813657 L 22.188233 266.759172 L 22.124596 266.700563 L 22.062936 266.637829 L 22.003252 266.570969 L 21.945545 266.499985 L 21.945545 266.499985 L 21.890846 266.424661 L 21.838467 266.344782 L 21.788409 266.260348 L 21.740670 266.171360 L 21.695252 266.077817 L 21.652155 265.979719 L 21.611377 265.877067 L 21.572920 265.769860 L 21.536784 265.658098 L 21.502967 265.541782 L 21.502967 265.541782 L 21.472760 265.419536 L 21.445733 265.291704 L 21.421885 265.158286 L 21.401217 265.019282 L 21.383729 264.874692 L 21.369420 264.724516 L 21.358291 264.568754 L 21.350342 264.407407 L 21.345573 264.240473 L 21.343983 264.067954 L 21.343983 264.067954 L 21.345573 263.888086 L 21.350342 263.714579 L 21.358291 263.547430 L 21.369420 263.386641 L 21.383729 263.232211 L 21.401217 263.084141 L 21.421885 262.942430 L 21.445733 262.807079 L 21.472760 262.678086 L 21.502967 262.555454 L 21.502967 262.555454 L 21.536827 262.437590 L 21.573092 262.324625 L 21.611764 262.216559 L 21.652842 262.113391 L 21.696327 262.015122 L 21.742217 261.921750 L 21.790514 261.833278 L 21.841217 261.749704 L 21.894327 261.671028 L 21.949842 261.597250 L 21.949842 261.597250 L 22.007592 261.528071 L 22.067405 261.463188 L 22.129280 261.402602 L 22.193217 261.346313 L 22.259217 261.294321 L 22.327280 261.246625 L 22.397405 261.203227 L 22.469592 261.164125 L 22.543842 261.129321 L 22.620155 261.098813 L 22.620155 261.098813 L 22.698186 261.071055 L 22.777592 261.046219 L 22.858373 261.024305 L 22.940530 261.005313 L 23.024061 260.989243 L 23.108967 260.976094 L 23.195248 260.965868 L 23.282905 260.958563 L 23.371936 260.954180 L 23.462342 260.952719 L 23.462342 260.952719 L 23.548580 260.954180 L 23.633702 260.958563 L 23.717705 260.965868 L 23.800592 260.976094 L 23.882362 260.989243 L 23.963014 261.005313 L 24.042549 261.024305 L 24.120967 261.046219 L 24.198268 261.071055 L 24.274452 261.098813 L 24.274452 261.098813 L 24.349948 261.129321 L 24.423467 261.164125 L 24.495010 261.203227 L 24.564577 261.246625 L 24.632166 261.294321 L 24.697780 261.346313 L 24.761416 261.402602 L 24.823077 261.463188 L 24.882760 261.528071 L 24.940467 261.597250 L 24.940467 261.597250 L 24.995983 261.671028 L 25.049092 261.749704 L 25.099795 261.833278 L 25.148092 261.921750 L 25.193983 262.015122 L 25.237467 262.113391 L 25.278545 262.216559 L 25.317217 262.324625 L 25.353483 262.437590 L 25.387342 262.555454 L 25.387342 262.555454 L 25.418366 262.678086 L 25.446123 262.807079 L 25.470616 262.942430 L 25.491842 263.084141 L 25.509803 263.232211 L 25.524498 263.386641 L 25.535928 263.547430 L 25.544092 263.714579 L 25.548991 263.888086 L 25.550623 264.067954 Z M 24.764295 264.067954 L 24.764295 264.067954 L 24.763436 263.926028 L 24.760858 263.789000 L 24.756561 263.656872 L 24.750545 263.529641 L 24.742811 263.407309 L 24.733358 263.289875 L 24.722186 263.177340 L 24.709295 263.069704 L 24.694686 262.966965 L 24.678358 262.869125 L 24.678358 262.869125 L 24.660354 262.774852 L 24.640717 262.684532 L 24.619448 262.598165 L 24.596545 262.515750 L 24.572010 262.437290 L 24.545842 262.362782 L 24.518041 262.292227 L 24.488608 262.225625 L 24.457541 262.162977 L 24.424842 262.104282 L 24.424842 262.104282 L 24.390553 262.048422 L 24.354717 261.996000 L 24.317334 261.947016 L 24.278405 261.901469 L 24.237928 261.859360 L 24.195905 261.820688 L 24.152334 261.785454 L 24.107217 261.753657 L 24.060553 261.725297 L 24.012342 261.700375 L 24.012342 261.700375 L 23.963530 261.677516 L 23.913342 261.657063 L 23.861780 261.639016 L 23.808842 261.623375 L 23.754530 261.610141 L 23.698842 261.599313 L 23.641780 261.590891 L 23.583342 261.584875 L 23.523530 261.581266 L 23.462342 261.580063 L 23.462342 261.580063 L 23.397803 261.581266 L 23.334811 261.584875 L 23.273366 261.590891 L 23.213467 261.599313 L 23.155116 261.610141 L 23.098311 261.623375 L 23.043053 261.639016 L 22.989342 261.657063 L 22.937178 261.677516 L 22.886561 261.700375 L 22.886561 261.700375 L 22.837491 261.726114 L 22.789967 261.755204 L 22.743991 261.787645 L 22.699561 261.823438 L 22.656678 261.862583 L 22.615342 261.905079 L 22.575553 261.950926 L 22.537311 262.000125 L 22.500616 262.052676 L 22.465467 262.108579 L 22.465467 262.108579 L 22.432768 262.167274 L 22.401702 262.229922 L 22.372268 262.296524 L 22.344467 262.367079 L 22.318299 262.441586 L 22.293764 262.520047 L 22.270862 262.602461 L 22.249592 262.688829 L 22.229955 262.779149 L 22.211952 262.873422 L 22.211952 262.873422 L 22.195623 262.971219 L 22.181014 263.073829 L 22.168123 263.181250 L 22.156952 263.293485 L 22.147498 263.410532 L 22.139764 263.532391 L 22.133748 263.659063 L 22.129452 263.790547 L 22.126873 263.926844 L 22.126014 264.067954 L 22.126014 264.067954 L 22.126873 264.204981 L 22.129452 264.337625 L 22.133748 264.465887 L 22.139764 264.589766 L 22.147498 264.709262 L 22.156952 264.824375 L 22.168123 264.935106 L 22.181014 265.041454 L 22.195623 265.143418 L 22.211952 265.241000 L 22.211952 265.241000 L 22.230772 265.334543 L 22.251139 265.424391 L 22.273053 265.510543 L 22.296514 265.593000 L 22.321522 265.671762 L 22.348077 265.746829 L 22.376178 265.818200 L 22.405827 265.885875 L 22.437022 265.949856 L 22.469764 266.010141 L 22.469764 266.010141 L 22.504869 266.066129 L 22.541436 266.118938 L 22.579463 266.168567 L 22.618952 266.215016 L 22.659901 266.258286 L 22.702311 266.298375 L 22.746182 266.335286 L 22.791514 266.369016 L 22.838307 266.399567 L 22.886561 266.426938 L 22.886561 266.426938 L 22.936233 266.450614 L 22.987280 266.471797 L 23.039702 266.490489 L 23.093498 266.506688 L 23.148670 266.520395 L 23.205217 266.531610 L 23.263139 266.540333 L 23.322436 266.546563 L 23.383108 266.550301 L 23.445155 266.551547 L 23.445155 266.551547 L 23.505569 266.550301 L 23.564780 266.546563 L 23.622787 266.540333 L 23.679592 266.531610 L 23.735194 266.520395 L 23.789592 266.506688 L 23.842787 266.490489 L 23.894780 266.471797 L 23.945569 266.450614 L 23.995155 266.426938 L 23.995155 266.426938 L 24.043366 266.399567 L 24.090030 266.369016 L 24.135147 266.335286 L 24.178717 266.298375 L 24.220741 266.258286 L 24.261217 266.215016 L 24.300147 266.168567 L 24.337530 266.118938 L 24.373366 266.066129 L 24.407655 266.010141 L 24.407655 266.010141 L 24.441213 265.949856 L 24.473139 265.885875 L 24.503432 265.818200 L 24.532092 265.746829 L 24.559119 265.671762 L 24.584514 265.593000 L 24.608276 265.510543 L 24.630405 265.424391 L 24.650901 265.334543 L 24.669764 265.241000 L 24.669764 265.241000 L 24.687725 265.143418 L 24.703795 265.041454 L 24.717975 264.935106 L 24.730264 264.824375 L 24.740662 264.709262 L 24.749170 264.589766 L 24.755787 264.465887 L 24.760514 264.337625 L 24.763350 264.204981 L 24.764295 264.067954 Z ' fill='#4D4D4D' fill-opacity='1' fill-rule='nonzero' stroke='none'/>\n   <path d='M 21.670545 158.426658 L 21.670545 157.769236 L 23.213123 157.769236 L 23.213123 153.111424 L 21.846717 154.086814 L 21.846717 153.356346 L 23.277577 152.372361 L 23.990858 152.372361 L 23.990858 157.769236 L 25.464686 157.769236 L 25.464686 158.426658 L 21.670545 158.426658 Z ' fill='#4D4D4D' fill-opacity='1' fill-rule='nonzero' stroke='none'/>\n   <path d='M 21.442811 49.756066 L 21.442811 49.210363 L 21.442811 49.210363 L 21.487584 49.111019 L 21.534248 49.014081 L 21.582803 48.919550 L 21.633248 48.827425 L 21.685584 48.737706 L 21.739811 48.650394 L 21.795928 48.565488 L 21.853936 48.482988 L 21.913834 48.402894 L 21.975623 48.325206 L 21.975623 48.325206 L 22.039518 48.248636 L 22.104014 48.173613 L 22.169112 48.100136 L 22.234811 48.028206 L 22.301112 47.957823 L 22.368014 47.888988 L 22.435518 47.821698 L 22.503623 47.755956 L 22.572330 47.691761 L 22.641639 47.629113 L 22.641639 47.629113 L 22.711162 47.566851 L 22.780514 47.505534 L 22.849694 47.445163 L 22.918702 47.385738 L 22.987537 47.327257 L 23.056202 47.269722 L 23.124694 47.213132 L 23.193014 47.157488 L 23.261162 47.102788 L 23.329139 47.049034 L 23.329139 47.049034 L 23.397202 46.995753 L 23.463889 46.942472 L 23.529202 46.889191 L 23.593139 46.835909 L 23.655702 46.782628 L 23.716889 46.729347 L 23.776702 46.676066 L 23.835139 46.622784 L 23.892202 46.569503 L 23.947889 46.516222 L 23.947889 46.516222 L 24.001815 46.462683 L 24.053592 46.408628 L 24.103221 46.354058 L 24.150702 46.298972 L 24.196034 46.243370 L 24.239217 46.187253 L 24.280252 46.130620 L 24.319139 46.073472 L 24.355877 46.015808 L 24.390467 45.957628 L 24.390467 45.957628 L 24.423123 45.898417 L 24.452342 45.837659 L 24.478123 45.775355 L 24.500467 45.711503 L 24.519373 45.646105 L 24.534842 45.579159 L 24.546873 45.510667 L 24.555467 45.440628 L 24.560623 45.369042 L 24.562342 45.295909 L 24.562342 45.295909 L 24.561569 45.244991 L 24.559248 45.195363 L 24.555381 45.147023 L 24.549967 45.099972 L 24.543006 45.054210 L 24.534498 45.009738 L 24.524444 44.966554 L 24.512842 44.924659 L 24.499694 44.884054 L 24.484998 44.844738 L 24.484998 44.844738 L 24.468842 44.805851 L 24.451311 44.768253 L 24.432405 44.731945 L 24.412123 44.696925 L 24.390467 44.663195 L 24.367436 44.630753 L 24.343030 44.599601 L 24.317248 44.569738 L 24.290092 44.541163 L 24.261561 44.513878 L 24.261561 44.513878 L 24.231741 44.487925 L 24.200717 44.463347 L 24.168491 44.440144 L 24.135061 44.418316 L 24.100428 44.397863 L 24.064592 44.378784 L 24.027553 44.361081 L 23.989311 44.344753 L 23.949866 44.329800 L 23.909217 44.316222 L 23.909217 44.316222 L 23.868354 44.303159 L 23.826545 44.291472 L 23.783791 44.281159 L 23.740092 44.272222 L 23.695448 44.264659 L 23.649858 44.258472 L 23.603323 44.253659 L 23.555842 44.250222 L 23.507416 44.248159 L 23.458045 44.247472 L 23.458045 44.247472 L 23.411897 44.248116 L 23.366264 44.250050 L 23.321147 44.253273 L 23.276545 44.257784 L 23.232459 44.263585 L 23.188889 44.270675 L 23.145834 44.279054 L 23.103295 44.288722 L 23.061272 44.299679 L 23.019764 44.311925 L 23.019764 44.311925 L 22.979803 44.325460 L 22.940702 44.340284 L 22.902459 44.356398 L 22.865077 44.373800 L 22.828553 44.392491 L 22.792889 44.412472 L 22.758084 44.433741 L 22.724139 44.456300 L 22.691053 44.480148 L 22.658827 44.505284 L 22.658827 44.505284 L 22.627588 44.531710 L 22.597467 44.559425 L 22.568463 44.588429 L 22.540577 44.618722 L 22.513807 44.650304 L 22.488155 44.683175 L 22.463619 44.717335 L 22.440202 44.752784 L 22.417901 44.789523 L 22.396717 44.827550 L 22.396717 44.827550 L 22.377639 44.866007 L 22.359936 44.905753 L 22.343608 44.946788 L 22.328655 44.989113 L 22.315077 45.032726 L 22.302873 45.077628 L 22.292045 45.123820 L 22.282592 45.171300 L 22.274514 45.220070 L 22.267811 45.270128 L 21.477186 45.197081 L 21.477186 45.197081 L 21.485952 45.132156 L 21.496780 45.068003 L 21.509670 45.004624 L 21.524623 44.942019 L 21.541639 44.880187 L 21.560717 44.819128 L 21.581858 44.758843 L 21.605061 44.699331 L 21.630327 44.640593 L 21.657655 44.582628 L 21.657655 44.582628 L 21.687088 44.525781 L 21.718670 44.470394 L 21.752401 44.416468 L 21.788280 44.364003 L 21.826307 44.312999 L 21.866483 44.263456 L 21.908807 44.215374 L 21.953280 44.168753 L 21.999901 44.123593 L 22.048670 44.079894 L 22.048670 44.079894 L 22.099502 44.037011 L 22.152311 43.996019 L 22.207096 43.956917 L 22.263858 43.919706 L 22.322596 43.884386 L 22.383311 43.850956 L 22.446002 43.819417 L 22.510670 43.789769 L 22.577315 43.762011 L 22.645936 43.736144 L 22.645936 43.736144 L 22.717479 43.712468 L 22.791170 43.691284 L 22.867010 43.672593 L 22.944998 43.656394 L 23.025135 43.642687 L 23.107420 43.631472 L 23.191854 43.622749 L 23.278436 43.616519 L 23.367166 43.612781 L 23.458045 43.611534 L 23.458045 43.611534 L 23.547291 43.612609 L 23.634561 43.615831 L 23.719854 43.621202 L 23.803170 43.628722 L 23.884510 43.638390 L 23.963873 43.650206 L 24.041260 43.664171 L 24.116670 43.680284 L 24.190104 43.698546 L 24.261561 43.718956 L 24.261561 43.718956 L 24.330912 43.741472 L 24.398030 43.766050 L 24.462912 43.792691 L 24.525561 43.821394 L 24.585975 43.852159 L 24.644155 43.884988 L 24.700100 43.919878 L 24.753811 43.956831 L 24.805287 43.995847 L 24.854530 44.036925 L 24.854530 44.036925 L 24.902354 44.080023 L 24.947858 44.125097 L 24.991041 44.172148 L 25.031905 44.221175 L 25.070448 44.272179 L 25.106670 44.325159 L 25.140573 44.380116 L 25.172155 44.437050 L 25.201416 44.495960 L 25.228358 44.556847 L 25.228358 44.556847 L 25.252850 44.619667 L 25.274764 44.684378 L 25.294100 44.750980 L 25.310858 44.819472 L 25.325037 44.889855 L 25.336639 44.962128 L 25.345662 45.036292 L 25.352108 45.112347 L 25.355975 45.190292 L 25.357264 45.270128 L 25.357264 45.270128 L 25.356147 45.330843 L 25.352795 45.390956 L 25.347209 45.450468 L 25.339389 45.509378 L 25.329334 45.567687 L 25.317045 45.625394 L 25.302522 45.682499 L 25.285764 45.739003 L 25.266772 45.794906 L 25.245545 45.850206 L 25.245545 45.850206 L 25.223287 45.904948 L 25.199483 45.959175 L 25.174131 46.012886 L 25.147233 46.066081 L 25.118787 46.118761 L 25.088795 46.170925 L 25.057256 46.222573 L 25.024170 46.273706 L 24.989537 46.324323 L 24.953358 46.374425 L 24.953358 46.374425 L 24.916662 46.424097 L 24.878764 46.473425 L 24.839662 46.522409 L 24.799358 46.571050 L 24.757850 46.619347 L 24.715139 46.667300 L 24.671225 46.714909 L 24.626108 46.762175 L 24.579787 46.809097 L 24.532264 46.855675 L 24.532264 46.855675 L 24.483924 46.901995 L 24.435155 46.948144 L 24.385955 46.994120 L 24.336327 47.039925 L 24.286268 47.085558 L 24.235780 47.131019 L 24.184862 47.176308 L 24.133514 47.221425 L 24.081737 47.266370 L 24.029530 47.311144 L 24.029530 47.311144 L 23.977065 47.354972 L 23.924514 47.398800 L 23.871877 47.442628 L 23.819155 47.486456 L 23.766346 47.530284 L 23.713452 47.574113 L 23.660471 47.617941 L 23.607405 47.661769 L 23.554252 47.705597 L 23.501014 47.749425 L 23.501014 47.749425 L 23.448034 47.792437 L 23.395655 47.835534 L 23.343877 47.878718 L 23.292702 47.921988 L 23.242127 47.965343 L 23.192155 48.008784 L 23.142784 48.052312 L 23.094014 48.095925 L 23.045846 48.139624 L 22.998280 48.183409 L 22.998280 48.183409 L 22.952346 48.227323 L 22.907358 48.271409 L 22.863315 48.315667 L 22.820217 48.360097 L 22.778065 48.404698 L 22.736858 48.449472 L 22.696596 48.494417 L 22.657280 48.539534 L 22.618909 48.584823 L 22.581483 48.630284 L 22.581483 48.630284 L 22.545346 48.675187 L 22.510842 48.720519 L 22.477971 48.766281 L 22.446733 48.812472 L 22.417127 48.859093 L 22.389155 48.906144 L 22.362815 48.953624 L 22.338108 49.001534 L 22.315034 49.049874 L 22.293592 49.098644 L 25.451795 49.098644 L 25.451795 49.756066 L 21.442811 49.756066 Z ' fill='#4D4D4D' fill-opacity='1' fill-rule='nonzero' stroke='none'/>\n   <polyline points='30.83,466.16 498.52,466.16' fill='none' stroke='#000000' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='butt'/>\n   <polyline points='491.16,470.41 498.52,466.16 491.16,461.91' fill='none' stroke='#000000' stroke-opacity='1' stroke-width='1.07' stroke-linejoin='round' stroke-linecap='butt'/>\n   <path d='M 64.982990 475.154478 L 64.982990 474.466978 L 67.131428 474.466978 L 67.131428 475.154478 L 64.982990 475.154478 Z ' fill='#4D4D4D' fill-opacity='1' fill-rule='nonzero' stroke='none'/>\n   <path d='M 67.965022 477.148228 L 67.965022 476.602525 L 67.965022 476.602525 L 68.009795 476.503181 L 68.056459 476.406244 L 68.105014 476.311712 L 68.155459 476.219587 L 68.207795 476.129869 L 68.262022 476.042556 L 68.318139 475.957650 L 68.376147 475.875150 L 68.436045 475.795056 L 68.497834 475.717369 L 68.497834 475.717369 L 68.561729 475.640798 L 68.626225 475.565775 L 68.691322 475.492298 L 68.757022 475.420369 L 68.823322 475.349986 L 68.890225 475.281150 L 68.957729 475.213861 L 69.025834 475.148119 L 69.094541 475.083923 L 69.163850 475.021275 L 69.163850 475.021275 L 69.233373 474.959013 L 69.302725 474.897697 L 69.371904 474.837326 L 69.440912 474.777900 L 69.509748 474.719420 L 69.578412 474.661884 L 69.646904 474.605295 L 69.715225 474.549650 L 69.783373 474.494951 L 69.851350 474.441197 L 69.851350 474.441197 L 69.919412 474.387916 L 69.986100 474.334634 L 70.051412 474.281353 L 70.115350 474.228072 L 70.177912 474.174791 L 70.239100 474.121509 L 70.298912 474.068228 L 70.357350 474.014947 L 70.414412 473.961666 L 70.470100 473.908384 L 70.470100 473.908384 L 70.524025 473.854845 L 70.575803 473.800791 L 70.625432 473.746220 L 70.672912 473.691134 L 70.718244 473.635533 L 70.761428 473.579416 L 70.802463 473.522783 L 70.841350 473.465634 L 70.878088 473.407970 L 70.912678 473.349791 L 70.912678 473.349791 L 70.945334 473.290580 L 70.974553 473.229822 L 71.000334 473.167517 L 71.022678 473.103666 L 71.041584 473.038267 L 71.057053 472.971322 L 71.069084 472.902830 L 71.077678 472.832791 L 71.082834 472.761205 L 71.084553 472.688072 L 71.084553 472.688072 L 71.083779 472.637154 L 71.081459 472.587525 L 71.077592 472.539185 L 71.072178 472.492134 L 71.065217 472.446373 L 71.056709 472.401900 L 71.046654 472.358716 L 71.035053 472.316822 L 71.021904 472.276216 L 71.007209 472.236900 L 71.007209 472.236900 L 70.991053 472.198013 L 70.973522 472.160416 L 70.954615 472.124107 L 70.934334 472.089087 L 70.912678 472.055357 L 70.889647 472.022916 L 70.865240 471.991763 L 70.839459 471.961900 L 70.812303 471.933326 L 70.783772 471.906041 L 70.783772 471.906041 L 70.753951 471.880087 L 70.722928 471.855509 L 70.690701 471.832306 L 70.657272 471.810478 L 70.622639 471.790025 L 70.586803 471.770947 L 70.549764 471.753244 L 70.511522 471.736916 L 70.472076 471.721962 L 70.431428 471.708384 L 70.431428 471.708384 L 70.390565 471.695322 L 70.348756 471.683634 L 70.306002 471.673322 L 70.262303 471.664384 L 70.217658 471.656822 L 70.172068 471.650634 L 70.125533 471.645822 L 70.078053 471.642384 L 70.029627 471.640322 L 69.980256 471.639634 L 69.980256 471.639634 L 69.934107 471.640279 L 69.888475 471.642212 L 69.843357 471.645435 L 69.798756 471.649947 L 69.754670 471.655748 L 69.711100 471.662837 L 69.668045 471.671216 L 69.625506 471.680884 L 69.583482 471.691841 L 69.541975 471.704087 L 69.541975 471.704087 L 69.502014 471.717623 L 69.462912 471.732447 L 69.424670 471.748560 L 69.387287 471.765962 L 69.350764 471.784654 L 69.315100 471.804634 L 69.280295 471.825904 L 69.246350 471.848462 L 69.213264 471.872310 L 69.181037 471.897447 L 69.181037 471.897447 L 69.149799 471.923873 L 69.119678 471.951587 L 69.090674 471.980591 L 69.062787 472.010884 L 69.036018 472.042466 L 69.010365 472.075337 L 68.985830 472.109498 L 68.962412 472.144947 L 68.940111 472.181685 L 68.918928 472.219712 L 68.918928 472.219712 L 68.899850 472.258170 L 68.882147 472.297916 L 68.865818 472.338951 L 68.850865 472.381275 L 68.837287 472.424888 L 68.825084 472.469791 L 68.814256 472.515982 L 68.804803 472.563462 L 68.796725 472.612232 L 68.790022 472.662291 L 67.999397 472.589244 L 67.999397 472.589244 L 68.008162 472.524318 L 68.018990 472.460166 L 68.031881 472.396787 L 68.046834 472.334181 L 68.063850 472.272349 L 68.082928 472.211291 L 68.104068 472.151005 L 68.127272 472.091494 L 68.152537 472.032755 L 68.179865 471.974791 L 68.179865 471.974791 L 68.209299 471.917943 L 68.240881 471.862556 L 68.274611 471.808630 L 68.310490 471.756166 L 68.348518 471.705162 L 68.388693 471.655619 L 68.431018 471.607537 L 68.475490 471.560916 L 68.522111 471.515755 L 68.570881 471.472056 L 68.570881 471.472056 L 68.621713 471.429173 L 68.674522 471.388181 L 68.729307 471.349080 L 68.786068 471.311869 L 68.844807 471.276548 L 68.905522 471.243119 L 68.968213 471.211580 L 69.032881 471.181931 L 69.099525 471.154173 L 69.168147 471.128306 L 69.168147 471.128306 L 69.239690 471.104630 L 69.313381 471.083447 L 69.389221 471.064755 L 69.467209 471.048556 L 69.547346 471.034849 L 69.629631 471.023634 L 69.714065 471.014912 L 69.800647 471.008681 L 69.889377 471.004943 L 69.980256 471.003697 L 69.980256 471.003697 L 70.069502 471.004771 L 70.156772 471.007994 L 70.242065 471.013365 L 70.325381 471.020884 L 70.406721 471.030552 L 70.486084 471.042369 L 70.563471 471.056334 L 70.638881 471.072447 L 70.712315 471.090709 L 70.783772 471.111119 L 70.783772 471.111119 L 70.853123 471.133634 L 70.920240 471.158212 L 70.985123 471.184853 L 71.047772 471.213556 L 71.108186 471.244322 L 71.166365 471.277150 L 71.222311 471.312041 L 71.276022 471.348994 L 71.327498 471.388009 L 71.376740 471.429087 L 71.376740 471.429087 L 71.424565 471.472185 L 71.470068 471.517259 L 71.513252 471.564310 L 71.554115 471.613337 L 71.592658 471.664341 L 71.628881 471.717322 L 71.662783 471.772279 L 71.694365 471.829212 L 71.723627 471.888123 L 71.750568 471.949009 L 71.750568 471.949009 L 71.775061 472.011830 L 71.796975 472.076541 L 71.816311 472.143142 L 71.833068 472.211634 L 71.847248 472.282017 L 71.858850 472.354291 L 71.867873 472.428455 L 71.874318 472.504509 L 71.878186 472.582455 L 71.879475 472.662291 L 71.879475 472.662291 L 71.878357 472.723005 L 71.875006 472.783119 L 71.869420 472.842630 L 71.861600 472.901541 L 71.851545 472.959849 L 71.839256 473.017556 L 71.824732 473.074662 L 71.807975 473.131166 L 71.788982 473.187068 L 71.767756 473.242369 L 71.767756 473.242369 L 71.745498 473.297111 L 71.721693 473.351337 L 71.696342 473.405048 L 71.669443 473.458244 L 71.640998 473.510923 L 71.611006 473.563087 L 71.579467 473.614736 L 71.546381 473.665869 L 71.511748 473.716486 L 71.475568 473.766587 L 71.475568 473.766587 L 71.438873 473.816259 L 71.400975 473.865587 L 71.361873 473.914572 L 71.321568 473.963212 L 71.280061 474.011509 L 71.237350 474.059462 L 71.193436 474.107072 L 71.148318 474.154337 L 71.101998 474.201259 L 71.054475 474.247837 L 71.054475 474.247837 L 71.006135 474.294158 L 70.957365 474.340306 L 70.908166 474.386283 L 70.858537 474.432087 L 70.808479 474.477720 L 70.757990 474.523181 L 70.707072 474.568470 L 70.655725 474.613587 L 70.603947 474.658533 L 70.551740 474.703306 L 70.551740 474.703306 L 70.499275 474.747134 L 70.446725 474.790962 L 70.394088 474.834791 L 70.341365 474.878619 L 70.288557 474.922447 L 70.235662 474.966275 L 70.182682 475.010103 L 70.129615 475.053931 L 70.076463 475.097759 L 70.023225 475.141587 L 70.023225 475.141587 L 69.970244 475.184599 L 69.917865 475.227697 L 69.866088 475.270880 L 69.814912 475.314150 L 69.764338 475.357505 L 69.714365 475.400947 L 69.664994 475.444474 L 69.616225 475.488087 L 69.568057 475.531787 L 69.520490 475.575572 L 69.520490 475.575572 L 69.474557 475.619486 L 69.429568 475.663572 L 69.385525 475.707830 L 69.342428 475.752259 L 69.300275 475.796861 L 69.259068 475.841634 L 69.218807 475.886580 L 69.179490 475.931697 L 69.141119 475.976986 L 69.103693 476.022447 L 69.103693 476.022447 L 69.067557 476.067349 L 69.033053 476.112681 L 69.000182 476.158443 L 68.968943 476.204634 L 68.939338 476.251255 L 68.911365 476.298306 L 68.885025 476.345787 L 68.860318 476.393697 L 68.837244 476.442037 L 68.815803 476.490806 L 71.974006 476.490806 L 71.974006 477.148228 L 67.965022 477.148228 Z ' fill='#4D4D4D' fill-opacity='1' fill-rule='nonzero' stroke='none'/>\n   <path d='M 173.653583 475.154478 L 173.653583 474.466978 L 175.802020 474.466978 L 175.802020 475.154478 L 173.653583 475.154478 Z ' fill='#4D4D4D' fill-opacity='1' fill-rule='nonzero' stroke='none'/>\n   <path d='M 176.863348 477.148228 L 176.863348 476.490806 L 178.405926 476.490806 L 178.405926 471.832994 L 177.039520 472.808384 L 177.039520 472.077916 L 178.470380 471.093931 L 179.183661 471.093931 L 179.183661 476.490806 L 180.657489 476.490806 L 180.657489 477.148228 L 176.863348 477.148228 Z ' fill='#4D4D4D' fill-opacity='1' fill-rule='nonzero' stroke='none'/>\n   <path d='M 287.948784 474.118931 L 287.948784 474.118931 L 287.947109 474.290634 L 287.942081 474.456837 L 287.933702 474.617541 L 287.921972 474.772744 L 287.906890 474.922447 L 287.888456 475.066650 L 287.866671 475.205353 L 287.841534 475.338556 L 287.813046 475.466259 L 287.781206 475.588462 L 287.781206 475.588462 L 287.747304 475.704822 L 287.710909 475.816712 L 287.672023 475.924134 L 287.630644 476.027087 L 287.586773 476.125572 L 287.540409 476.219587 L 287.491554 476.309134 L 287.440206 476.394212 L 287.386367 476.474822 L 287.330034 476.550962 L 287.330034 476.550962 L 287.272284 476.621947 L 287.212472 476.688806 L 287.150597 476.751541 L 287.086659 476.810150 L 287.020659 476.864634 L 286.952597 476.914994 L 286.882472 476.961228 L 286.810284 477.003337 L 286.736034 477.041322 L 286.659722 477.075181 L 286.659722 477.075181 L 286.581863 477.105388 L 286.502972 477.132416 L 286.423050 477.156263 L 286.342097 477.176931 L 286.260113 477.194420 L 286.177097 477.208728 L 286.093050 477.219857 L 286.007972 477.227806 L 285.921863 477.232576 L 285.834722 477.234166 L 285.834722 477.234166 L 285.746808 477.232576 L 285.660097 477.227806 L 285.574589 477.219857 L 285.490284 477.208728 L 285.407183 477.194420 L 285.325284 477.176931 L 285.244589 477.156263 L 285.165097 477.132416 L 285.086808 477.105388 L 285.009722 477.075181 L 285.009722 477.075181 L 284.934226 477.041322 L 284.860706 477.003337 L 284.789163 476.961228 L 284.719597 476.914994 L 284.652007 476.864634 L 284.586394 476.810150 L 284.522757 476.751541 L 284.461097 476.688806 L 284.401413 476.621947 L 284.343706 476.550962 L 284.343706 476.550962 L 284.289007 476.475638 L 284.236628 476.395759 L 284.186570 476.311326 L 284.138831 476.222337 L 284.093413 476.128795 L 284.050316 476.030697 L 284.009538 475.928045 L 283.971081 475.820837 L 283.934945 475.709076 L 283.901128 475.592759 L 283.901128 475.592759 L 283.870921 475.470513 L 283.843894 475.342681 L 283.820046 475.209263 L 283.799378 475.070259 L 283.781890 474.925670 L 283.767581 474.775494 L 283.756452 474.619732 L 283.748503 474.458384 L 283.743734 474.291451 L 283.742144 474.118931 L 283.742144 474.118931 L 283.743734 473.939064 L 283.748503 473.765556 L 283.756452 473.598408 L 283.767581 473.437619 L 283.781890 473.283189 L 283.799378 473.135119 L 283.820046 472.993408 L 283.843894 472.858056 L 283.870921 472.729064 L 283.901128 472.606431 L 283.901128 472.606431 L 283.934988 472.488568 L 283.971253 472.375603 L 284.009925 472.267537 L 284.051003 472.164369 L 284.094488 472.066099 L 284.140378 471.972728 L 284.188675 471.884255 L 284.239378 471.800681 L 284.292488 471.722005 L 284.348003 471.648228 L 284.348003 471.648228 L 284.405753 471.579048 L 284.465566 471.514166 L 284.527441 471.453580 L 284.591378 471.397291 L 284.657378 471.345298 L 284.725441 471.297603 L 284.795566 471.254205 L 284.867753 471.215103 L 284.942003 471.180298 L 285.018316 471.149791 L 285.018316 471.149791 L 285.096347 471.122033 L 285.175753 471.097197 L 285.256534 471.075283 L 285.338691 471.056291 L 285.422222 471.040220 L 285.507128 471.027072 L 285.593409 471.016845 L 285.681066 471.009541 L 285.770097 471.005158 L 285.860503 471.003697 L 285.860503 471.003697 L 285.946742 471.005158 L 286.031863 471.009541 L 286.115867 471.016845 L 286.198753 471.027072 L 286.280523 471.040220 L 286.361175 471.056291 L 286.440710 471.075283 L 286.519128 471.097197 L 286.596429 471.122033 L 286.672613 471.149791 L 286.672613 471.149791 L 286.748109 471.180298 L 286.821628 471.215103 L 286.893171 471.254205 L 286.962738 471.297603 L 287.030327 471.345298 L 287.095941 471.397291 L 287.159577 471.453580 L 287.221238 471.514166 L 287.280921 471.579048 L 287.338628 471.648228 L 287.338628 471.648228 L 287.394144 471.722005 L 287.447253 471.800681 L 287.497956 471.884255 L 287.546253 471.972728 L 287.592144 472.066099 L 287.635628 472.164369 L 287.676706 472.267537 L 287.715378 472.375603 L 287.751644 472.488568 L 287.785503 472.606431 L 287.785503 472.606431 L 287.816527 472.729064 L 287.844284 472.858056 L 287.868777 472.993408 L 287.890003 473.135119 L 287.907964 473.283189 L 287.922659 473.437619 L 287.934089 473.598408 L 287.942253 473.765556 L 287.947152 473.939064 L 287.948784 474.118931 Z M 287.162456 474.118931 L 287.162456 474.118931 L 287.161597 473.977005 L 287.159019 473.839978 L 287.154722 473.707849 L 287.148706 473.580619 L 287.140972 473.458287 L 287.131519 473.340853 L 287.120347 473.228318 L 287.107456 473.120681 L 287.092847 473.017943 L 287.076519 472.920103 L 287.076519 472.920103 L 287.058515 472.825830 L 287.038878 472.735509 L 287.017609 472.649142 L 286.994706 472.566728 L 286.970171 472.488267 L 286.944003 472.413759 L 286.916202 472.343205 L 286.886769 472.276603 L 286.855702 472.213955 L 286.823003 472.155259 L 286.823003 472.155259 L 286.788714 472.099400 L 286.752878 472.046978 L 286.715495 471.997994 L 286.676566 471.952447 L 286.636089 471.910337 L 286.594066 471.871666 L 286.550495 471.836431 L 286.505378 471.804634 L 286.458714 471.776275 L 286.410503 471.751353 L 286.410503 471.751353 L 286.361691 471.728494 L 286.311503 471.708041 L 286.259941 471.689994 L 286.207003 471.674353 L 286.152691 471.661119 L 286.097003 471.650291 L 286.039941 471.641869 L 285.981503 471.635853 L 285.921691 471.632244 L 285.860503 471.631041 L 285.860503 471.631041 L 285.795964 471.632244 L 285.732972 471.635853 L 285.671527 471.641869 L 285.611628 471.650291 L 285.553277 471.661119 L 285.496472 471.674353 L 285.441214 471.689994 L 285.387503 471.708041 L 285.335339 471.728494 L 285.284722 471.751353 L 285.284722 471.751353 L 285.235652 471.777091 L 285.188128 471.806181 L 285.142152 471.838623 L 285.097722 471.874416 L 285.054839 471.913560 L 285.013503 471.956056 L 284.973714 472.001904 L 284.935472 472.051103 L 284.898777 472.103654 L 284.863628 472.159556 L 284.863628 472.159556 L 284.830929 472.218252 L 284.799863 472.280900 L 284.770429 472.347502 L 284.742628 472.418056 L 284.716460 472.492564 L 284.691925 472.571025 L 284.669023 472.653439 L 284.647753 472.739806 L 284.628117 472.830127 L 284.610113 472.924400 L 284.610113 472.924400 L 284.593784 473.022197 L 284.579175 473.124806 L 284.566284 473.232228 L 284.555113 473.344462 L 284.545659 473.461509 L 284.537925 473.583369 L 284.531909 473.710041 L 284.527613 473.841525 L 284.525034 473.977822 L 284.524175 474.118931 L 284.524175 474.118931 L 284.525034 474.255959 L 284.527613 474.388603 L 284.531909 474.516865 L 284.537925 474.640744 L 284.545659 474.760240 L 284.555113 474.875353 L 284.566284 474.986084 L 284.579175 475.092431 L 284.593784 475.194396 L 284.610113 475.291978 L 284.610113 475.291978 L 284.628933 475.385521 L 284.649300 475.475369 L 284.671214 475.561521 L 284.694675 475.643978 L 284.719683 475.722740 L 284.746238 475.797806 L 284.774339 475.869177 L 284.803988 475.936853 L 284.835183 476.000834 L 284.867925 476.061119 L 284.867925 476.061119 L 284.903031 476.117107 L 284.939597 476.169916 L 284.977624 476.219545 L 285.017113 476.265994 L 285.058062 476.309263 L 285.100472 476.349353 L 285.144343 476.386263 L 285.189675 476.419994 L 285.236468 476.450545 L 285.284722 476.477916 L 285.284722 476.477916 L 285.334394 476.501591 L 285.385441 476.522775 L 285.437863 476.541466 L 285.491659 476.557666 L 285.546831 476.571373 L 285.603378 476.582587 L 285.661300 476.591310 L 285.720597 476.597541 L 285.781269 476.601279 L 285.843316 476.602525 L 285.843316 476.602525 L 285.903730 476.601279 L 285.962941 476.597541 L 286.020949 476.591310 L 286.077753 476.582587 L 286.133355 476.571373 L 286.187753 476.557666 L 286.240949 476.541466 L 286.292941 476.522775 L 286.343730 476.501591 L 286.393316 476.477916 L 286.393316 476.477916 L 286.441527 476.450545 L 286.488191 476.419994 L 286.533308 476.386263 L 286.576878 476.349353 L 286.618902 476.309263 L 286.659378 476.265994 L 286.698308 476.219545 L 286.735691 476.169916 L 286.771527 476.117107 L 286.805816 476.061119 L 286.805816 476.061119 L 286.839374 476.000834 L 286.871300 475.936853 L 286.901593 475.869177 L 286.930253 475.797806 L 286.957281 475.722740 L 286.982675 475.643978 L 287.006437 475.561521 L 287.028566 475.475369 L 287.049062 475.385521 L 287.067925 475.291978 L 287.067925 475.291978 L 287.085886 475.194396 L 287.101956 475.092431 L 287.116136 474.986084 L 287.128425 474.875353 L 287.138824 474.760240 L 287.147331 474.640744 L 287.153949 474.516865 L 287.158675 474.388603 L 287.161511 474.255959 L 287.162456 474.118931 Z ' fill='#4D4D4D' fill-opacity='1' fill-rule='nonzero' stroke='none'/>\n   <path d='M 392.739299 477.148228 L 392.739299 476.490806 L 394.281877 476.490806 L 394.281877 471.832994 L 392.915471 472.808384 L 392.915471 472.077916 L 394.346330 471.093931 L 395.059611 471.093931 L 395.059611 476.490806 L 396.533439 476.490806 L 396.533439 477.148228 L 392.739299 477.148228 Z ' fill='#4D4D4D' fill-opacity='1' fill-rule='nonzero' stroke='none'/>\n   <path d='M 266.225460 489.281997 L 264.662472 486.897231 L 263.088741 489.281997 L 262.046749 489.281997 L 264.114620 486.295669 L 262.143429 483.470474 L 263.212277 483.470474 L 264.662472 485.731704 L 266.101925 483.470474 L 267.181515 483.470474 L 265.210323 486.284927 L 267.305050 489.281997 L 266.225460 489.281997 Z ' fill='#000000' fill-opacity='1' fill-rule='nonzero' stroke='none'/>\n   <path d='M 13.047323 238.804716 L 13.047323 238.804716 L 13.151522 238.845643 L 13.253573 238.886786 L 13.353475 238.928143 L 13.451229 238.969716 L 13.546835 239.011503 L 13.640292 239.053505 L 13.731600 239.095721 L 13.820761 239.138153 L 13.907772 239.180800 L 13.992636 239.223661 L 13.992636 239.223661 L 14.076210 239.266093 L 14.157206 239.309598 L 14.235624 239.354178 L 14.311464 239.399833 L 14.384725 239.446561 L 14.455409 239.494364 L 14.523515 239.543241 L 14.589042 239.593192 L 14.651991 239.644218 L 14.712362 239.696317 L 14.712362 239.696317 L 14.771068 239.749545 L 14.826874 239.803954 L 14.879779 239.859545 L 14.929784 239.916317 L 14.976889 239.974271 L 15.021093 240.033407 L 15.062396 240.093724 L 15.100800 240.155223 L 15.136303 240.217904 L 15.168905 240.281766 L 15.168905 240.281766 L 15.199520 240.347186 L 15.226913 240.414540 L 15.251083 240.483827 L 15.272030 240.555048 L 15.289755 240.628202 L 15.304257 240.703290 L 15.315536 240.780311 L 15.323593 240.859266 L 15.328427 240.940155 L 15.330038 241.022977 L 15.330038 241.022977 L 15.329931 241.059232 L 15.329608 241.094950 L 15.329071 241.130131 L 15.328319 241.164774 L 15.327352 241.198881 L 15.326171 241.232450 L 15.324774 241.265482 L 15.323163 241.297977 L 15.321337 241.329935 L 15.319296 241.361356 L 15.319296 241.361356 L 15.316879 241.392670 L 15.313925 241.424305 L 15.310434 241.456263 L 15.306405 241.488544 L 15.301840 241.521146 L 15.296737 241.554071 L 15.291098 241.587318 L 15.284921 241.620887 L 15.278207 241.654779 L 15.270956 241.688993 L 14.545858 241.688993 L 14.545858 241.688993 L 14.548974 241.668314 L 14.551874 241.647098 L 14.554559 241.625345 L 14.557030 241.603055 L 14.559286 241.580228 L 14.561327 241.556864 L 14.563153 241.532963 L 14.564765 241.508524 L 14.566161 241.483549 L 14.567343 241.458036 L 14.567343 241.458036 L 14.569384 241.432631 L 14.571210 241.407977 L 14.572821 241.384076 L 14.574218 241.360927 L 14.575399 241.338529 L 14.576366 241.316884 L 14.577118 241.295990 L 14.577655 241.275848 L 14.577977 241.256459 L 14.578085 241.237821 L 14.578085 241.237821 L 14.574916 241.153549 L 14.565409 241.070458 L 14.549564 240.988549 L 14.527382 240.907821 L 14.498861 240.828275 L 14.464003 240.749911 L 14.422807 240.672728 L 14.375272 240.596727 L 14.321400 240.521908 L 14.261190 240.448270 L 14.261190 240.448270 L 14.194052 240.376136 L 14.119393 240.305829 L 14.037216 240.237347 L 13.947518 240.170692 L 13.850302 240.105863 L 13.745565 240.042860 L 13.633309 239.981683 L 13.513534 239.922333 L 13.386239 239.864808 L 13.251425 239.809110 L 13.020468 239.717802 L 7.235800 242.022001 L 7.235800 240.990751 L 10.447714 239.766141 L 10.447714 239.766141 L 10.477684 239.755131 L 10.509589 239.743583 L 10.543427 239.731498 L 10.579198 239.718876 L 10.616903 239.705717 L 10.656542 239.692020 L 10.698114 239.677787 L 10.741620 239.663016 L 10.787059 239.647709 L 10.834433 239.631864 L 10.834433 239.631864 L 10.882772 239.614730 L 10.931112 239.597704 L 10.979452 239.580785 L 11.027792 239.563973 L 11.076132 239.547269 L 11.124472 239.530673 L 11.172811 239.514183 L 11.221151 239.497802 L 11.269491 239.481527 L 11.317831 239.465360 L 11.317831 239.465360 L 11.365687 239.448387 L 11.412577 239.431844 L 11.458500 239.415731 L 11.503456 239.400048 L 11.547445 239.384794 L 11.590468 239.369969 L 11.632523 239.355575 L 11.673612 239.341610 L 11.713734 239.328075 L 11.752890 239.314969 L 11.752890 239.314969 L 11.790111 239.302616 L 11.824433 239.291337 L 11.855853 239.281132 L 11.884374 239.272001 L 11.909994 239.263944 L 11.932714 239.256962 L 11.952533 239.251053 L 11.969452 239.246219 L 11.983471 239.242460 L 11.994589 239.239774 L 11.994589 239.239774 L 11.981644 239.236122 L 11.966444 239.231610 L 11.948988 239.226239 L 11.929276 239.220009 L 11.907309 239.212919 L 11.883085 239.204969 L 11.856605 239.196161 L 11.827870 239.186493 L 11.796879 239.175966 L 11.763632 239.164579 L 11.763632 239.164579 L 11.727807 239.151581 L 11.691229 239.138368 L 11.653900 239.124940 L 11.615819 239.111298 L 11.576986 239.097440 L 11.537401 239.083368 L 11.497064 239.069081 L 11.455975 239.054579 L 11.414135 239.039862 L 11.371542 239.024930 L 11.371542 239.024930 L 11.328519 239.008817 L 11.285390 238.992704 L 11.242152 238.976591 L 11.198808 238.960477 L 11.155355 238.944364 L 11.111796 238.928251 L 11.068129 238.912137 L 11.024354 238.896024 L 10.980473 238.879911 L 10.936483 238.863798 L 10.936483 238.863798 L 10.893031 238.847953 L 10.850761 238.832645 L 10.809672 238.817875 L 10.769765 238.803641 L 10.731039 238.789945 L 10.693495 238.776786 L 10.657133 238.764164 L 10.621952 238.752079 L 10.587953 238.740531 L 10.555136 238.729520 L 7.235800 237.590848 L 7.235800 236.570341 L 13.047323 238.804716 Z ' fill='#000000' fill-opacity='1' fill-rule='nonzero' stroke='none'/>\n  <\/g>\n <\/g>\n<\/svg>","js":null,"uid":"svg_fbfc52d82635d988","ratio":1,"settings":{"tooltip":{"css":".tooltip_SVGID_ { padding:5px;background:black;color:white;border-radius:2px;text-align:left; ; position:absolute;pointer-events:none;z-index:9999;}","placement":"doc","opacity":0.9,"offx":10,"offy":10,"use_cursor_pos":true,"use_fill":true,"use_stroke":false,"delay_over":200,"delay_out":500},"hover":{"css":".hover_data_SVGID_ { fill:orange;stroke:black;cursor:pointer; }\ntext.hover_data_SVGID_ { stroke:none;fill:orange; }\ncircle.hover_data_SVGID_ { fill:orange;stroke:black; }\nline.hover_data_SVGID_, polyline.hover_data_SVGID_ { fill:none;stroke:orange; }\nrect.hover_data_SVGID_, polygon.hover_data_SVGID_, path.hover_data_SVGID_ { fill:orange;stroke:none; }\nimage.hover_data_SVGID_ { stroke:orange; }","reactive":true,"nearest_distance":null,"linked":false},"hover_inv":{"css":""},"hover_key":{"css":".hover_key_SVGID_ { fill:orange;stroke:black;cursor:pointer; }\ntext.hover_key_SVGID_ { stroke:none;fill:orange; }\ncircle.hover_key_SVGID_ { fill:orange;stroke:black; }\nline.hover_key_SVGID_, polyline.hover_key_SVGID_ { fill:none;stroke:orange; }\nrect.hover_key_SVGID_, polygon.hover_key_SVGID_, path.hover_key_SVGID_ { fill:orange;stroke:none; }\nimage.hover_key_SVGID_ { stroke:orange; }","reactive":true},"hover_theme":{"css":".hover_theme_SVGID_ { fill:orange;stroke:black;cursor:pointer; }\ntext.hover_theme_SVGID_ { stroke:none;fill:orange; }\ncircle.hover_theme_SVGID_ { fill:orange;stroke:black; }\nline.hover_theme_SVGID_, polyline.hover_theme_SVGID_ { fill:none;stroke:orange; }\nrect.hover_theme_SVGID_, polygon.hover_theme_SVGID_, path.hover_theme_SVGID_ { fill:orange;stroke:none; }\nimage.hover_theme_SVGID_ { stroke:orange; }","reactive":true},"select":{"css":".select_data_SVGID_ { fill:red;stroke:black;cursor:pointer; }\ntext.select_data_SVGID_ { stroke:none;fill:red; }\ncircle.select_data_SVGID_ { fill:red;stroke:black; }\nline.select_data_SVGID_, polyline.select_data_SVGID_ { fill:none;stroke:red; }\nrect.select_data_SVGID_, polygon.select_data_SVGID_, path.select_data_SVGID_ { fill:red;stroke:none; }\nimage.select_data_SVGID_ { stroke:red; }","type":"multiple","only_shiny":true,"selected":[],"linked":false},"select_inv":{"css":""},"select_key":{"css":".select_key_SVGID_ { fill:red;stroke:black;cursor:pointer; }\ntext.select_key_SVGID_ { stroke:none;fill:red; }\ncircle.select_key_SVGID_ { fill:red;stroke:black; }\nline.select_key_SVGID_, polyline.select_key_SVGID_ { fill:none;stroke:red; }\nrect.select_key_SVGID_, polygon.select_key_SVGID_, path.select_key_SVGID_ { fill:red;stroke:none; }\nimage.select_key_SVGID_ { stroke:red; }","type":"single","only_shiny":true,"selected":[]},"select_theme":{"css":".select_theme_SVGID_ { fill:red;stroke:black;cursor:pointer; }\ntext.select_theme_SVGID_ { stroke:none;fill:red; }\ncircle.select_theme_SVGID_ { fill:red;stroke:black; }\nline.select_theme_SVGID_, polyline.select_theme_SVGID_ { fill:none;stroke:red; }\nrect.select_theme_SVGID_, polygon.select_theme_SVGID_, path.select_theme_SVGID_ { fill:red;stroke:none; }\nimage.select_theme_SVGID_ { stroke:red; }","type":"single","only_shiny":true,"selected":[]},"zoom":{"min":0.7,"max":10,"duration":300,"default_on":false},"toolbar":{"position":"topleft","pngname":"diagram","pngscale":2,"tooltips":null,"fixed":false,"hidden":"saveaspng","delay_over":200,"delay_out":500,"bg_color":null,"icon_color":null,"icon_active_color":null,"icon_hover_color":null},"sizing":{"rescale":true,"width":1}}},"evals":[],"jsHooks":[]}</script>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggtree_unset_interactive</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The same interactive aesthetics can be used with the <code>geom_treespace()</code> layer in a standard <code>ggplot2</code> workflow; wrap the plot with <code>ggiraph::girafe()</code> when a plain <code>ggplot</code> object is used.</p>
+</section>
+<section id="tree-on-a-spatial-or-tissue-image" class="level2" data-number="17.9">
+<h2 data-number="17.9" class="anchored" data-anchor-id="tree-on-a-spatial-or-tissue-image"><span class="header-section-number">17.9</span> Tree on a spatial or tissue image</h2>
+<p>Because <code>geom_treespace()</code> accepts any two-column coordinate matrix, it can overlay a tree on a registered image. The example below uses a synthetic image and synthetic pixel coordinates; the internal-node positions are reconstructed from the tip coordinates by <code>fastAnc()</code> and are estimates rather than observed locations.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>w <span class="ot">&lt;-</span> <span class="dv">200</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>h <span class="ot">&lt;-</span> <span class="dv">200</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>img <span class="ot">&lt;-</span> <span class="fu">outer</span>(<span class="fu">seq_len</span>(w), <span class="fu">seq_len</span>(h), <span class="cf">function</span>(i, j) {</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.5</span> <span class="sc">+</span> <span class="fl">0.4</span> <span class="sc">*</span> <span class="fu">sin</span>(i <span class="sc">/</span> <span class="dv">20</span>) <span class="sc">*</span> <span class="fu">cos</span>(j <span class="sc">/</span> <span class="dv">20</span>)</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>tr_spatial <span class="ot">&lt;-</span> <span class="fu">rtree</span>(<span class="dv">8</span>)</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>xy <span class="ot">&lt;-</span> <span class="fu">cbind</span>(</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="fu">runif</span>(<span class="fu">Ntip</span>(tr_spatial), <span class="dv">20</span>, w <span class="sc">-</span> <span class="dv">20</span>),</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="fu">runif</span>(<span class="fu">Ntip</span>(tr_spatial), <span class="dv">20</span>, h <span class="sc">-</span> <span class="dv">20</span>)</span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(xy) <span class="ot">&lt;-</span> tr_spatial<span class="sc">$</span>tip.label</span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">annotation_raster</span>(<span class="fu">as.raster</span>(img), <span class="dv">0</span>, w, <span class="dv">0</span>, h) <span class="sc">+</span></span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_treespace</span>(tr_spatial, xy) <span class="sc">+</span></span>
+<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(</span>
+<span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a>        <span class="at">data =</span> <span class="fu">as.data.frame</span>(xy),</span>
+<span id="cb18-20"><a href="#cb18-20" aria-hidden="true" tabindex="-1"></a>        <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y),</span>
+<span id="cb18-21"><a href="#cb18-21" aria-hidden="true" tabindex="-1"></a>        <span class="at">shape =</span> <span class="dv">21</span>, <span class="at">fill =</span> <span class="st">"firebrick"</span>, <span class="at">colour =</span> <span class="st">"white"</span>, <span class="at">size =</span> <span class="dv">3</span></span>
+<span id="cb18-22"><a href="#cb18-22" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
+<span id="cb18-23"><a href="#cb18-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">coord_fixed</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, w), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, h), <span class="at">expand =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb18-24"><a href="#cb18-24" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_void</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-ggtreeSpace-spatial" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="Tree overlaid on a synthetic spatial image">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ggtreeSpace-spatial-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="14b_ggtreeSpace_files/figure-html/fig-ggtreeSpace-spatial-1.png" class="img-fluid figure-img" data-fig-scap="Tree overlaid on a synthetic spatial image" width="576">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggtreeSpace-spatial-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.9: <strong>Tree overlaid on a synthetic spatial image.</strong> Tips are observed image coordinates; internal-node positions are phylomorphospace estimates.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="geographic-phylogeography" class="level2" data-number="17.10">
+<h2 data-number="17.10" class="anchored" data-anchor-id="geographic-phylogeography"><span class="header-section-number">17.10</span> Geographic phylogeography</h2>
+<p>The same layer can place a tree on a geographic map by supplying longitude and latitude coordinates. This is the pure-<code>ggtree</code> mapping pattern introduced above: coordinate columns are mapped to <code>x</code> and <code>y</code> with <code>layout = "slanted"</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>tr_geo <span class="ot">&lt;-</span> <span class="fu">rtree</span>(<span class="dv">12</span>)</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>locs <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">lon =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">74</span>, <span class="sc">-</span><span class="dv">43</span>, <span class="dv">10</span>, <span class="dv">139</span>, <span class="dv">151</span>, <span class="sc">-</span><span class="dv">122</span>, <span class="sc">-</span><span class="dv">58</span>, <span class="dv">2</span>, <span class="sc">-</span><span class="fl">0.1</span>, <span class="dv">116</span>, <span class="dv">37</span>, <span class="dv">28</span>),</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">lat =</span> <span class="fu">c</span>(<span class="fl">40.7</span>, <span class="sc">-</span><span class="fl">22.9</span>, <span class="fl">48.9</span>, <span class="fl">35.7</span>, <span class="sc">-</span><span class="fl">33.9</span>, <span class="fl">49.3</span>, <span class="sc">-</span><span class="fl">34.6</span>, <span class="fl">48.9</span>, <span class="fl">51.5</span>, <span class="fl">39.9</span>, <span class="sc">-</span><span class="fl">1.3</span>, <span class="sc">-</span><span class="fl">26.2</span>)</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(locs) <span class="ot">&lt;-</span> tr_geo<span class="sc">$</span>tip.label</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_polygon</span>(</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>        <span class="at">data =</span> <span class="fu">map_data</span>(<span class="st">"world"</span>),</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>        <span class="fu">aes</span>(long, lat, <span class="at">group =</span> group),</span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>        <span class="at">fill =</span> <span class="st">"grey95"</span>, <span class="at">colour =</span> <span class="st">"grey70"</span></span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_treespace</span>(tr_geo, locs, <span class="at">colour =</span> <span class="st">"firebrick"</span>) <span class="sc">+</span></span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(<span class="at">data =</span> locs, <span class="fu">aes</span>(<span class="at">x =</span> lon, <span class="at">y =</span> lat), <span class="at">size =</span> <span class="fl">1.5</span>) <span class="sc">+</span></span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">coord_quickmap</span>() <span class="sc">+</span></span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_void</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-ggtreeSpace-geography" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="Phylogenetic tree projected onto geographic coordinates">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ggtreeSpace-geography-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="14b_ggtreeSpace_files/figure-html/fig-ggtreeSpace-geography-1.png" class="img-fluid figure-img" data-fig-scap="Phylogenetic tree projected onto geographic coordinates" width="768">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggtreeSpace-geography-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.10: <strong>Phylogenetic tree projected onto geographic coordinates.</strong> Tips are placed at their sampling locations and internal nodes are reconstructed in coordinate space.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="lineage-tree-on-a-single-cell-embedding" class="level2" data-number="17.11">
+<h2 data-number="17.11" class="anchored" data-anchor-id="lineage-tree-on-a-single-cell-embedding"><span class="header-section-number">17.11</span> Lineage tree on a single-cell embedding</h2>
+<p>In single-cell lineage tracing, tip positions can be cell-state coordinates from a UMAP or t-SNE embedding. Here the tree is drawn in a simulated embedding and tips are coloured by a cell state attached with <code>%&lt;+%</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>tr_sc <span class="ot">&lt;-</span> <span class="fu">rtree</span>(<span class="dv">10</span>)</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>embedding <span class="ot">&lt;-</span> <span class="fu">cbind</span>(</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">UMAP1 =</span> <span class="fu">c</span>(<span class="fu">rnorm</span>(<span class="dv">5</span>, <span class="sc">-</span><span class="dv">2</span>), <span class="fu">rnorm</span>(<span class="dv">5</span>, <span class="dv">2</span>)),</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">UMAP2 =</span> <span class="fu">rnorm</span>(<span class="dv">10</span>)</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(embedding) <span class="ot">&lt;-</span> tr_sc<span class="sc">$</span>tip.label</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>state <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">node =</span> <span class="fu">seq_len</span>(<span class="fu">Ntip</span>(tr_sc)),</span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">state =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>), <span class="at">each =</span> <span class="dv">5</span>)</span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a>p_sc <span class="ot">&lt;-</span> <span class="fu">ggtreespace</span>(tr_sc, embedding)</span>
+<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a>p_sc <span class="ot">&lt;-</span> p_sc <span class="sc">%&lt;+%</span> state</span>
+<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a>p_sc <span class="sc">+</span></span>
+<span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tippoint</span>(<span class="fu">aes</span>(<span class="at">color =</span> state), <span class="at">size =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-ggtreeSpace-singlecell" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="Lineage tree on a single-cell embedding">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ggtreeSpace-singlecell-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="14b_ggtreeSpace_files/figure-html/fig-ggtreeSpace-singlecell-1.png" class="img-fluid figure-img" data-fig-scap="Lineage tree on a single-cell embedding" width="576">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggtreeSpace-singlecell-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.11: <strong>Lineage tree on a single-cell embedding.</strong> The tree is placed in a simulated two-dimensional cell-state embedding, and tip states are attached with <code>%&lt;+%</code>.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Package vignette
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The full <code>ggtreeSpace</code> reference and further examples are in the package vignette (<code>vignette("ggtreeSpace")</code>).</p>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./14a_ggtreeDendro.html" class="pagination-link" aria-label="Dendrograms and Decision Trees">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Dendrograms and Decision Trees</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./14c_ggtreeEpi.html" class="pagination-link" aria-label="Visualizing Temporal, Geographic and Epidemiological Data with ggtreeEpi">
+        <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Visualizing Temporal, Geographic and Epidemiological Data with ggtreeEpi</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/YuLab-SMU/treedata-book/edit/main/14b_ggtreeSpace.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/YuLab-SMU/treedata-book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/YuLab-SMU/treedata-book/blob/main/14b_ggtreeSpace.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div></div></footer></body></html>

@@ -2,13 +2,13 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="description" content="Master ggtree package suite to handle tree with data.">
 
-<title>3&nbsp; Manipulating Tree with Data – Data Integration, Manipulation and Visualization of Phylogenetic Trees</title>
+<title>4&nbsp; Manipulating Tree with Data – Data Integration, Manipulation and Visualization of Phylogenetic Trees</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -92,8 +92,8 @@ div.csl-indent {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./04_treeio_exporting_tree.html" rel="next">
-<link href="./02_treeio_importing_tree.html" rel="prev">
+<link href="./05_seqmagick.html" rel="next">
+<link href="./04_treeio_exporting_tree.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -101,7 +101,7 @@ div.csl-indent {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -146,7 +146,7 @@ div.csl-indent {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01_trees_and_tree_like_structures.html">Part I: Tree data input, output, and manipulation</a></li><li class="breadcrumb-item"><a href="./03_tidytree.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Manipulating Tree with Data</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01_trees_and_tree_like_structures.html">Part I: The ggtree ecosystem and tree data</a></li><li class="breadcrumb-item"><a href="./03_tidytree.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Manipulating Tree with Data</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -189,7 +189,7 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Part I: Tree data input, output, and manipulation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I: The ggtree ecosystem and tree data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
@@ -206,14 +206,14 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./03_tidytree.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Manipulating Tree with Data</span></span></a>
+  <a href="./04_treeio_exporting_tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Exporting tree with data</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./04_treeio_exporting_tree.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Exporting tree with data</span></span></a>
+  <a href="./03_tidytree.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Manipulating Tree with Data</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -227,25 +227,25 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">Part II: Tree data visualization and annotation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II: Layout, visualization and core tree objects</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./05a_treelayout.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Tree Layout with treelayout</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./06_ggtree_layouts.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Tree Visualization: Layouts and Components</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Tree Visualization: Layouts and Components</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07_ggtree_aesthetics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Tree Aesthetics: Color, Scale, and Theme</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./08_ggtree_tree_objects.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Tree and Tree-like Objects in R</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Tree Aesthetics: Color, Scale, and Theme</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -280,14 +280,8 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./14_ggtree_exts.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">ggtreeExtra for Presenting Data on a Circular Layout</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./15_ggmsa.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Visualizing Multiple Sequence Alignments with ggmsa</span></span></a>
+  <a href="./08_ggtree_tree_objects.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Tree and Tree-like Objects in R</span></span></a>
   </div>
 </li>
       </ul>
@@ -295,13 +289,49 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-3-label">Part III: ggtree extensions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III: Extensions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./14_ggtree_exts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">ggtreeExtra for Presenting Data on a Circular Layout</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14a_ggtreeDendro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Dendrograms and Decision Trees</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14b_ggtreeSpace.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Visualizing Phylomorphospace with ggtreeSpace</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14c_ggtreeEpi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Visualizing Temporal, Geographic and Epidemiological Data with ggtreeEpi</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14d_ggtreeClonal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Visualizing Clonal Lineage Trees with ggtreeClonal</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15_ggmsa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Visualizing Multiple Sequence Alignments with ggmsa</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./16_ggtree_exts-others.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Other ggtree Extensions</span></span></a>
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Other ggtree Extensions and Domain Packages</span></span></a>
   </div>
 </li>
       </ul>
@@ -315,13 +345,13 @@ div.csl-indent {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./17_ggtree_utilities.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">ggtree Utilities</span></span></a>
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">ggtree Utilities</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./18_ggtree_gallery.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Gallery of Reproducible Examples</span></span></a>
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Gallery of Reproducible Examples</span></span></a>
   </div>
 </li>
       </ul>
@@ -335,19 +365,19 @@ div.csl-indent {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./A-app-faq.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Frequently Asked Questions</span></span></a>
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Frequently Asked Questions</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./A-app-tools.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Related Tools</span></span></a>
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Related Tools</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./A-app-fig-tab.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Figures and Tables</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Figures and Tables</span></span></a>
   </div>
 </li>
       </ul>
@@ -368,37 +398,37 @@ div.csl-indent {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#sec-tidytree" id="toc-sec-tidytree" class="nav-link active" data-scroll-target="#sec-tidytree"><span class="header-section-number">3.1</span> Manipulating Tree Data Using Tidy Interface</a>
+  <li><a href="#sec-tidytree" id="toc-sec-tidytree" class="nav-link active" data-scroll-target="#sec-tidytree"><span class="header-section-number">4.1</span> Manipulating Tree Data Using Tidy Interface</a>
   <ul class="collapse">
-  <li><a href="#the-phylo-object" id="toc-the-phylo-object" class="nav-link" data-scroll-target="#the-phylo-object"><span class="header-section-number">3.1.1</span> The <code>phylo</code> object</a></li>
-  <li><a href="#the-treedata-object" id="toc-the-treedata-object" class="nav-link" data-scroll-target="#the-treedata-object"><span class="header-section-number">3.1.2</span> The <code>treedata</code> object</a></li>
-  <li><a href="#sec-accesor-tidytree" id="toc-sec-accesor-tidytree" class="nav-link" data-scroll-target="#sec-accesor-tidytree"><span class="header-section-number">3.1.3</span> Access related nodes</a></li>
+  <li><a href="#the-phylo-object" id="toc-the-phylo-object" class="nav-link" data-scroll-target="#the-phylo-object"><span class="header-section-number">4.1.1</span> The <code>phylo</code> object</a></li>
+  <li><a href="#the-treedata-object" id="toc-the-treedata-object" class="nav-link" data-scroll-target="#the-treedata-object"><span class="header-section-number">4.1.2</span> The <code>treedata</code> object</a></li>
+  <li><a href="#sec-accesor-tidytree" id="toc-sec-accesor-tidytree" class="nav-link" data-scroll-target="#sec-accesor-tidytree"><span class="header-section-number">4.1.3</span> Access related nodes</a></li>
   </ul></li>
-  <li><a href="#data-integration" id="toc-data-integration" class="nav-link" data-scroll-target="#data-integration"><span class="header-section-number">3.2</span> Data Integration</a>
+  <li><a href="#data-integration" id="toc-data-integration" class="nav-link" data-scroll-target="#data-integration"><span class="header-section-number">4.2</span> Data Integration</a>
   <ul class="collapse">
-  <li><a href="#sec-merge-tree" id="toc-sec-merge-tree" class="nav-link" data-scroll-target="#sec-merge-tree"><span class="header-section-number">3.2.1</span> Combining tree data</a></li>
-  <li><a href="#sec-link-external-data" id="toc-sec-link-external-data" class="nav-link" data-scroll-target="#sec-link-external-data"><span class="header-section-number">3.2.2</span> Linking external data to phylogeny</a></li>
-  <li><a href="#grouping-taxa" id="toc-grouping-taxa" class="nav-link" data-scroll-target="#grouping-taxa"><span class="header-section-number">3.2.3</span> Grouping taxa</a></li>
+  <li><a href="#sec-merge-tree" id="toc-sec-merge-tree" class="nav-link" data-scroll-target="#sec-merge-tree"><span class="header-section-number">4.2.1</span> Combining tree data</a></li>
+  <li><a href="#sec-link-external-data" id="toc-sec-link-external-data" class="nav-link" data-scroll-target="#sec-link-external-data"><span class="header-section-number">4.2.2</span> Linking external data to phylogeny</a></li>
+  <li><a href="#grouping-taxa" id="toc-grouping-taxa" class="nav-link" data-scroll-target="#grouping-taxa"><span class="header-section-number">4.2.3</span> Grouping taxa</a></li>
   </ul></li>
-  <li><a href="#sec-reroot-treeio" id="toc-sec-reroot-treeio" class="nav-link" data-scroll-target="#sec-reroot-treeio"><span class="header-section-number">3.3</span> Rerooting tree</a></li>
-  <li><a href="#sec-rescale-treeio" id="toc-sec-rescale-treeio" class="nav-link" data-scroll-target="#sec-rescale-treeio"><span class="header-section-number">3.4</span> Rescaling Tree Branches</a></li>
-  <li><a href="#subsetting-tree-with-data" id="toc-subsetting-tree-with-data" class="nav-link" data-scroll-target="#subsetting-tree-with-data"><span class="header-section-number">3.5</span> Subsetting Tree with Data</a>
+  <li><a href="#sec-reroot-treeio" id="toc-sec-reroot-treeio" class="nav-link" data-scroll-target="#sec-reroot-treeio"><span class="header-section-number">4.3</span> Rerooting tree</a></li>
+  <li><a href="#sec-rescale-treeio" id="toc-sec-rescale-treeio" class="nav-link" data-scroll-target="#sec-rescale-treeio"><span class="header-section-number">4.4</span> Rescaling Tree Branches</a></li>
+  <li><a href="#subsetting-tree-with-data" id="toc-subsetting-tree-with-data" class="nav-link" data-scroll-target="#subsetting-tree-with-data"><span class="header-section-number">4.5</span> Subsetting Tree with Data</a>
   <ul class="collapse">
-  <li><a href="#sec-remove-tip" id="toc-sec-remove-tip" class="nav-link" data-scroll-target="#sec-remove-tip"><span class="header-section-number">3.5.1</span> Removing tips in a phylogenetic tree</a></li>
-  <li><a href="#sec-subset-tip" id="toc-sec-subset-tip" class="nav-link" data-scroll-target="#sec-subset-tip"><span class="header-section-number">3.5.2</span> Subsetting tree by tip label</a></li>
-  <li><a href="#sec-subset-node" id="toc-sec-subset-node" class="nav-link" data-scroll-target="#sec-subset-node"><span class="header-section-number">3.5.3</span> Subsetting tree by internal node number</a></li>
+  <li><a href="#sec-remove-tip" id="toc-sec-remove-tip" class="nav-link" data-scroll-target="#sec-remove-tip"><span class="header-section-number">4.5.1</span> Removing tips in a phylogenetic tree</a></li>
+  <li><a href="#sec-subset-tip" id="toc-sec-subset-tip" class="nav-link" data-scroll-target="#sec-subset-tip"><span class="header-section-number">4.5.2</span> Subsetting tree by tip label</a></li>
+  <li><a href="#sec-subset-node" id="toc-sec-subset-node" class="nav-link" data-scroll-target="#sec-subset-node"><span class="header-section-number">4.5.3</span> Subsetting tree by internal node number</a></li>
   </ul></li>
-  <li><a href="#sec-ggtree-fortify" id="toc-sec-ggtree-fortify" class="nav-link" data-scroll-target="#sec-ggtree-fortify"><span class="header-section-number">3.6</span> Manipulating Tree Data for Visualization</a></li>
-  <li><a href="#sec-summary2" id="toc-sec-summary2" class="nav-link" data-scroll-target="#sec-summary2"><span class="header-section-number">3.7</span> Summary</a></li>
+  <li><a href="#sec-ggtree-fortify" id="toc-sec-ggtree-fortify" class="nav-link" data-scroll-target="#sec-ggtree-fortify"><span class="header-section-number">4.6</span> Manipulating Tree Data for Visualization</a></li>
+  <li><a href="#sec-summary2" id="toc-sec-summary2" class="nav-link" data-scroll-target="#sec-summary2"><span class="header-section-number">4.7</span> Summary</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/YuLab-SMU/treedata-book/edit/main/03_tidytree.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/YuLab-SMU/treedata-book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/YuLab-SMU/treedata-book/blob/main/03_tidytree.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01_trees_and_tree_like_structures.html">Part I: Tree data input, output, and manipulation</a></li><li class="breadcrumb-item"><a href="./03_tidytree.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Manipulating Tree with Data</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01_trees_and_tree_like_structures.html">Part I: The ggtree ecosystem and tree data</a></li><li class="breadcrumb-item"><a href="./03_tidytree.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Manipulating Tree with Data</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="sec-chapter2" class="quarto-section-identifier"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Manipulating Tree with Data</span></span></h1>
+<h1 class="title"><span id="sec-chapter2" class="quarto-section-identifier"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Manipulating Tree with Data</span></span></h1>
 </div>
 
 
@@ -431,11 +461,11 @@ div.csl-indent {
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">show_data_for_treedata =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<section id="sec-tidytree" class="level2" data-number="3.1">
-<h2 data-number="3.1" class="anchored" data-anchor-id="sec-tidytree"><span class="header-section-number">3.1</span> Manipulating Tree Data Using Tidy Interface</h2>
+<section id="sec-tidytree" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="sec-tidytree"><span class="header-section-number">4.1</span> Manipulating Tree Data Using Tidy Interface</h2>
 <p>All the tree data parsed/merged by <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> <span class="citation" data-cites="wang_treeio_2020">(<a href="#ref-wang_treeio_2020" role="doc-biblioref">Wang et al., 2020</a>)</span> can be converted to a tidy data frame using the <a href="https://CRAN.R-project.org/package=tidytree"><strong>tidytree</strong></a> package. The <a href="https://CRAN.R-project.org/package=tidytree"><strong>tidytree</strong></a> package provides tidy interfaces to manipulate trees with associated data. For instance, external data can be linked to phylogeny or evolutionary data obtained from different sources can be merged using tidyverse verbs. After the tree data was processed, it can be converted back to a <code>treedata</code> object and exported to <a href="04_treeio_exporting_tree.html">a single tree file</a>, further analyzed in R or visualized using <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> <span class="citation" data-cites="yu_ggtree:_2017">(<a href="#ref-yu_ggtree:_2017" role="doc-biblioref">Yu et al., 2017</a>)</span> and <a href="https://bioconductor.org/packages/ggtreeExtra"><strong>ggtreeExtra</strong></a> <span class="citation" data-cites="ggtreeExtra_2021">(<a href="#ref-ggtreeExtra_2021" role="doc-biblioref">Xu et al., 2021</a>)</span>.</p>
-<section id="the-phylo-object" class="level3" data-number="3.1.1">
-<h3 data-number="3.1.1" class="anchored" data-anchor-id="the-phylo-object"><span class="header-section-number">3.1.1</span> The <code>phylo</code> object</h3>
+<section id="the-phylo-object" class="level3" data-number="4.1.1">
+<h3 data-number="4.1.1" class="anchored" data-anchor-id="the-phylo-object"><span class="header-section-number">4.1.1</span> The <code>phylo</code> object</h3>
 <p>The <code>phylo</code> class defined in the <a href="https://CRAN.R-project.org/package=ape"><strong>ape</strong></a> package <span class="citation" data-cites="paradis_ape_2004">(<a href="#ref-paradis_ape_2004" role="doc-biblioref">Paradis et al., 2004</a>)</span> is fundamental for phylogenetic analysis in R. Most of the R packages in <a href="https://CRAN.R-project.org/view=Phylogenetics">this field</a> rely extensively on the <code>phylo</code> object. The <a href="https://CRAN.R-project.org/package=tidytree"><strong>tidytree</strong></a> package provides <code>as_tibble</code> method to convert the <code>phylo</code> object to a tidy data frame, a <code>tbl_tree</code> object.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ape)</span>
@@ -504,8 +534,8 @@ Rooted; includes branch length(s).</code></pre>
 </div>
 </div>
 </section>
-<section id="the-treedata-object" class="level3" data-number="3.1.2">
-<h3 data-number="3.1.2" class="anchored" data-anchor-id="the-treedata-object"><span class="header-section-number">3.1.2</span> The <code>treedata</code> object</h3>
+<section id="the-treedata-object" class="level3" data-number="4.1.2">
+<h3 data-number="4.1.2" class="anchored" data-anchor-id="the-treedata-object"><span class="header-section-number">4.1.2</span> The <code>treedata</code> object</h3>
 <p>The <a href="https://CRAN.R-project.org/package=tidytree"><strong>tidytree</strong></a> package defines <code>treedata</code> class to store a phylogenetic tree with associated data. After mapping external data to the tree structure, the <code>tbl_tree</code> object can be converted to a <code>treedata</code> object.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">as.treedata</span>(y)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -546,8 +576,8 @@ with the following features available:
 </div>
 <p>A tree stored as a data frame must retain the <code>tbl_tree</code> class for <code>as.treedata()</code> and <code>as.phylo()</code> to recognise it. Base verbs such as <code>merge()</code> drop that class, after which <code>check_edgelist()</code> reports <code>Cannot find root. network is not a tree!</code>; use <code>dplyr::full_join()</code> or re-attach the class with <code>class(x) &lt;- c("tbl_tree", class(x))</code> (<code>treeio#36</code>, <code>treeio#59</code>). The <code>label</code> column is the join key: older <code>as.treedata()</code> methods treated node numbers as labels and produced <code>label.x</code>/<code>label.y</code> columns, while since <code>treeio</code> 1.37.1 labels are taken from the <code>label</code> column (<code>treeio#87</code>). Since <code>tidytree</code> 0.4.5 a <code>tbl_tree</code> is checked when it is created, so assigning the class by hand to a table without the required <code>parent</code>, <code>node</code> and <code>label</code> columns produces <code>invalid tbl_tree object. Missing column: parent,node,label.</code> (<code>tidytree#50</code>); build one with <code>as_tibble()</code> instead.</p>
 </section>
-<section id="sec-accesor-tidytree" class="level3" data-number="3.1.3">
-<h3 data-number="3.1.3" class="anchored" data-anchor-id="sec-accesor-tidytree"><span class="header-section-number">3.1.3</span> Access related nodes</h3>
+<section id="sec-accesor-tidytree" class="level3" data-number="4.1.3">
+<h3 data-number="4.1.3" class="anchored" data-anchor-id="sec-accesor-tidytree"><span class="header-section-number">4.1.3</span> Access related nodes</h3>
 <p>The <a href="https://CRAN.R-project.org/package=dplyr"><strong>dplyr</strong></a> verbs can be applied to <code>tbl_tree</code> directly to manipulate tree data. In addition, <a href="https://CRAN.R-project.org/package=tidytree"><strong>tidytree</strong></a> provides several verbs to filter related nodes, including <code>child()</code>, <code>parent()</code>, <code>offspring()</code>, <code>ancestor()</code>, <code>sibling()</code> and <code>MRCA()</code>.</p>
 <p>These verbs accept a <code>tbl_tree</code> object and a selected node which can be node number or label.</p>
 <div class="cell">
@@ -615,10 +645,10 @@ with the following features available:
 <p>To list basic tree components, use <code>tree$tip.label</code> for tip labels, <code>tidytree::as_tibble(tree)</code> for a table with <code>parent</code>, <code>node</code>, <code>label</code> and <code>branch.length</code> (when present), <code>unique(tree$edge[, 1])</code> for internal node numbers, and <code>tree$edge.length</code> for branch lengths; <code>tree$node.label</code> holds internal node labels when present (<code>tidytree#28</code>, <code>tidytree#33</code>). The <code>isTip</code> column seen in <code>ggtree</code> plots is added by <code>ggtree::fortify()</code>, not by <code>as_tibble()</code>; use <code>tidytree::get_taxa_name()</code> when you need tip names in plot order.</p>
 </section>
 </section>
-<section id="data-integration" class="level2" data-number="3.2">
-<h2 data-number="3.2" class="anchored" data-anchor-id="data-integration"><span class="header-section-number">3.2</span> Data Integration</h2>
-<section id="sec-merge-tree" class="level3" data-number="3.2.1">
-<h3 data-number="3.2.1" class="anchored" data-anchor-id="sec-merge-tree"><span class="header-section-number">3.2.1</span> Combining tree data</h3>
+<section id="data-integration" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="data-integration"><span class="header-section-number">4.2</span> Data Integration</h2>
+<section id="sec-merge-tree" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="sec-merge-tree"><span class="header-section-number">4.2.1</span> Combining tree data</h3>
 <p>The <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> package <span class="citation" data-cites="wang_treeio_2020">(<a href="#ref-wang_treeio_2020" role="doc-biblioref">Wang et al., 2020</a>)</span> serves as an infrastructure that enables various types of phylogenetic data inferred from common analysis programs to be imported and used in R. For instance, <em>d<sub>N</sub>/d<sub>S</sub></em> or ancestral sequences estimated by <a href="http://abacus.gene.ucl.ac.uk/software/paml.html"><strong>CODEML</strong></a>, and clade support values (posterior) inferred by <a href="http://beast2.org/"><strong>BEAST</strong></a>/<a href="http://nbisweden.github.io/MrBayes/"><strong>MrBayes</strong></a>. In addition, <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> supports linking external data to phylogeny. It brings these external phylogenetic data (either from software output or external sources) to the R community and makes it available for further analysis in R. Furthermore, <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> can combine multiple phylogenetic trees into one with their node/branch-specific attribute data. Essentially, as a result, one such attribute (<em>e.g.</em>, substitution rate) can be mapped to another attribute (<em>e.g.</em>, <em>d<sub>N</sub>/d<sub>S</sub></em>) of the same node/branch for comparison and further computations <span class="citation" data-cites="yu_ggtree:_2017 yu_two_2018">(<a href="#ref-yu_ggtree:_2017" role="doc-biblioref">Yu et al., 2017</a>; <a href="#ref-yu_two_2018" role="doc-biblioref">Yu et al., 2018</a>)</span>.</p>
 <p>A previously published dataset, seventy-six H3 hemagglutinin gene sequences of a lineage containing swine and human influenza A viruses <span class="citation" data-cites="liang_expansion_2014">(<a href="#ref-liang_expansion_2014" role="doc-biblioref">Liang et al., 2014</a>)</span>, was used here to demonstrate the utilities of comparing evolutionary statistics inferred by different software. The dataset was re-analyzed by <a href="http://beast2.org/"><strong>BEAST</strong></a> for timescale estimation and <a href="http://abacus.gene.ucl.ac.uk/software/paml.html"><strong>CODEML</strong></a> for synonymous and non-synonymous substitution estimation. In this example, we first parsed the outputs from <a href="http://beast2.org/"><strong>BEAST</strong></a> using the <code>read.beast()</code> function and from <a href="http://abacus.gene.ucl.ac.uk/software/paml.html"><strong>CODEML</strong></a> using the <code>read.codeml()</code> function into two <code>treedata</code> objects. Then these two objects containing separate sets of node/branch-specific data were merged via the <code>merge_tree()</code> function.</p>
 <div class="cell">
@@ -657,15 +687,15 @@ with the following features available:
 <p>After merging the <code>beast_tree</code> and <code>codeml_tree</code> objects, all node/branch-specific data imported from <a href="http://beast2.org/"><strong>BEAST</strong></a> and <a href="http://abacus.gene.ucl.ac.uk/software/paml.html"><strong>CODEML</strong></a> output files are all available in the <code>merged_tree</code> object. The tree object was converted to a tidy data frame using the <a href="https://cran.r-project.org/package=tidytree">tidytree</a> package and visualized as hexbin scatterplots of <em>d<sub>N</sub>/d<sub>S</sub></em>, <em>d<sub>N</sub></em>, and <em>d<sub>S</sub></em> inferred by <a href="http://abacus.gene.ucl.ac.uk/software/paml.html"><strong>CODEML</strong></a> vs.&nbsp;<em>rate</em> (substitution rate in a unit of substitutions/site/year) inferred by <a href="http://beast2.org/"><strong>BEAST</strong></a> on the same branches.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> merged_tree <span class="sc">%&gt;%</span> </span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> merged_tree <span class="sc">%&gt;%</span></span>
 <span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
 <span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(dN_vs_dS, dN, dS, rate) <span class="sc">%&gt;%</span></span>
 <span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">subset</span>(dN_vs_dS <span class="sc">&gt;=</span><span class="dv">0</span> <span class="sc">&amp;</span> dN_vs_dS <span class="sc">&lt;=</span> <span class="fl">1.5</span>) <span class="sc">%&gt;%</span></span>
 <span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>  tidyr<span class="sc">::</span><span class="fu">gather</span>(type, value, dN_vs_dS<span class="sc">:</span>dS)</span>
 <span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>type[df<span class="sc">$</span>type <span class="sc">==</span> <span class="st">'dN_vs_dS'</span>] <span class="ot">&lt;-</span> <span class="st">'dN/dS'</span></span>
 <span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>type <span class="ot">&lt;-</span> <span class="fu">factor</span>(df<span class="sc">$</span>type, <span class="at">levels=</span><span class="fu">c</span>(<span class="st">"dN/dS"</span>, <span class="st">"dN"</span>, <span class="st">"dS"</span>))</span>
-<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(df, <span class="fu">aes</span>(rate, value)) <span class="sc">+</span> <span class="fu">geom_hex</span>() <span class="sc">+</span> </span>
-<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>type, <span class="at">scale=</span><span class="st">'free_y'</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(df, <span class="fu">aes</span>(rate, value)) <span class="sc">+</span> <span class="fu">geom_hex</span>() <span class="sc">+</span></span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>type, <span class="at">scale=</span><span class="st">'free_y'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-correlations" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -673,13 +703,13 @@ with the following features available:
 <img src="03_tidytree_files/figure-html/fig-correlations-1.png" class="img-fluid figure-img" style="width:100.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-correlations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3.1: <strong>Correlation of <em>d<sub>N</sub>/d<sub>S</sub></em>, <em>d<sub>N</sub></em>, and <em>d<sub>S</sub></em> vs.&nbsp;substitution rate.</strong> After merging the <em>BEAST</em> and <em>CodeML</em> outputs, the branch-specific estimates (substitution rate, <em>d<sub>N</sub>/d<sub>S</sub></em> , <em>d<sub>N</sub></em>, and <em>d<sub>S</sub></em>) from the two analysis programs are compared on the same branch basis. The associations of <em>d<sub>N</sub>/d<sub>S</sub></em>, <em>d<sub>N</sub></em>, and <em>d<sub>S</sub></em> vs.&nbsp;<em>rate</em> are visualized in hexbin scatter plots.
+Figure&nbsp;4.1: <strong>Correlation of <em>d<sub>N</sub>/d<sub>S</sub></em>, <em>d<sub>N</sub></em>, and <em>d<sub>S</sub></em> vs.&nbsp;substitution rate.</strong> After merging the <em>BEAST</em> and <em>CodeML</em> outputs, the branch-specific estimates (substitution rate, <em>d<sub>N</sub>/d<sub>S</sub></em> , <em>d<sub>N</sub></em>, and <em>d<sub>S</sub></em>) from the two analysis programs are compared on the same branch basis. The associations of <em>d<sub>N</sub>/d<sub>S</sub></em>, <em>d<sub>N</sub></em>, and <em>d<sub>S</sub></em> vs.&nbsp;<em>rate</em> are visualized in hexbin scatter plots.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>The output is illustrated in Figure <a href="#fig-correlations" class="quarto-xref">Figure&nbsp;<span>3.1</span></a>. We can then test the association of these node/branch-specific data using Pearson correlation, which in this case showed that <em>d<sub>N</sub></em> and <em>d<sub>S</sub></em>, but not <em>d<sub>N</sub>/d<sub>S</sub></em> are significantly (<em>p</em>-values) associated with <em>rate</em>.</p>
+<p>The output is illustrated in Figure <a href="#fig-correlations" class="quarto-xref">Figure&nbsp;<span>4.1</span></a>. We can then test the association of these node/branch-specific data using Pearson correlation, which in this case showed that <em>d<sub>N</sub></em> and <em>d<sub>S</sub></em>, but not <em>d<sub>N</sub>/d<sub>S</sub></em> are significantly (<em>p</em>-values) associated with <em>rate</em>.</p>
 <p>Using the <code>merge_tree()</code> function, we are able to compare analysis results using an identical model from different software packages or different models using different or identical software. It also allows users to integrate different analysis findings from different software packages. Merging tree data is not restricted to software findings, associating external data to analysis findings is also granted. The <code>merge_tree()</code> function is chainable and allows several tree objects to be merged into one.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>phylo <span class="ot">&lt;-</span> <span class="fu">as.phylo</span>(beast_tree)</span>
@@ -714,8 +744,8 @@ with the following features available:
 </div>
 <p>The <code>triple_tree</code> object shown above contains analysis results obtained from <a href="http://beast2.org/"><strong>BEAST</strong></a> and <a href="http://abacus.gene.ucl.ac.uk/software/paml.html"><strong>CODEML</strong></a>, and evolutionary traits from external sources. All these pieces of information can be used to annotate the tree using <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> <span class="citation" data-cites="yu_ggtree:_2017">(<a href="#ref-yu_ggtree:_2017" role="doc-biblioref">Yu et al., 2017</a>)</span> and <a href="https://bioconductor.org/packages/ggtreeExtra"><strong>ggtreeExtra</strong></a> <span class="citation" data-cites="ggtreeExtra_2021">(<a href="#ref-ggtreeExtra_2021" role="doc-biblioref">Xu et al., 2021</a>)</span>.</p>
 </section>
-<section id="sec-link-external-data" class="level3" data-number="3.2.2">
-<h3 data-number="3.2.2" class="anchored" data-anchor-id="sec-link-external-data"><span class="header-section-number">3.2.2</span> Linking external data to phylogeny</h3>
+<section id="sec-link-external-data" class="level3" data-number="4.2.2">
+<h3 data-number="4.2.2" class="anchored" data-anchor-id="sec-link-external-data"><span class="header-section-number">4.2.2</span> Linking external data to phylogeny</h3>
 <p>In addition to analysis findings that are associated with the tree as demonstrated above, there is a wide range of heterogeneous data, including phenotypic data, experimental data, and clinical data, <em>etc.</em>, that need to be integrated and linked to phylogeny. For example, in the study of viral evolution, tree nodes may be associated with epidemiological information, such as location, age, and subtype. Functional annotations may need to be mapped onto gene trees for comparative genomics studies. To facilitate data integration, <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> provides <code>full_join()</code> methods to link external data to phylogeny and store it in either <code>phylo</code> or <code>treedata</code> object. Beware that linking external data to a <code>phylo</code> object will produce a <code>treedata</code> object to store the input <code>phylo</code> with associated data. The <code>full_join</code> methods can also be used at tidy data frame level (<em>i.e.</em>, <code>tbl_tree</code> object described previously) and at <code>ggtree</code> level (described in <a href="11_ggtree_tree_with_data.html#sec-attach-operator">Chapter 11</a>) <span class="citation" data-cites="yu_two_2018">(<a href="#ref-yu_two_2018" role="doc-biblioref">Yu et al., 2018</a>)</span>.</p>
 <p>The tree side of <code>full_join()</code> is keyed by <code>node</code> or <code>label</code>. For a data frame whose key column has another name, either rename it to <code>node</code>/<code>label</code> first and use <code>by = "node"</code> or <code>by = "label"</code>, or use the dplyr named-vector form <code>by = c("node" = "X")</code>, which current versions forward to dplyr (<code>tidytree#32</code>). <code>left_join()</code> follows the same rule; for tip annotations joining on <code>label</code> is usually what you want.</p>
 <p>The following example calculated bootstrap values and merged those values with the tree (a <code>phylo</code> object) by matching their node numbers.</p>
@@ -776,11 +806,11 @@ with the following features available:
 </div>
 <p>Manipulating tree objects is frustrated with the fragmented functions available for working with <code>phylo</code> objects, not to mention linking external data to the phylogeny structure. With the <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> package <span class="citation" data-cites="wang_treeio_2020">(<a href="#ref-wang_treeio_2020" role="doc-biblioref">Wang et al., 2020</a>)</span>, it is easy to combine tree data from various sources. In addition, with the <a href="https://CRAN.R-project.org/package=tidytree"><strong>tidytree</strong></a> package, manipulating trees is easier using the <a href="https://www.jstatsoft.org/article/view/v059i10">tidy data principles</a> and consistent with tools already in wide use, including <a href="https://CRAN.R-project.org/package=dplyr"><strong>dplyr</strong></a>, <a href="https://CRAN.R-project.org/package=tidyr"><strong>tidyr</strong></a>, <a href="https://CRAN.R-project.org/package=ggplot2"><strong>ggplot2</strong></a>, and <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> <span class="citation" data-cites="yu_ggtree:_2017">(<a href="#ref-yu_ggtree:_2017" role="doc-biblioref">Yu et al., 2017</a>)</span>.</p>
 </section>
-<section id="grouping-taxa" class="level3" data-number="3.2.3">
-<h3 data-number="3.2.3" class="anchored" data-anchor-id="grouping-taxa"><span class="header-section-number">3.2.3</span> Grouping taxa</h3>
+<section id="grouping-taxa" class="level3" data-number="4.2.3">
+<h3 data-number="4.2.3" class="anchored" data-anchor-id="grouping-taxa"><span class="header-section-number">4.2.3</span> Grouping taxa</h3>
 <p>The <code>groupOTU()</code> and <code>groupClade()</code> methods are designed for adding taxa grouping information to the input tree object. The methods were implemented in <a href="https://CRAN.R-project.org/package=tidytree"><strong>tidytree</strong></a>, <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a>, and <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> respectively to support adding grouping information for the <code>tbl_tree</code>, <code>phylo</code> and <code>treedata</code>, and <code>ggtree</code> objects. This grouping information can be used directly in tree visualization (<em>e.g.</em>, <a href="10_ggtree_manipulation.html#sec-group-taxa-vis">coloring a tree based on grouping information</a>) with <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> (Figure <a href="10_ggtree_manipulation.html#fig-groupOTU" class="quarto-xref">Figure&nbsp;<span>10.6</span></a>).</p>
-<section id="groupclade" class="level4" data-number="3.2.3.1">
-<h4 data-number="3.2.3.1" class="anchored" data-anchor-id="groupclade"><span class="header-section-number">3.2.3.1</span> groupClade</h4>
+<section id="groupclade" class="level4" data-number="4.2.3.1">
+<h4 data-number="4.2.3.1" class="anchored" data-anchor-id="groupclade"><span class="header-section-number">4.2.3.1</span> groupClade</h4>
 <p>The <code>groupClade()</code> method accepts an internal node or a vector of internal nodes to add grouping information of selected clade/clades.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>nwk <span class="ot">&lt;-</span> <span class="st">'(((((((A:4,B:4):6,C:5):8,D:6):3,E:21):10,((F:4,G:12):14,H:8):13):</span></span>
@@ -808,8 +838,8 @@ with the following features available:
 </div>
 </div>
 </section>
-<section id="groupotu" class="level4" data-number="3.2.3.2">
-<h4 data-number="3.2.3.2" class="anchored" data-anchor-id="groupotu"><span class="header-section-number">3.2.3.2</span> groupOTU</h4>
+<section id="groupotu" class="level4" data-number="4.2.3.2">
+<h4 data-number="4.2.3.2" class="anchored" data-anchor-id="groupotu"><span class="header-section-number">4.2.3.2</span> groupOTU</h4>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2017</span>)</span>
 <span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>tr <span class="ot">&lt;-</span> <span class="fu">rtree</span>(<span class="dv">4</span>)</span>
@@ -884,8 +914,8 @@ with the following features available:
 </section>
 </section>
 </section>
-<section id="sec-reroot-treeio" class="level2" data-number="3.3">
-<h2 data-number="3.3" class="anchored" data-anchor-id="sec-reroot-treeio"><span class="header-section-number">3.3</span> Rerooting tree</h2>
+<section id="sec-reroot-treeio" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="sec-reroot-treeio"><span class="header-section-number">4.3</span> Rerooting tree</h2>
 <p>A phylogenetic tree can be rerooted with a specified <code>outgroup</code>. The <a href="https://CRAN.R-project.org/package=ape"><strong>ape</strong></a> package implements a <code>root()</code> method to reroot a tree stored in a <code>phylo</code> object, while the <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> package provides the <code>root()</code> method for <code>treedata</code> object. This method is designed to re-root a phylogenetic tree with associated data concerning the specified <code>outgroup</code> or at the specified <code>node</code> based on the <code>root()</code> implemented in the <a href="https://CRAN.R-project.org/package=ape"><strong>ape</strong></a> package.</p>
 <p>We first linked external data to a tree using <code>left_join()</code> and stored all the information in a <code>treedata</code> object, <code>trda</code>.</p>
 <div class="cell">
@@ -896,8 +926,8 @@ with the following features available:
 <span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a><span class="co"># load `tree_boots`, `df_tip_data`, and `df_inode_data` from 'TDbook'</span></span>
 <span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb49-8"><a href="#cb49-8" aria-hidden="true" tabindex="-1"></a>trda <span class="ot">&lt;-</span> tree_boots <span class="sc">%&gt;%</span> </span>
-<span id="cb49-9"><a href="#cb49-9" aria-hidden="true" tabindex="-1"></a>        <span class="fu">left_join</span>(df_tip_data, <span class="at">by=</span><span class="fu">c</span>(<span class="st">"label"</span> <span class="ot">=</span> <span class="st">"Newick_label"</span>)) <span class="sc">%&gt;%</span> </span>
+<span id="cb49-8"><a href="#cb49-8" aria-hidden="true" tabindex="-1"></a>trda <span class="ot">&lt;-</span> tree_boots <span class="sc">%&gt;%</span></span>
+<span id="cb49-9"><a href="#cb49-9" aria-hidden="true" tabindex="-1"></a>        <span class="fu">left_join</span>(df_tip_data, <span class="at">by=</span><span class="fu">c</span>(<span class="st">"label"</span> <span class="ot">=</span> <span class="st">"Newick_label"</span>)) <span class="sc">%&gt;%</span></span>
 <span id="cb49-10"><a href="#cb49-10" aria-hidden="true" tabindex="-1"></a>        <span class="fu">left_join</span>(df_inode_data, <span class="at">by=</span><span class="fu">c</span>(<span class="st">"label"</span> <span class="ot">=</span> <span class="st">"newick_label"</span>))</span>
 <span id="cb49-11"><a href="#cb49-11" aria-hidden="true" tabindex="-1"></a>trda</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -921,7 +951,7 @@ with the following features available:
 'infoURL.y', 'rank.y', 'bootstrap', 'posterior'.</code></pre>
 </div>
 </div>
-<p>Then we can reroot the tree with the associated data mapping to the branches and nodes correctly as demonstrated in Figure <a href="#fig-reroot" class="quarto-xref">Figure&nbsp;<span>3.2</span></a>. The figure was visualized using <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> (see also Chapters <a href="06_ggtree_layouts.html">4</a> and <a href="09_ggtree_annotation.html">5</a>).</p>
+<p>Then we can reroot the tree with the associated data mapping to the branches and nodes correctly as demonstrated in Figure <a href="#fig-reroot" class="quarto-xref">Figure&nbsp;<span>4.2</span></a>. The figure was visualized using <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> (see also Chapters <a href="06_ggtree_layouts.html">7</a> and <a href="09_ggtree_annotation.html">9</a>).</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="co"># reroot</span></span>
 <span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>trda2 <span class="ot">&lt;-</span> <span class="fu">root</span>(trda, <span class="at">outgroup =</span> <span class="st">"Suricata_suricatta"</span>, <span class="at">edgelabel =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a><span class="co"># The original tree</span></span>
@@ -937,24 +967,24 @@ with the following features available:
 <span id="cb51-13"><a href="#cb51-13" aria-hidden="true" tabindex="-1"></a>      <span class="fu">xlim</span>(<span class="sc">-</span>.<span class="dv">1</span>, <span class="fl">4.5</span>) <span class="sc">+</span></span>
 <span id="cb51-14"><a href="#cb51-14" aria-hidden="true" tabindex="-1"></a>      <span class="fu">geom_tippoint</span>(</span>
 <span id="cb51-15"><a href="#cb51-15" aria-hidden="true" tabindex="-1"></a>        <span class="at">mapping =</span> <span class="fu">aes</span>(</span>
-<span id="cb51-16"><a href="#cb51-16" aria-hidden="true" tabindex="-1"></a>          <span class="at">shape =</span> trophic_habit, </span>
-<span id="cb51-17"><a href="#cb51-17" aria-hidden="true" tabindex="-1"></a>          <span class="at">color =</span> trophic_habit, </span>
+<span id="cb51-16"><a href="#cb51-16" aria-hidden="true" tabindex="-1"></a>          <span class="at">shape =</span> trophic_habit,</span>
+<span id="cb51-17"><a href="#cb51-17" aria-hidden="true" tabindex="-1"></a>          <span class="at">color =</span> trophic_habit,</span>
 <span id="cb51-18"><a href="#cb51-18" aria-hidden="true" tabindex="-1"></a>          <span class="at">size =</span> mass_in_kg</span>
 <span id="cb51-19"><a href="#cb51-19" aria-hidden="true" tabindex="-1"></a>        )</span>
 <span id="cb51-20"><a href="#cb51-20" aria-hidden="true" tabindex="-1"></a>      ) <span class="sc">+</span></span>
 <span id="cb51-21"><a href="#cb51-21" aria-hidden="true" tabindex="-1"></a>      <span class="fu">scale_size_continuous</span>(<span class="at">range =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">10</span>)) <span class="sc">+</span></span>
 <span id="cb51-22"><a href="#cb51-22" aria-hidden="true" tabindex="-1"></a>      <span class="fu">geom_tiplab</span>(</span>
-<span id="cb51-23"><a href="#cb51-23" aria-hidden="true" tabindex="-1"></a>        <span class="at">offset =</span> .<span class="dv">14</span>, </span>
+<span id="cb51-23"><a href="#cb51-23" aria-hidden="true" tabindex="-1"></a>        <span class="at">offset =</span> .<span class="dv">14</span>,</span>
 <span id="cb51-24"><a href="#cb51-24" aria-hidden="true" tabindex="-1"></a>      ) <span class="sc">+</span></span>
 <span id="cb51-25"><a href="#cb51-25" aria-hidden="true" tabindex="-1"></a>      <span class="fu">geom_nodelab</span>(</span>
 <span id="cb51-26"><a href="#cb51-26" aria-hidden="true" tabindex="-1"></a>        <span class="at">mapping =</span> <span class="fu">aes</span>(</span>
-<span id="cb51-27"><a href="#cb51-27" aria-hidden="true" tabindex="-1"></a>          <span class="at">label =</span> vernacularName.y, </span>
+<span id="cb51-27"><a href="#cb51-27" aria-hidden="true" tabindex="-1"></a>          <span class="at">label =</span> vernacularName.y,</span>
 <span id="cb51-28"><a href="#cb51-28" aria-hidden="true" tabindex="-1"></a>          <span class="at">fill =</span> posterior</span>
 <span id="cb51-29"><a href="#cb51-29" aria-hidden="true" tabindex="-1"></a>        ),</span>
 <span id="cb51-30"><a href="#cb51-30" aria-hidden="true" tabindex="-1"></a>        <span class="at">geom =</span> <span class="st">"label"</span></span>
-<span id="cb51-31"><a href="#cb51-31" aria-hidden="true" tabindex="-1"></a>      ) <span class="sc">+</span> </span>
+<span id="cb51-31"><a href="#cb51-31" aria-hidden="true" tabindex="-1"></a>      ) <span class="sc">+</span></span>
 <span id="cb51-32"><a href="#cb51-32" aria-hidden="true" tabindex="-1"></a>      <span class="fu">scale_fill_gradientn</span>(<span class="at">colors =</span> RColorBrewer<span class="sc">::</span><span class="fu">brewer.pal</span>(<span class="dv">3</span>, <span class="st">"YlGnBu"</span>)) <span class="sc">+</span></span>
-<span id="cb51-33"><a href="#cb51-33" aria-hidden="true" tabindex="-1"></a>      <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"right"</span>)  </span>
+<span id="cb51-33"><a href="#cb51-33" aria-hidden="true" tabindex="-1"></a>      <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"right"</span>)</span>
 <span id="cb51-34"><a href="#cb51-34" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb51-35"><a href="#cb51-35" aria-hidden="true" tabindex="-1"></a><span class="co"># after reroot</span></span>
 <span id="cb51-36"><a href="#cb51-36" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> trda2 <span class="sc">%&gt;%</span></span>
@@ -1021,16 +1051,16 @@ with the following features available:
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-reroot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3.2: <strong>Reroot a phylogenetic tree with associated data.</strong>
+Figure&nbsp;4.2: <strong>Reroot a phylogenetic tree with associated data.</strong>
 </figcaption>
 </figure>
 </div>
 <p>The <code>outgroup</code> parameter represents the specific new <code>outgroup</code>, it can be a node label (character) or node number. If it is a “single one” value, meaning using the node below this tip as the new root, if it has multiple values, meaning the most recent common of the values will be used as the new root. Note that, if the node labels should be treated as edge labels, the <code>edgelabel</code> should be set to <code>TRUE</code> to return the correct relationship between the <code>node</code> and <code>associated data</code>. For more details about re-root, including precautions and pitfalls, please refer to the review article <span class="citation" data-cites="reroot_review">(<a href="#ref-reroot_review" role="doc-biblioref">Czech et al., 2017</a>)</span>.</p>
 <p>Re-rooting a <code>treedata</code> object used to replace the tip and node labels with <code>1</code>, <code>2</code>, … and, for trees imported with <code>read.iqtree()</code>, to drop all branch lengths and leave a cladogram. Both symptoms came from <code>as.phylo()</code> defaulting to node numbers and ignoring the <code>branch.length</code> column during the round trip. Since <code>treeio</code> 1.37.1 the original labels and branch lengths survive <code>root()</code> on a <code>treedata</code> object (<code>treeio#120</code>, <code>treeio#134</code>, <code>treeio#18</code>); for a plain <code>phylo</code>, <code>treeio</code> delegates to <code>ape::root.phylo()</code>, so the result remains compatible with packages such as <code>phytools</code>. Rerooting a <code>treedata</code> object with an outgroup requires <code>treeio</code> &gt;= 1.18.1 (<code>ggtree#488</code>).</p>
 </section>
-<section id="sec-rescale-treeio" class="level2" data-number="3.4">
-<h2 data-number="3.4" class="anchored" data-anchor-id="sec-rescale-treeio"><span class="header-section-number">3.4</span> Rescaling Tree Branches</h2>
-<p>Phylogenetic data can be merged for joint analysis (Figure <a href="#fig-correlations" class="quarto-xref">Figure&nbsp;<span>3.1</span></a>). They can be displayed on the same tree structure as a more complex annotation to help visually inspection of their evolutionary patterns. All the numerical data stored in a <code>treedata</code> object can be used to re-scale tree branches. For example, CodeML infers d<sub>N</sub>/d<sub>S</sub>, d<sub>N</sub>, and d<sub>S</sub>, all these statistics can be used as branch lengths (Figure <a href="#fig-rescale" class="quarto-xref">Figure&nbsp;<span>3.3</span></a>). All these values can also be used to color the tree (session <a href="07_ggtree_aesthetics.html#color-tree">4.3.4</a>) and can be projected to a vertical dimension to create a two-dimensional tree or phenogram (session <a href="06_ggtree_layouts.html#sec-tree-layouts">4.2.2</a> and Figures <a href="06_ggtree_layouts.html#fig-2d" class="quarto-xref">Figure&nbsp;<span>6.11</span></a> and <a href="07_ggtree_aesthetics.html#fig-continuousColor" class="quarto-xref">Figure&nbsp;<span>7.2</span></a>).</p>
+<section id="sec-rescale-treeio" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="sec-rescale-treeio"><span class="header-section-number">4.4</span> Rescaling Tree Branches</h2>
+<p>Phylogenetic data can be merged for joint analysis (Figure <a href="#fig-correlations" class="quarto-xref">Figure&nbsp;<span>4.1</span></a>). They can be displayed on the same tree structure as a more complex annotation to help visually inspection of their evolutionary patterns. All the numerical data stored in a <code>treedata</code> object can be used to re-scale tree branches. For example, CodeML infers d<sub>N</sub>/d<sub>S</sub>, d<sub>N</sub>, and d<sub>S</sub>, all these statistics can be used as branch lengths (Figure <a href="#fig-rescale" class="quarto-xref">Figure&nbsp;<span>4.3</span></a>). All these values can also be used to color the tree (session <a href="07_ggtree_aesthetics.html#color-tree">8.2</a>) and can be projected to a vertical dimension to create a two-dimensional tree or phenogram (session <a href="06_ggtree_layouts.html#sec-tree-layouts">7.2.2</a> and Figures <a href="06_ggtree_layouts.html#fig-2d" class="quarto-xref">Figure&nbsp;<span>7.11</span></a> and <a href="07_ggtree_aesthetics.html#fig-continuousColor" class="quarto-xref">Figure&nbsp;<span>8.2</span></a>).</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(merged_tree) <span class="sc">+</span> <span class="fu">theme_tree2</span>()</span>
 <span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(<span class="fu">rescale_tree</span>(merged_tree, <span class="st">'dN'</span>)) <span class="sc">+</span> <span class="fu">theme_tree2</span>()</span>
 <span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>p3 <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(<span class="fu">rescale_tree</span>(merged_tree, <span class="st">'rate'</span>)) <span class="sc">+</span> <span class="fu">theme_tree2</span>()</span>
@@ -1081,18 +1111,18 @@ Figure&nbsp;3.2: <strong>Reroot a phylogenetic tree with associated data.</stron
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rescale-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3.3: Rescaling tree branches.
+Figure&nbsp;4.3: Rescaling tree branches.
 </figcaption>
 </figure>
 </div>
-<p>Modifying branch lengths in the tree object in addtion to using the <code>rescale_tree()</code> function, users can directly specify a variable as branch length in <code>ggtree()</code> as demonstrated in <a href="07_ggtree_aesthetics.html#rescale-tree">session 7.3</a>.</p>
+<p>Modifying branch lengths in the tree object in addtion to using the <code>rescale_tree()</code> function, users can directly specify a variable as branch length in <code>ggtree()</code> as demonstrated in <a href="07_ggtree_aesthetics.html#rescale-tree">session 8.3</a>.</p>
 </section>
-<section id="subsetting-tree-with-data" class="level2" data-number="3.5">
-<h2 data-number="3.5" class="anchored" data-anchor-id="subsetting-tree-with-data"><span class="header-section-number">3.5</span> Subsetting Tree with Data</h2>
-<section id="sec-remove-tip" class="level3" data-number="3.5.1">
-<h3 data-number="3.5.1" class="anchored" data-anchor-id="sec-remove-tip"><span class="header-section-number">3.5.1</span> Removing tips in a phylogenetic tree</h3>
+<section id="subsetting-tree-with-data" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="subsetting-tree-with-data"><span class="header-section-number">4.5</span> Subsetting Tree with Data</h2>
+<section id="sec-remove-tip" class="level3" data-number="4.5.1">
+<h3 data-number="4.5.1" class="anchored" data-anchor-id="sec-remove-tip"><span class="header-section-number">4.5.1</span> Removing tips in a phylogenetic tree</h3>
 <p>Sometimes we want to remove selected tips from a phylogenetic tree. This is due to several reasons, including low sequence quality, errors in sequence assembly, an alignment error in part of the sequence, an error in phylogenetic inference, <em>etc</em>.</p>
-<p>Let’s say that we want to remove three tips (colored red) from the tree (Figure <a href="#fig-removeTip-1" class="quarto-xref">Figure&nbsp;<span>3.4 (a)</span></a>), the <code>drop.tip()</code> method removes specified tips and updates the tree (Figure <a href="#fig-removeTip-2" class="quarto-xref">Figure&nbsp;<span>3.4 (b)</span></a>). All associated data will be maintained in the updated tree.</p>
+<p>Let’s say that we want to remove three tips (colored red) from the tree (Figure <a href="#fig-removeTip-1" class="quarto-xref">Figure&nbsp;<span>4.4 (a)</span></a>), the <code>drop.tip()</code> method removes specified tips and updates the tree (Figure <a href="#fig-removeTip-2" class="quarto-xref">Figure&nbsp;<span>4.4 (b)</span></a>). All associated data will be maintained in the updated tree.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>f <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"extdata/NHX"</span>, <span class="st">"phyldog.nhx"</span>, <span class="at">package=</span><span class="st">"treeio"</span>)</span>
 <span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>nhx <span class="ot">&lt;-</span> <span class="fu">read.nhx</span>(f)</span>
 <span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>to_drop <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Physonect_sp_@2066767"</span>,</span>
@@ -1102,7 +1132,7 @@ Figure&nbsp;3.3: Rescaling tree branches.
 <span id="cb53-7"><a href="#cb53-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values=</span><span class="fu">c</span>(<span class="st">"black"</span>, <span class="st">"red"</span>)) <span class="sc">+</span> <span class="fu">xlim</span>(<span class="dv">0</span>, <span class="fl">0.8</span>)</span>
 <span id="cb53-8"><a href="#cb53-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb53-9"><a href="#cb53-9" aria-hidden="true" tabindex="-1"></a>nhx_reduced <span class="ot">&lt;-</span> <span class="fu">drop.tip</span>(nhx, to_drop)</span>
-<span id="cb53-10"><a href="#cb53-10" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(nhx_reduced) <span class="sc">+</span> <span class="fu">geom_tiplab</span>() <span class="sc">+</span> <span class="fu">xlim</span>(<span class="dv">0</span>, <span class="fl">0.8</span>)  </span>
+<span id="cb53-10"><a href="#cb53-10" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(nhx_reduced) <span class="sc">+</span> <span class="fu">geom_tiplab</span>() <span class="sc">+</span> <span class="fu">xlim</span>(<span class="dv">0</span>, <span class="fl">0.8</span>)</span>
 <span id="cb53-11"><a href="#cb53-11" aria-hidden="true" tabindex="-1"></a>p1</span>
 <span id="cb53-12"><a href="#cb53-12" aria-hidden="true" tabindex="-1"></a>p2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="fig-removeTip" class="quarto-layout-panel">
@@ -1136,41 +1166,41 @@ Figure&nbsp;3.3: Rescaling tree branches.
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-removeTip-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3.4: Removing tips from a tree.
+Figure&nbsp;4.4: Removing tips from a tree.
 </figcaption>
 </figure>
 </div>
 </section>
-<section id="sec-subset-tip" class="level3" data-number="3.5.2">
-<h3 data-number="3.5.2" class="anchored" data-anchor-id="sec-subset-tip"><span class="header-section-number">3.5.2</span> Subsetting tree by tip label</h3>
+<section id="sec-subset-tip" class="level3" data-number="4.5.2">
+<h3 data-number="4.5.2" class="anchored" data-anchor-id="sec-subset-tip"><span class="header-section-number">4.5.2</span> Subsetting tree by tip label</h3>
 <p><code>drop.tip()</code> removes <strong>tips</strong>, never internal nodes; the remaining tree is collapsed as necessary. <code>ape::drop.tip()</code> returns <code>NULL</code> (with a “drop all tips of the tree” warning) when fewer than two tips remain, which is what happens if you try to remove an internal node of a tiny tree (<code>treeio#119</code>). To remove the clade below an internal node, drop its descendant tips with <code>tidytree::offspring()</code>. <code>tree_subset(node, levels_back = 0)</code> is not equivalent: it returns the subtree <strong>rooted at <code>node</code></strong>, discarding the path above it, whereas <code>drop.tip()</code> keeps the original root and the branches down to the clade; the two agree only when <code>node</code> is the root. Note that <code>tree_subset()</code> defaults to <code>levels_back = 5</code>, which walks back up the tree (<code>treeio#108</code>). On a <code>treedata</code> object, <code>drop.tip()</code> keeps the annotation of the remaining nodes (<code>treeio#38</code>).</p>
-<p>Sometimes a tree can be large and difficult to look at only the portions of interest. The <code>tree_subset()</code> function was created in the <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> package <span class="citation" data-cites="wang_treeio_2020">(<a href="#ref-wang_treeio_2020" role="doc-biblioref">Wang et al., 2020</a>)</span> and is now exported by <a href="https://CRAN.R-project.org/package=tidytree"><strong>tidytree</strong></a> (<code>treeio#125</code>) to extract a subset of the tree portion while still maintaining the structure of the tree portion. The <code>beast_tree</code> in Figure <a href="#fig-subsetTip-1" class="quarto-xref">Figure&nbsp;<span>3.5 (a)</span></a> is slightly crowded. Obviously, we can make the figure taller to allow more space for the labels (similar to using the “Expansion” slider in <code>FigTree</code>) or we can make the text smaller. However, these solutions are not always applicable when you have a lot of tips (<em>e.g.</em>, hundreds or thousands of tips). In particular, when you are only interested in the portion of the tree around a particular tip, you certainly don’t want to explore a large tree to find the certain species you are interested in.</p>
-<p>Let’s say you are interested in tip <em>A/Swine/HK/168/2012</em> from the tree (Figure <a href="#fig-subsetTip-1" class="quarto-xref">Figure&nbsp;<span>3.5 (a)</span></a>) and you want to look at the immediate relatives of this tip.</p>
-<p>The <code>tree_subset()</code> function allows you to look at the portions of the tree that are of interest. By default, the <code>tree_subset()</code> function will internally call the <a href="#groupotu"><code>groupOTU()</code></a> to assign the group specified tip from the rest of the other tips (Figure <a href="#fig-subsetTip-2" class="quarto-xref">Figure&nbsp;<span>3.5 (b)</span></a>). Additionally, the branch lengths and related associated data are maintained after subsetting (Figure <a href="#fig-subsetTip-3" class="quarto-xref">Figure&nbsp;<span>3.5 (c)</span></a>). The root of the tree is always anchored at zero for the subset tree by default and all the distances are relative to this root. If you want all the distances to be relative to the original root, you can specify the root position (by <code>root.position</code> parameter) to the root edge of the subset tree, which is the sum of branch lengths from the original root to the root of the subset tree (Figures <a href="#fig-subsetTip-4" class="quarto-xref">Figure&nbsp;<span>3.5 (d)</span></a> and <a href="#fig-subsetTip-5" class="quarto-xref">Figure&nbsp;<span>3.5 (e)</span></a>).</p>
+<p>Sometimes a tree can be large and difficult to look at only the portions of interest. The <code>tree_subset()</code> function was created in the <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> package <span class="citation" data-cites="wang_treeio_2020">(<a href="#ref-wang_treeio_2020" role="doc-biblioref">Wang et al., 2020</a>)</span> and is now exported by <a href="https://CRAN.R-project.org/package=tidytree"><strong>tidytree</strong></a> (<code>treeio#125</code>) to extract a subset of the tree portion while still maintaining the structure of the tree portion. The <code>beast_tree</code> in Figure <a href="#fig-subsetTip-1" class="quarto-xref">Figure&nbsp;<span>4.5 (a)</span></a> is slightly crowded. Obviously, we can make the figure taller to allow more space for the labels (similar to using the “Expansion” slider in <code>FigTree</code>) or we can make the text smaller. However, these solutions are not always applicable when you have a lot of tips (<em>e.g.</em>, hundreds or thousands of tips). In particular, when you are only interested in the portion of the tree around a particular tip, you certainly don’t want to explore a large tree to find the certain species you are interested in.</p>
+<p>Let’s say you are interested in tip <em>A/Swine/HK/168/2012</em> from the tree (Figure <a href="#fig-subsetTip-1" class="quarto-xref">Figure&nbsp;<span>4.5 (a)</span></a>) and you want to look at the immediate relatives of this tip.</p>
+<p>The <code>tree_subset()</code> function allows you to look at the portions of the tree that are of interest. By default, the <code>tree_subset()</code> function will internally call the <a href="#groupotu"><code>groupOTU()</code></a> to assign the group specified tip from the rest of the other tips (Figure <a href="#fig-subsetTip-2" class="quarto-xref">Figure&nbsp;<span>4.5 (b)</span></a>). Additionally, the branch lengths and related associated data are maintained after subsetting (Figure <a href="#fig-subsetTip-3" class="quarto-xref">Figure&nbsp;<span>4.5 (c)</span></a>). The root of the tree is always anchored at zero for the subset tree by default and all the distances are relative to this root. If you want all the distances to be relative to the original root, you can specify the root position (by <code>root.position</code> parameter) to the root edge of the subset tree, which is the sum of branch lengths from the original root to the root of the subset tree (Figures <a href="#fig-subsetTip-4" class="quarto-xref">Figure&nbsp;<span>4.5 (d)</span></a> and <a href="#fig-subsetTip-5" class="quarto-xref">Figure&nbsp;<span>4.5 (e)</span></a>).</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>beast_file <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"examples/MCC_FluA_H3.tree"</span>, <span class="at">package=</span><span class="st">"ggtree"</span>)</span>
 <span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>beast_tree <span class="ot">&lt;-</span> <span class="fu">read.beast</span>(beast_file)</span>
 <span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">=</span> <span class="fu">ggtree</span>(beast_tree) <span class="sc">+</span> </span>
+<span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">=</span> <span class="fu">ggtree</span>(beast_tree) <span class="sc">+</span></span>
 <span id="cb54-5"><a href="#cb54-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tiplab</span>(<span class="at">offset=</span>.<span class="dv">05</span>) <span class="sc">+</span>  <span class="fu">xlim</span>(<span class="dv">0</span>, <span class="dv">40</span>) <span class="sc">+</span> <span class="fu">theme_tree2</span>()</span>
 <span id="cb54-6"><a href="#cb54-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb54-7"><a href="#cb54-7" aria-hidden="true" tabindex="-1"></a>tree2 <span class="ot">=</span> <span class="fu">tree_subset</span>(beast_tree, <span class="st">"A/Swine/HK/168/2012"</span>, <span class="at">levels_back=</span><span class="dv">4</span>)  </span>
+<span id="cb54-7"><a href="#cb54-7" aria-hidden="true" tabindex="-1"></a>tree2 <span class="ot">=</span> <span class="fu">tree_subset</span>(beast_tree, <span class="st">"A/Swine/HK/168/2012"</span>, <span class="at">levels_back=</span><span class="dv">4</span>)</span>
 <span id="cb54-8"><a href="#cb54-8" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(tree2, <span class="fu">aes</span>(<span class="at">color=</span>group)) <span class="sc">+</span></span>
 <span id="cb54-9"><a href="#cb54-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"black"</span>, <span class="st">"red"</span>), <span class="at">guide =</span> <span class="st">'none'</span>) <span class="sc">+</span></span>
-<span id="cb54-10"><a href="#cb54-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tiplab</span>(<span class="at">offset=</span>.<span class="dv">2</span>) <span class="sc">+</span>  <span class="fu">xlim</span>(<span class="dv">0</span>, <span class="fl">4.5</span>) <span class="sc">+</span> <span class="fu">theme_tree2</span>() </span>
+<span id="cb54-10"><a href="#cb54-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tiplab</span>(<span class="at">offset=</span>.<span class="dv">2</span>) <span class="sc">+</span>  <span class="fu">xlim</span>(<span class="dv">0</span>, <span class="fl">4.5</span>) <span class="sc">+</span> <span class="fu">theme_tree2</span>()</span>
 <span id="cb54-11"><a href="#cb54-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb54-12"><a href="#cb54-12" aria-hidden="true" tabindex="-1"></a>p3 <span class="ot">&lt;-</span> p2 <span class="sc">+</span>   </span>
+<span id="cb54-12"><a href="#cb54-12" aria-hidden="true" tabindex="-1"></a>p3 <span class="ot">&lt;-</span> p2 <span class="sc">+</span></span>
 <span id="cb54-13"><a href="#cb54-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">fill =</span> rate), <span class="at">shape =</span> <span class="dv">21</span>, <span class="at">size =</span> <span class="dv">4</span>) <span class="sc">+</span></span>
 <span id="cb54-14"><a href="#cb54-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_continuous</span>(<span class="at">low =</span> <span class="st">'blue'</span>, <span class="at">high =</span> <span class="st">'red'</span>) <span class="sc">+</span></span>
 <span id="cb54-15"><a href="#cb54-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">xlim</span>(<span class="dv">0</span>,<span class="dv">5</span>) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">'right'</span>)</span>
 <span id="cb54-16"><a href="#cb54-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb54-17"><a href="#cb54-17" aria-hidden="true" tabindex="-1"></a>p4 <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(tree2, <span class="fu">aes</span>(<span class="at">color=</span>group), </span>
+<span id="cb54-17"><a href="#cb54-17" aria-hidden="true" tabindex="-1"></a>p4 <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(tree2, <span class="fu">aes</span>(<span class="at">color=</span>group),</span>
 <span id="cb54-18"><a href="#cb54-18" aria-hidden="true" tabindex="-1"></a>          <span class="at">root.position =</span> <span class="fu">as.phylo</span>(tree2)<span class="sc">$</span>root.edge) <span class="sc">+</span></span>
-<span id="cb54-19"><a href="#cb54-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tiplab</span>() <span class="sc">+</span> <span class="fu">xlim</span>(<span class="dv">18</span>, <span class="dv">24</span>) <span class="sc">+</span> </span>
+<span id="cb54-19"><a href="#cb54-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tiplab</span>() <span class="sc">+</span> <span class="fu">xlim</span>(<span class="dv">18</span>, <span class="dv">24</span>) <span class="sc">+</span></span>
 <span id="cb54-20"><a href="#cb54-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"black"</span>, <span class="st">"red"</span>), <span class="at">guide =</span> <span class="st">'none'</span>) <span class="sc">+</span></span>
 <span id="cb54-21"><a href="#cb54-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_tree2</span>()</span>
 <span id="cb54-22"><a href="#cb54-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb54-23"><a href="#cb54-23" aria-hidden="true" tabindex="-1"></a>p5 <span class="ot">&lt;-</span> p4 <span class="sc">+</span> </span>
-<span id="cb54-24"><a href="#cb54-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_rootedge</span>() <span class="sc">+</span> <span class="fu">xlim</span>(<span class="dv">0</span>, <span class="dv">50</span>) </span>
+<span id="cb54-23"><a href="#cb54-23" aria-hidden="true" tabindex="-1"></a>p5 <span class="ot">&lt;-</span> p4 <span class="sc">+</span></span>
+<span id="cb54-24"><a href="#cb54-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_rootedge</span>() <span class="sc">+</span> <span class="fu">xlim</span>(<span class="dv">0</span>, <span class="dv">50</span>)</span>
 <span id="cb54-25"><a href="#cb54-25" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb54-26"><a href="#cb54-26" aria-hidden="true" tabindex="-1"></a>p1</span>
 <span id="cb54-27"><a href="#cb54-27" aria-hidden="true" tabindex="-1"></a>p2</span>
@@ -1246,18 +1276,18 @@ Figure&nbsp;3.4: Removing tips from a tree.
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-subsetTip-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3.5: Subsetting tree for a specific tip.
+Figure&nbsp;4.5: Subsetting tree for a specific tip.
 </figcaption>
 </figure>
 </div>
 </section>
-<section id="sec-subset-node" class="level3" data-number="3.5.3">
-<h3 data-number="3.5.3" class="anchored" data-anchor-id="sec-subset-node"><span class="header-section-number">3.5.3</span> Subsetting tree by internal node number</h3>
-<p>If you are interested in a certain clade, you can specify the input node as an internal node number. The <code>tree_subset()</code> function will take the clade as a whole and also trace it back to particular levels to look at the immediate relatives of the clade (Figures <a href="#fig-subsetNode-1" class="quarto-xref">Figure&nbsp;<span>3.6 (a)</span></a> and <a href="#fig-subsetNode-2" class="quarto-xref">Figure&nbsp;<span>3.6 (b)</span></a>). We can use the <code>tree_subset()</code> function to zoom in selected portions and plot a whole tree with the portion of it, which is similar to the <code>ape::zoom()</code> function to explore a very large tree (Figures <a href="#fig-subsetNode-3" class="quarto-xref">Figure&nbsp;<span>3.6 (c)</span></a> and <a href="#fig-subsetNode-4" class="quarto-xref">Figure&nbsp;<span>3.6 (d)</span></a>). Users can also use <code>viewClade()</code> function to restrict tree visualization at specific clade as demonstrated in <a href="10_ggtree_manipulation.html#viewing-selected-clade">session 10.1</a>.</p>
+<section id="sec-subset-node" class="level3" data-number="4.5.3">
+<h3 data-number="4.5.3" class="anchored" data-anchor-id="sec-subset-node"><span class="header-section-number">4.5.3</span> Subsetting tree by internal node number</h3>
+<p>If you are interested in a certain clade, you can specify the input node as an internal node number. The <code>tree_subset()</code> function will take the clade as a whole and also trace it back to particular levels to look at the immediate relatives of the clade (Figures <a href="#fig-subsetNode-1" class="quarto-xref">Figure&nbsp;<span>4.6 (a)</span></a> and <a href="#fig-subsetNode-2" class="quarto-xref">Figure&nbsp;<span>4.6 (b)</span></a>). We can use the <code>tree_subset()</code> function to zoom in selected portions and plot a whole tree with the portion of it, which is similar to the <code>ape::zoom()</code> function to explore a very large tree (Figures <a href="#fig-subsetNode-3" class="quarto-xref">Figure&nbsp;<span>4.6 (c)</span></a> and <a href="#fig-subsetNode-4" class="quarto-xref">Figure&nbsp;<span>4.6 (d)</span></a>). Users can also use <code>viewClade()</code> function to restrict tree visualization at specific clade as demonstrated in <a href="10_ggtree_manipulation.html#viewing-selected-clade">session 10.1</a>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a>clade <span class="ot">&lt;-</span> <span class="fu">tree_subset</span>(beast_tree, <span class="at">node=</span><span class="dv">121</span>, <span class="at">levels_back=</span><span class="dv">0</span>)</span>
 <span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>clade2 <span class="ot">&lt;-</span> <span class="fu">tree_subset</span>(beast_tree, <span class="at">node=</span><span class="dv">121</span>, <span class="at">levels_back=</span><span class="dv">2</span>)</span>
 <span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(clade) <span class="sc">+</span> <span class="fu">geom_tiplab</span>() <span class="sc">+</span> <span class="fu">xlim</span>(<span class="dv">0</span>, <span class="dv">5</span>)</span>
-<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(clade2, <span class="fu">aes</span>(<span class="at">color=</span>group)) <span class="sc">+</span> <span class="fu">geom_tiplab</span>() <span class="sc">+</span> </span>
+<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(clade2, <span class="fu">aes</span>(<span class="at">color=</span>group)) <span class="sc">+</span> <span class="fu">geom_tiplab</span>() <span class="sc">+</span></span>
 <span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">xlim</span>(<span class="dv">0</span>, <span class="dv">9</span>) <span class="sc">+</span> <span class="fu">scale_color_manual</span>(<span class="at">values=</span><span class="fu">c</span>(<span class="st">"black"</span>, <span class="st">"red"</span>))</span>
 <span id="cb55-6"><a href="#cb55-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb55-7"><a href="#cb55-7" aria-hidden="true" tabindex="-1"></a></span>
@@ -1273,7 +1303,7 @@ Figure&nbsp;3.5: Subsetting tree for a specific tip.
 <span id="cb55-17"><a href="#cb55-17" aria-hidden="true" tabindex="-1"></a>clade <span class="ot">&lt;-</span> <span class="fu">MRCA</span>(chiroptera, nodes)</span>
 <span id="cb55-18"><a href="#cb55-18" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">tree_subset</span>(chiroptera, clade, <span class="at">levels_back =</span> <span class="dv">0</span>)</span>
 <span id="cb55-19"><a href="#cb55-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb55-20"><a href="#cb55-20" aria-hidden="true" tabindex="-1"></a>p3 <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(chiroptera, <span class="fu">aes</span>(<span class="at">colour =</span> group)) <span class="sc">+</span> </span>
+<span id="cb55-20"><a href="#cb55-20" aria-hidden="true" tabindex="-1"></a>p3 <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(chiroptera, <span class="fu">aes</span>(<span class="at">colour =</span> group)) <span class="sc">+</span></span>
 <span id="cb55-21"><a href="#cb55-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values=</span><span class="fu">c</span>(<span class="st">"black"</span>, <span class="st">"red"</span>)) <span class="sc">+</span></span>
 <span id="cb55-22"><a href="#cb55-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span>
 <span id="cb55-23"><a href="#cb55-23" aria-hidden="true" tabindex="-1"></a>p4 <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(x) <span class="sc">+</span> <span class="fu">geom_tiplab</span>() <span class="sc">+</span> <span class="fu">xlim</span>(<span class="dv">0</span>, <span class="dv">6</span>)</span>
@@ -1338,16 +1368,16 @@ Figure&nbsp;3.5: Subsetting tree for a specific tip.
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-subsetNode-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3.6: Subsetting tree for the specific clade.
+Figure&nbsp;4.6: Subsetting tree for the specific clade.
 </figcaption>
 </figure>
 </div>
 </section>
 </section>
-<section id="sec-ggtree-fortify" class="level2" data-number="3.6">
-<h2 data-number="3.6" class="anchored" data-anchor-id="sec-ggtree-fortify"><span class="header-section-number">3.6</span> Manipulating Tree Data for Visualization</h2>
+<section id="sec-ggtree-fortify" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="sec-ggtree-fortify"><span class="header-section-number">4.6</span> Manipulating Tree Data for Visualization</h2>
 <p>Tree visualization is supported by <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> <span class="citation" data-cites="yu_ggtree:_2017">(<a href="#ref-yu_ggtree:_2017" role="doc-biblioref">Yu et al., 2017</a>)</span>. Although <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> implemented several methods for <a href="10_ggtree_manipulation.html">visual exploration of trees with data</a>, you may want to do something that is not supported directly. In this case, you need to manipulate tree data with node coordination positions that are used for visualization. This is quite easy with <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a>. Users can use the <code>fortify()</code> method which internally calls <code>tidytree::as_tibble()</code> to convert the tree to a tidy data frame and add columns of coordination positions (<em>i.e.</em>, x, y, branch, and angle) that are used to plot the tree. You can also access the data via <code>ggtree(tree)$data</code>.</p>
-<p>Here is an example to plot two trees face-to-face that is similar to a graph produced by the <code>ape::cophyloplot()</code> function (Figure <a href="#fig-cophylo" class="quarto-xref">Figure&nbsp;<span>3.7</span></a>).</p>
+<p>Here is an example to plot two trees face-to-face that is similar to a graph produced by the <code>ape::cophyloplot()</code> function (Figure <a href="#fig-cophylo" class="quarto-xref">Figure&nbsp;<span>4.7</span></a>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
 <span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggtree)</span>
@@ -1355,7 +1385,7 @@ Figure&nbsp;3.6: Subsetting tree for the specific clade.
 <span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1024</span>)</span>
 <span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">rtree</span>(<span class="dv">30</span>)</span>
 <span id="cb56-6"><a href="#cb56-6" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">rtree</span>(<span class="dv">30</span>)</span>
-<span id="cb56-7"><a href="#cb56-7" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(x, <span class="at">layout=</span><span class="st">'roundrect'</span>) <span class="sc">+</span> </span>
+<span id="cb56-7"><a href="#cb56-7" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(x, <span class="at">layout=</span><span class="st">'roundrect'</span>) <span class="sc">+</span></span>
 <span id="cb56-8"><a href="#cb56-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hilight</span>(</span>
 <span id="cb56-9"><a href="#cb56-9" aria-hidden="true" tabindex="-1"></a>         <span class="at">mapping=</span><span class="fu">aes</span>(<span class="at">subset =</span> node <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">38</span>, <span class="dv">48</span>, <span class="dv">58</span>, <span class="dv">36</span>),</span>
 <span id="cb56-10"><a href="#cb56-10" aria-hidden="true" tabindex="-1"></a>                     <span class="at">node =</span> node,</span>
@@ -1369,27 +1399,27 @@ Figure&nbsp;3.6: Subsetting tree for the specific clade.
 <span id="cb56-18"><a href="#cb56-18" aria-hidden="true" tabindex="-1"></a>d1 <span class="ot">&lt;-</span> p1<span class="sc">$</span>data</span>
 <span id="cb56-19"><a href="#cb56-19" aria-hidden="true" tabindex="-1"></a>d2 <span class="ot">&lt;-</span> p2<span class="sc">$</span>data</span>
 <span id="cb56-20"><a href="#cb56-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb56-21"><a href="#cb56-21" aria-hidden="true" tabindex="-1"></a><span class="do">## reverse x-axis and </span></span>
+<span id="cb56-21"><a href="#cb56-21" aria-hidden="true" tabindex="-1"></a><span class="do">## reverse x-axis and</span></span>
 <span id="cb56-22"><a href="#cb56-22" aria-hidden="true" tabindex="-1"></a><span class="do">## set offset to make the tree on the right-hand side of the first tree</span></span>
 <span id="cb56-23"><a href="#cb56-23" aria-hidden="true" tabindex="-1"></a>d2<span class="sc">$</span>x <span class="ot">&lt;-</span> <span class="fu">max</span>(d2<span class="sc">$</span>x) <span class="sc">-</span> d2<span class="sc">$</span>x <span class="sc">+</span> <span class="fu">max</span>(d1<span class="sc">$</span>x) <span class="sc">+</span> <span class="dv">1</span></span>
 <span id="cb56-24"><a href="#cb56-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb56-25"><a href="#cb56-25" aria-hidden="true" tabindex="-1"></a>pp <span class="ot">&lt;-</span> p1 <span class="sc">+</span> <span class="fu">geom_tree</span>(<span class="at">data=</span>d2, <span class="at">layout=</span><span class="st">'ellipse'</span>) <span class="sc">+</span>      </span>
+<span id="cb56-25"><a href="#cb56-25" aria-hidden="true" tabindex="-1"></a>pp <span class="ot">&lt;-</span> p1 <span class="sc">+</span> <span class="fu">geom_tree</span>(<span class="at">data=</span>d2, <span class="at">layout=</span><span class="st">'ellipse'</span>) <span class="sc">+</span></span>
 <span id="cb56-26"><a href="#cb56-26" aria-hidden="true" tabindex="-1"></a>  ggnewscale<span class="sc">::</span><span class="fu">new_scale_fill</span>() <span class="sc">+</span></span>
 <span id="cb56-27"><a href="#cb56-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hilight</span>(</span>
-<span id="cb56-28"><a href="#cb56-28" aria-hidden="true" tabindex="-1"></a>         <span class="at">data =</span> d2, </span>
-<span id="cb56-29"><a href="#cb56-29" aria-hidden="true" tabindex="-1"></a>         <span class="at">mapping =</span> <span class="fu">aes</span>( </span>
+<span id="cb56-28"><a href="#cb56-28" aria-hidden="true" tabindex="-1"></a>         <span class="at">data =</span> d2,</span>
+<span id="cb56-29"><a href="#cb56-29" aria-hidden="true" tabindex="-1"></a>         <span class="at">mapping =</span> <span class="fu">aes</span>(</span>
 <span id="cb56-30"><a href="#cb56-30" aria-hidden="true" tabindex="-1"></a>            <span class="at">subset =</span> node <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">38</span>, <span class="dv">48</span>, <span class="dv">58</span>),</span>
 <span id="cb56-31"><a href="#cb56-31" aria-hidden="true" tabindex="-1"></a>            <span class="at">node=</span>node,</span>
 <span id="cb56-32"><a href="#cb56-32" aria-hidden="true" tabindex="-1"></a>            <span class="at">fill=</span><span class="fu">as.factor</span>(node))</span>
 <span id="cb56-33"><a href="#cb56-33" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb56-34"><a href="#cb56-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">fill =</span> <span class="st">"clades for tree in right"</span> ) </span>
+<span id="cb56-34"><a href="#cb56-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">fill =</span> <span class="st">"clades for tree in right"</span> )</span>
 <span id="cb56-35"><a href="#cb56-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb56-36"><a href="#cb56-36" aria-hidden="true" tabindex="-1"></a>dd <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(d1, d2) <span class="sc">%&gt;%</span> </span>
+<span id="cb56-36"><a href="#cb56-36" aria-hidden="true" tabindex="-1"></a>dd <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(d1, d2) <span class="sc">%&gt;%</span></span>
 <span id="cb56-37"><a href="#cb56-37" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(label))</span>
 <span id="cb56-38"><a href="#cb56-38" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb56-39"><a href="#cb56-39" aria-hidden="true" tabindex="-1"></a>pp <span class="sc">+</span> <span class="fu">geom_line</span>(<span class="fu">aes</span>(x, y, <span class="at">group=</span>label), <span class="at">data=</span>dd, <span class="at">color=</span><span class="st">'grey'</span>) <span class="sc">+</span></span>
 <span id="cb56-40"><a href="#cb56-40" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tiplab</span>(<span class="at">geom =</span> <span class="st">'shadowtext'</span>, <span class="at">bg.colour =</span> <span class="fu">alpha</span>(<span class="st">'firebrick'</span>, .<span class="dv">5</span>)) <span class="sc">+</span></span>
-<span id="cb56-41"><a href="#cb56-41" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tiplab</span>(<span class="at">data =</span> d2, <span class="at">hjust=</span><span class="dv">1</span>, <span class="at">geom =</span> <span class="st">'shadowtext'</span>, </span>
+<span id="cb56-41"><a href="#cb56-41" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tiplab</span>(<span class="at">data =</span> d2, <span class="at">hjust=</span><span class="dv">1</span>, <span class="at">geom =</span> <span class="st">'shadowtext'</span>,</span>
 <span id="cb56-42"><a href="#cb56-42" aria-hidden="true" tabindex="-1"></a>                <span class="at">bg.colour =</span> <span class="fu">alpha</span>(<span class="st">'firebrick'</span>, .<span class="dv">5</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-cophylo" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="Plot two phylogenetic trees face-to-face">
@@ -1398,13 +1428,13 @@ Figure&nbsp;3.6: Subsetting tree for the specific clade.
 <img src="03_tidytree_files/figure-html/fig-cophylo-1.png" class="img-fluid figure-img" style="width:100.0%" data-fig-scap="Plot two phylogenetic trees face-to-face">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cophylo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3.7: <strong>Plot two phylogenetic trees face-to-face.</strong> Plotting a tree using <code>ggtree()</code> (left-hand side) and subsequently adding another layer of a tree by <code>geom_tree()</code> (right-hand side). The relative positions of the plotted trees can be manually adjusted and adding layers to each of the trees (<em>e.g.</em>, tip labels and highlighting clades) is independent.
+Figure&nbsp;4.7: <strong>Plot two phylogenetic trees face-to-face.</strong> Plotting a tree using <code>ggtree()</code> (left-hand side) and subsequently adding another layer of a tree by <code>geom_tree()</code> (right-hand side). The relative positions of the plotted trees can be manually adjusted and adding layers to each of the trees (<em>e.g.</em>, tip labels and highlighting clades) is independent.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>It is quite easy to plot multiple trees and connect taxa in one figure; for instance, plotting trees constructed from all internal gene segments of influenza virus and connecting equivalent strains across the trees <span class="citation" data-cites="venkatesh_avian_2018">(<a href="#ref-venkatesh_avian_2018" role="doc-biblioref">Venkatesh et al., 2018</a>)</span>. Figure <a href="#fig-cophylo3" class="quarto-xref">Figure&nbsp;<span>3.8</span></a> demonstrates the usage of plotting multiple trees by combining multiple layers of <code>geom_tree()</code>.</p>
+<p>It is quite easy to plot multiple trees and connect taxa in one figure; for instance, plotting trees constructed from all internal gene segments of influenza virus and connecting equivalent strains across the trees <span class="citation" data-cites="venkatesh_avian_2018">(<a href="#ref-venkatesh_avian_2018" role="doc-biblioref">Venkatesh et al., 2018</a>)</span>. Figure <a href="#fig-cophylo3" class="quarto-xref">Figure&nbsp;<span>4.8</span></a> demonstrates the usage of plotting multiple trees by combining multiple layers of <code>geom_tree()</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a>z <span class="ot">&lt;-</span> <span class="fu">rtree</span>(<span class="dv">30</span>)</span>
 <span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a>d2 <span class="ot">&lt;-</span> <span class="fu">fortify</span>(y)</span>
@@ -1412,10 +1442,10 @@ Figure&nbsp;3.7: <strong>Plot two phylogenetic trees face-to-face.</strong> Plot
 <span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a>d2<span class="sc">$</span>x <span class="ot">&lt;-</span> d2<span class="sc">$</span>x <span class="sc">+</span> <span class="fu">max</span>(d1<span class="sc">$</span>x) <span class="sc">+</span> <span class="dv">1</span></span>
 <span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a>d3<span class="sc">$</span>x <span class="ot">&lt;-</span> d3<span class="sc">$</span>x <span class="sc">+</span> <span class="fu">max</span>(d2<span class="sc">$</span>x) <span class="sc">+</span> <span class="dv">1</span></span>
 <span id="cb57-6"><a href="#cb57-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-7"><a href="#cb57-7" aria-hidden="true" tabindex="-1"></a>dd <span class="ot">=</span> <span class="fu">bind_rows</span>(d1, d2, d3) <span class="sc">%&gt;%</span> </span>
+<span id="cb57-7"><a href="#cb57-7" aria-hidden="true" tabindex="-1"></a>dd <span class="ot">=</span> <span class="fu">bind_rows</span>(d1, d2, d3) <span class="sc">%&gt;%</span></span>
 <span id="cb57-8"><a href="#cb57-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(label))</span>
 <span id="cb57-9"><a href="#cb57-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-10"><a href="#cb57-10" aria-hidden="true" tabindex="-1"></a>p1 <span class="sc">+</span> <span class="fu">geom_tree</span>(<span class="at">data =</span> d2) <span class="sc">+</span> <span class="fu">geom_tree</span>(<span class="at">data =</span> d3) <span class="sc">+</span> <span class="fu">geom_tiplab</span>(<span class="at">data=</span>d3) <span class="sc">+</span> </span>
+<span id="cb57-10"><a href="#cb57-10" aria-hidden="true" tabindex="-1"></a>p1 <span class="sc">+</span> <span class="fu">geom_tree</span>(<span class="at">data =</span> d2) <span class="sc">+</span> <span class="fu">geom_tree</span>(<span class="at">data =</span> d3) <span class="sc">+</span> <span class="fu">geom_tiplab</span>(<span class="at">data=</span>d3) <span class="sc">+</span></span>
 <span id="cb57-11"><a href="#cb57-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(x, y, <span class="at">group=</span>label, <span class="at">color=</span>node <span class="sc">&lt;</span> <span class="dv">15</span>), <span class="at">data=</span>dd, <span class="at">alpha=</span>.<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-cophylo3" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="Plot multiple phylogenetic trees side-by-side">
@@ -1424,15 +1454,15 @@ Figure&nbsp;3.7: <strong>Plot two phylogenetic trees face-to-face.</strong> Plot
 <img src="03_tidytree_files/figure-html/fig-cophylo3-1.png" class="img-fluid figure-img" style="width:100.0%" data-fig-scap="Plot multiple phylogenetic trees side-by-side">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cophylo3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3.8: <strong>Plot multiple phylogenetic trees side-by-side.</strong> Plotting a tree using <code>ggtree()</code> and subsequently adding multiple layers of trees by <code>geom_tree()</code>.
+Figure&nbsp;4.8: <strong>Plot multiple phylogenetic trees side-by-side.</strong> Plotting a tree using <code>ggtree()</code> and subsequently adding multiple layers of trees by <code>geom_tree()</code>.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 </section>
-<section id="sec-summary2" class="level2" data-number="3.7">
-<h2 data-number="3.7" class="anchored" data-anchor-id="sec-summary2"><span class="header-section-number">3.7</span> Summary</h2>
+<section id="sec-summary2" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="sec-summary2"><span class="header-section-number">4.7</span> Summary</h2>
 <p>The <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> package allows us to import diverse phylogeny associated data into R. However, a phylogenetic tree is stored in a way to facilitate computational processing which is not human friendly and needs the expertise to manipulate and explore tree data. The <a href="https://CRAN.R-project.org/package=tidytree"><strong>tidytree</strong></a> package provides a tidy interface for exploring tree data, while <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> provides a set of utilities to visualize and explore tree data using the grammar of graphics. This full suite of packages makes it easy for ordinary users to interact with tree data and allows us to integrate phylogeny associated data from different sources (<em>e.g.</em>, experimental results or analysis findings), which creates the possibilities of integrative and comparative study. Moreover, this package suite brings phylogenetic analysis into the tidyverse and certainly takes us to the next level of processing phylogenetic data.</p>
 
 
@@ -1949,13 +1979,13 @@ Yu, G., Smith, D. K., Zhu, H., Guan, Y., &amp; Lam, T. T.-Y. (2017). Ggtree: An 
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="./02_treeio_importing_tree.html" class="pagination-link" aria-label="Importing Tree with Data">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Importing Tree with Data</span></span>
+      <a href="./04_treeio_exporting_tree.html" class="pagination-link" aria-label="Exporting tree with data">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Exporting tree with data</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./04_treeio_exporting_tree.html" class="pagination-link" aria-label="Exporting tree with data">
-        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Exporting tree with data</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./05_seqmagick.html" class="pagination-link" aria-label="Sequence Data with seqmagick">
+        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Sequence Data with seqmagick</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

@@ -2,13 +2,13 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="description" content="Master ggtree package suite to handle tree with data.">
 
-<title>7&nbsp; Tree Aesthetics: Color, Scale, and Theme – Data Integration, Manipulation and Visualization of Phylogenetic Trees</title>
+<title>8&nbsp; Tree Aesthetics: Color, Scale, and Theme – Data Integration, Manipulation and Visualization of Phylogenetic Trees</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -92,7 +92,7 @@ div.csl-indent {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./08_ggtree_tree_objects.html" rel="next">
+<link href="./09_ggtree_annotation.html" rel="next">
 <link href="./06_ggtree_layouts.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -101,7 +101,7 @@ div.csl-indent {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -146,7 +146,7 @@ div.csl-indent {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./06_ggtree_layouts.html">Part II: Tree data visualization and annotation</a></li><li class="breadcrumb-item"><a href="./07_ggtree_aesthetics.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Tree Aesthetics: Color, Scale, and Theme</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./05a_treelayout.html">Part II: Layout, visualization and core tree objects</a></li><li class="breadcrumb-item"><a href="./07_ggtree_aesthetics.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Tree Aesthetics: Color, Scale, and Theme</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -189,7 +189,7 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Part I: Tree data input, output, and manipulation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I: The ggtree ecosystem and tree data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
@@ -206,14 +206,14 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./03_tidytree.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Manipulating Tree with Data</span></span></a>
+  <a href="./04_treeio_exporting_tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Exporting tree with data</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./04_treeio_exporting_tree.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Exporting tree with data</span></span></a>
+  <a href="./03_tidytree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Manipulating Tree with Data</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -227,25 +227,25 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">Part II: Tree data visualization and annotation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II: Layout, visualization and core tree objects</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./05a_treelayout.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Tree Layout with treelayout</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./06_ggtree_layouts.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Tree Visualization: Layouts and Components</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Tree Visualization: Layouts and Components</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07_ggtree_aesthetics.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Tree Aesthetics: Color, Scale, and Theme</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./08_ggtree_tree_objects.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Tree and Tree-like Objects in R</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Tree Aesthetics: Color, Scale, and Theme</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -280,14 +280,8 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./14_ggtree_exts.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">ggtreeExtra for Presenting Data on a Circular Layout</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./15_ggmsa.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Visualizing Multiple Sequence Alignments with ggmsa</span></span></a>
+  <a href="./08_ggtree_tree_objects.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Tree and Tree-like Objects in R</span></span></a>
   </div>
 </li>
       </ul>
@@ -295,13 +289,49 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-3-label">Part III: ggtree extensions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III: Extensions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./14_ggtree_exts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">ggtreeExtra for Presenting Data on a Circular Layout</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14a_ggtreeDendro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Dendrograms and Decision Trees</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14b_ggtreeSpace.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Visualizing Phylomorphospace with ggtreeSpace</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14c_ggtreeEpi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Visualizing Temporal, Geographic and Epidemiological Data with ggtreeEpi</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14d_ggtreeClonal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Visualizing Clonal Lineage Trees with ggtreeClonal</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15_ggmsa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Visualizing Multiple Sequence Alignments with ggmsa</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./16_ggtree_exts-others.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Other ggtree Extensions</span></span></a>
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Other ggtree Extensions and Domain Packages</span></span></a>
   </div>
 </li>
       </ul>
@@ -315,13 +345,13 @@ div.csl-indent {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./17_ggtree_utilities.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">ggtree Utilities</span></span></a>
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">ggtree Utilities</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./18_ggtree_gallery.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Gallery of Reproducible Examples</span></span></a>
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Gallery of Reproducible Examples</span></span></a>
   </div>
 </li>
       </ul>
@@ -335,19 +365,19 @@ div.csl-indent {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./A-app-faq.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Frequently Asked Questions</span></span></a>
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Frequently Asked Questions</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./A-app-tools.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Related Tools</span></span></a>
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Related Tools</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./A-app-fig-tab.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Figures and Tables</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Figures and Tables</span></span></a>
   </div>
 </li>
       </ul>
@@ -368,26 +398,26 @@ div.csl-indent {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">7.1</span> Introduction</a></li>
-  <li><a href="#color-tree" id="toc-color-tree" class="nav-link" data-scroll-target="#color-tree"><span class="header-section-number">7.2</span> Color tree</a></li>
-  <li><a href="#rescale-tree" id="toc-rescale-tree" class="nav-link" data-scroll-target="#rescale-tree"><span class="header-section-number">7.3</span> Rescale tree</a></li>
-  <li><a href="#modify-components-of-a-theme" id="toc-modify-components-of-a-theme" class="nav-link" data-scroll-target="#modify-components-of-a-theme"><span class="header-section-number">7.4</span> Modify components of a theme</a></li>
-  <li><a href="#paired-trees-and-tanglegrams" id="toc-paired-trees-and-tanglegrams" class="nav-link" data-scroll-target="#paired-trees-and-tanglegrams"><span class="header-section-number">7.5</span> Paired Trees and Tanglegrams</a></li>
-  <li><a href="#visualize-a-list-of-trees" id="toc-visualize-a-list-of-trees" class="nav-link" data-scroll-target="#visualize-a-list-of-trees"><span class="header-section-number">7.6</span> Visualize a List of Trees</a>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">8.1</span> Introduction</a></li>
+  <li><a href="#color-tree" id="toc-color-tree" class="nav-link" data-scroll-target="#color-tree"><span class="header-section-number">8.2</span> Color tree</a></li>
+  <li><a href="#rescale-tree" id="toc-rescale-tree" class="nav-link" data-scroll-target="#rescale-tree"><span class="header-section-number">8.3</span> Rescale tree</a></li>
+  <li><a href="#modify-components-of-a-theme" id="toc-modify-components-of-a-theme" class="nav-link" data-scroll-target="#modify-components-of-a-theme"><span class="header-section-number">8.4</span> Modify components of a theme</a></li>
+  <li><a href="#paired-trees-and-tanglegrams" id="toc-paired-trees-and-tanglegrams" class="nav-link" data-scroll-target="#paired-trees-and-tanglegrams"><span class="header-section-number">8.5</span> Paired Trees and Tanglegrams</a></li>
+  <li><a href="#visualize-a-list-of-trees" id="toc-visualize-a-list-of-trees" class="nav-link" data-scroll-target="#visualize-a-list-of-trees"><span class="header-section-number">8.6</span> Visualize a List of Trees</a>
   <ul class="collapse">
-  <li><a href="#annotate-one-tree-with-values-from-different-variables" id="toc-annotate-one-tree-with-values-from-different-variables" class="nav-link" data-scroll-target="#annotate-one-tree-with-values-from-different-variables"><span class="header-section-number">7.6.1</span> Annotate one tree with values from different variables</a></li>
-  <li><a href="#sec-densitree" id="toc-sec-densitree" class="nav-link" data-scroll-target="#sec-densitree"><span class="header-section-number">7.6.2</span> DensiTree</a></li>
+  <li><a href="#annotate-one-tree-with-values-from-different-variables" id="toc-annotate-one-tree-with-values-from-different-variables" class="nav-link" data-scroll-target="#annotate-one-tree-with-values-from-different-variables"><span class="header-section-number">8.6.1</span> Annotate one tree with values from different variables</a></li>
+  <li><a href="#sec-densitree" id="toc-sec-densitree" class="nav-link" data-scroll-target="#sec-densitree"><span class="header-section-number">8.6.2</span> DensiTree</a></li>
   </ul></li>
-  <li><a href="#sec-summary4" id="toc-sec-summary4" class="nav-link" data-scroll-target="#sec-summary4"><span class="header-section-number">7.7</span> Summary</a></li>
+  <li><a href="#sec-summary4" id="toc-sec-summary4" class="nav-link" data-scroll-target="#sec-summary4"><span class="header-section-number">8.7</span> Summary</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/YuLab-SMU/treedata-book/edit/main/07_ggtree_aesthetics.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/YuLab-SMU/treedata-book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/YuLab-SMU/treedata-book/blob/main/07_ggtree_aesthetics.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./06_ggtree_layouts.html">Part II: Tree data visualization and annotation</a></li><li class="breadcrumb-item"><a href="./07_ggtree_aesthetics.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Tree Aesthetics: Color, Scale, and Theme</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./05a_treelayout.html">Part II: Layout, visualization and core tree objects</a></li><li class="breadcrumb-item"><a href="./07_ggtree_aesthetics.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Tree Aesthetics: Color, Scale, and Theme</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="sec-chapter-aesthetics" class="quarto-section-identifier"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Tree Aesthetics: Color, Scale, and Theme</span></span></h1>
+<h1 class="title"><span id="sec-chapter-aesthetics" class="quarto-section-identifier"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Tree Aesthetics: Color, Scale, and Theme</span></span></h1>
 </div>
 
 
@@ -405,13 +435,13 @@ div.csl-indent {
 
 
 <div style="page-break-after: always;"></div>
-<section id="introduction" class="level2" data-number="7.1">
-<h2 data-number="7.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">7.1</span> Introduction</h2>
+<section id="introduction" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">8.1</span> Introduction</h2>
 <p>Beyond displaying the tree structure itself, <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> allows mapping data associated with the tree to visual properties such as edge color and branch length scale, customizing every component of the theme, and presenting multiple trees together.</p>
 </section>
-<section id="color-tree" class="level2" data-number="7.2">
-<h2 data-number="7.2" class="anchored" data-anchor-id="color-tree"><span class="header-section-number">7.2</span> Color tree</h2>
-<p>In <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> <span class="citation" data-cites="yu_two_2018">(<a href="#ref-yu_two_2018" role="doc-biblioref">Yu et al., 2018</a>)</span>, coloring phylogenetic tree is easy, by using <code>aes(color=VAR)</code> to map the color of the tree based on a specific variable (both numerical and categorical variables are supported, see Figure <a href="#fig-colortree" class="quarto-xref">Figure&nbsp;<span>7.1</span></a>).</p>
+<section id="color-tree" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="color-tree"><span class="header-section-number">8.2</span> Color tree</h2>
+<p>In <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> <span class="citation" data-cites="yu_two_2018">(<a href="#ref-yu_two_2018" role="doc-biblioref">Yu et al., 2018</a>)</span>, coloring phylogenetic tree is easy, by using <code>aes(color=VAR)</code> to map the color of the tree based on a specific variable (both numerical and categorical variables are supported, see Figure <a href="#fig-colortree" class="quarto-xref">Figure&nbsp;<span>8.1</span></a>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>beast_file <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"examples/MCC_FluA_H3.tree"</span>, <span class="at">package=</span><span class="st">"ggtree"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>beast_tree <span class="ot">&lt;-</span> <span class="fu">read.beast</span>(beast_file)</span>
@@ -425,14 +455,14 @@ div.csl-indent {
 <img src="07_ggtree_aesthetics_files/figure-html/fig-colortree-1.png" class="img-fluid figure-img" data-fig-scap="Color tree by continuous or discrete feature" width="480">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-colortree-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7.1: <strong>Color tree by continuous or discrete feature.</strong> Edges are colored by values associated with the child nodes.
+Figure&nbsp;8.1: <strong>Color tree by continuous or discrete feature.</strong> Edges are colored by values associated with the child nodes.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 <p>To colour tip labels rather than branches, map the trait in the label layer and supply a manual scale: <code>ggtree(tr) %&lt;+% tip_data + geom_tiplab(aes(colour = Trait)) + scale_colour_manual(values = c(biotroph = "green", necrotroph = "black", hemibiotroph = "gray"))</code>. Do not pass colour <em>values</em> to the aesthetic — map the trait and let the scale assign colours, otherwise the legend contains only <code>NA</code> and the tips stay grey. If that happens, check that the key column in the attached data exactly matches <code>tree$tip.label</code>; a non-matching key makes <code>%&lt;+%</code> attach nothing (<code>ggtree#602</code>, <code>ggtree#608</code>).</p>
-<p>Users can use any feature (if available), including clade posterior and <em>d<sub>N</sub>/d<sub>S</sub></em>, <em>etc.</em>, to scale the color of the tree. If the feature is a continuous numerical value, <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> provides a <code>continuous</code> parameter to support plotting continuous state transition in edges. Here, we use an example<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> to demonstrate this functionality (Figure <a href="#fig-continuousColor-1" class="quarto-xref">Figure&nbsp;<span>7.2 (a)</span></a>). If you want to add a thin black border in tree branches, you can place a tree with black and slightly thicker branches below your tree to emulate edge outlines as demonstrated in Figure <a href="#fig-continuousColor-2" class="quarto-xref">Figure&nbsp;<span>7.2 (b)</span></a>.</p>
+<p>Users can use any feature (if available), including clade posterior and <em>d<sub>N</sub>/d<sub>S</sub></em>, <em>etc.</em>, to scale the color of the tree. If the feature is a continuous numerical value, <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> provides a <code>continuous</code> parameter to support plotting continuous state transition in edges. Here, we use an example<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> to demonstrate this functionality (Figure <a href="#fig-continuousColor-1" class="quarto-xref">Figure&nbsp;<span>8.2 (a)</span></a>). If you want to add a thin black border in tree branches, you can place a tree with black and slightly thicker branches below your tree to emulate edge outlines as demonstrated in Figure <a href="#fig-continuousColor-2" class="quarto-xref">Figure&nbsp;<span>8.2 (b)</span></a>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggtree)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(treeio)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidytree)</span>
@@ -452,19 +482,19 @@ Figure&nbsp;7.1: <strong>Color tree by continuous or discrete feature.</strong> 
 <span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>node <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(d<span class="sc">$</span>node)</span>
 <span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>tree <span class="ot">&lt;-</span> <span class="fu">full_join</span>(tree_anole, d, <span class="at">by =</span> <span class="st">'node'</span>)</span>
 <span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(tree, <span class="fu">aes</span>(<span class="at">color=</span>trait), <span class="at">layout =</span> <span class="st">'circular'</span>, </span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(tree, <span class="fu">aes</span>(<span class="at">color=</span>trait), <span class="at">layout =</span> <span class="st">'circular'</span>,</span>
 <span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>        <span class="at">ladderize =</span> <span class="cn">FALSE</span>, <span class="at">continuous =</span> <span class="st">'colour'</span>, <span class="at">size=</span><span class="dv">2</span>) <span class="sc">+</span></span>
 <span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_color_gradientn</span>(<span class="at">colours=</span><span class="fu">c</span>(<span class="st">"red"</span>, <span class="st">'orange'</span>, <span class="st">'green'</span>, <span class="st">'cyan'</span>, <span class="st">'blue'</span>)) <span class="sc">+</span></span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tiplab</span>(<span class="at">hjust =</span> <span class="sc">-</span>.<span class="dv">1</span>) <span class="sc">+</span> </span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    <span class="fu">xlim</span>(<span class="dv">0</span>, <span class="fl">1.2</span>) <span class="sc">+</span> </span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="fu">c</span>(.<span class="dv">05</span>, .<span class="dv">85</span>)) </span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tiplab</span>(<span class="at">hjust =</span> <span class="sc">-</span>.<span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    <span class="fu">xlim</span>(<span class="dv">0</span>, <span class="fl">1.2</span>) <span class="sc">+</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="fu">c</span>(.<span class="dv">05</span>, .<span class="dv">85</span>))</span>
 <span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(tree, <span class="at">layout=</span><span class="st">'circular'</span>, <span class="at">ladderize =</span> <span class="cn">FALSE</span>, <span class="at">size=</span><span class="fl">2.8</span>) <span class="sc">+</span> </span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tree</span>(<span class="fu">aes</span>(<span class="at">color=</span>trait), <span class="at">continuous =</span> <span class="st">'colour'</span>, <span class="at">size=</span><span class="dv">2</span>) <span class="sc">+</span>  </span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(tree, <span class="at">layout=</span><span class="st">'circular'</span>, <span class="at">ladderize =</span> <span class="cn">FALSE</span>, <span class="at">size=</span><span class="fl">2.8</span>) <span class="sc">+</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tree</span>(<span class="fu">aes</span>(<span class="at">color=</span>trait), <span class="at">continuous =</span> <span class="st">'colour'</span>, <span class="at">size=</span><span class="dv">2</span>) <span class="sc">+</span></span>
 <span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_color_gradientn</span>(<span class="at">colours=</span><span class="fu">c</span>(<span class="st">"red"</span>, <span class="st">'orange'</span>, <span class="st">'green'</span>, <span class="st">'cyan'</span>, <span class="st">'blue'</span>)) <span class="sc">+</span></span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tiplab</span>(<span class="fu">aes</span>(<span class="at">color=</span>trait), <span class="at">hjust =</span> <span class="sc">-</span>.<span class="dv">1</span>) <span class="sc">+</span> </span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    <span class="fu">xlim</span>(<span class="dv">0</span>, <span class="fl">1.2</span>) <span class="sc">+</span> </span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="fu">c</span>(.<span class="dv">05</span>, .<span class="dv">85</span>)) </span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tiplab</span>(<span class="fu">aes</span>(<span class="at">color=</span>trait), <span class="at">hjust =</span> <span class="sc">-</span>.<span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    <span class="fu">xlim</span>(<span class="dv">0</span>, <span class="fl">1.2</span>) <span class="sc">+</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="fu">c</span>(.<span class="dv">05</span>, .<span class="dv">85</span>))</span>
 <span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>p1</span>
 <span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>p2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -499,13 +529,13 @@ Figure&nbsp;7.1: <strong>Color tree by continuous or discrete feature.</strong> 
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-continuousColor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7.2: Continuous state transition in edges.
+Figure&nbsp;8.2: Continuous state transition in edges.
 </figcaption>
 </figure>
 </div>
-<p>Besides, we can use a two-dimensional tree (as demonstrated in Figure <a href="06_ggtree_layouts.html#fig-2d" class="quarto-xref">Figure&nbsp;<span>6.11</span></a>) to visualize phenotype on the vertical dimension to create the phenogram Figure <a href="#fig-phenogram" class="quarto-xref">Figure&nbsp;<span>7.3</span></a>. We can use the <a href="https://CRAN.R-project.org/package=ggrepel"><strong>ggrepel</strong></a> package to repel tip labels to avoid overlapping as demonstrated in Figure <a href="A-app-faq.html#fig-repelTip" class="quarto-xref">Figure&nbsp;<span>19.4</span></a>.</p>
+<p>Besides, we can use a two-dimensional tree (as demonstrated in Figure <a href="06_ggtree_layouts.html#fig-2d" class="quarto-xref">Figure&nbsp;<span>7.11</span></a>) to visualize phenotype on the vertical dimension to create the phenogram Figure <a href="#fig-phenogram" class="quarto-xref">Figure&nbsp;<span>8.3</span></a>. We can use the <a href="https://CRAN.R-project.org/package=ggrepel"><strong>ggrepel</strong></a> package to repel tip labels to avoid overlapping as demonstrated in Figure <a href="A-app-faq.html#fig-repelTip" class="quarto-xref">Figure&nbsp;<span>24.4</span></a>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggtree</span>(tree, <span class="fu">aes</span>(<span class="at">color=</span>trait), <span class="at">continuous =</span> <span class="st">'colour'</span>, <span class="at">yscale =</span> <span class="st">"trait"</span>) <span class="sc">+</span> </span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggtree</span>(tree, <span class="fu">aes</span>(<span class="at">color=</span>trait), <span class="at">continuous =</span> <span class="st">'colour'</span>, <span class="at">yscale =</span> <span class="st">"trait"</span>) <span class="sc">+</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_color_viridis_c</span>() <span class="sc">+</span> <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-phenogram" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="Phenogram">
@@ -514,17 +544,17 @@ Figure&nbsp;7.2: Continuous state transition in edges.
 <img src="07_ggtree_aesthetics_files/figure-html/fig-phenogram-1.png" class="img-fluid figure-img" data-fig-scap="Phenogram" width="576">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-phenogram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7.3: <strong>Phenogram.</strong> Projecting the tree into a space defined by time (or genetic distance) on the horizontal axis and phenotype on the vertical dimension.
+Figure&nbsp;8.3: <strong>Phenogram.</strong> Projecting the tree into a space defined by time (or genetic distance) on the horizontal axis and phenotype on the vertical dimension.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 </section>
-<section id="rescale-tree" class="level2" data-number="7.3">
-<h2 data-number="7.3" class="anchored" data-anchor-id="rescale-tree"><span class="header-section-number">7.3</span> Rescale tree</h2>
+<section id="rescale-tree" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="rescale-tree"><span class="header-section-number">8.3</span> Rescale tree</h2>
 <p>Most of the phylogenetic trees are scaled by evolutionary distance (substitution/site). In <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a>, users can rescale a phylogenetic tree by any numerical variable inferred by evolutionary analysis (<em>e.g.</em>, <em>d<sub>N</sub>/d<sub>S</sub></em>).</p>
-<p>This example displays a time tree (Figure <a href="#fig-rescaleTree-1" class="quarto-xref">Figure&nbsp;<span>7.4 (a)</span></a>) and the branches were rescaled by substitution rate inferred by BEAST (Figure <a href="#fig-rescaleTree-2" class="quarto-xref">Figure&nbsp;<span>7.4 (b)</span></a>).</p>
+<p>This example displays a time tree (Figure <a href="#fig-rescaleTree-1" class="quarto-xref">Figure&nbsp;<span>8.4 (a)</span></a>) and the branches were rescaled by substitution rate inferred by BEAST (Figure <a href="#fig-rescaleTree-2" class="quarto-xref">Figure&nbsp;<span>8.4 (b)</span></a>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"treeio"</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>beast_file <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"examples/MCC_FluA_H3.tree"</span>, <span class="at">package=</span><span class="st">"ggtree"</span>)</span>
@@ -574,7 +604,7 @@ with the following features available:
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(beast_tree, <span class="at">branch.length=</span><span class="st">'rate'</span>) <span class="sc">+</span> <span class="fu">theme_tree2</span>() <span class="sc">+</span></span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">caption=</span><span class="st">"Substitution rate"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>The following example draws a tree inferred by CodeML (Figure <a href="#fig-rescaleTree-3" class="quarto-xref">Figure&nbsp;<span>7.4 (c)</span></a>), and the branches can be rescaled by using <em>d<sub>N</sub>/d<sub>S</sub></em> values (Figure <a href="#fig-rescaleTree-4" class="quarto-xref">Figure&nbsp;<span>7.4 (d)</span></a>).</p>
+<p>The following example draws a tree inferred by CodeML (Figure <a href="#fig-rescaleTree-3" class="quarto-xref">Figure&nbsp;<span>8.4 (c)</span></a>), and the branches can be rescaled by using <em>d<sub>N</sub>/d<sub>S</sub></em> values (Figure <a href="#fig-rescaleTree-4" class="quarto-xref">Figure&nbsp;<span>8.4 (d)</span></a>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>mlcfile <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"extdata/PAML_Codeml"</span>, <span class="st">"mlc"</span>, <span class="at">package=</span><span class="st">"treeio"</span>)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>mlc_tree <span class="ot">&lt;-</span> <span class="fu">read.codeml_mlc</span>(mlcfile)</span>
@@ -640,19 +670,19 @@ with the following features available:
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rescaleTree-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7.4: Rescale tree branches.
+Figure&nbsp;8.4: Rescale tree branches.
 </figcaption>
 </figure>
 </div>
-<p>This provides a very convenient way to allow us to explore the relationship between tree associated data and tree structure through visualization. In addition to specifying <code>branch.length</code> in tree visualization, users can change branch length stored in tree object by using <code>rescale_tree()</code> function provided by the <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> package <span class="citation" data-cites="wang_treeio_2020">(<a href="#ref-wang_treeio_2020" role="doc-biblioref">Wang et al., 2020</a>)</span>, and the following command will display a tree that is identical to Figure <a href="#fig-rescaleTree-2" class="quarto-xref">Figure&nbsp;<span>7.4 (b)</span></a>. The <code>rescale_tree()</code> function was documented in <a href="03_tidytree.html#sec-rescale-treeio">session 3.4</a>.</p>
+<p>This provides a very convenient way to allow us to explore the relationship between tree associated data and tree structure through visualization. In addition to specifying <code>branch.length</code> in tree visualization, users can change branch length stored in tree object by using <code>rescale_tree()</code> function provided by the <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> package <span class="citation" data-cites="wang_treeio_2020">(<a href="#ref-wang_treeio_2020" role="doc-biblioref">Wang et al., 2020</a>)</span>, and the following command will display a tree that is identical to Figure <a href="#fig-rescaleTree-2" class="quarto-xref">Figure&nbsp;<span>8.4 (b)</span></a>. The <code>rescale_tree()</code> function was documented in <a href="03_tidytree.html#sec-rescale-treeio">session 4.4</a>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>beast_tree2 <span class="ot">&lt;-</span> <span class="fu">rescale_tree</span>(beast_tree, <span class="at">branch.length=</span><span class="st">'rate'</span>)</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggtree</span>(beast_tree2) <span class="sc">+</span> <span class="fu">theme_tree2</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="modify-components-of-a-theme" class="level2" data-number="7.4">
-<h2 data-number="7.4" class="anchored" data-anchor-id="modify-components-of-a-theme"><span class="header-section-number">7.4</span> Modify components of a theme</h2>
-<p>The <code>theme_tree()</code> defined a totally blank canvas, while <code>theme_tree2()</code> adds phylogenetic distance (via <em>x</em>-axis). These two themes all accept a parameter of <code>bgcolor</code> that defined the background color. Users can use any <a href="http://ggplot2.tidyverse.org/reference/theme.html">theme components</a> to the <code>theme_tree()</code> or <code>theme_tree2()</code> functions to modify them (Figure <a href="#fig-theme" class="quarto-xref">Figure&nbsp;<span>7.5</span></a>).</p>
+<section id="modify-components-of-a-theme" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="modify-components-of-a-theme"><span class="header-section-number">8.4</span> Modify components of a theme</h2>
+<p>The <code>theme_tree()</code> defined a totally blank canvas, while <code>theme_tree2()</code> adds phylogenetic distance (via <em>x</em>-axis). These two themes all accept a parameter of <code>bgcolor</code> that defined the background color. Users can use any <a href="http://ggplot2.tidyverse.org/reference/theme.html">theme components</a> to the <code>theme_tree()</code> or <code>theme_tree2()</code> functions to modify them (Figure <a href="#fig-theme" class="quarto-xref">Figure&nbsp;<span>8.5</span></a>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2019</span>)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">rtree</span>(<span class="dv">30</span>)</span>
@@ -704,16 +734,16 @@ Figure&nbsp;7.4: Rescale tree branches.
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-theme-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7.5: <strong>Three themes.</strong> All ggplot2 theme components can be modified, and all the ggplot2 themes can be applied to <code>ggtree()</code> output.
+Figure&nbsp;8.5: <strong>Three themes.</strong> All ggplot2 theme components can be modified, and all the ggplot2 themes can be applied to <code>ggtree()</code> output.
 </figcaption>
 </figure>
 </div>
-<p>Users can also use an image file as the tree background, see example in <a href="A-app-tools.html#sec-ggimage-bgimage">Chapter 18</a>.</p>
+<p>Users can also use an image file as the tree background, see example in the <a href="A-app-tools.html#sec-ggimage-bgimage">Related Tools appendix</a>.</p>
 </section>
-<section id="paired-trees-and-tanglegrams" class="level2" data-number="7.5">
-<h2 data-number="7.5" class="anchored" data-anchor-id="paired-trees-and-tanglegrams"><span class="header-section-number">7.5</span> Paired Trees and Tanglegrams</h2>
-<p>In <a href="03_tidytree.html#sec-ggtree-fortify" class="quarto-xref">Section&nbsp;<span>3.6</span></a>, we showed how to manipulate fortified tree data and manually place two trees face-to-face for comparison. That approach remains useful when full control over coordinates, offsets, and layer composition is required. In many routine applications, however, the analytical goal is more specific: two related trees need to be displayed side by side, matched taxa need to be connected, and the annotations on both trees need to remain legible. For this common task, <code>ggtree</code> now provides native paired-tree support through <code>ggdoubletree()</code>, <code>fortify.tanglegram()</code>, <code>fortify.cophylo()</code>, and <code>geom_tanglelink()</code>.</p>
-<p>The main user-facing entry point is <code>ggdoubletree()</code>. It accepts two raw trees, two pre-annotated <code>ggtree</code> objects, or a <code>cophylo</code> object together with an association table. This is particularly convenient when the two trees have already been decorated with labels, points, or other layers, because these annotations can be carried over into the paired display. When <code>optimize = TRUE</code>, <code>ggtree</code> performs a deterministic tip-order optimization step to reduce link crossings. The <code>optimize_side</code> argument specifies whether the optimization is applied to the <code>"right"</code> tree, the <code>"left"</code> tree, or <code>"both"</code>. Figure <a href="#fig-pairedTreesNative" class="quarto-xref">Figure&nbsp;<span>7.6</span></a> presents a minimal example constructed from two annotated <code>ggtree</code> objects.</p>
+<section id="paired-trees-and-tanglegrams" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="paired-trees-and-tanglegrams"><span class="header-section-number">8.5</span> Paired Trees and Tanglegrams</h2>
+<p>In <a href="03_tidytree.html#sec-ggtree-fortify" class="quarto-xref">Section&nbsp;<span>4.6</span></a>, we showed how to manipulate fortified tree data and manually place two trees face-to-face for comparison. That approach remains useful when full control over coordinates, offsets, and layer composition is required. In many routine applications, however, the analytical goal is more specific: two related trees need to be displayed side by side, matched taxa need to be connected, and the annotations on both trees need to remain legible. For this common task, <code>ggtree</code> now provides native paired-tree support through <code>ggdoubletree()</code>, <code>fortify.tanglegram()</code>, <code>fortify.cophylo()</code>, and <code>geom_tanglelink()</code>.</p>
+<p>The main user-facing entry point is <code>ggdoubletree()</code>. It accepts two raw trees, two pre-annotated <code>ggtree</code> objects, or a <code>cophylo</code> object together with an association table. This is particularly convenient when the two trees have already been decorated with labels, points, or other layers, because these annotations can be carried over into the paired display. When <code>optimize = TRUE</code>, <code>ggtree</code> performs a deterministic tip-order optimization step to reduce link crossings. The <code>optimize_side</code> argument specifies whether the optimization is applied to the <code>"right"</code> tree, the <code>"left"</code> tree, or <code>"both"</code>. Figure <a href="#fig-pairedTreesNative" class="quarto-xref">Figure&nbsp;<span>8.6</span></a> presents a minimal example constructed from two annotated <code>ggtree</code> objects.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggtree)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -747,17 +777,17 @@ Figure&nbsp;7.5: <strong>Three themes.</strong> All ggplot2 theme components can
 <img src="07_ggtree_aesthetics_files/figure-html/fig-pairedTreesNative-1.png" class="img-fluid figure-img" style="width:100.0%" data-fig-scap="A native paired-tree display">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pairedTreesNative-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7.6: <strong>A native paired-tree display.</strong> <code>ggdoubletree()</code> compares two annotated <code>ggtree</code> objects, preserves their tip annotations, and adds association links as a standard plotting layer.
+Figure&nbsp;8.6: <strong>A native paired-tree display.</strong> <code>ggdoubletree()</code> compares two annotated <code>ggtree</code> objects, preserves their tip annotations, and adds association links as a standard plotting layer.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Compared with the manual strategy in Section <a href="03_tidytree.html#sec-ggtree-fortify" class="quarto-xref"><span>Section 3.6</span></a>, the native paired-tree workflow removes much of the bookkeeping needed to mirror coordinates and resolve link positions by hand. At the same time, the lower-level <code>fortify.tanglegram()</code> and <code>fortify.cophylo()</code> methods remain useful when users wish to inspect or further manipulate the paired-tree data before drawing it.</p>
+<p>Compared with the manual strategy in Section <a href="03_tidytree.html#sec-ggtree-fortify" class="quarto-xref"><span>Section 4.6</span></a>, the native paired-tree workflow removes much of the bookkeeping needed to mirror coordinates and resolve link positions by hand. At the same time, the lower-level <code>fortify.tanglegram()</code> and <code>fortify.cophylo()</code> methods remain useful when users wish to inspect or further manipulate the paired-tree data before drawing it.</p>
 </section>
-<section id="visualize-a-list-of-trees" class="level2" data-number="7.6">
-<h2 data-number="7.6" class="anchored" data-anchor-id="visualize-a-list-of-trees"><span class="header-section-number">7.6</span> Visualize a List of Trees</h2>
-<p>The <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> supports <code>multiPhylo</code> and <code>treedataList</code> objects and a list of trees can be viewed simultaneously. The trees will visualize one on top of another and can be plotted in different panels through <code>facet_wrap()</code> or <code>facet_grid()</code> functions (Figure <a href="#fig-multiPhylo" class="quarto-xref">Figure&nbsp;<span>7.7</span></a>).</p>
+<section id="visualize-a-list-of-trees" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="visualize-a-list-of-trees"><span class="header-section-number">8.6</span> Visualize a List of Trees</h2>
+<p>The <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> supports <code>multiPhylo</code> and <code>treedataList</code> objects and a list of trees can be viewed simultaneously. The trees will visualize one on top of another and can be plotted in different panels through <code>facet_wrap()</code> or <code>facet_grid()</code> functions (Figure <a href="#fig-multiPhylo" class="quarto-xref">Figure&nbsp;<span>8.7</span></a>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="do">## trees &lt;- lapply(c(10, 20, 40), rtree)</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="do">## class(trees) &lt;- "multiPhylo"</span></span>
@@ -773,16 +803,16 @@ Figure&nbsp;7.6: <strong>A native paired-tree display.</strong> <code>ggdoubletr
 <img src="07_ggtree_aesthetics_files/figure-html/fig-multiPhylo-1.png" class="img-fluid figure-img" style="width:100.0%" data-fig-scap="Visualizing multiPhylo object">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-multiPhylo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7.7: <strong>Visualizing multiPhylo object.</strong> The <code>ggtree()</code> function supports visualizing multiple trees stored in the <code>multiPhylo</code> or <code>treedataList</code> objects.
+Figure&nbsp;8.7: <strong>Visualizing multiPhylo object.</strong> The <code>ggtree()</code> function supports visualizing multiple trees stored in the <code>multiPhylo</code> or <code>treedataList</code> objects.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>One hundred bootstrap trees can also be viewed simultaneously (Figure <a href="#fig-bp100" class="quarto-xref">Figure&nbsp;<span>7.8</span></a>). This allows researchers to explore a large set of phylogenetic trees to find consensus and distinct trees. The consensus tree can be summarized via a density tree (Figure <a href="#fig-densiTree" class="quarto-xref">Figure&nbsp;<span>7.10</span></a>).</p>
+<p>One hundred bootstrap trees can also be viewed simultaneously (Figure <a href="#fig-bp100" class="quarto-xref">Figure&nbsp;<span>8.8</span></a>). This allows researchers to explore a large set of phylogenetic trees to find consensus and distinct trees. The consensus tree can be summarized via a density tree (Figure <a href="#fig-densiTree" class="quarto-xref">Figure&nbsp;<span>8.10</span></a>).</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>btrees <span class="ot">&lt;-</span> <span class="fu">read.tree</span>(<span class="fu">system.file</span>(<span class="st">"extdata/RAxML"</span>, </span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>                                <span class="st">"RAxML_bootstrap.H3"</span>, </span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>btrees <span class="ot">&lt;-</span> <span class="fu">read.tree</span>(<span class="fu">system.file</span>(<span class="st">"extdata/RAxML"</span>,</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>                                <span class="st">"RAxML_bootstrap.H3"</span>,</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>                                <span class="at">package=</span><span class="st">"treeio"</span>)</span>
 <span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>                    )</span>
 <span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggtree</span>(btrees) <span class="sc">+</span> <span class="fu">facet_wrap</span>(<span class="sc">~</span>.id, <span class="at">ncol=</span><span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -793,16 +823,16 @@ Figure&nbsp;7.7: <strong>Visualizing multiPhylo object.</strong> The <code>ggtre
 <img src="07_ggtree_aesthetics_files/figure-html/fig-bp100-1.png" class="img-fluid figure-img" style="width:100.0%" data-fig-scap="One hundred bootstrap trees">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bp100-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7.8: <strong>Visualizing one hundred bootstrap trees simultaneously.</strong>
+Figure&nbsp;8.8: <strong>Visualizing one hundred bootstrap trees simultaneously.</strong>
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<section id="annotate-one-tree-with-values-from-different-variables" class="level3" data-number="7.6.1">
-<h3 data-number="7.6.1" class="anchored" data-anchor-id="annotate-one-tree-with-values-from-different-variables"><span class="header-section-number">7.6.1</span> Annotate one tree with values from different variables</h3>
+<section id="annotate-one-tree-with-values-from-different-variables" class="level3" data-number="8.6.1">
+<h3 data-number="8.6.1" class="anchored" data-anchor-id="annotate-one-tree-with-values-from-different-variables"><span class="header-section-number">8.6.1</span> Annotate one tree with values from different variables</h3>
 <p>To annotate one tree (the same tree) with the values from different variables, one can plot them separately and use <a href="https://CRAN.R-project.org/package=patchwork"><strong>patchwork</strong></a> or <a href="https://CRAN.R-project.org/package=aplot"><strong>aplot</strong></a> to combine them side-by-side.</p>
-<p>Another solution is to utilize the ability to plot a list of trees by <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a>, and then add annotation layers for the selected variable at a specific panel via the <a href="17_ggtree_utilities.html#sec-geom2">subset</a> aesthetic mapping supported by <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> or using the <code>td_filter()</code> as demonstrated in Figure <a href="#fig-onetreefacet" class="quarto-xref">Figure&nbsp;<span>7.9</span></a>. The <code>.id</code> is the conserved variable that is internally used to store the IDs of different trees.</p>
+<p>Another solution is to utilize the ability to plot a list of trees by <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a>, and then add annotation layers for the selected variable at a specific panel via the <a href="17_ggtree_utilities.html#sec-geom2">subset</a> aesthetic mapping supported by <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> or using the <code>td_filter()</code> as demonstrated in Figure <a href="#fig-onetreefacet" class="quarto-xref">Figure&nbsp;<span>8.9</span></a>. The <code>.id</code> is the conserved variable that is internally used to store the IDs of different trees.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2020</span>)</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">rtree</span>(<span class="dv">30</span>)</span>
@@ -810,11 +840,11 @@ Figure&nbsp;7.8: <strong>Visualizing one hundred bootstrap trees simultaneously.
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>tree <span class="ot">&lt;-</span> <span class="fu">full_join</span>(x, d, <span class="at">by=</span><span class="st">'label'</span>)</span>
 <span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>trs <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">TREE1 =</span> tree, <span class="at">TREE2 =</span> tree)</span>
 <span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(trs) <span class="ot">&lt;-</span> <span class="st">'treedataList'</span></span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="fu">ggtree</span>(trs) <span class="sc">+</span> <span class="fu">facet_wrap</span>(<span class="sc">~</span>.id) <span class="sc">+</span> </span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tippoint</span>(<span class="fu">aes</span>(<span class="at">colour=</span>var1), <span class="at">data=</span><span class="fu">td_filter</span>(.id <span class="sc">==</span> <span class="st">"TREE1"</span>)) <span class="sc">+</span> </span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_gradient</span>(<span class="at">low=</span><span class="st">'blue'</span>, <span class="at">high=</span><span class="st">'red'</span>) <span class="sc">+</span>  </span>
-<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>  ggnewscale<span class="sc">::</span><span class="fu">new_scale_colour</span>()  <span class="sc">+</span> </span>
-<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tippoint</span>(<span class="fu">aes</span>(<span class="at">colour=</span>var2), <span class="at">data=</span><span class="fu">td_filter</span>(.id <span class="sc">==</span> <span class="st">"TREE2"</span>)) <span class="sc">+</span> </span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="fu">ggtree</span>(trs) <span class="sc">+</span> <span class="fu">facet_wrap</span>(<span class="sc">~</span>.id) <span class="sc">+</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tippoint</span>(<span class="fu">aes</span>(<span class="at">colour=</span>var1), <span class="at">data=</span><span class="fu">td_filter</span>(.id <span class="sc">==</span> <span class="st">"TREE1"</span>)) <span class="sc">+</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_gradient</span>(<span class="at">low=</span><span class="st">'blue'</span>, <span class="at">high=</span><span class="st">'red'</span>) <span class="sc">+</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>  ggnewscale<span class="sc">::</span><span class="fu">new_scale_colour</span>()  <span class="sc">+</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tippoint</span>(<span class="fu">aes</span>(<span class="at">colour=</span>var2), <span class="at">data=</span><span class="fu">td_filter</span>(.id <span class="sc">==</span> <span class="st">"TREE2"</span>)) <span class="sc">+</span></span>
 <span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_viridis_c</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-onetreefacet" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="Annotate one tree with different variables">
@@ -823,19 +853,19 @@ Figure&nbsp;7.8: <strong>Visualizing one hundred bootstrap trees simultaneously.
 <img src="07_ggtree_aesthetics_files/figure-html/fig-onetreefacet-1.png" class="img-fluid figure-img" style="width:100.0%" data-fig-scap="Annotate one tree with different variables">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-onetreefacet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7.9: <strong>Annotate one tree with values from different variables.</strong> Using <code>subset</code> aesthetic mapping (as in TREE1 panel) or <code>td_filter()</code> (as in TREE2 panel) to filter variables to be displayed on the specific panel.
+Figure&nbsp;8.9: <strong>Annotate one tree with values from different variables.</strong> Using <code>subset</code> aesthetic mapping (as in TREE1 panel) or <code>td_filter()</code> (as in TREE2 panel) to filter variables to be displayed on the specific panel.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 </section>
-<section id="sec-densitree" class="level3" data-number="7.6.2">
-<h3 data-number="7.6.2" class="anchored" data-anchor-id="sec-densitree"><span class="header-section-number">7.6.2</span> DensiTree</h3>
-<p>Another way to view the bootstrap trees is to merge them to form a density tree using <code>ggdensitree()</code> function (Figure <a href="#fig-densiTree" class="quarto-xref">Figure&nbsp;<span>7.10</span></a>). This will help us identify consensus and differences among a large set of trees. The trees will be stacked on top of each other and the structures of the trees will be rotated to ensure the consistency of the tip order. The tip order is determined by the <code>tip.order</code> parameter and by default (<code>tip.order = 'mode'</code>) the tips are ordered by the most commonly seen topology. The user can pass in a character vector to specify the tip order, or pass in an integer, N, to order the tips by the order of the tips in the Nth tree. Passing <code>mds</code> to <code>tip.order</code> will order the tips based on MDS (Multidimensional Scaling) of the path length between the tips, or passing <code>mds_dist</code> will order the tips based on MDS of the distance between the tips.</p>
+<section id="sec-densitree" class="level3" data-number="8.6.2">
+<h3 data-number="8.6.2" class="anchored" data-anchor-id="sec-densitree"><span class="header-section-number">8.6.2</span> DensiTree</h3>
+<p>Another way to view the bootstrap trees is to merge them to form a density tree using <code>ggdensitree()</code> function (Figure <a href="#fig-densiTree" class="quarto-xref">Figure&nbsp;<span>8.10</span></a>). This will help us identify consensus and differences among a large set of trees. The trees will be stacked on top of each other and the structures of the trees will be rotated to ensure the consistency of the tip order. The tip order is determined by the <code>tip.order</code> parameter and by default (<code>tip.order = 'mode'</code>) the tips are ordered by the most commonly seen topology. The user can pass in a character vector to specify the tip order, or pass in an integer, N, to order the tips by the order of the tips in the Nth tree. Passing <code>mds</code> to <code>tip.order</code> will order the tips based on MDS (Multidimensional Scaling) of the path length between the tips, or passing <code>mds_dist</code> will order the tips based on MDS of the distance between the tips.</p>
 <p>Use <code>ggdensitree()</code> rather than <code>ggtree()</code> on a <code>multiPhylo</code> when the trees are to be overlaid: <code>ggtree()</code> de-duplicates node numbers globally when it builds the tree layer, so a later <code>geom_tiplab()</code> can keep only the first tree’s labels (<code>ggtree#221</code>). To show one tree per panel with <code>ggtree()</code>, facet by <code>.id</code> (<code>facet_wrap(~.id, scales = "free_y")</code>), as demonstrated in the “Visualize a List of Trees” section of this chapter. <code>ggdensitree()</code> grew out of a community prototype and is now part of <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> (<code>ggtree#134</code>, <code>ggtree#222</code>).</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggdensitree</span>(btrees, <span class="at">alpha=</span>.<span class="dv">3</span>, <span class="at">colour=</span><span class="st">'steelblue'</span>) <span class="sc">+</span> </span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggdensitree</span>(btrees, <span class="at">alpha=</span>.<span class="dv">3</span>, <span class="at">colour=</span><span class="st">'steelblue'</span>) <span class="sc">+</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tiplab</span>(<span class="at">size=</span><span class="dv">3</span>) <span class="sc">+</span> <span class="fu">hexpand</span>(.<span class="dv">35</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Warning in FUN(X[[i]], ...): Arguments in `...` must be used.
@@ -1346,7 +1376,7 @@ Arguments in `...` must be used.
 <img src="07_ggtree_aesthetics_files/figure-html/fig-densiTree-1.png" class="img-fluid figure-img" style="width:100.0%" data-fig-scap="DensiTree">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-densiTree-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7.10: <strong>DensiTree.</strong> Trees are stacked on top of each other and the structures of the trees are rotated to ensure the consistency of the tip order.
+Figure&nbsp;8.10: <strong>DensiTree.</strong> Trees are stacked on top of each other and the structures of the trees are rotated to ensure the consistency of the tip order.
 </figcaption>
 </figure>
 </div>
@@ -1355,8 +1385,8 @@ Figure&nbsp;7.10: <strong>DensiTree.</strong> Trees are stacked on top of each o
 <p><code>ggdensitree()</code> aligns trees by their tips by default (<code>align.tips = TRUE</code>), shifting each tree so its most recent tip sits at zero. The result is a time-scaled density tree with <code>theme_tree2()</code> and no <code>revts()</code> call; reversing the x axis afterwards would move only one of the stacked trees and undo that alignment. Use <code>align.tips = FALSE</code> to align the trees by their roots instead (<code>ggtree#437</code>).</p>
 </section>
 </section>
-<section id="sec-summary4" class="level2" data-number="7.7">
-<h2 data-number="7.7" class="anchored" data-anchor-id="sec-summary4"><span class="header-section-number">7.7</span> Summary</h2>
+<section id="sec-summary4" class="level2" data-number="8.7">
+<h2 data-number="8.7" class="anchored" data-anchor-id="sec-summary4"><span class="header-section-number">8.7</span> Summary</h2>
 <p>Visualizing phylogenetic trees with <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> is easy by using a single command <code>ggtree(tree)</code>. The <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> package provides several geometric layers to display tree components such as tip labels, symbolic points for both external and internal nodes, root-edge, <em>etc</em>. Associated data can be used to rescale branch lengths, color the tree, and be displayed on the tree. All these can be done by the <a href="https://CRAN.R-project.org/package=ggplot2"><strong>ggplot2</strong></a> grammar of graphic syntax, which makes it very easy to overlay layers and customize the tree graph (via <a href="https://CRAN.R-project.org/package=ggplot2"><strong>ggplot2</strong></a> themes and scales). The <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> package also provides several layers that are specifically designed for tree annotation which will be introduced in <a href="09_ggtree_annotation.html">Chapter 9</a>. The <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> package makes the presentation of trees and associated data extremely easy. Simple graphs are easy to generate, while complex graphs are simply superimposed layers and are also easy to generate.</p>
 
 
@@ -1856,12 +1886,12 @@ Yu, G., Lam, T. T.-Y., Zhu, H., &amp; Guan, Y. (2018). Two methods for mapping a
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="./06_ggtree_layouts.html" class="pagination-link" aria-label="Tree Visualization: Layouts and Components">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Tree Visualization: Layouts and Components</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Tree Visualization: Layouts and Components</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./08_ggtree_tree_objects.html" class="pagination-link" aria-label="Tree and Tree-like Objects in R">
-        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Tree and Tree-like Objects in R</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./09_ggtree_annotation.html" class="pagination-link" aria-label="Tree Annotation">
+        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Tree Annotation</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

@@ -2,13 +2,13 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="description" content="Master ggtree package suite to handle tree with data.">
 
-<title>15&nbsp; Visualizing Multiple Sequence Alignments with ggmsa – Data Integration, Manipulation and Visualization of Phylogenetic Trees</title>
+<title>20&nbsp; Visualizing Multiple Sequence Alignments with ggmsa – Data Integration, Manipulation and Visualization of Phylogenetic Trees</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -93,7 +93,7 @@ div.csl-indent {
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <link href="./16_ggtree_exts-others.html" rel="next">
-<link href="./14_ggtree_exts.html" rel="prev">
+<link href="./14d_ggtreeClonal.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -101,7 +101,7 @@ div.csl-indent {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -146,7 +146,7 @@ div.csl-indent {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./06_ggtree_layouts.html">Part II: Tree data visualization and annotation</a></li><li class="breadcrumb-item"><a href="./15_ggmsa.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Visualizing Multiple Sequence Alignments with ggmsa</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./14_ggtree_exts.html">Part III: Extensions</a></li><li class="breadcrumb-item"><a href="./15_ggmsa.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Visualizing Multiple Sequence Alignments with ggmsa</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -189,7 +189,7 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Part I: Tree data input, output, and manipulation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I: The ggtree ecosystem and tree data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
@@ -206,14 +206,14 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./03_tidytree.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Manipulating Tree with Data</span></span></a>
+  <a href="./04_treeio_exporting_tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Exporting tree with data</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./04_treeio_exporting_tree.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Exporting tree with data</span></span></a>
+  <a href="./03_tidytree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Manipulating Tree with Data</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -227,25 +227,25 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">Part II: Tree data visualization and annotation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II: Layout, visualization and core tree objects</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./05a_treelayout.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Tree Layout with treelayout</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./06_ggtree_layouts.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Tree Visualization: Layouts and Components</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Tree Visualization: Layouts and Components</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07_ggtree_aesthetics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Tree Aesthetics: Color, Scale, and Theme</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./08_ggtree_tree_objects.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Tree and Tree-like Objects in R</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Tree Aesthetics: Color, Scale, and Theme</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -280,14 +280,8 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./14_ggtree_exts.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">ggtreeExtra for Presenting Data on a Circular Layout</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./15_ggmsa.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Visualizing Multiple Sequence Alignments with ggmsa</span></span></a>
+  <a href="./08_ggtree_tree_objects.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Tree and Tree-like Objects in R</span></span></a>
   </div>
 </li>
       </ul>
@@ -295,13 +289,49 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-3-label">Part III: ggtree extensions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III: Extensions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./14_ggtree_exts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">ggtreeExtra for Presenting Data on a Circular Layout</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14a_ggtreeDendro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Dendrograms and Decision Trees</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14b_ggtreeSpace.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Visualizing Phylomorphospace with ggtreeSpace</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14c_ggtreeEpi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Visualizing Temporal, Geographic and Epidemiological Data with ggtreeEpi</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14d_ggtreeClonal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Visualizing Clonal Lineage Trees with ggtreeClonal</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15_ggmsa.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Visualizing Multiple Sequence Alignments with ggmsa</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./16_ggtree_exts-others.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Other ggtree Extensions</span></span></a>
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Other ggtree Extensions and Domain Packages</span></span></a>
   </div>
 </li>
       </ul>
@@ -315,13 +345,13 @@ div.csl-indent {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./17_ggtree_utilities.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">ggtree Utilities</span></span></a>
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">ggtree Utilities</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./18_ggtree_gallery.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Gallery of Reproducible Examples</span></span></a>
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Gallery of Reproducible Examples</span></span></a>
   </div>
 </li>
       </ul>
@@ -335,19 +365,19 @@ div.csl-indent {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./A-app-faq.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Frequently Asked Questions</span></span></a>
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Frequently Asked Questions</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./A-app-tools.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Related Tools</span></span></a>
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Related Tools</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./A-app-fig-tab.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Figures and Tables</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Figures and Tables</span></span></a>
   </div>
 </li>
       </ul>
@@ -368,25 +398,25 @@ div.csl-indent {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#sec-ggmsa-getting-started" id="toc-sec-ggmsa-getting-started" class="nav-link active" data-scroll-target="#sec-ggmsa-getting-started"><span class="header-section-number">15.1</span> Getting started</a></li>
-  <li><a href="#sec-ggmsa-colors" id="toc-sec-ggmsa-colors" class="nav-link" data-scroll-target="#sec-ggmsa-colors"><span class="header-section-number">15.2</span> Color schemes, fonts, and conservation</a></li>
-  <li><a href="#sec-ggmsa-views" id="toc-sec-ggmsa-views" class="nav-link" data-scroll-target="#sec-ggmsa-views"><span class="header-section-number">15.3</span> Consensus views and position highlighting</a></li>
-  <li><a href="#sec-ggmsa-layers" id="toc-sec-ggmsa-layers" class="nav-link" data-scroll-target="#sec-ggmsa-layers"><span class="header-section-number">15.4</span> Annotation layers</a></li>
-  <li><a href="#sec-ggmsa-tree" id="toc-sec-ggmsa-tree" class="nav-link" data-scroll-target="#sec-ggmsa-tree"><span class="header-section-number">15.5</span> Combining a tree and an alignment</a>
+  <li><a href="#sec-ggmsa-getting-started" id="toc-sec-ggmsa-getting-started" class="nav-link active" data-scroll-target="#sec-ggmsa-getting-started"><span class="header-section-number">20.1</span> Getting started</a></li>
+  <li><a href="#sec-ggmsa-colors" id="toc-sec-ggmsa-colors" class="nav-link" data-scroll-target="#sec-ggmsa-colors"><span class="header-section-number">20.2</span> Color schemes, fonts, and conservation</a></li>
+  <li><a href="#sec-ggmsa-views" id="toc-sec-ggmsa-views" class="nav-link" data-scroll-target="#sec-ggmsa-views"><span class="header-section-number">20.3</span> Consensus views and position highlighting</a></li>
+  <li><a href="#sec-ggmsa-layers" id="toc-sec-ggmsa-layers" class="nav-link" data-scroll-target="#sec-ggmsa-layers"><span class="header-section-number">20.4</span> Annotation layers</a></li>
+  <li><a href="#sec-ggmsa-tree" id="toc-sec-ggmsa-tree" class="nav-link" data-scroll-target="#sec-ggmsa-tree"><span class="header-section-number">20.5</span> Combining a tree and an alignment</a>
   <ul class="collapse">
-  <li><a href="#sec-ggmsa-tree-interfaces" id="toc-sec-ggmsa-tree-interfaces" class="nav-link" data-scroll-target="#sec-ggmsa-tree-interfaces"><span class="header-section-number">15.5.1</span> Interfacing with ggtree and ggtreeExtra</a></li>
+  <li><a href="#sec-ggmsa-tree-interfaces" id="toc-sec-ggmsa-tree-interfaces" class="nav-link" data-scroll-target="#sec-ggmsa-tree-interfaces"><span class="header-section-number">20.5.1</span> Interfacing with ggtree and ggtreeExtra</a></li>
   </ul></li>
-  <li><a href="#sec-ggmsa-other" id="toc-sec-ggmsa-other" class="nav-link" data-scroll-target="#sec-ggmsa-other"><span class="header-section-number">15.6</span> Other sequence graphics</a></li>
-  <li><a href="#sec-summary-ggmsa" id="toc-sec-summary-ggmsa" class="nav-link" data-scroll-target="#sec-summary-ggmsa"><span class="header-section-number">15.7</span> Summary</a></li>
+  <li><a href="#sec-ggmsa-other" id="toc-sec-ggmsa-other" class="nav-link" data-scroll-target="#sec-ggmsa-other"><span class="header-section-number">20.6</span> Other sequence graphics</a></li>
+  <li><a href="#sec-summary-ggmsa" id="toc-sec-summary-ggmsa" class="nav-link" data-scroll-target="#sec-summary-ggmsa"><span class="header-section-number">20.7</span> Summary</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/YuLab-SMU/treedata-book/edit/main/15_ggmsa.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/YuLab-SMU/treedata-book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/YuLab-SMU/treedata-book/blob/main/15_ggmsa.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./06_ggtree_layouts.html">Part II: Tree data visualization and annotation</a></li><li class="breadcrumb-item"><a href="./15_ggmsa.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Visualizing Multiple Sequence Alignments with ggmsa</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./14_ggtree_exts.html">Part III: Extensions</a></li><li class="breadcrumb-item"><a href="./15_ggmsa.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Visualizing Multiple Sequence Alignments with ggmsa</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="sec-ggmsa" class="quarto-section-identifier"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Visualizing Multiple Sequence Alignments with ggmsa</span></span></h1>
+<h1 class="title"><span id="sec-ggmsa" class="quarto-section-identifier"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Visualizing Multiple Sequence Alignments with ggmsa</span></span></h1>
 </div>
 
 
@@ -404,9 +434,22 @@ div.csl-indent {
 
 
 <div style="page-break-after: always;"></div>
-<p>Multiple sequence alignments are widely used in phylogenetics to inspect sequence conservation, variation and annotation. The <a href="https://bioconductor.org/packages/seqmagick"><strong>seqmagick</strong></a> package introduced in <a href="05_seqmagick.html">Chapter 5</a> handles reading, writing and converting sequence data, while <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> stores tip and ancestral sequences alongside a tree. The <code>msaplot()</code> function of <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> (see <a href="11_ggtree_tree_with_data.html#sec-msaplot">Chapter 11</a>) provides a quick way to display an alignment next to a tree. For more flexible exploration of alignments and their associated data, we developed the <a href="https://bioconductor.org/packages/ggmsa"><strong>ggmsa</strong></a> package <span class="citation" data-cites="zhou_ggmsa_2022">(<a href="#ref-zhou_ggmsa_2022" role="doc-biblioref">Zhou et al., 2022</a>)</span>. The <a href="https://bioconductor.org/packages/ggmsa"><strong>ggmsa</strong></a> package produces <a href="https://CRAN.R-project.org/package=ggplot2"><strong>ggplot2</strong></a> objects and supports color schemes, glyph fonts, consensus views, and additional annotation layers that can be combined with trees and other plots.</p>
-<section id="sec-ggmsa-getting-started" class="level2" data-number="15.1">
-<h2 data-number="15.1" class="anchored" data-anchor-id="sec-ggmsa-getting-started"><span class="header-section-number">15.1</span> Getting started</h2>
+<p>Multiple sequence alignments are widely used in phylogenetics to inspect sequence conservation, variation and annotation. The <a href="https://bioconductor.org/packages/seqmagick"><strong>seqmagick</strong></a> package introduced in <a href="05_seqmagick.html">Chapter 5</a> handles reading, writing and converting sequence data, while <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> stores tip and ancestral sequences alongside a tree. The <a href="https://bioconductor.org/packages/ggmsa"><strong>ggmsa</strong></a> package <span class="citation" data-cites="zhou_ggmsa_2022">(<a href="#ref-zhou_ggmsa_2022" role="doc-biblioref">Zhou et al., 2022</a>)</span> provides a flexible tool for exploring alignments and their associated data. It produces <a href="https://CRAN.R-project.org/package=ggplot2"><strong>ggplot2</strong></a> objects and supports color schemes, glyph fonts, consensus views, and additional annotation layers that can be combined with trees and other plots.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Scope of this chapter
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This chapter covers alignment views and the parts of <code>ggmsa</code> that connect to a tree: <code>ggmsa()</code>, <code>geom_msa()</code>, colour schemes and fonts, conservation and consensus views, position highlighting, annotation layers, sequence logos, and combining a tree with an alignment. Sequence file input, output and manipulation are covered in the <code>seqmagick</code> chapter; other sequence graphics and alignment utilities (<code>simplot()</code>, <code>seqdiff()</code>, <code>ggSeqBundle()</code>, <code>ggmaf()</code>, <code>treeMSA_plot()</code>, <code>adjust_ally()</code>, <code>extract_seq()</code>) are introduced briefly here and documented in detail in the package vignette.</p>
+</div>
+</div>
+<section id="sec-ggmsa-getting-started" class="level2" data-number="20.1">
+<h2 data-number="20.1" class="anchored" data-anchor-id="sec-ggmsa-getting-started"><span class="header-section-number">20.1</span> Getting started</h2>
 <p><code>ggmsa()</code> accepts a FASTA file or an alignment object such as a <code>DNAStringSet</code>, <code>RNAStringSet</code>, <code>AAStringSet</code>, <code>BStringSet</code>, <code>DNAbin</code> or <code>AAbin</code> object. It returns a ggplot object that can be customized with <code>ggplot2</code> syntax and additional layers. The <code>start</code> and <code>end</code> arguments select a region of the alignment, <code>char_width</code> controls the width of each residue, and <code>seq_name</code> controls whether sequence names are displayed on the y axis.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>protein_sequences <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"extdata"</span>, <span class="st">"sample.fasta"</span>, <span class="at">package =</span> <span class="st">"ggmsa"</span>)</span>
@@ -419,7 +462,7 @@ div.csl-indent {
 <img src="15_ggmsa_files/figure-html/fig-ggmsa-basic-1.png" class="img-fluid figure-img" width="864">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggmsa-basic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;15.1: <strong>A basic multiple sequence alignment plot.</strong> Residues 300–340 of the sample protein alignment are colored with the <code>Chemistry_AA</code> scheme and sequence names are shown on the y axis.
+Figure&nbsp;20.1: <strong>A basic multiple sequence alignment plot.</strong> Residues 300–340 of the sample protein alignment are colored with the <code>Chemistry_AA</code> scheme and sequence names are shown on the y axis.
 </figcaption>
 </figure>
 </div>
@@ -440,11 +483,12 @@ Note
 </div>
 </div>
 </section>
-<section id="sec-ggmsa-colors" class="level2" data-number="15.2">
-<h2 data-number="15.2" class="anchored" data-anchor-id="sec-ggmsa-colors"><span class="header-section-number">15.2</span> Color schemes, fonts, and conservation</h2>
+<section id="sec-ggmsa-colors" class="level2" data-number="20.2">
+<h2 data-number="20.2" class="anchored" data-anchor-id="sec-ggmsa-colors"><span class="header-section-number">20.2</span> Color schemes, fonts, and conservation</h2>
 <p>The <code>available_colors()</code> function lists the available color schemes: ‘Chemistry_NT’, ‘Shapely_NT’, ‘Taylor_NT’ and ‘Zappo_NT’ for nucleotide sequences, and ‘Clustal’, ‘Chemistry_AA’, ‘Shapely_AA’, ‘Taylor_AA’, ‘Zappo_AA’, ‘LETTER’, ‘CN6’ and ‘Hydrophobicity’ for amino acid sequences. The <code>available_fonts()</code> function lists the bundled glyph fonts (‘helvetical’, ‘mono’, ‘TimesNewRoman’, ‘DroidSansMono’ and ‘AlleleMono’). A user-defined color scheme can be supplied through <code>custom_color</code>, a data frame with columns <code>names</code> and <code>color</code>.</p>
 <p>Characters in <code>names</code> are matched literally. An RNA alignment uses <code>U</code> rather than <code>T</code>, and any ambiguity or gap character that should be colored must also be listed; characters absent from the table are left uncolored.</p>
-<p>Setting <code>by_conservation = TRUE</code> adjusts the brightness of each color according to the conservation of its column, so that the most conserved positions are shown with the brightest colors (Figure <a href="#fig-ggmsa-conservation" class="quarto-xref">Figure&nbsp;<span>15.2</span></a>).</p>
+<p>When glyphs are drawn, the foreground color of each residue is chosen from its background color using the WCAG contrast ratio, so dark cells receive light glyphs and light cells receive dark glyphs. With <code>font = NULL</code> no glyphs are drawn and no foreground color is needed.</p>
+<p>Setting <code>by_conservation = TRUE</code> adjusts the brightness of each color according to the conservation of its column, so that the most conserved positions are shown with the brightest colors (Figure <a href="#fig-ggmsa-conservation" class="quarto-xref">Figure&nbsp;<span>20.2</span></a>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggmsa</span>(protein_sequences, <span class="at">start =</span> <span class="dv">300</span>, <span class="at">end =</span> <span class="dv">340</span>, <span class="at">char_width =</span> <span class="fl">0.5</span>,</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>      <span class="at">color =</span> <span class="st">"Chemistry_AA"</span>, <span class="at">by_conservation =</span> <span class="cn">TRUE</span>, <span class="at">seq_name =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -455,16 +499,16 @@ Note
 <img src="15_ggmsa_files/figure-html/fig-ggmsa-conservation-1.png" class="img-fluid figure-img" width="864">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggmsa-conservation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;15.2: <strong>Shading residues by sequence conservation.</strong> The same alignment region is colored with <code>by_conservation = TRUE</code>.
+Figure&nbsp;20.2: <strong>Shading residues by sequence conservation.</strong> The same alignment region is colored with <code>by_conservation = TRUE</code>.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 </section>
-<section id="sec-ggmsa-views" class="level2" data-number="15.3">
-<h2 data-number="15.3" class="anchored" data-anchor-id="sec-ggmsa-views"><span class="header-section-number">15.3</span> Consensus views and position highlighting</h2>
-<p>In a consensus view, a consensus sequence (or a selected reference sequence) is added as the first row and residues can be shown relative to it. Setting <code>consensus_views = TRUE</code> enables the consensus view; <code>ref</code> selects one of the input sequences as the reference, <code>disagreement = TRUE</code> highlights residues that disagree with the consensus (the default), <code>use_dot = TRUE</code> displays matching residues as dots instead of fading them, and <code>ignore_gaps = TRUE</code> excludes gaps when calculating the consensus (Figure <a href="#fig-ggmsa-consensus" class="quarto-xref">Figure&nbsp;<span>15.3</span></a>).</p>
+<section id="sec-ggmsa-views" class="level2" data-number="20.3">
+<h2 data-number="20.3" class="anchored" data-anchor-id="sec-ggmsa-views"><span class="header-section-number">20.3</span> Consensus views and position highlighting</h2>
+<p>In a consensus view, a consensus sequence (or a selected reference sequence) is added as the first row and residues can be shown relative to it. Setting <code>consensus_views = TRUE</code> enables the consensus view; <code>ref</code> selects one of the input sequences as the reference, <code>disagreement = TRUE</code> highlights residues that disagree with the consensus (the default), <code>use_dot = TRUE</code> displays matching residues as dots instead of fading them, and <code>ignore_gaps = TRUE</code> excludes gaps when calculating the consensus (Figure <a href="#fig-ggmsa-consensus" class="quarto-xref">Figure&nbsp;<span>20.3</span></a>).</p>
 <p>The consensus is the most frequent character in each column; ties are represented by <code>X</code>, and <code>ignore_gaps = TRUE</code> removes gaps before counting.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggmsa</span>(protein_sequences, <span class="at">start =</span> <span class="dv">300</span>, <span class="at">end =</span> <span class="dv">340</span>, <span class="at">char_width =</span> <span class="fl">0.5</span>,</span>
@@ -477,13 +521,13 @@ Figure&nbsp;15.2: <strong>Shading residues by sequence conservation.</strong> Th
 <img src="15_ggmsa_files/figure-html/fig-ggmsa-consensus-1.png" class="img-fluid figure-img" width="864">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggmsa-consensus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;15.3: <strong>Consensus view with a reference sequence.</strong> The <code>PH4H_Homo_sapiens</code> sequence is used as the reference and residues differing from the reference are highlighted.
+Figure&nbsp;20.3: <strong>Consensus view with a reference sequence.</strong> The <code>PH4H_Homo_sapiens</code> sequence is used as the reference and residues differing from the reference are highlighted.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Selected columns can be highlighted across all sequences with <code>position_highlight</code> (Figure <a href="#fig-ggmsa-highlight" class="quarto-xref">Figure&nbsp;<span>15.4</span></a>).</p>
+<p>Selected columns can be highlighted across all sequences with <code>position_highlight</code> (Figure <a href="#fig-ggmsa-highlight" class="quarto-xref">Figure&nbsp;<span>20.4</span></a>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggmsa</span>(protein_sequences, <span class="at">start =</span> <span class="dv">300</span>, <span class="at">end =</span> <span class="dv">340</span>, <span class="at">char_width =</span> <span class="fl">0.5</span>,</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>      <span class="at">color =</span> <span class="st">"Chemistry_AA"</span>, <span class="at">seq_name =</span> <span class="cn">TRUE</span>,</span>
@@ -495,16 +539,17 @@ Figure&nbsp;15.3: <strong>Consensus view with a reference sequence.</strong> The
 <img src="15_ggmsa_files/figure-html/fig-ggmsa-highlight-1.png" class="img-fluid figure-img" width="864">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggmsa-highlight-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;15.4: <strong>Highlighting selected columns.</strong> Positions 310–315 are highlighted across all sequences.
+Figure&nbsp;20.4: <strong>Highlighting selected columns.</strong> Positions 310–315 are highlighted across all sequences.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 </section>
-<section id="sec-ggmsa-layers" class="level2" data-number="15.4">
-<h2 data-number="15.4" class="anchored" data-anchor-id="sec-ggmsa-layers"><span class="header-section-number">15.4</span> Annotation layers</h2>
-<p>Because <code>ggmsa()</code> returns a ggplot object, additional layers can be added with <code>+</code>. <code>geom_seqlogo()</code> adds a sequence logo above the alignment and <code>geom_msaBar()</code> adds a conservation bar below it (Figure <a href="#fig-ggmsa-tracks" class="quarto-xref">Figure&nbsp;<span>15.5</span></a>). <code>geom_GC()</code> displays GC content for nucleotide alignments, <code>geom_seed()</code> highlights a seed region in miRNA sequences (with <code>star = TRUE</code> to draw asterisks, Figure <a href="#fig-ggmsa-seed" class="quarto-xref">Figure&nbsp;<span>15.6</span></a>), and <code>geom_helix()</code> visualizes RNA secondary structure as arc diagrams using data read by <code>readSSfile()</code>. Long alignments can be split into blocks with <code>facet_msa()</code>.</p>
+<section id="sec-ggmsa-layers" class="level2" data-number="20.4">
+<h2 data-number="20.4" class="anchored" data-anchor-id="sec-ggmsa-layers"><span class="header-section-number">20.4</span> Annotation layers</h2>
+<p>Because <code>ggmsa()</code> returns a ggplot object, additional layers can be added with <code>+</code>. <code>geom_seqlogo()</code> adds a sequence logo above the alignment and <code>geom_msaBar()</code> adds a conservation bar below it (Figure <a href="#fig-ggmsa-tracks" class="quarto-xref">Figure&nbsp;<span>20.5</span></a>). <code>geom_GC()</code> displays GC content for nucleotide alignments, <code>geom_seed()</code> highlights a seed region in miRNA sequences (with <code>star = TRUE</code> to draw asterisks, Figure <a href="#fig-ggmsa-seed" class="quarto-xref">Figure&nbsp;<span>20.6</span></a>), and <code>geom_helix()</code> visualizes RNA secondary structure as arc diagrams using data read by <code>readSSfile()</code>. Long alignments can be split into blocks with <code>facet_msa()</code>.</p>
+<p>For large alignments, use <code>geom_seqlogo(height = ...)</code> to set the logo height explicitly. By default the layer height grows with the number of sequences, which can dominate the plot when many sequences are displayed.</p>
 <p>Layers can be added in any order. <code>geom_msaBar()</code> returns a patchwork object, and <code>facet_msa(field = ...)</code> applies the same blocks to the alignment and its attached layers.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggmsa</span>(protein_sequences, <span class="at">start =</span> <span class="dv">221</span>, <span class="at">end =</span> <span class="dv">280</span>, <span class="at">char_width =</span> <span class="fl">0.5</span>,</span>
@@ -517,7 +562,7 @@ Figure&nbsp;15.4: <strong>Highlighting selected columns.</strong> Positions 310�
 <img src="15_ggmsa_files/figure-html/fig-ggmsa-tracks-1.png" class="img-fluid figure-img" width="864">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggmsa-tracks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;15.5: <strong>Sequence logo and conservation bar added to an alignment.</strong> The seqlogo is drawn above the alignment and the conservation bar below it.
+Figure&nbsp;20.5: <strong>Sequence logo and conservation bar added to an alignment.</strong> The seqlogo is drawn above the alignment and the conservation bar below it.
 </figcaption>
 </figure>
 </div>
@@ -534,16 +579,16 @@ Figure&nbsp;15.5: <strong>Sequence logo and conservation bar added to an alignme
 <img src="15_ggmsa_files/figure-html/fig-ggmsa-seed-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggmsa-seed-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;15.6: <strong>Highlighting an miRNA seed region.</strong> The seed <code>GAGGUAG</code> is marked with stars by <code>geom_seed()</code>.
+Figure&nbsp;20.6: <strong>Highlighting an miRNA seed region.</strong> The seed <code>GAGGUAG</code> is marked with stars by <code>geom_seed()</code>.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 </section>
-<section id="sec-ggmsa-tree" class="level2" data-number="15.5">
-<h2 data-number="15.5" class="anchored" data-anchor-id="sec-ggmsa-tree"><span class="header-section-number">15.5</span> Combining a tree and an alignment</h2>
-<p>A phylogenetic tree and a multiple sequence alignment can be combined with <code>treeMSA_plot()</code>, which uses <code>geom_facet()</code> to add the alignment as a panel next to the tree and orders the alignment according to the tree tips (Figure <a href="#fig-ggmsa-tree" class="quarto-xref">Figure&nbsp;<span>15.7</span></a>). Sequence names must match the tree tip labels, as described for <code>msaplot()</code> in <a href="11_ggtree_tree_with_data.html#sec-msaplot">Chapter 11</a>.</p>
+<section id="sec-ggmsa-tree" class="level2" data-number="20.5">
+<h2 data-number="20.5" class="anchored" data-anchor-id="sec-ggmsa-tree"><span class="header-section-number">20.5</span> Combining a tree and an alignment</h2>
+<p>A phylogenetic tree and a multiple sequence alignment can be combined with <code>treeMSA_plot()</code>, which uses <code>geom_facet()</code> to add the alignment as a panel next to the tree and orders the alignment according to the tree tips (Figure <a href="#fig-ggmsa-tree" class="quarto-xref">Figure&nbsp;<span>20.7</span></a>). Sequence names must match the tree tip labels.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(TDbook)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggtree)</span>
@@ -557,15 +602,15 @@ Figure&nbsp;15.6: <strong>Highlighting an miRNA seed region.</strong> The seed <
 <img src="15_ggmsa_files/figure-html/fig-ggmsa-tree-1.png" class="img-fluid figure-img" width="864">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggmsa-tree-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;15.7: <strong>A phylogenetic tree aligned with a multiple sequence alignment.</strong> The example uses <code>tree_seq_nwk</code> and <code>AA_sequence</code> from TDbook; the first 30 alignment columns are displayed with <code>Chemistry_AA</code>.
+Figure&nbsp;20.7: <strong>A phylogenetic tree aligned with a multiple sequence alignment.</strong> The example uses <code>tree_seq_nwk</code> and <code>AA_sequence</code> from TDbook; the first 30 alignment columns are displayed with <code>Chemistry_AA</code>.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 <p>The same panel can be added directly with <code>geom_facet(geom = geom_msa, data = tidy_msa(aln, ...), panel = "MSA", ...)</code>. <code>geom_facet()</code> is provided by <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a>, not by <a href="https://bioconductor.org/packages/ggmsa"><strong>ggmsa</strong></a>. To match the tree tip order, subset or reorder the alignment using the tree tip labels as shown above (or use <code>ggtree::get_taxa_name()</code> for a plotted tree). <code>treeMSA_plot()</code> also supports displaying ancestral sequences stored in the tree data through its <code>ancestral_node</code> argument.</p>
-<section id="sec-ggmsa-tree-interfaces" class="level3" data-number="15.5.1">
-<h3 data-number="15.5.1" class="anchored" data-anchor-id="sec-ggmsa-tree-interfaces"><span class="header-section-number">15.5.1</span> Interfacing with ggtree and ggtreeExtra</h3>
+<section id="sec-ggmsa-tree-interfaces" class="level3" data-number="20.5.1">
+<h3 data-number="20.5.1" class="anchored" data-anchor-id="sec-ggmsa-tree-interfaces"><span class="header-section-number">20.5.1</span> Interfacing with ggtree and ggtreeExtra</h3>
 <p>Because <code>geom_msa()</code> produces graphical layers, it can also be used directly within the tree ecosystems. With <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a>, <code>geom_facet()</code> adds the alignment as a side panel:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggtree</span>(tree_seq_nwk) <span class="sc">+</span> <span class="fu">geom_tiplab</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
@@ -578,7 +623,7 @@ Figure&nbsp;15.7: <strong>A phylogenetic tree aligned with a multiple sequence a
 <img src="15_ggmsa_files/figure-html/fig-ggmsa-geom-facet-1.png" class="img-fluid figure-img" width="960">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggmsa-geom-facet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;15.8: <strong>MSA panel added with <code>ggtree::geom_facet()</code>.</strong> The alignment is shown next to the tree with sequence names matching the tip labels.
+Figure&nbsp;20.8: <strong>MSA panel added with <code>ggtree::geom_facet()</code>.</strong> The alignment is shown next to the tree with sequence names matching the tip labels.
 </figcaption>
 </figure>
 </div>
@@ -597,7 +642,7 @@ Figure&nbsp;15.8: <strong>MSA panel added with <code>ggtree::geom_facet()</code>
 <img src="15_ggmsa_files/figure-html/fig-ggmsa-geom-fruit-1.png" class="img-fluid figure-img" width="960">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggmsa-geom-fruit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;15.9: <strong>MSA panel added with <code>ggtreeExtra::geom_fruit()</code>.</strong> The alignment is placed outside the tree while preserving the tip order.
+Figure&nbsp;20.9: <strong>MSA panel added with <code>ggtreeExtra::geom_fruit()</code>.</strong> The alignment is placed outside the tree while preserving the tip order.
 </figcaption>
 </figure>
 </div>
@@ -606,9 +651,9 @@ Figure&nbsp;15.9: <strong>MSA panel added with <code>ggtreeExtra::geom_fruit()</
 <p>The data passed to both functions is the tidy alignment table returned by <code>tidy_msa()</code>; its <code>name</code> column must match the tree tip labels.</p>
 </section>
 </section>
-<section id="sec-ggmsa-other" class="level2" data-number="15.6">
-<h2 data-number="15.6" class="anchored" data-anchor-id="sec-ggmsa-other"><span class="header-section-number">15.6</span> Other sequence graphics</h2>
-<p><a href="https://bioconductor.org/packages/ggmsa"><strong>ggmsa</strong></a> includes several other functions for sequence-related graphics. <code>simplot()</code> plots sequence similarity to a query along the alignment (Figure <a href="#fig-ggmsa-simplot" class="quarto-xref">Figure&nbsp;<span>15.10</span></a>), while <code>seqdiff()</code> identifies differences between two aligned sequences and returns an object that can be plotted. <code>ggSeqBundle()</code> draws sequence bundles, <code>ggmaf()</code> (with <code>read_maf()</code>) visualizes genome MAF alignments, and <code>treeMSA_plot()</code> along with <code>adjust_ally()</code> and <code>extract_seq()</code> handles alignments containing ancestral sequences. These modules are described in detail in the package vignette.</p>
+<section id="sec-ggmsa-other" class="level2" data-number="20.6">
+<h2 data-number="20.6" class="anchored" data-anchor-id="sec-ggmsa-other"><span class="header-section-number">20.6</span> Other sequence graphics</h2>
+<p><a href="https://bioconductor.org/packages/ggmsa"><strong>ggmsa</strong></a> includes several other functions for sequence-related graphics. <code>simplot()</code> plots sequence similarity to a query along the alignment (Figure <a href="#fig-ggmsa-simplot" class="quarto-xref">Figure&nbsp;<span>20.10</span></a>), while <code>seqdiff()</code> identifies differences between two aligned sequences and returns an object that can be plotted. <code>ggSeqBundle()</code> draws sequence bundles, <code>ggmaf()</code> (with <code>read_maf()</code>) visualizes genome MAF alignments, and <code>treeMSA_plot()</code> along with <code>adjust_ally()</code> and <code>extract_seq()</code> handles alignments containing ancestral sequences. These modules are described in detail in the package vignette.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>fas <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"extdata"</span>, <span class="st">"GVariation"</span>, <span class="st">"sample_alignment.fa"</span>,</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>                   <span class="at">package =</span> <span class="st">"ggmsa"</span>)</span>
@@ -620,16 +665,29 @@ Figure&nbsp;15.9: <strong>MSA panel added with <code>ggtreeExtra::geom_fruit()</
 <img src="15_ggmsa_files/figure-html/fig-ggmsa-simplot-1.png" class="img-fluid figure-img" width="768">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggmsa-simplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;15.10: <strong>Sequence similarity plot.</strong> Similarity to the query sequence <code>CF_YL21</code> is shown across the alignment for the sample sequences.
+Figure&nbsp;20.10: <strong>Sequence similarity plot.</strong> Similarity to the query sequence <code>CF_YL21</code> is shown across the alignment for the sample sequences.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 </section>
-<section id="sec-summary-ggmsa" class="level2" data-number="15.7">
-<h2 data-number="15.7" class="anchored" data-anchor-id="sec-summary-ggmsa"><span class="header-section-number">15.7</span> Summary</h2>
-<p>The <a href="https://bioconductor.org/packages/ggmsa"><strong>ggmsa</strong></a> package complements the sequence handling of <a href="https://bioconductor.org/packages/seqmagick"><strong>seqmagick</strong></a> (<a href="05_seqmagick.html">Chapter 5</a>) and the tree visualization of <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> and <a href="https://bioconductor.org/packages/ggtreeExtra"><strong>ggtreeExtra</strong></a> (<a href="11_ggtree_tree_with_data.html#sec-msaplot">Chapter 11</a> and <a href="14_ggtree_exts.html">Chapter 14</a>) by providing a grammar-of-graphics interface for multiple sequence alignments. It accepts the sequence objects used throughout this book, returns ggplot objects that can be combined with trees and other plots, and offers consensus views, annotation layers and additional sequence graphics.</p>
+<section id="sec-summary-ggmsa" class="level2" data-number="20.7">
+<h2 data-number="20.7" class="anchored" data-anchor-id="sec-summary-ggmsa"><span class="header-section-number">20.7</span> Summary</h2>
+<p>The <a href="https://bioconductor.org/packages/ggmsa"><strong>ggmsa</strong></a> package complements the sequence handling of <a href="https://bioconductor.org/packages/seqmagick"><strong>seqmagick</strong></a> (<a href="05_seqmagick.html">Chapter 5</a>) and the tree visualization of <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> and <a href="https://bioconductor.org/packages/ggtreeExtra"><strong>ggtreeExtra</strong></a> by providing a grammar-of-graphics interface for multiple sequence alignments. It accepts the sequence objects used throughout this book, returns ggplot objects that can be combined with trees and other plots, and offers consensus views, annotation layers and additional sequence graphics.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Package vignette
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The full <code>ggmsa</code> reference and detailed documentation of the remaining sequence graphics are in the package vignette (<code>vignette("ggmsa")</code>).</p>
+</div>
+</div>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
@@ -1118,13 +1176,13 @@ Zhou, L., Feng, T., Xu, S., Gao, F., Lam, T. T., Wang, Q., Wu, T., Huang, H., Zh
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="./14_ggtree_exts.html" class="pagination-link" aria-label="ggtreeExtra for Presenting Data on a Circular Layout">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">ggtreeExtra for Presenting Data on a Circular Layout</span></span>
+      <a href="./14d_ggtreeClonal.html" class="pagination-link" aria-label="Visualizing Clonal Lineage Trees with ggtreeClonal">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Visualizing Clonal Lineage Trees with ggtreeClonal</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./16_ggtree_exts-others.html" class="pagination-link" aria-label="Other ggtree Extensions">
-        <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Other ggtree Extensions</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./16_ggtree_exts-others.html" class="pagination-link" aria-label="Other ggtree Extensions and Domain Packages">
+        <span class="nav-page-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Other ggtree Extensions and Domain Packages</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

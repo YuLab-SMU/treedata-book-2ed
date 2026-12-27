@@ -2,13 +2,13 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="description" content="Master ggtree package suite to handle tree with data.">
 
-<title>17&nbsp; ggtree Utilities – Data Integration, Manipulation and Visualization of Phylogenetic Trees</title>
+<title>22&nbsp; ggtree Utilities – Data Integration, Manipulation and Visualization of Phylogenetic Trees</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -81,7 +81,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -126,7 +126,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./17_ggtree_utilities.html">Part IV: Utilities and gallery</a></li><li class="breadcrumb-item"><a href="./17_ggtree_utilities.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">ggtree Utilities</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./17_ggtree_utilities.html">Part IV: Utilities and gallery</a></li><li class="breadcrumb-item"><a href="./17_ggtree_utilities.html"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">ggtree Utilities</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -169,7 +169,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Part I: Tree data input, output, and manipulation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I: The ggtree ecosystem and tree data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
@@ -186,14 +186,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./03_tidytree.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Manipulating Tree with Data</span></span></a>
+  <a href="./04_treeio_exporting_tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Exporting tree with data</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./04_treeio_exporting_tree.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Exporting tree with data</span></span></a>
+  <a href="./03_tidytree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Manipulating Tree with Data</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -207,25 +207,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">Part II: Tree data visualization and annotation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II: Layout, visualization and core tree objects</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./05a_treelayout.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Tree Layout with treelayout</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./06_ggtree_layouts.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Tree Visualization: Layouts and Components</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Tree Visualization: Layouts and Components</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07_ggtree_aesthetics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Tree Aesthetics: Color, Scale, and Theme</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./08_ggtree_tree_objects.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Tree and Tree-like Objects in R</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Tree Aesthetics: Color, Scale, and Theme</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -260,14 +260,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./14_ggtree_exts.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">ggtreeExtra for Presenting Data on a Circular Layout</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./15_ggmsa.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Visualizing Multiple Sequence Alignments with ggmsa</span></span></a>
+  <a href="./08_ggtree_tree_objects.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Tree and Tree-like Objects in R</span></span></a>
   </div>
 </li>
       </ul>
@@ -275,13 +269,49 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-3-label">Part III: ggtree extensions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III: Extensions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./14_ggtree_exts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">ggtreeExtra for Presenting Data on a Circular Layout</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14a_ggtreeDendro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Dendrograms and Decision Trees</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14b_ggtreeSpace.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Visualizing Phylomorphospace with ggtreeSpace</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14c_ggtreeEpi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Visualizing Temporal, Geographic and Epidemiological Data with ggtreeEpi</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14d_ggtreeClonal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Visualizing Clonal Lineage Trees with ggtreeClonal</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15_ggmsa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Visualizing Multiple Sequence Alignments with ggmsa</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./16_ggtree_exts-others.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Other ggtree Extensions</span></span></a>
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Other ggtree Extensions and Domain Packages</span></span></a>
   </div>
 </li>
       </ul>
@@ -295,13 +325,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./17_ggtree_utilities.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">ggtree Utilities</span></span></a>
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">ggtree Utilities</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./18_ggtree_gallery.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Gallery of Reproducible Examples</span></span></a>
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Gallery of Reproducible Examples</span></span></a>
   </div>
 </li>
       </ul>
@@ -315,19 +345,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./A-app-faq.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Frequently Asked Questions</span></span></a>
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Frequently Asked Questions</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./A-app-tools.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Related Tools</span></span></a>
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Related Tools</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./A-app-fig-tab.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Figures and Tables</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Figures and Tables</span></span></a>
   </div>
 </li>
       </ul>
@@ -348,38 +378,38 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#sec-facet-utils" id="toc-sec-facet-utils" class="nav-link active" data-scroll-target="#sec-facet-utils"><span class="header-section-number">17.1</span> Facet Utilities</a>
+  <li><a href="#sec-facet-utils" id="toc-sec-facet-utils" class="nav-link active" data-scroll-target="#sec-facet-utils"><span class="header-section-number">22.1</span> Facet Utilities</a>
   <ul class="collapse">
-  <li><a href="#sec-facet_widths" id="toc-sec-facet_widths" class="nav-link" data-scroll-target="#sec-facet_widths"><span class="header-section-number">17.1.1</span> facet_widths</a></li>
-  <li><a href="#sec-facet_labeller" id="toc-sec-facet_labeller" class="nav-link" data-scroll-target="#sec-facet_labeller"><span class="header-section-number">17.1.2</span> facet_labeller</a></li>
+  <li><a href="#sec-facet_widths" id="toc-sec-facet_widths" class="nav-link" data-scroll-target="#sec-facet_widths"><span class="header-section-number">22.1.1</span> facet_widths</a></li>
+  <li><a href="#sec-facet_labeller" id="toc-sec-facet_labeller" class="nav-link" data-scroll-target="#sec-facet_labeller"><span class="header-section-number">22.1.2</span> facet_labeller</a></li>
   </ul></li>
-  <li><a href="#sec-geom2" id="toc-sec-geom2" class="nav-link" data-scroll-target="#sec-geom2"><span class="header-section-number">17.2</span> Geometric Layers</a></li>
-  <li><a href="#layout-utilities" id="toc-layout-utilities" class="nav-link" data-scroll-target="#layout-utilities"><span class="header-section-number">17.3</span> Layout Utilities</a></li>
-  <li><a href="#scale-utilities" id="toc-scale-utilities" class="nav-link" data-scroll-target="#scale-utilities"><span class="header-section-number">17.4</span> Scale Utilities</a>
+  <li><a href="#sec-geom2" id="toc-sec-geom2" class="nav-link" data-scroll-target="#sec-geom2"><span class="header-section-number">22.2</span> Geometric Layers</a></li>
+  <li><a href="#layout-utilities" id="toc-layout-utilities" class="nav-link" data-scroll-target="#layout-utilities"><span class="header-section-number">22.3</span> Layout Utilities</a></li>
+  <li><a href="#scale-utilities" id="toc-scale-utilities" class="nav-link" data-scroll-target="#scale-utilities"><span class="header-section-number">22.4</span> Scale Utilities</a>
   <ul class="collapse">
-  <li><a href="#sec-xlim_expand" id="toc-sec-xlim_expand" class="nav-link" data-scroll-target="#sec-xlim_expand"><span class="header-section-number">17.4.1</span> Expand x limit for a specific facet panel</a></li>
-  <li><a href="#sec-ggexpand" id="toc-sec-ggexpand" class="nav-link" data-scroll-target="#sec-ggexpand"><span class="header-section-number">17.4.2</span> Expand plot limit by the ratio of plot range</a></li>
+  <li><a href="#sec-xlim_expand" id="toc-sec-xlim_expand" class="nav-link" data-scroll-target="#sec-xlim_expand"><span class="header-section-number">22.4.1</span> Expand x limit for a specific facet panel</a></li>
+  <li><a href="#sec-ggexpand" id="toc-sec-ggexpand" class="nav-link" data-scroll-target="#sec-ggexpand"><span class="header-section-number">22.4.2</span> Expand plot limit by the ratio of plot range</a></li>
   </ul></li>
-  <li><a href="#tree-data-utilities" id="toc-tree-data-utilities" class="nav-link" data-scroll-target="#tree-data-utilities"><span class="header-section-number">17.5</span> Tree data utilities</a>
+  <li><a href="#tree-data-utilities" id="toc-tree-data-utilities" class="nav-link" data-scroll-target="#tree-data-utilities"><span class="header-section-number">22.5</span> Tree data utilities</a>
   <ul class="collapse">
-  <li><a href="#sec-td_filter" id="toc-sec-td_filter" class="nav-link" data-scroll-target="#sec-td_filter"><span class="header-section-number">17.5.1</span> Filter tree data</a></li>
-  <li><a href="#sec-td_unnest" id="toc-sec-td_unnest" class="nav-link" data-scroll-target="#sec-td_unnest"><span class="header-section-number">17.5.2</span> Flatten list-column tree data</a></li>
+  <li><a href="#sec-td_filter" id="toc-sec-td_filter" class="nav-link" data-scroll-target="#sec-td_filter"><span class="header-section-number">22.5.1</span> Filter tree data</a></li>
+  <li><a href="#sec-td_unnest" id="toc-sec-td_unnest" class="nav-link" data-scroll-target="#sec-td_unnest"><span class="header-section-number">22.5.2</span> Flatten list-column tree data</a></li>
   </ul></li>
-  <li><a href="#tree-utilities" id="toc-tree-utilities" class="nav-link" data-scroll-target="#tree-utilities"><span class="header-section-number">17.6</span> Tree Utilities</a>
+  <li><a href="#tree-utilities" id="toc-tree-utilities" class="nav-link" data-scroll-target="#tree-utilities"><span class="header-section-number">22.6</span> Tree Utilities</a>
   <ul class="collapse">
-  <li><a href="#sec-tiporder" id="toc-sec-tiporder" class="nav-link" data-scroll-target="#sec-tiporder"><span class="header-section-number">17.6.1</span> Extract tip order</a></li>
-  <li><a href="#padding-taxa-labels" id="toc-padding-taxa-labels" class="nav-link" data-scroll-target="#padding-taxa-labels"><span class="header-section-number">17.6.2</span> Padding taxa labels</a></li>
+  <li><a href="#sec-tiporder" id="toc-sec-tiporder" class="nav-link" data-scroll-target="#sec-tiporder"><span class="header-section-number">22.6.1</span> Extract tip order</a></li>
+  <li><a href="#padding-taxa-labels" id="toc-padding-taxa-labels" class="nav-link" data-scroll-target="#padding-taxa-labels"><span class="header-section-number">22.6.2</span> Padding taxa labels</a></li>
   </ul></li>
-  <li><a href="#sec-identify" id="toc-sec-identify" class="nav-link" data-scroll-target="#sec-identify"><span class="header-section-number">17.7</span> Interactive ggtree Annotation</a></li>
+  <li><a href="#sec-identify" id="toc-sec-identify" class="nav-link" data-scroll-target="#sec-identify"><span class="header-section-number">22.7</span> Interactive ggtree Annotation</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/YuLab-SMU/treedata-book/edit/main/17_ggtree_utilities.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/YuLab-SMU/treedata-book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/YuLab-SMU/treedata-book/blob/main/17_ggtree_utilities.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./17_ggtree_utilities.html">Part IV: Utilities and gallery</a></li><li class="breadcrumb-item"><a href="./17_ggtree_utilities.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">ggtree Utilities</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./17_ggtree_utilities.html">Part IV: Utilities and gallery</a></li><li class="breadcrumb-item"><a href="./17_ggtree_utilities.html"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">ggtree Utilities</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="sec-chapter12" class="quarto-section-identifier"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">ggtree Utilities</span></span></h1>
+<h1 class="title"><span id="sec-chapter12" class="quarto-section-identifier"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">ggtree Utilities</span></span></h1>
 </div>
 
 
@@ -400,30 +430,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"yulab.utils"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<section id="sec-facet-utils" class="level2" data-number="17.1">
-<h2 data-number="17.1" class="anchored" data-anchor-id="sec-facet-utils"><span class="header-section-number">17.1</span> Facet Utilities</h2>
-<section id="sec-facet_widths" class="level3" data-number="17.1.1">
-<h3 data-number="17.1.1" class="anchored" data-anchor-id="sec-facet_widths"><span class="header-section-number">17.1.1</span> facet_widths</h3>
+<section id="sec-facet-utils" class="level2" data-number="22.1">
+<h2 data-number="22.1" class="anchored" data-anchor-id="sec-facet-utils"><span class="header-section-number">22.1</span> Facet Utilities</h2>
+<section id="sec-facet_widths" class="level3" data-number="22.1.1">
+<h3 data-number="22.1.1" class="anchored" data-anchor-id="sec-facet_widths"><span class="header-section-number">22.1.1</span> facet_widths</h3>
 <p>Adjusting relative widths of facet panels is a common requirement, especially for using <code>geom_facet()</code> to visualize a tree with associated data. However, this is not supported by the <a href="https://CRAN.R-project.org/package=ggplot2">ggplot2</a> package. To address this issue, <a href="https://bioconductor.org/packages/ggtree">ggtree</a> provides the <code>facet_widths()</code> function and it works with both <code>ggtree</code> and <code>ggplot</code> objects.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggtree)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
-<pre><code>ggtree v4.5.2.006 Learn more at https://yulab-smu.top/contribution-tree-data/
+<pre><code>ggtree v4.5.2.009 Learn more at https://yulab-smu.top/contribution-tree-data/
 
 Please cite:
 
-Guangchuang Yu, David Smith, Huachen Zhu, Yi Guan, Tommy Tsan-Yuk Lam.
-ggtree: an R package for visualization and annotation of phylogenetic
-trees with their covariates and other associated data. Methods in
-Ecology and Evolution. 2017, 8(1):28-36. doi:10.1111/2041-210X.12628</code></pre>
+Shuangbin Xu, Lin Li, Xiao Luo, Meijun Chen, Wenli Tang, Li Zhan, Zehan
+Dai, Tommy T. Lam, Yi Guan, Guangchuang Yu. Ggtree: A serialized data
+object for visualization of a phylogenetic tree and annotation data.
+iMeta 2022, 1(4):e56. doi:10.1002/imt2.56</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(reshape2)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>tree <span class="ot">&lt;-</span> <span class="fu">rtree</span>(<span class="dv">30</span>)</span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(tree, <span class="at">branch.length =</span> <span class="st">"none"</span>) <span class="sc">+</span> </span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(tree, <span class="at">branch.length =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tiplab</span>() <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position=</span><span class="st">'none'</span>)</span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="dv">30</span>, <span class="dv">0</span>,<span class="dv">1</span>)</span>
@@ -431,9 +461,9 @@ Ecology and Evolution. 2017, 8(1):28-36. doi:10.1111/2041-210X.12628</code></pre
 <span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(tree<span class="sc">$</span>tip.label, a, b)</span>
 <span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">melt</span>(df, <span class="at">id =</span> <span class="st">"tree.tip.label"</span>)</span>
 <span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> p <span class="sc">+</span> <span class="fu">geom_facet</span>(<span class="at">panel =</span> <span class="st">'bar'</span>, <span class="at">data =</span> df, <span class="at">geom =</span> geom_bar, </span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>                 <span class="at">mapping =</span> <span class="fu">aes</span>(<span class="at">x =</span> value, <span class="at">fill =</span> <span class="fu">as.factor</span>(variable)), </span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>                 <span class="at">orientation =</span> <span class="st">'y'</span>, <span class="at">width =</span> <span class="fl">0.8</span>, <span class="at">stat=</span><span class="st">'identity'</span>) <span class="sc">+</span> </span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> p <span class="sc">+</span> <span class="fu">geom_facet</span>(<span class="at">panel =</span> <span class="st">'bar'</span>, <span class="at">data =</span> df, <span class="at">geom =</span> geom_bar,</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>                 <span class="at">mapping =</span> <span class="fu">aes</span>(<span class="at">x =</span> value, <span class="at">fill =</span> <span class="fu">as.factor</span>(variable)),</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>                 <span class="at">orientation =</span> <span class="st">'y'</span>, <span class="at">width =</span> <span class="fl">0.8</span>, <span class="at">stat=</span><span class="st">'identity'</span>) <span class="sc">+</span></span>
 <span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>        <span class="fu">xlim_tree</span>(<span class="dv">9</span>)</span>
 <span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="fu">facet_widths</span>(p2, <span class="at">widths =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -449,11 +479,11 @@ replacement length</code></pre>
 </div>
 </div>
 </div>
-<p>It also supports using a name vector to set the widths of specific panels. The following code will display an identical figure to Figure <a href="#fig-facetWidth-1" class="quarto-xref">Figure&nbsp;<span>17.1 (a)</span></a>.</p>
+<p>It also supports using a name vector to set the widths of specific panels. The following code will display an identical figure to Figure <a href="#fig-facetWidth-1" class="quarto-xref">Figure&nbsp;<span>22.1 (a)</span></a>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">facet_widths</span>(p2, <span class="fu">c</span>(<span class="at">Tree =</span> .<span class="dv">5</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The <code>facet_widths()</code> function also works with other <code>ggplot</code> objects as demonstrated in Figure <a href="#fig-facetWidth-2" class="quarto-xref">Figure&nbsp;<span>17.1 (b)</span></a>.</p>
+<p>The <code>facet_widths()</code> function also works with other <code>ggplot</code> objects as demonstrated in Figure <a href="#fig-facetWidth-2" class="quarto-xref">Figure&nbsp;<span>22.1 (b)</span></a>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(iris, <span class="fu">aes</span>(Sepal.Width, Petal.Length)) <span class="sc">+</span> </span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(iris, <span class="fu">aes</span>(Sepal.Width, Petal.Length)) <span class="sc">+</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">facet_grid</span>(.<span class="sc">~</span>Species)</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">facet_widths</span>(p, <span class="fu">c</span>(<span class="at">setosa =</span> .<span class="dv">5</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
@@ -505,14 +535,14 @@ replacement length</code></pre>
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-facetWidth-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;17.1: Adjust relative widths of ggplot facets.
+Figure&nbsp;22.1: Adjust relative widths of ggplot facets.
 </figcaption>
 </figure>
 </div>
 </section>
-<section id="sec-facet_labeller" class="level3" data-number="17.1.2">
-<h3 data-number="17.1.2" class="anchored" data-anchor-id="sec-facet_labeller"><span class="header-section-number">17.1.2</span> facet_labeller</h3>
-<p>The <code>facet_labeller()</code> function was designed to relabel selected panels (Figure <a href="#fig-facetLab" class="quarto-xref">Figure&nbsp;<span>17.2</span></a>), and it currently only works with <code>ggtree</code> objects (<em>i.e.</em>, <code>geom_facet()</code> outputs). A more versatile version that works with both <code>ggtree</code> and <code>ggplot</code> objects is implemented in the <a href="https://CRAN.R-project.org/package=ggfun">ggfun</a> package (<em>i.e.</em>, the <code>facet_set()</code> function).</p>
+<section id="sec-facet_labeller" class="level3" data-number="22.1.2">
+<h3 data-number="22.1.2" class="anchored" data-anchor-id="sec-facet_labeller"><span class="header-section-number">22.1.2</span> facet_labeller</h3>
+<p>The <code>facet_labeller()</code> function was designed to relabel selected panels (Figure <a href="#fig-facetLab" class="quarto-xref">Figure&nbsp;<span>22.2</span></a>), and it currently only works with <code>ggtree</code> objects (<em>i.e.</em>, <code>geom_facet()</code> outputs). A more versatile version that works with both <code>ggtree</code> and <code>ggplot</code> objects is implemented in the <a href="https://CRAN.R-project.org/package=ggfun">ggfun</a> package (<em>i.e.</em>, the <code>facet_set()</code> function).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">facet_labeller</span>(p2, <span class="fu">c</span>(<span class="at">Tree =</span> <span class="st">"phylogeny"</span>, <span class="at">bar =</span> <span class="st">"HELLO"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
@@ -573,14 +603,14 @@ replacement length</code></pre>
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-facetLab-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;17.2: <strong>Rename facet labels.</strong> Rename multiple labels simultaneously (A) or only for a specific one (B) are all supported. <code>facet_labeller()</code> can combine with <code>facet_widths()</code> to rename facet label and then adjust relative widths (B).
+Figure&nbsp;22.2: <strong>Rename facet labels.</strong> Rename multiple labels simultaneously (A) or only for a specific one (B) are all supported. <code>facet_labeller()</code> can combine with <code>facet_widths()</code> to rename facet label and then adjust relative widths (B).
 </figcaption>
 </figure>
 </div>
 </section>
 </section>
-<section id="sec-geom2" class="level2" data-number="17.2">
-<h2 data-number="17.2" class="anchored" data-anchor-id="sec-geom2"><span class="header-section-number">17.2</span> Geometric Layers</h2>
+<section id="sec-geom2" class="level2" data-number="22.2">
+<h2 data-number="22.2" class="anchored" data-anchor-id="sec-geom2"><span class="header-section-number">22.2</span> Geometric Layers</h2>
 <p>Subsetting is not supported in layers defined in <a href="https://CRAN.R-project.org/package=ggplot2">ggplot2</a>, while it is quite useful in phylogenetic annotation since it allows us to annotate at specific node(s) (e.g., only label bootstrap values that are larger than 75).</p>
 <p>In <a href="https://bioconductor.org/packages/ggtree">ggtree</a>, we provide several modified versions of layers defined in <a href="https://CRAN.R-project.org/package=ggplot2">ggplot2</a> to support the <code>subset</code> aesthetic mapping, including:</p>
 <ul>
@@ -589,20 +619,20 @@ Figure&nbsp;17.2: <strong>Rename facet labels.</strong> Rename multiple labels s
 <li><code>geom_text2()</code></li>
 <li><code>geom_label2()</code></li>
 </ul>
-<p>These layers works with both <a href="https://bioconductor.org/packages/ggtree">ggtree</a> and <a href="https://CRAN.R-project.org/package=ggplot2">ggplot2</a> (Figure <a href="#fig-layer2" class="quarto-xref">Figure&nbsp;<span>17.3</span></a>).</p>
+<p>These layers works with both <a href="https://bioconductor.org/packages/ggtree">ggtree</a> and <a href="https://CRAN.R-project.org/package=ggplot2">ggplot2</a> (Figure <a href="#fig-layer2" class="quarto-xref">Figure&nbsp;<span>22.3</span></a>).</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggtree)</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(mpg)</span>
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(<span class="at">data =</span> mpg, <span class="at">mapping =</span> <span class="fu">aes</span>(<span class="at">x =</span> displ, <span class="at">y =</span> hwy)) <span class="sc">+</span></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>   <span class="fu">geom_point</span>(<span class="at">mapping =</span> <span class="fu">aes</span>(<span class="at">color =</span> class)) <span class="sc">+</span> </span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>   <span class="fu">geom_text2</span>(<span class="fu">aes</span>(<span class="at">label=</span>manufacturer, </span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>                  <span class="at">subset =</span> hwy <span class="sc">&gt;</span> <span class="dv">40</span> <span class="sc">|</span> displ <span class="sc">&gt;</span> <span class="fl">6.5</span>), </span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>   <span class="fu">geom_point</span>(<span class="at">mapping =</span> <span class="fu">aes</span>(<span class="at">color =</span> class)) <span class="sc">+</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>   <span class="fu">geom_text2</span>(<span class="fu">aes</span>(<span class="at">label=</span>manufacturer,</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>                  <span class="at">subset =</span> hwy <span class="sc">&gt;</span> <span class="dv">40</span> <span class="sc">|</span> displ <span class="sc">&gt;</span> <span class="fl">6.5</span>),</span>
 <span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>                  <span class="at">nudge_y =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
 <span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>   <span class="fu">coord_cartesian</span>(<span class="at">clip =</span> <span class="st">"off"</span>) <span class="sc">+</span></span>
 <span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>   <span class="fu">theme_light</span>() <span class="sc">+</span></span>
-<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>   <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="fu">c</span>(.<span class="dv">85</span>, .<span class="dv">75</span>))          </span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>   <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="fu">c</span>(.<span class="dv">85</span>, .<span class="dv">75</span>))</span>
 <span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(<span class="fu">rtree</span>(<span class="dv">10</span>)) <span class="sc">+</span> </span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(<span class="fu">rtree</span>(<span class="dv">10</span>)) <span class="sc">+</span></span>
 <span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_label2</span>(<span class="fu">aes</span>(<span class="at">subset =</span> node <span class="sc">&lt;</span><span class="dv">5</span>, <span class="at">label =</span> label))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Warning in geom_label2(aes(subset = node &lt; 5, label = label)): Ignoring unknown
@@ -641,29 +671,29 @@ parameters: `label.size`</code></pre>
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-layer2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;17.3: <strong>Geometric layers that support subsetting.</strong>
+Figure&nbsp;22.3: <strong>Geometric layers that support subsetting.</strong>
 </figcaption>
 </figure>
 </div>
 </section>
-<section id="layout-utilities" class="level2" data-number="17.3">
-<h2 data-number="17.3" class="anchored" data-anchor-id="layout-utilities"><span class="header-section-number">17.3</span> Layout Utilities</h2>
-<p>The layout transformer functions are described with the layouts they produce in <a href="06_ggtree_layouts.html#sec-tree-layouts">Section 6.2.2</a> (Table <a href="06_ggtree_layouts.html#tbl-layoutLayerTab" class="quarto-xref">Table&nbsp;<span>6.2</span></a> and Figure <a href="06_ggtree_layouts.html#fig-layoutLayer" class="quarto-xref">Figure&nbsp;<span>6.4</span></a>).</p>
+<section id="layout-utilities" class="level2" data-number="22.3">
+<h2 data-number="22.3" class="anchored" data-anchor-id="layout-utilities"><span class="header-section-number">22.3</span> Layout Utilities</h2>
+<p>The layout transformer functions are described with the layouts they produce in <a href="06_ggtree_layouts.html#sec-tree-layouts">Section 7.2.2</a> (Table <a href="06_ggtree_layouts.html#tbl-layoutLayerTab" class="quarto-xref">Table&nbsp;<span>7.2</span></a> and Figure <a href="06_ggtree_layouts.html#fig-layoutLayer" class="quarto-xref">Figure&nbsp;<span>7.4</span></a>).</p>
 </section>
-<section id="scale-utilities" class="level2" data-number="17.4">
-<h2 data-number="17.4" class="anchored" data-anchor-id="scale-utilities"><span class="header-section-number">17.4</span> Scale Utilities</h2>
+<section id="scale-utilities" class="level2" data-number="22.4">
+<h2 data-number="22.4" class="anchored" data-anchor-id="scale-utilities"><span class="header-section-number">22.4</span> Scale Utilities</h2>
 <p>The <a href="https://bioconductor.org/packages/ggtree">ggtree</a> package provides several scale functions to manipulate the <em>x</em>-axis, including the <code>scale_x_range()</code> documented in <a href="09_ggtree_annotation.html#uncertainty-of-evolutionary-inference">session 9.2.4</a>, <code>xlim_tree()</code>, <code>xlim_expand()</code>, <code>ggexpand()</code>, <code>hexpand()</code> and <code>vexpand()</code>.</p>
-<section id="sec-xlim_expand" class="level3" data-number="17.4.1">
-<h3 data-number="17.4.1" class="anchored" data-anchor-id="sec-xlim_expand"><span class="header-section-number">17.4.1</span> Expand x limit for a specific facet panel</h3>
-<p>Sometimes we need to set <code>xlim</code> for a specific facet panel (<em>e.g.</em>, allocate more space for <a href="A-app-faq.html#sec-faq-label-truncated">long tip labels</a> at <code>Tree</code> panel). However, the <code>ggplot2::xlim()</code> function applies to all the panels. The <a href="https://bioconductor.org/packages/ggtree">ggtree</a> provides <code>xlim_expand()</code> to adjust <code>xlim</code> for user-specific facet panel. It accepts two parameters, <code>xlim</code>, and <code>panel</code>, and can adjust all individual panels as demonstrated in Figure <a href="#fig-xlimExpand-1" class="quarto-xref">Figure&nbsp;<span>17.4 (a)</span></a>. If you only want to adjust <code>xlim</code> of the <code>Tree</code> panel, you can use <code>xlim_tree()</code> as a shortcut.</p>
+<section id="sec-xlim_expand" class="level3" data-number="22.4.1">
+<h3 data-number="22.4.1" class="anchored" data-anchor-id="sec-xlim_expand"><span class="header-section-number">22.4.1</span> Expand x limit for a specific facet panel</h3>
+<p>Sometimes we need to set <code>xlim</code> for a specific facet panel (<em>e.g.</em>, allocate more space for <a href="A-app-faq.html#sec-faq-label-truncated">long tip labels</a> at <code>Tree</code> panel). However, the <code>ggplot2::xlim()</code> function applies to all the panels. The <a href="https://bioconductor.org/packages/ggtree">ggtree</a> provides <code>xlim_expand()</code> to adjust <code>xlim</code> for user-specific facet panel. It accepts two parameters, <code>xlim</code>, and <code>panel</code>, and can adjust all individual panels as demonstrated in Figure <a href="#fig-xlimExpand-1" class="quarto-xref">Figure&nbsp;<span>22.4 (a)</span></a>. If you only want to adjust <code>xlim</code> of the <code>Tree</code> panel, you can use <code>xlim_tree()</code> as a shortcut.</p>
 <p>When a tree is combined with annotation panels via <code>geom_facet()</code>, a plain <code>xlim()</code> can censor every row of an annotation layer; in ggplot2 versions before the <code>dapply()</code> fix this produced a <code>Problem while computing stat ... seq_len()</code> error rather than a helpful warning (<code>ggtree#658</code>). Use <code>xlim_tree()</code> for the tree panel, <code>xlim_expand()</code> for one named panel, or <code>coord_cartesian(xlim = ...)</code> to zoom without censoring data. <code>scale_x_continuous(limits = )</code> clips annotation layers in the same way (<code>ggtree#637</code>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2019-05-02</span>)</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">rtree</span>(<span class="dv">30</span>)</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(x) <span class="sc">+</span> <span class="fu">geom_tiplab</span>()</span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">label =</span> x<span class="sc">$</span>tip.label, </span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">label =</span> x<span class="sc">$</span>tip.label,</span>
 <span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>                <span class="at">value =</span> <span class="fu">rnorm</span>(<span class="dv">30</span>))</span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> p <span class="sc">+</span> <span class="fu">geom_facet</span>(<span class="at">panel =</span> <span class="st">"Dot"</span>, <span class="at">data =</span> d, </span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> p <span class="sc">+</span> <span class="fu">geom_facet</span>(<span class="at">panel =</span> <span class="st">"Dot"</span>, <span class="at">data =</span> d,</span>
 <span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>            <span class="at">geom =</span> geom_point, <span class="at">mapping =</span> <span class="fu">aes</span>(<span class="at">x =</span> value))</span>
 <span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>p2 <span class="sc">+</span> <span class="fu">xlim_tree</span>(<span class="dv">6</span>) <span class="sc">+</span> <span class="fu">xlim_expand</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="dv">10</span>, <span class="dv">10</span>), <span class="st">'Dot'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
@@ -674,10 +704,10 @@ Figure&nbsp;17.3: <strong>Geometric layers that support subsetting.</strong>
 </div>
 </div>
 </div>
-<p>The <code>xlim_expand()</code> function also works with <code>ggplot2::facet_grid()</code>. As demonstrated in Figure <a href="#fig-xlimExpand-2" class="quarto-xref">Figure&nbsp;<span>17.4 (b)</span></a>, only the <code>xlim</code> of <em>virginica</em> panel was adjusted by <code>xlim_expand()</code>.</p>
+<p>The <code>xlim_expand()</code> function also works with <code>ggplot2::facet_grid()</code>. As demonstrated in Figure <a href="#fig-xlimExpand-2" class="quarto-xref">Figure&nbsp;<span>22.4 (b)</span></a>, only the <code>xlim</code> of <em>virginica</em> panel was adjusted by <code>xlim_expand()</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>g <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(iris, <span class="fu">aes</span>(Sepal.Length, Sepal.Width)) <span class="sc">+</span> </span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">facet_grid</span>(. <span class="sc">~</span> Species, <span class="at">scales =</span> <span class="st">"free_x"</span>) </span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>g <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(iris, <span class="fu">aes</span>(Sepal.Length, Sepal.Width)) <span class="sc">+</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">facet_grid</span>(. <span class="sc">~</span> Species, <span class="at">scales =</span> <span class="st">"free_x"</span>)</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>g <span class="sc">+</span> <span class="fu">xlim_expand</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">15</span>), <span class="st">'virginica'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
@@ -718,20 +748,20 @@ Figure&nbsp;17.3: <strong>Geometric layers that support subsetting.</strong>
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-xlimExpand-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;17.4: Setting xlim for user-specific facet panels.
+Figure&nbsp;22.4: Setting xlim for user-specific facet panels.
 </figcaption>
 </figure>
 </div>
 </section>
-<section id="sec-ggexpand" class="level3" data-number="17.4.2">
-<h3 data-number="17.4.2" class="anchored" data-anchor-id="sec-ggexpand"><span class="header-section-number">17.4.2</span> Expand plot limit by the ratio of plot range</h3>
+<section id="sec-ggexpand" class="level3" data-number="22.4.2">
+<h3 data-number="22.4.2" class="anchored" data-anchor-id="sec-ggexpand"><span class="header-section-number">22.4.2</span> Expand plot limit by the ratio of plot range</h3>
 <p>The <a href="https://CRAN.R-project.org/package=ggplot2">ggplot2</a> package cannot automatically adjust plot limits and it is very common that long text was truncated. Users need to adjust x (y) limits manually via the <code>xlim()</code> (<code>ylim()</code>) command (see also <a href="A-app-faq.html#sec-faq-label-truncated">FAQ: Tip label truncated</a>).</p>
 <p>The <code>xlim()</code> (<code>ylim()</code>) is a good solution to this issue. However, we can make it more simple, by expanding the plot panel by a ratio of the axis range without knowing what the exact value is.</p>
-<p>We provide <code>hexpand()</code> function to expand x limit by specifying a fraction of the x range and it works for both directions (<code>direction=1</code> for right-hand side and <code>direction=-1</code> for left-hand side) (Figure <a href="#fig-hexpand" class="quarto-xref">Figure&nbsp;<span>17.5</span></a>). Another version of <code>vexpand()</code> works with similar behavior for <em>y</em>-axis and the <code>ggexpand()</code> function works for both <em>x</em>- and <em>y</em>-axis (Figure <a href="16_ggtree_exts-others.html#fig-phylonetworx" class="quarto-xref">Figure&nbsp;<span>16.3</span></a>).</p>
+<p>We provide <code>hexpand()</code> function to expand x limit by specifying a fraction of the x range and it works for both directions (<code>direction=1</code> for right-hand side and <code>direction=-1</code> for left-hand side) (Figure <a href="#fig-hexpand" class="quarto-xref">Figure&nbsp;<span>22.5</span></a>). Another version of <code>vexpand()</code> works with similar behavior for <em>y</em>-axis and the <code>ggexpand()</code> function works for both <em>x</em>- and <em>y</em>-axis (Figure <a href="08_ggtree_tree_objects.html#fig-phylonetworx" class="quarto-xref">Figure&nbsp;<span>14.7</span></a>).</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>x<span class="sc">$</span>tip.label <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">'to make the label longer_'</span>, x<span class="sc">$</span>tip.label)</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(x) <span class="sc">+</span> <span class="fu">geom_tiplab</span>() <span class="sc">+</span> <span class="fu">hexpand</span>(.<span class="dv">4</span>)</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(iris, <span class="fu">aes</span>(Sepal.Width, Petal.Width)) <span class="sc">+</span> </span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>() <span class="sc">+</span> </span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(iris, <span class="fu">aes</span>(Sepal.Width, Petal.Width)) <span class="sc">+</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>() <span class="sc">+</span></span>
 <span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">hexpand</span>(.<span class="dv">2</span>, <span class="at">direction =</span> <span class="sc">-</span><span class="dv">1</span>) <span class="sc">+</span></span>
 <span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">vexpand</span>(.<span class="dv">2</span>)</span>
 <span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a></span>
@@ -768,17 +798,17 @@ Figure&nbsp;17.4: Setting xlim for user-specific facet panels.
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hexpand-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;17.5: <strong>Expanding plot limits by a fraction of the x or y range.</strong> Expand x limit at right-hand side by default (A), and expand x limit for left-hand side when direction = -1 and expand y limit at the upper side (B).
+Figure&nbsp;22.5: <strong>Expanding plot limits by a fraction of the x or y range.</strong> Expand x limit at right-hand side by default (A), and expand x limit for left-hand side when direction = -1 and expand y limit at the upper side (B).
 </figcaption>
 </figure>
 </div>
 </section>
 </section>
-<section id="tree-data-utilities" class="level2" data-number="17.5">
-<h2 data-number="17.5" class="anchored" data-anchor-id="tree-data-utilities"><span class="header-section-number">17.5</span> Tree data utilities</h2>
-<section id="sec-td_filter" class="level3" data-number="17.5.1">
-<h3 data-number="17.5.1" class="anchored" data-anchor-id="sec-td_filter"><span class="header-section-number">17.5.1</span> Filter tree data</h3>
-<p>The <a href="https://bioconductor.org/packages/ggtree">ggtree</a> package defined <a href="#sec-geom2">several geom layers</a> that support subsetting tree data. However, many other geom layers that didn’t provide this feature, are defined in <a href="https://CRAN.R-project.org/package=ggplot2">ggplot2</a> and its extensions. To allow filtering tree data with these layers, <a href="https://bioconductor.org/packages/ggtree">ggtree</a> provides an accompanying function, <code>td_filter()</code> that returns a function that works similar to <code>dplyr::filter()</code> and can be passed to the <code>data</code> parameter in geom layers to filter <code>ggtree</code> plot data as demonstrated in Figure <a href="#fig-tdFilter" class="quarto-xref">Figure&nbsp;<span>17.6</span></a>.</p>
+<section id="tree-data-utilities" class="level2" data-number="22.5">
+<h2 data-number="22.5" class="anchored" data-anchor-id="tree-data-utilities"><span class="header-section-number">22.5</span> Tree data utilities</h2>
+<section id="sec-td_filter" class="level3" data-number="22.5.1">
+<h3 data-number="22.5.1" class="anchored" data-anchor-id="sec-td_filter"><span class="header-section-number">22.5.1</span> Filter tree data</h3>
+<p>The <a href="https://bioconductor.org/packages/ggtree">ggtree</a> package defined <a href="#sec-geom2">several geom layers</a> that support subsetting tree data. However, many other geom layers that didn’t provide this feature, are defined in <a href="https://CRAN.R-project.org/package=ggplot2">ggplot2</a> and its extensions. To allow filtering tree data with these layers, <a href="https://bioconductor.org/packages/ggtree">ggtree</a> provides an accompanying function, <code>td_filter()</code> that returns a function that works similar to <code>dplyr::filter()</code> and can be passed to the <code>data</code> parameter in geom layers to filter <code>ggtree</code> plot data as demonstrated in Figure <a href="#fig-tdFilter" class="quarto-xref">Figure&nbsp;<span>22.6</span></a>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidytree)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
@@ -803,13 +833,13 @@ Attaching package: 'tidytree'</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1997</span>)</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>tree <span class="ot">&lt;-</span> <span class="fu">rtree</span>(<span class="dv">50</span>)</span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(tree) </span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(tree)</span>
 <span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>selected_nodes <span class="ot">&lt;-</span> <span class="fu">offspring</span>(p, <span class="dv">67</span>)<span class="sc">$</span>node</span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>p <span class="sc">+</span> <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label=</span>label), </span>
-<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>            <span class="at">data=</span><span class="fu">td_filter</span>(isTip <span class="sc">&amp;</span> </span>
-<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>                        node <span class="sc">%in%</span> selected_nodes), </span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>p <span class="sc">+</span> <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label=</span>label),</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>            <span class="at">data=</span><span class="fu">td_filter</span>(isTip <span class="sc">&amp;</span></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>                        node <span class="sc">%in%</span> selected_nodes),</span>
 <span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>            <span class="at">hjust=</span><span class="dv">0</span>) <span class="sc">+</span></span>
-<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_nodepoint</span>(<span class="fu">aes</span>(<span class="at">subset =</span> node <span class="sc">==</span><span class="dv">67</span>), </span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_nodepoint</span>(<span class="fu">aes</span>(<span class="at">subset =</span> node <span class="sc">==</span><span class="dv">67</span>),</span>
 <span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>                    <span class="at">size=</span><span class="dv">5</span>, <span class="at">color=</span><span class="st">'blue'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-tdFilter" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="Filtering ggtree plot data">
@@ -818,21 +848,21 @@ Attaching package: 'tidytree'</code></pre>
 <img src="17_ggtree_utilities_files/figure-html/fig-tdFilter-1.png" class="img-fluid figure-img" data-fig-scap="Filtering ggtree plot data" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tdFilter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;17.6: <strong>Filtering ggtree plot data in geom layers.</strong> Only selected tips (offspring of the node indicated by the blue circle point) were labeled.
+Figure&nbsp;22.6: <strong>Filtering ggtree plot data in geom layers.</strong> Only selected tips (offspring of the node indicated by the blue circle point) were labeled.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 </section>
-<section id="sec-td_unnest" class="level3" data-number="17.5.2">
-<h3 data-number="17.5.2" class="anchored" data-anchor-id="sec-td_unnest"><span class="header-section-number">17.5.2</span> Flatten list-column tree data</h3>
+<section id="sec-td_unnest" class="level3" data-number="22.5.2">
+<h3 data-number="22.5.2" class="anchored" data-anchor-id="sec-td_unnest"><span class="header-section-number">22.5.2</span> Flatten list-column tree data</h3>
 <p>The <code>ggtree</code> plot data is a tidy data frame where each row represents a unique node. If multiple values are associated with a node, the data can be stored as nested data (i.e., in a list-column).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1997</span>)</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>tr <span class="ot">&lt;-</span> <span class="fu">rtree</span>(<span class="dv">5</span>)</span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">id=</span><span class="fu">rep</span>(tr<span class="sc">$</span>tip.label,<span class="dv">2</span>), </span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>                <span class="at">value=</span><span class="fu">abs</span>(<span class="fu">rnorm</span>(<span class="dv">10</span>, <span class="dv">6</span>, <span class="dv">2</span>)), </span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">id=</span><span class="fu">rep</span>(tr<span class="sc">$</span>tip.label,<span class="dv">2</span>),</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>                <span class="at">value=</span><span class="fu">abs</span>(<span class="fu">rnorm</span>(<span class="dv">10</span>, <span class="dv">6</span>, <span class="dv">2</span>)),</span>
 <span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>                <span class="at">group=</span><span class="fu">c</span>(<span class="fu">rep</span>(<span class="st">"A"</span>, <span class="dv">5</span>),<span class="fu">rep</span>(<span class="st">"B"</span>,<span class="dv">5</span>)))</span>
 <span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="fu">require</span>(tidyr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -867,18 +897,18 @@ Attaching package: 'tidyr'</code></pre>
 5 t3    &lt;tibble [2 × 1]&gt; &lt;tibble [2 × 1]&gt;</code></pre>
 </div>
 </div>
-<p>Nested data is supported by the operator, <code>%&lt;+%</code>, and can be mapped to the tree structure. If a geom layer can’t directly support visualizing nested data, we need to flatten the data before applying the geom layer to display it. The <a href="https://bioconductor.org/packages/ggtree">ggtree</a> package provides a function, <code>td_unnest()</code>, which returns a function that works similar to <code>tidyr::unnest()</code> and can be used to flatten <code>ggtree</code> plot data as demonstrated in Figure <a href="#fig-tdUnnest-1" class="quarto-xref">Figure&nbsp;<span>17.7 (a)</span></a>.</p>
-<p>All tree data utilities provide a <code>.f</code> parameter to pass a function to pre-operate the data. This creates the possibility to combine different tree data utilities as demonstrated in Figure <a href="#fig-tdUnnest-2" class="quarto-xref">Figure&nbsp;<span>17.7 (b)</span></a>.</p>
+<p>Nested data is supported by the operator, <code>%&lt;+%</code>, and can be mapped to the tree structure. If a geom layer can’t directly support visualizing nested data, we need to flatten the data before applying the geom layer to display it. The <a href="https://bioconductor.org/packages/ggtree">ggtree</a> package provides a function, <code>td_unnest()</code>, which returns a function that works similar to <code>tidyr::unnest()</code> and can be used to flatten <code>ggtree</code> plot data as demonstrated in Figure <a href="#fig-tdUnnest-1" class="quarto-xref">Figure&nbsp;<span>22.7 (a)</span></a>.</p>
+<p>All tree data utilities provide a <code>.f</code> parameter to pass a function to pre-operate the data. This creates the possibility to combine different tree data utilities as demonstrated in Figure <a href="#fig-tdUnnest-2" class="quarto-xref">Figure&nbsp;<span>22.7 (b)</span></a>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(tr) <span class="sc">%&lt;+%</span> d2</span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> p <span class="sc">+</span> </span>
-<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(<span class="fu">aes</span>(x, y, <span class="at">size=</span> value, <span class="at">colour=</span>group), </span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> p <span class="sc">+</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(<span class="fu">aes</span>(x, y, <span class="at">size=</span> value, <span class="at">colour=</span>group),</span>
 <span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">data =</span> <span class="fu">td_unnest</span>(<span class="fu">c</span>(value, group)), <span class="at">alpha=</span>.<span class="dv">4</span>) <span class="sc">+</span></span>
 <span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_size</span>(<span class="at">range=</span><span class="fu">c</span>(<span class="dv">3</span>,<span class="dv">10</span>), <span class="at">limits=</span><span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">10</span>))</span>
 <span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>p3 <span class="ot">&lt;-</span> p <span class="sc">+</span> </span>
-<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(<span class="fu">aes</span>(x, y, <span class="at">size=</span> value, <span class="at">colour=</span>group), </span>
-<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>            <span class="at">data =</span> <span class="fu">td_unnest</span>(<span class="fu">c</span>(value, group), </span>
-<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>                        <span class="at">.f =</span> <span class="fu">td_filter</span>(isTip <span class="sc">&amp;</span> node<span class="sc">==</span><span class="dv">4</span>)), </span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>p3 <span class="ot">&lt;-</span> p <span class="sc">+</span></span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(<span class="fu">aes</span>(x, y, <span class="at">size=</span> value, <span class="at">colour=</span>group),</span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>            <span class="at">data =</span> <span class="fu">td_unnest</span>(<span class="fu">c</span>(value, group),</span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>                        <span class="at">.f =</span> <span class="fu">td_filter</span>(isTip <span class="sc">&amp;</span> node<span class="sc">==</span><span class="dv">4</span>)),</span>
 <span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a>            <span class="at">alpha=</span>.<span class="dv">4</span>) <span class="sc">+</span></span>
 <span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_size</span>(<span class="at">range=</span><span class="fu">c</span>(<span class="dv">3</span>,<span class="dv">10</span>), <span class="at">limits=</span><span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">10</span>))</span>
 <span id="cb32-13"><a href="#cb32-13" aria-hidden="true" tabindex="-1"></a></span>
@@ -915,24 +945,24 @@ Attaching package: 'tidyr'</code></pre>
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tdUnnest-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;17.7: Flattening ggtree plot data.
+Figure&nbsp;22.7: Flattening ggtree plot data.
 </figcaption>
 </figure>
 </div>
 </section>
 </section>
-<section id="tree-utilities" class="level2" data-number="17.6">
-<h2 data-number="17.6" class="anchored" data-anchor-id="tree-utilities"><span class="header-section-number">17.6</span> Tree Utilities</h2>
-<section id="sec-tiporder" class="level3" data-number="17.6.1">
-<h3 data-number="17.6.1" class="anchored" data-anchor-id="sec-tiporder"><span class="header-section-number">17.6.1</span> Extract tip order</h3>
+<section id="tree-utilities" class="level2" data-number="22.6">
+<h2 data-number="22.6" class="anchored" data-anchor-id="tree-utilities"><span class="header-section-number">22.6</span> Tree Utilities</h2>
+<section id="sec-tiporder" class="level3" data-number="22.6.1">
+<h3 data-number="22.6.1" class="anchored" data-anchor-id="sec-tiporder"><span class="header-section-number">22.6.1</span> Extract tip order</h3>
 <p>To create <a href="11_ggtree_tree_with_data.html#sec-composite_plot">composite plots</a>, users need to re-order their data manually before creating tree-associated graphs. The order of their data should be consistent with the tip order presented in the <code>ggtree()</code> plot. For this purpose, we provide the <code>get_taxa_name()</code> function to extract an ordered vector of tips based on the tree structure plotted by <code>ggtree()</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>tree <span class="ot">&lt;-</span> <span class="fu">rtree</span>(<span class="dv">10</span>)</span>
-<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(tree) <span class="sc">+</span> <span class="fu">geom_tiplab</span>() <span class="sc">+</span> </span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(tree) <span class="sc">+</span> <span class="fu">geom_tiplab</span>() <span class="sc">+</span></span>
 <span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_hilight</span>(<span class="at">node =</span> <span class="dv">12</span>, <span class="at">extendto =</span> <span class="fl">2.5</span>)</span>
 <span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">paste</span>(<span class="st">"Taxa order:"</span>, </span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">paste</span>(<span class="st">"Taxa order:"</span>,</span>
 <span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>        <span class="fu">paste0</span>(<span class="fu">get_taxa_name</span>(p), <span class="at">collapse=</span><span class="st">', '</span>))</span>
 <span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>p <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">title=</span>x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
@@ -942,20 +972,20 @@ Figure&nbsp;17.7: Flattening ggtree plot data.
 <img src="17_ggtree_utilities_files/figure-html/fig-tiporder-1.png" class="img-fluid figure-img" data-fig-scap="Extract tip order" width="480">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tiporder-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;17.8: <strong>An example tree for demonstrating <code>get_taxa_name()</code> function.</strong>
+Figure&nbsp;22.8: <strong>An example tree for demonstrating <code>get_taxa_name()</code> function.</strong>
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>The <code>get_taxa_name()</code> function will return a vector of ordered tip labels according to the tree structure displayed in Figure <a href="#fig-tiporder" class="quarto-xref">Figure&nbsp;<span>17.8</span></a>.</p>
+<p>The <code>get_taxa_name()</code> function will return a vector of ordered tip labels according to the tree structure displayed in Figure <a href="#fig-tiporder" class="quarto-xref">Figure&nbsp;<span>22.8</span></a>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">get_taxa_name</span>(p)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] "t9"  "t8"  "t3"  "t2"  "t7"  "t10" "t1"  "t5"  "t6"  "t4" </code></pre>
 </div>
 </div>
-<p>If users specify a node, the <code>get_taxa_name()</code> will extract the tip order of the selected clade (i.e., highlighted region in Figure <a href="#fig-tiporder" class="quarto-xref">Figure&nbsp;<span>17.8</span></a>).</p>
+<p>If users specify a node, the <code>get_taxa_name()</code> will extract the tip order of the selected clade (i.e., highlighted region in Figure <a href="#fig-tiporder" class="quarto-xref">Figure&nbsp;<span>22.8</span></a>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">get_taxa_name</span>(p, <span class="at">node =</span> <span class="dv">12</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -963,15 +993,15 @@ Figure&nbsp;17.8: <strong>An example tree for demonstrating <code>get_taxa_name(
 </div>
 </div>
 </section>
-<section id="padding-taxa-labels" class="level3" data-number="17.6.2">
-<h3 data-number="17.6.2" class="anchored" data-anchor-id="padding-taxa-labels"><span class="header-section-number">17.6.2</span> Padding taxa labels</h3>
+<section id="padding-taxa-labels" class="level3" data-number="22.6.2">
+<h3 data-number="22.6.2" class="anchored" data-anchor-id="padding-taxa-labels"><span class="header-section-number">22.6.2</span> Padding taxa labels</h3>
 <p>The <code>label_pad()</code> function adds padding characters (default is <code>·</code>) to taxa labels.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2015-12-21</span>)</span>
 <span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>tree <span class="ot">&lt;-</span> <span class="fu">rtree</span>(<span class="dv">5</span>)</span>
 <span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>tree<span class="sc">$</span>tip.label[<span class="dv">2</span>] <span class="ot">&lt;-</span> <span class="st">"long string for test"</span></span>
 <span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">label =</span> tree<span class="sc">$</span>tip.label, </span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">label =</span> tree<span class="sc">$</span>tip.label,</span>
 <span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>                <span class="at">newlabel =</span> <span class="fu">label_pad</span>(tree<span class="sc">$</span>tip.label),</span>
 <span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>                <span class="at">newlabel2 =</span> <span class="fu">label_pad</span>(tree<span class="sc">$</span>tip.label, <span class="at">pad =</span> <span class="st">" "</span>))</span>
 <span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(d)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -984,12 +1014,12 @@ Figure&nbsp;17.8: <strong>An example tree for demonstrating <code>get_taxa_name(
 5                   t3 ··················t3                   t3</code></pre>
 </div>
 </div>
-<p>This feature is useful if we want to align tip labels to the end as demonstrated in Figure <a href="#fig-labelpad" class="quarto-xref">Figure&nbsp;<span>17.9</span></a>. Note that in this case, monospace font should be used to ensure the lengths of the labels displayed in the plot are the same.</p>
+<p>This feature is useful if we want to align tip labels to the end as demonstrated in Figure <a href="#fig-labelpad" class="quarto-xref">Figure&nbsp;<span>22.9</span></a>. Note that in this case, monospace font should be used to ensure the lengths of the labels displayed in the plot are the same.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(tree) <span class="sc">%&lt;+%</span> d <span class="sc">+</span> <span class="fu">xlim</span>(<span class="cn">NA</span>, <span class="dv">5</span>)</span>
-<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> p <span class="sc">+</span> <span class="fu">geom_tiplab</span>(<span class="fu">aes</span>(<span class="at">label=</span>newlabel), </span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> p <span class="sc">+</span> <span class="fu">geom_tiplab</span>(<span class="fu">aes</span>(<span class="at">label=</span>newlabel),</span>
 <span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>                    <span class="at">align=</span><span class="cn">TRUE</span>, <span class="at">family=</span><span class="st">'mono'</span>,</span>
-<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>                    <span class="at">linetype =</span> <span class="st">"dotted"</span>, <span class="at">linesize =</span> .<span class="dv">7</span>) </span>
-<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> p <span class="sc">+</span> <span class="fu">geom_tiplab</span>(<span class="fu">aes</span>(<span class="at">label=</span>newlabel2), </span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>                    <span class="at">linetype =</span> <span class="st">"dotted"</span>, <span class="at">linesize =</span> .<span class="dv">7</span>)</span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> p <span class="sc">+</span> <span class="fu">geom_tiplab</span>(<span class="fu">aes</span>(<span class="at">label=</span>newlabel2),</span>
 <span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a>                    <span class="at">align=</span><span class="cn">TRUE</span>, <span class="at">family=</span><span class="st">'mono'</span>,</span>
 <span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a>                    <span class="at">linetype =</span> <span class="cn">NULL</span>, <span class="at">offset=</span><span class="sc">-</span>.<span class="dv">5</span>) <span class="sc">+</span> <span class="fu">xlim</span>(<span class="cn">NA</span>, <span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
@@ -1029,14 +1059,14 @@ Adding another scale for x, which will replace the existing scale.</code></pre>
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-labelpad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;17.9: <strong>Align tip label to the end.</strong>
+Figure&nbsp;22.9: <strong>Align tip label to the end.</strong>
 </figcaption>
 </figure>
 </div>
 </section>
 </section>
-<section id="sec-identify" class="level2" data-number="17.7">
-<h2 data-number="17.7" class="anchored" data-anchor-id="sec-identify"><span class="header-section-number">17.7</span> Interactive ggtree Annotation</h2>
+<section id="sec-identify" class="level2" data-number="22.7">
+<h2 data-number="22.7" class="anchored" data-anchor-id="sec-identify"><span class="header-section-number">22.7</span> Interactive ggtree Annotation</h2>
 <p>The <a href="https://bioconductor.org/packages/ggtree">ggtree</a> package supports interactive tree annotation or manipulation by implementing an <code>identify()</code> method. Users can click on a node to highlight a clade, to label or rotate it, <em>etc</em>. For interactive exploration of trees with associated data, use the ggiraph-based workflow described in <a href="13_interactive_ggtree.html">Chapter 13</a>.</p>
 <div class="cell">
 <div class="cell-output-display">
@@ -1537,13 +1567,13 @@ Figure&nbsp;17.9: <strong>Align tip label to the end.</strong>
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="./16_ggtree_exts-others.html" class="pagination-link" aria-label="Other ggtree Extensions">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Other ggtree Extensions</span></span>
+      <a href="./16_ggtree_exts-others.html" class="pagination-link" aria-label="Other ggtree Extensions and Domain Packages">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Other ggtree Extensions and Domain Packages</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="./18_ggtree_gallery.html" class="pagination-link" aria-label="Gallery of Reproducible Examples">
-        <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Gallery of Reproducible Examples</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Gallery of Reproducible Examples</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

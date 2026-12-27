@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -92,7 +92,7 @@ div.csl-indent {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./03_tidytree.html" rel="next">
+<link href="./04_treeio_exporting_tree.html" rel="next">
 <link href="./01_trees_and_tree_like_structures.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -101,7 +101,7 @@ div.csl-indent {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -148,7 +148,7 @@ div.csl-indent {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01_trees_and_tree_like_structures.html">Part I: Tree data input, output, and manipulation</a></li><li class="breadcrumb-item"><a href="./02_treeio_importing_tree.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Importing Tree with Data</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01_trees_and_tree_like_structures.html">Part I: The ggtree ecosystem and tree data</a></li><li class="breadcrumb-item"><a href="./02_treeio_importing_tree.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Importing Tree with Data</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -191,7 +191,7 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Part I: Tree data input, output, and manipulation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I: The ggtree ecosystem and tree data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
@@ -208,14 +208,14 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./03_tidytree.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Manipulating Tree with Data</span></span></a>
+  <a href="./04_treeio_exporting_tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Exporting tree with data</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./04_treeio_exporting_tree.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Exporting tree with data</span></span></a>
+  <a href="./03_tidytree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Manipulating Tree with Data</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -229,25 +229,25 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">Part II: Tree data visualization and annotation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II: Layout, visualization and core tree objects</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./05a_treelayout.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Tree Layout with treelayout</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./06_ggtree_layouts.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Tree Visualization: Layouts and Components</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Tree Visualization: Layouts and Components</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07_ggtree_aesthetics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Tree Aesthetics: Color, Scale, and Theme</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./08_ggtree_tree_objects.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Tree and Tree-like Objects in R</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Tree Aesthetics: Color, Scale, and Theme</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -282,14 +282,8 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./14_ggtree_exts.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">ggtreeExtra for Presenting Data on a Circular Layout</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./15_ggmsa.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Visualizing Multiple Sequence Alignments with ggmsa</span></span></a>
+  <a href="./08_ggtree_tree_objects.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Tree and Tree-like Objects in R</span></span></a>
   </div>
 </li>
       </ul>
@@ -297,13 +291,49 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-3-label">Part III: ggtree extensions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III: Extensions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./14_ggtree_exts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">ggtreeExtra for Presenting Data on a Circular Layout</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14a_ggtreeDendro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Dendrograms and Decision Trees</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14b_ggtreeSpace.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Visualizing Phylomorphospace with ggtreeSpace</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14c_ggtreeEpi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Visualizing Temporal, Geographic and Epidemiological Data with ggtreeEpi</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14d_ggtreeClonal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Visualizing Clonal Lineage Trees with ggtreeClonal</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15_ggmsa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Visualizing Multiple Sequence Alignments with ggmsa</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./16_ggtree_exts-others.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Other ggtree Extensions</span></span></a>
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Other ggtree Extensions and Domain Packages</span></span></a>
   </div>
 </li>
       </ul>
@@ -317,13 +347,13 @@ div.csl-indent {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./17_ggtree_utilities.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">ggtree Utilities</span></span></a>
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">ggtree Utilities</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./18_ggtree_gallery.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Gallery of Reproducible Examples</span></span></a>
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Gallery of Reproducible Examples</span></span></a>
   </div>
 </li>
       </ul>
@@ -337,19 +367,19 @@ div.csl-indent {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./A-app-faq.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Frequently Asked Questions</span></span></a>
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Frequently Asked Questions</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./A-app-tools.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Related Tools</span></span></a>
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Related Tools</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./A-app-fig-tab.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Figures and Tables</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Figures and Tables</span></span></a>
   </div>
 </li>
       </ul>
@@ -393,7 +423,7 @@ div.csl-indent {
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01_trees_and_tree_like_structures.html">Part I: Tree data input, output, and manipulation</a></li><li class="breadcrumb-item"><a href="./02_treeio_importing_tree.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Importing Tree with Data</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01_trees_and_tree_like_structures.html">Part I: The ggtree ecosystem and tree data</a></li><li class="breadcrumb-item"><a href="./02_treeio_importing_tree.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Importing Tree with Data</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span id="chapter1" class="quarto-section-identifier"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Importing Tree with Data</span></span></h1>
 </div>
@@ -475,7 +505,7 @@ END;</code></pre>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
 <pre><code>#NEXUS
-[R-package APE, Sun Dec 20 04:29:49 2026]
+[R-package APE, Sun Dec 27 10:26:24 2026]
 
 BEGIN TAXA;
     DIMENSIONS NTAX = 5;
@@ -503,7 +533,7 @@ END;</code></pre>
 <p>Comments can be placed using square brackets. Some blocks can be recognized by most of the programs including <code>TAXA</code> (contains information of taxa), <code>DATA</code> (contains data matrix, <em>e.g.</em>, sequence alignment), and <code>TREE</code> (contains a phylogenetic tree, <em>i.e.</em>, Newick tree text). Notably, blocks can be very diverse and some of them are only recognized by one particular program. For example NEXUS file exported by <a href="https://paup.phylosolutions.com/"><strong>PAUP*</strong></a> has a <em>paup</em> block that contains <em>PAUP*</em> commands, whereas <a href="http://beast.community/figtree"><strong>FigTree</strong></a> exports the NEXUS file with a <em>figtree</em> block that contains visualization settings. NEXUS organizes different types of data into different blocks, whereas programs that support reading NEXUS can parse some blocks they recognized and ignore those they could not. This is a good mechanism to allow different programs to use the same format without crashing when unsupported types of data are present. Notably, most of the programs only support parsing <code>TAXA</code>, <code>DATA</code>, and <code>TREE</code> blocks; therefore, a program/platform that could generically read all kinds of data blocks from the NEXUS would be useful for phylogenetic data integration.</p>
 <p>NEXUS files exported by FigTree or BEAST may quote taxon names in the <code>TAXA</code> block and <code>TRANSLATE</code> table, and a quoted label may contain spaces. <code>read.beast()</code> strips those quotes from tip labels, and therefore also <code>read.mega()</code>, <code>read.mrbayes()</code> and <code>read.beast.newick()</code>. Older versions of <code>ape::read.nexus()</code> split such labels on whitespace and built a malformed tree: the warning <code>data length [...] is not a sub-multiple of the number of rows [...]</code>, followed by a crash when the tree is plotted, is the signature of this problem (<code>treeio#66</code>, <code>treeio#71</code>). If you see it, update <code>ape</code> and <code>treeio</code>. If a group label still fails to match after import, inspect <code>get.tree(x)$tip.label</code> before blaming <code>groupOTU()</code> (<code>treeio#47</code>).</p>
 <p>The <code>DATA</code> block is widely used to store sequence alignment. For this purpose, the user can store tree and sequence data in Phylip format which are essentially Phylip multiple sequence alignment and Newick tree text, respectively. It is used in <a href="https://evolution.genetics.washington.edu/phylip.html"><strong>PHYLIP</strong></a>.</p>
-<!-- 
+<!--
 
 ~~and it's also a drawback of NEXUS for most of the software can only parse the tree strucuture without support of the associated data. NEXUS is good for storing specific information for particular program, it can be used for storing annotated trees.~~
 
@@ -536,7 +566,7 @@ ADH1:0.11[&amp;&amp;NHX:S=yeast]):0.1[&amp;&amp;NHX:S=Fungi])[&amp;&amp;NHX:D=N]
     13{14}):13{15},((I:5{16},J:2{17}):30{18},(K:11{19},
     L:11{20}):2{21}):17{22}):4{23},M:56{24});",
     "placements": [
-    {"p":[24, -61371.300778, 0.333344, 0.000003, 0.003887], 
+    {"p":[24, -61371.300778, 0.333344, 0.000003, 0.003887],
      "n":["AA"]
     },
     {"p":[[1, -61312.210786, 0.333335, 0.000001, 0.000003],
@@ -546,13 +576,13 @@ ADH1:0.11[&amp;&amp;NHX:S=yeast]):0.1[&amp;&amp;NHX:S=Fungi])[&amp;&amp;NHX:D=N]
     },
     {"p":[[8, -61312.229128, 0.200011, 0.000001, 0.000003],
           [9, -61322.229179, 0.200000, 0.000003, 0.000003],
-          [10, -61342.229223, 0.199992, 0.000003, 0.000003]], 
+          [10, -61342.229223, 0.199992, 0.000003, 0.000003]],
     "n":["CC"]
     }
     ],
     "metadata": {"info": "a jplace sample file"},
     "version" : 2,
-    "fields": ["edge_num", "likelihood", "like_weight_ratio", 
+    "fields": ["edge_num", "likelihood", "like_weight_ratio",
     "distal_length", "pendant_length"
     ]
 }</code></pre>
@@ -577,7 +607,7 @@ ADH1:0.11[&amp;&amp;NHX:S=yeast]):0.1[&amp;&amp;NHX:S=Fungi])[&amp;&amp;NHX:D=N]
 [&amp;length=2.02]:2)[&amp;length=4.35]:4.36)[&amp;length=0];</code></pre>
 </div>
 </div>
-<p><a href="http://beast2.org/"><strong>BEAST</strong></a> output can contain many different evolutionary inferences, depending on the analysis models defined in <em>BEAUTi</em> for running. For example in molecular clock analysis, it contains <code>rate</code>, <code>length</code>, <code>height</code>, <code>posterior</code> and corresponding HPD and range for uncertainty estimation. <code>Rate</code> is the estimated evolutionary rate of the branch. <code>Length</code> is the length of the branch in years. <code>Height</code> is the time from node to root, while <code>posterior</code> is the Bayesian clade credibility value. The above example is the output tree of a molecular clock analysis and should contain these inferences. To save space, only the <code>length</code> estimation was shown above. Besides, Molecular Evolutionary Genetics Analysis (<a href="https://www.megasoftware.net/"><strong>MEGA</strong></a>) <span class="citation" data-cites="kumar_mega7_2016">(<a href="#ref-kumar_mega7_2016" role="doc-biblioref">Kumar et al., 2016</a>)</span> also supports exporting trees in <a href="http://beast2.org/"><strong>BEAST</strong></a> compatible Nexus format (see <a href="#mega">session 2.3.2.3</a>).</p>
+<p><a href="http://beast2.org/"><strong>BEAST</strong></a> output can contain many different evolutionary inferences, depending on the analysis models defined in <em>BEAUTi</em> for running. For example in molecular clock analysis, it contains <code>rate</code>, <code>length</code>, <code>height</code>, <code>posterior</code> and corresponding HPD and range for uncertainty estimation. <code>Rate</code> is the estimated evolutionary rate of the branch. <code>Length</code> is the length of the branch in years. <code>Height</code> is the time from node to root, while <code>posterior</code> is the Bayesian clade credibility value. The above example is the output tree of a molecular clock analysis and should contain these inferences. To save space, only the <code>length</code> estimation was shown above. Besides, Molecular Evolutionary Genetics Analysis (<a href="https://www.megasoftware.net/"><strong>MEGA</strong></a>) <span class="citation" data-cites="kumar_mega7_2016">(<a href="#ref-kumar_mega7_2016" role="doc-biblioref">Kumar et al., 2016</a>)</span> also supports exporting trees in <a href="http://beast2.org/"><strong>BEAST</strong></a> compatible Nexus format (see <a href="#mega">session 2.4.2.3</a>).</p>
 <p><em><a href="http://nbisweden.github.io/MrBayes/"><strong>MrBayes</strong></a></em> <span class="citation" data-cites="huelsenbeck_mrbayes_2001">(<a href="#ref-huelsenbeck_mrbayes_2001" role="doc-biblioref">Huelsenbeck &amp; Ronquist, 2001</a>)</span> is a program that uses the Markov Chain Monte Carlo method to sample from the posterior probability distributions. Its output file annotates nodes and branches separately by two sets of square brackets. For example below, posterior clade probabilities for the node and branch length estimates for the branch:</p>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
@@ -677,13 +707,13 @@ Table&nbsp;2.1: Parser functions defined in treeio
 <table class="table table-striped table-hover cell caption-top table-sm small">
 <thead>
 <tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">Parser function</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Input / source</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Output</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th" scope="col">Parser function</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th" scope="col">Input / source</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th" scope="col">Output</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd" data-grouplength="9">
+<tr class="odd" data-grouplength="11">
 <td colspan="3" style="border-bottom: 1px solid"><strong>General tree formats</strong></td>
 </tr>
 <tr class="even">
@@ -722,6 +752,16 @@ Table&nbsp;2.1: Parser functions defined in treeio
 <td style="text-align: left;">treedata; node metadata and branch lengths</td>
 </tr>
 <tr class="odd">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.microreact</td>
+<td style="text-align: left;">Microreact Newick tree + metadata TSV/CSV</td>
+<td style="text-align: left;">treedata; metadata attached to tips by ID</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.treetable</td>
+<td style="text-align: left;">Delimited tree table (one Newick tree per row)</td>
+<td style="text-align: left;">treedataList; one treedata per row, table metadata in @info</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.treeqza</td>
 <td style="text-align: left;">QIIME2 .qza file</td>
 <td style="text-align: left;">phylo, or treedata when node.label = "support"</td>
@@ -754,7 +794,7 @@ Table&nbsp;2.1: Parser functions defined in treeio
 <td style="text-align: left;">jplace file (EPA, pplacer)</td>
 <td style="text-align: left;">jplace (a treedata object); phylogenetic placements</td>
 </tr>
-<tr class="even" data-grouplength="5">
+<tr class="even" data-grouplength="6">
 <td colspan="3" style="border-bottom: 1px solid"><strong>Software outputs: time and Bayesian inference</strong></td>
 </tr>
 <tr class="odd">
@@ -782,66 +822,71 @@ Table&nbsp;2.1: Parser functions defined in treeio
 <td style="text-align: left;">r8s output log</td>
 <td style="text-align: left;">multiPhylo; one tree per tree block</td>
 </tr>
-<tr class="even" data-grouplength="5">
+<tr class="even">
+<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.treetime.mugration</td>
+<td style="text-align: left;">TreeTime mugration output directory</td>
+<td style="text-align: left;">treedata; node states and prob_&lt;state&gt; columns</td>
+</tr>
+<tr class="odd" data-grouplength="5">
 <td colspan="3" style="border-bottom: 1px solid"><strong>Software outputs: sequence evolution</strong></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.codeml</td>
 <td style="text-align: left;">CodeML rst and mlc files</td>
 <td style="text-align: left;">treedata; dN/dS and ancestral sequences/substitutions</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.codeml_mlc</td>
 <td style="text-align: left;">CodeML mlc file (helper for read.codeml)</td>
 <td style="text-align: left;">treedata; dN/dS estimates</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.paml_rst</td>
 <td style="text-align: left;">PAML rst file (BaseML or CodeML)</td>
 <td style="text-align: left;">treedata; ancestral sequences and substitutions</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.hyphy</td>
 <td style="text-align: left;">HYPHY Newick and ancestral sequence files</td>
 <td style="text-align: left;">treedata; ancestral sequences and substitutions</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.hyphy.seq</td>
 <td style="text-align: left;">HYPHY ancestral sequences in Nexus (helper for read.hyphy)</td>
 <td style="text-align: left;">DNAbin or AAbin</td>
 </tr>
-<tr class="even" data-grouplength="2">
+<tr class="odd" data-grouplength="2">
 <td colspan="3" style="border-bottom: 1px solid"><strong>Software outputs: MEGA</strong></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.mega</td>
 <td style="text-align: left;">MEGA Nexus output</td>
 <td style="text-align: left;">treedata; same parser as read.beast</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.mega_tabular</td>
 <td style="text-align: left;">MEGA tabular output</td>
 <td style="text-align: left;">treedata; tree with node and branch data</td>
 </tr>
-<tr class="odd" data-grouplength="4">
+<tr class="even" data-grouplength="4">
 <td colspan="3" style="border-bottom: 1px solid"><strong>Sequences and alignments</strong></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.fasta</td>
 <td style="text-align: left;">FASTA sequence or alignment file</td>
 <td style="text-align: left;">DNAbin or AAbin</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.phylip</td>
 <td style="text-align: left;">PHYLIP file (alignment and Newick tree)</td>
 <td style="text-align: left;">treedata; tree with tip sequences</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.phylip.seq</td>
 <td style="text-align: left;">PHYLIP alignment (helper for read.phylip)</td>
 <td style="text-align: left;">DNAbin or AAbin</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left; padding-left: 2em;" data-indentlevel="1">read.phylip.tree</td>
 <td style="text-align: left;">Newick tree in a PHYLIP file (helper for read.phylip)</td>
 <td style="text-align: left;">phylo or multiPhylo</td>
@@ -876,10 +921,10 @@ Figure&nbsp;2.2: <strong>Overview of the <em>treeio</em> package and its relatio
 <p>The <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> package <span class="citation" data-cites="wang_treeio_2020">(<a href="#ref-wang_treeio_2020" role="doc-biblioref">Wang et al., 2020</a>)</span> defined <code>S4</code> classes for storing phylogenetic trees with diverse types of associated data or covariates from different sources including analysis outputs from different software packages. It also defined corresponding parser functions for parsing phylogenetic trees with annotation data and stored them as data objects in R for further manipulation or analysis (see Table <a href="#tbl-treeio-function" class="quarto-xref">Table&nbsp;<span>2.1</span></a>). Several accessor functions were defined to facilitate accessing the tree annotation data, including <code>get.fields</code> for obtaining annotation features available in the tree object, <code>get.placements</code> for obtaining the phylogenetic placement results (<em>i.e.</em>, the output of <a href="http://matsen.fhcrc.org/pplacer/"><strong>PPLACER</strong></a>, <a href="http://sco.h-its.org/exelixis/web/software/epa/index.html"><strong>EPA</strong></a>, <em>etc.</em>), <code>get.subs</code> for obtaining the genetic substitutions from parent node to child node, and <code>get.tipseq</code> for getting the tip sequences.</p>
 <p>The <code>S3</code> class, <code>phylo</code>, which was defined in <a href="https://CRAN.R-project.org/package=ape"><strong>ape</strong></a> <span class="citation" data-cites="paradis_ape_2004">(<a href="#ref-paradis_ape_2004" role="doc-biblioref">Paradis et al., 2004</a>)</span> package, is widely used in <code>R</code> community and many packages. As <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> uses <code>S4</code> class, to enable those available R packages to analyze the tree imported by <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a>, <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> provides <code>as.phylo</code> function to convert <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a>-generated tree object to <code>phylo</code> object that only contains tree structure without annotation data. In the other way, <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> also provides <code>as.treedata</code> function to convert <code>phylo</code> object with evolutionary analysis result (<em>e.g.</em>, bootstrap values calculated by <a href="https://CRAN.R-project.org/package=ape"><strong>ape</strong></a> or ancestral states inferred by <a href="https://CRAN.R-project.org/package=phangorn"><strong>phangorn</strong></a> <span class="citation" data-cites="schliep_phangorn_2011">(<a href="#ref-schliep_phangorn_2011" role="doc-biblioref">Schliep, 2011</a>)</span> <em>etc.</em>) to be stored as a <code>treedata</code> <code>S4</code> object, making it easy to map the data to the tree structure and to be visualized using <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> <span class="citation" data-cites="yu_ggtree:_2017">(<a href="#ref-yu_ggtree:_2017" role="doc-biblioref">Yu et al., 2017</a>)</span>.</p>
 <!--
-(*e.g.*, `phangorn`  for ancestral state reconstruction and `ape` for divergence time estimation) that implemented evolutionary inferences are supporting `phylo` object. 
+(*e.g.*, `phangorn`  for ancestral state reconstruction and `ape` for divergence time estimation) that implemented evolutionary inferences are supporting `phylo` object.
 -->
-<p>To allow integration of different kinds of data in a phylogenetic tree, <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> <span class="citation" data-cites="wang_treeio_2020">(<a href="#ref-wang_treeio_2020" role="doc-biblioref">Wang et al., 2020</a>)</span> provides <code>merge_tree</code> function (details in <a href="03_tidytree.html#sec-merge-tree">section 2.2.1</a>) for combining evolutionary statistics/evidence imported from different sources including those common tree files and outputs from analysis programs (Table <a href="#tbl-treeio-function" class="quarto-xref">Table&nbsp;<span>2.1</span></a>). There is other information, such as sampling location, taxonomy information, experimental result, and evolutionary traits, <em>etc.</em> that are stored in separate files with the user-defined format. In <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a>, we could read in these data from the users’ files using standard R <em>IO</em> functions, and attach them to the tree object by the <a href="03_tidytree.html#sec-link-external-data">full_join</a> methods defined in <a href="https://CRAN.R-project.org/package=tidytree"><strong>tidytree</strong></a> and <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> packages (see also the <a href="11_ggtree_tree_with_data.html#sec-attach-operator"><code>%&lt;+%</code> operator</a> defined in <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a>). After attaching, the data will become the attributes associated with nodes or branches, which can be compared with other data incorporated or can be visually displayed on the tree <span class="citation" data-cites="yu_two_2018">(<a href="#ref-yu_two_2018" role="doc-biblioref">Yu et al., 2018</a>)</span>.</p>
-<p>To facilitate storing complex data associated with the phylogenetic tree, <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> implemented <code>write.beast</code> and <code>write.jtree</code> functions to export a <code>treedata</code> object into a single file (see <a href="04_treeio_exporting_tree.html">Chapter 4</a>).</p>
+<p>To allow integration of different kinds of data in a phylogenetic tree, <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> <span class="citation" data-cites="wang_treeio_2020">(<a href="#ref-wang_treeio_2020" role="doc-biblioref">Wang et al., 2020</a>)</span> provides <code>merge_tree</code> function (details in <a href="03_tidytree.html#sec-merge-tree">section 4.2.1</a>) for combining evolutionary statistics/evidence imported from different sources including those common tree files and outputs from analysis programs (Table <a href="#tbl-treeio-function" class="quarto-xref">Table&nbsp;<span>2.1</span></a>). There is other information, such as sampling location, taxonomy information, experimental result, and evolutionary traits, <em>etc.</em> that are stored in separate files with the user-defined format. In <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a>, we could read in these data from the users’ files using standard R <em>IO</em> functions, and attach them to the tree object by the <a href="03_tidytree.html#sec-link-external-data">full_join</a> methods defined in <a href="https://CRAN.R-project.org/package=tidytree"><strong>tidytree</strong></a> and <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> packages (see also the <a href="11_ggtree_tree_with_data.html#sec-attach-operator"><code>%&lt;+%</code> operator</a> defined in <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a>). After attaching, the data will become the attributes associated with nodes or branches, which can be compared with other data incorporated or can be visually displayed on the tree <span class="citation" data-cites="yu_two_2018">(<a href="#ref-yu_two_2018" role="doc-biblioref">Yu et al., 2018</a>)</span>.</p>
+<p>To facilitate storing complex data associated with the phylogenetic tree, <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> implemented <code>write.beast</code> and <code>write.jtree</code> functions to export a <code>treedata</code> object into a single file (see <a href="04_treeio_exporting_tree.html">Chapter 3</a>).</p>
 </section>
 <section id="function-demonstration" class="level3" data-number="2.3.2">
 <h3 data-number="2.3.2" class="anchored" data-anchor-id="function-demonstration"><span class="header-section-number">2.3.2</span> Function demonstration</h3>
@@ -910,7 +955,7 @@ with the following features available:
 </div>
 </div>
 <p>Since <em><code>%</code></em> is not a valid character in <em><code>names</code></em>, all the feature names that contain <em><code>x%</code></em> will convert to <em><code>0.x</code></em>. For example, <em><code>length_95%_HPD</code></em> will be changed to <em><code>length_0.95_HPD</code></em>.</p>
-<p>Not only tree structure but also all the features inferred by <a href="http://beast2.org/"><strong>BEAST</strong></a> will be stored in the <code>S4</code> object. These features can be used for tree annotation (Figure <a href="09_ggtree_annotation.html#fig-beast" class="quarto-xref">Figure&nbsp;<span>9.8</span></a>).</p>
+<p>Not only tree structure but also all the features inferred by <a href="http://beast2.org/"><strong>BEAST</strong></a> will be stored in the <code>S4</code> object. These features can be used for tree annotation (Figure <a href="09_ggtree_annotation.html#fig-beast" class="quarto-xref">Figure&nbsp;<span>9.9</span></a>).</p>
 </section>
 <section id="parsing-iq-tree-output" class="level4" data-number="2.3.2.2">
 <h4 data-number="2.3.2.2" class="anchored" data-anchor-id="parsing-iq-tree-output"><span class="header-section-number">2.3.2.2</span> Parsing IQ-TREE output</h4>
@@ -920,7 +965,7 @@ with the following features available:
 <h4 data-number="2.3.2.3" class="anchored" data-anchor-id="mega"><span class="header-section-number">2.3.2.3</span> Parsing MEGA output</h4>
 <p>Molecular Evolutionary Genetics Analysis (<a href="https://www.megasoftware.net/"><strong>MEGA</strong></a>) software <span class="citation" data-cites="kumar_mega7_2016">(<a href="#ref-kumar_mega7_2016" role="doc-biblioref">Kumar et al., 2016</a>)</span> supports exporting trees in three distinct formats: Newick, tabular, and Nexus. The Newick file can be parsed using the <code>read.tree</code> or <code>read.newick</code> functions. MEGA Nexus file is similar to BEAST Nexus and <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> <span class="citation" data-cites="wang_treeio_2020">(<a href="#ref-wang_treeio_2020" role="doc-biblioref">Wang et al., 2020</a>)</span> provides <code>read.mega</code> function to parse the tree.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>file <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"extdata/MEGA7"</span>, <span class="st">"mtCDNA_timetree.nex"</span>, </span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>file <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"extdata/MEGA7"</span>, <span class="st">"mtCDNA_timetree.nex"</span>,</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>                    <span class="at">package =</span> <span class="st">"treeio"</span>)</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">read.mega</span>(file)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -945,9 +990,9 @@ with the following features available:
 <p>The tabular output contains tree and associated information (divergence time in this example) in a tabular flat text file. The <code>read.mega_tabular</code> function can parse the tree with data simultaneously.</p>
 <p>A MEGA <code>timetree.nex</code> may number its tips with a non-consecutive <code>TRANSLATE</code> table (for example <code>1, 2, 4, 5</code>). Since <code>treeio</code> 1.37.1 <code>read.mega()</code> and <code>read.beast()</code> map annotation to the <code>TRANSLATE</code> key rather than to its position and number tips <code>1:Ntip</code>; earlier releases silently attached node data to the wrong tips (<code>treeio#132</code>).</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>file <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"extdata/MEGA7"</span>, <span class="st">"mtCDNA_timetree_tabular.txt"</span>, </span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>file <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"extdata/MEGA7"</span>, <span class="st">"mtCDNA_timetree_tabular.txt"</span>,</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>                    <span class="at">package =</span> <span class="st">"treeio"</span>)</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">read.mega_tabular</span>(file) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">read.mega_tabular</span>(file)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>'treedata' S4 object that stored information
 of
@@ -1053,7 +1098,7 @@ with the following features available:
 </div>
 </div>
 <p>MCMCTree result trees can be read with <code>read.mcmctree()</code>: the 95% credibility interval is stored as numeric <code>reltime_0.95_CI</code> and can be drawn with <code>geom_range(range = 'reltime_0.95_CI', center = 'reltime')</code> (<code>treeio#13</code>). The <code>UTREE</code> keyword used by MCMCTree and by IQ-TREE 2 LSD2 timetrees is accepted by <code>read.beast()</code>, and <code>write.beast()</code> no longer writes <code>NULL</code> for nodes without annotation (<code>treeio#111</code>).</p>
-<p>Ancestral sequences inferred by <a href="http://abacus.gene.ucl.ac.uk/software/paml.html"><strong>BASEML</strong></a> or <a href="http://abacus.gene.ucl.ac.uk/software/paml.html"><strong>CODEML</strong></a> via marginal or joint ML reconstruction methods will be stored in the S4 object and mapped to tree nodes. <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> <span class="citation" data-cites="wang_treeio_2020">(<a href="#ref-wang_treeio_2020" role="doc-biblioref">Wang et al., 2020</a>)</span> will automatically determine the substitutions between the sequences at both ends of each branch. The amino acid substitution will also be determined by translating nucleotide sequences to amino acid sequences. These computed substitutions will also be stored in the S4 object for efficient tree annotation later (Figure <a href="09_ggtree_annotation.html#fig-codeml" class="quarto-xref">Figure&nbsp;<span>9.10</span></a>).</p>
+<p>Ancestral sequences inferred by <a href="http://abacus.gene.ucl.ac.uk/software/paml.html"><strong>BASEML</strong></a> or <a href="http://abacus.gene.ucl.ac.uk/software/paml.html"><strong>CODEML</strong></a> via marginal or joint ML reconstruction methods will be stored in the S4 object and mapped to tree nodes. <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> <span class="citation" data-cites="wang_treeio_2020">(<a href="#ref-wang_treeio_2020" role="doc-biblioref">Wang et al., 2020</a>)</span> will automatically determine the substitutions between the sequences at both ends of each branch. The amino acid substitution will also be determined by translating nucleotide sequences to amino acid sequences. These computed substitutions will also be stored in the S4 object for efficient tree annotation later (Figure <a href="09_ggtree_annotation.html#fig-codeml" class="quarto-xref">Figure&nbsp;<span>9.11</span></a>).</p>
 <p><a href="http://abacus.gene.ucl.ac.uk/software/paml.html"><strong>CODEML</strong></a> infers selection pressure and estimated <em>d<sub>N</sub>/d<sub>S</sub></em>, <em>d<sub>N</sub></em> and <em>d<sub>S</sub></em>. These pieces of information are stored in output file <em>mlc</em>, which can be parsed by the <code>read.codeml_mlc()</code> function.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>mlcfile <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"extdata/PAML_Codeml"</span>, <span class="st">"mlc"</span>, <span class="at">package=</span><span class="st">"treeio"</span>)</span>
@@ -1164,7 +1209,7 @@ with the following features available:
 <section id="parsing-r8s-output" class="level4" data-number="2.3.2.8">
 <h4 data-number="2.3.2.8" class="anchored" data-anchor-id="parsing-r8s-output"><span class="header-section-number">2.3.2.8</span> Parsing r8s output</h4>
 <p>The <a href="http://loco.biosci.arizona.edu/r8s/"><strong>r8s</strong></a> package uses parametric, semi-parametric, and non-parametric methods to relax the molecular clock to allow better estimations of divergence times and evolution rates <span class="citation" data-cites="sanderson_r8s:_2003">(<a href="#ref-sanderson_r8s:_2003" role="doc-biblioref">Sanderson, 2003</a>)</span>. It outputs three trees in a log file, namely, <em>TREE</em>, <em>RATO</em>, and <em>PHYLO</em> for time tree, rate tree, and absolute substitution tree, respectively.</p>
-<p>The time tree is scaled by divergence time, the rate tree is scaled by substitution rate and the absolute substitution tree is scaled by the absolute number of substitutions. After parsing the file, all these three trees are stored in a <em>multiPhylo</em> object (Figure <a href="07_ggtree_aesthetics.html#fig-multiPhylo" class="quarto-xref">Figure&nbsp;<span>7.7</span></a>).</p>
+<p>The time tree is scaled by divergence time, the rate tree is scaled by substitution rate and the absolute substitution tree is scaled by the absolute number of substitutions. After parsing the file, all these three trees are stored in a <em>multiPhylo</em> object (Figure <a href="07_ggtree_aesthetics.html#fig-multiPhylo" class="quarto-xref">Figure&nbsp;<span>8.7</span></a>).</p>
 <div class="cell" data-layout-align="center" width="60">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>r8s <span class="ot">&lt;-</span> <span class="fu">read.r8s</span>(<span class="fu">system.file</span>(<span class="st">"extdata/r8s"</span>, <span class="st">"H3_r8s_output.log"</span>, <span class="at">package=</span><span class="st">"treeio"</span>))</span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>r8s</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1177,8 +1222,8 @@ with the following features available:
 <h4 data-number="2.3.2.9" class="anchored" data-anchor-id="parsing-output-of-raxml-bootstrap-analysis"><span class="header-section-number">2.3.2.9</span> Parsing output of RAxML bootstrap analysis</h4>
 <p><a href="http://evomics.org/learning/phylogenetics/raxml/"><strong>RAxML</strong></a> bootstrapping analysis outputs a Newick tree text that is not standard, as it stores bootstrap values inside square brackets after branch lengths. This file usually cannot be parsed by a traditional Newick parser, such as <code>ape::read.tree()</code>. The function <code>read.raxml()</code> can read such files and store the bootstrap as an additional feature, which can be used to display on the tree or used to color tree branches, <em>etc.</em></p>
 <div class="cell" data-layout-align="center" width="60">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>raxml_file <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"extdata/RAxML"</span>, </span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>                          <span class="st">"RAxML_bipartitionsBranchLabels.H3"</span>, </span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>raxml_file <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"extdata/RAxML"</span>,</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>                          <span class="st">"RAxML_bipartitionsBranchLabels.H3"</span>,</span>
 <span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>                          <span class="at">package=</span><span class="st">"treeio"</span>)</span>
 <span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>raxml <span class="ot">&lt;-</span> <span class="fu">read.raxml</span>(raxml_file)</span>
 <span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>raxml</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1208,7 +1253,7 @@ with the following features available:
 </section>
 <section id="parsing-nhx-tree" class="level4" data-number="2.3.2.10">
 <h4 data-number="2.3.2.10" class="anchored" data-anchor-id="parsing-nhx-tree"><span class="header-section-number">2.3.2.10</span> Parsing NHX tree</h4>
-<p>NHX (New Hampshire eXtended) format is an extension of Newick by introducing NHX tags. NHX is commonly used in phylogenetics software, including <a href="http://pbil.univ-lyon1.fr/software/phyldog/"><strong>PHYLDOG</strong></a> <span class="citation" data-cites="boussau_genome-scale_2013">(<a href="#ref-boussau_genome-scale_2013" role="doc-biblioref">Boussau et al., 2013</a>)</span>, <a href="http://revbayes.github.io/intro.html"><strong>RevBayes</strong></a> <span class="citation" data-cites="hohna_probabilistic_2014">(<a href="#ref-hohna_probabilistic_2014" role="doc-biblioref">Höhna et al., 2014</a>)</span>, for storing statistical inferences. The following codes imported an NHX tree with associated data inferred by <a href="http://pbil.univ-lyon1.fr/software/phyldog/"><strong>PHYLDOG</strong></a> (Figure <a href="04_treeio_exporting_tree.html#fig-beastFigtree-1" class="quarto-xref">Figure&nbsp;<span>4.1 (a)</span></a>).</p>
+<p>NHX (New Hampshire eXtended) format is an extension of Newick by introducing NHX tags. NHX is commonly used in phylogenetics software, including <a href="http://pbil.univ-lyon1.fr/software/phyldog/"><strong>PHYLDOG</strong></a> <span class="citation" data-cites="boussau_genome-scale_2013">(<a href="#ref-boussau_genome-scale_2013" role="doc-biblioref">Boussau et al., 2013</a>)</span>, <a href="http://revbayes.github.io/intro.html"><strong>RevBayes</strong></a> <span class="citation" data-cites="hohna_probabilistic_2014">(<a href="#ref-hohna_probabilistic_2014" role="doc-biblioref">Höhna et al., 2014</a>)</span>, for storing statistical inferences. The following codes imported an NHX tree with associated data inferred by <a href="http://pbil.univ-lyon1.fr/software/phyldog/"><strong>PHYLDOG</strong></a> (Figure <a href="04_treeio_exporting_tree.html#fig-beastFigtree-1" class="quarto-xref">Figure&nbsp;<span>3.1 (a)</span></a>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>nhxfile <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"extdata/NHX"</span>, <span class="st">"phyldog.nhx"</span>, <span class="at">package=</span><span class="st">"treeio"</span>)</span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>nhx <span class="ot">&lt;-</span> <span class="fu">read.nhx</span>(nhxfile)</span>
@@ -1236,7 +1281,7 @@ with the following features available:
 </section>
 <section id="parsing-phylip-tree" class="level4" data-number="2.3.2.11">
 <h4 data-number="2.3.2.11" class="anchored" data-anchor-id="parsing-phylip-tree"><span class="header-section-number">2.3.2.11</span> Parsing Phylip tree</h4>
-<p>Phylip format contains multiple sequence alignment of taxa in Phylip sequence format with corresponding Newick tree text that was built from taxon sequences. Multiple sequence alignment can be sorted based on the tree structure and displayed at the right-hand side of the tree using <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> through the <a href="11_ggtree_tree_with_data.html#sec-msaplot"><code>msaplot()</code> function</a> or in combining with the <a href="https://bioconductor.org/packages/ggmsa"><strong>ggmsa</strong></a> package (see also Basic Protocol 5 of <span class="citation" data-cites="yu_cp_2020">(<a href="#ref-yu_cp_2020" role="doc-biblioref">Yu, 2020</a>)</span>).</p>
+<p>Phylip format contains multiple sequence alignment of taxa in Phylip sequence format with corresponding Newick tree text that was built from taxon sequences. Multiple sequence alignments can be visualized alongside a phylogenetic tree with the <a href="https://bioconductor.org/packages/ggmsa"><strong>ggmsa</strong></a> package (see <span class="citation" data-cites="zhou_ggmsa_2022">(<a href="#ref-zhou_ggmsa_2022" role="doc-biblioref">Zhou et al., 2022</a>)</span> and Basic Protocol 5 of <span class="citation" data-cites="yu_cp_2020">(<a href="#ref-yu_cp_2020" role="doc-biblioref">Yu, 2020</a>)</span>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>phyfile <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"extdata"</span>, <span class="st">"sample.phy"</span>, <span class="at">package=</span><span class="st">"treeio"</span>)</span>
 <span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>phylip <span class="ot">&lt;-</span> <span class="fu">read.phylip</span>(phyfile)</span>
@@ -1287,7 +1332,7 @@ with the following features available:
 </section>
 <section id="jtree" class="level4" data-number="2.3.2.13">
 <h4 data-number="2.3.2.13" class="anchored" data-anchor-id="jtree"><span class="header-section-number">2.3.2.13</span> Parsing jtree format</h4>
-<p>The <em>jtree</em> is a JSON-based format that was defined in this <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> package <span class="citation" data-cites="wang_treeio_2020">(<a href="#ref-wang_treeio_2020" role="doc-biblioref">Wang et al., 2020</a>)</span> to support tree data interchange (see <a href="04_treeio_exporting_tree.html#sec-write-jtree">session 4.3</a>). Phylogenetic tree with associated data can be exported to a single <em>jtree</em> file using the <code>write.jtree()</code> function. The <em>jtree</em> can be easily parsed using any JSON parser. The <em>jtree</em> format contains three keys: tree, data, and meta-data. The tree value contains tree text extended from Newick tree format by putting the edge number in curly braces after branch length. The data value contains node/branch-specific data, while the meta-data value contains additional meta information.</p>
+<p>The <em>jtree</em> is a JSON-based format that was defined in this <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> package <span class="citation" data-cites="wang_treeio_2020">(<a href="#ref-wang_treeio_2020" role="doc-biblioref">Wang et al., 2020</a>)</span> to support tree data interchange (see <a href="04_treeio_exporting_tree.html#sec-write-jtree">session 3.3</a>). Phylogenetic tree with associated data can be exported to a single <em>jtree</em> file using the <code>write.jtree()</code> function. The <em>jtree</em> can be easily parsed using any JSON parser. The <em>jtree</em> format contains three keys: tree, data, and meta-data. The tree value contains tree text extended from Newick tree format by putting the edge number in curly braces after branch length. The data value contains node/branch-specific data, while the meta-data value contains additional meta information.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>jtree_file <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">'.jtree'</span>)</span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="fu">write.jtree</span>(beast, <span class="at">file =</span> jtree_file)</span>
@@ -1295,7 +1340,7 @@ with the following features available:
 <div class="cell-output cell-output-stdout">
 <pre><code>'treedata' S4 object that stored information
 of
-    '/tmp/Rtmp7wSYEJ/file206b6fcdd110.jtree'.
+    '/tmp/RtmpWuRi5H/file27f84963635f.jtree'.
 
 ...@ phylo:
 
@@ -1328,9 +1373,9 @@ Table&nbsp;2.2: Conversion of tree-like object to phylo or treedata object
 <table class="table table-striped table-hover cell caption-top table-sm small">
 <thead>
 <tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">Convert function</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Supported object</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Description</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th" scope="col">Convert function</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th" scope="col">Supported object</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th" scope="col">Description</th>
 </tr>
 </thead>
 <tbody>
@@ -1609,6 +1654,9 @@ Yu, G., Lam, T. T.-Y., Zhu, H., &amp; Guan, Y. (2018). Two methods for mapping a
 </div>
 <div id="ref-yu_ggtree:_2017" class="csl-entry" role="listitem">
 Yu, G., Smith, D. K., Zhu, H., Guan, Y., &amp; Lam, T. T.-Y. (2017). Ggtree: An r package for visualization and annotation of phylogenetic trees with their covariates and other associated data. <em>Methods in Ecology and Evolution</em>, <em>8</em>(1), 28–36. <a href="https://doi.org/10.1111/2041-210X.12628">https://doi.org/10.1111/2041-210X.12628</a>
+</div>
+<div id="ref-zhou_ggmsa_2022" class="csl-entry" role="listitem">
+Zhou, L., Feng, T., Xu, S., Gao, F., Lam, T. T., Wang, Q., Wu, T., Huang, H., Zhan, L., Li, L., Guan, Y., Dai, Z., &amp; Yu, G. (2022). Ggmsa: A visual exploration tool for multiple sequence alignment and associated data. <em>Briefings in Bioinformatics</em>, <em>23</em>(4), bbac222. <a href="https://doi.org/10.1093/bib/bbac222">https://doi.org/10.1093/bib/bbac222</a>
 </div>
 <div id="ref-zmasek_atv:_2001" class="csl-entry" role="listitem">
 Zmasek, C. M., &amp; Eddy, S. R. (2001). <span>ATV</span>: Display and manipulation of annotated phylogenetic trees. <em>Bioinformatics</em>, <em>17</em>(4), 383–384. <a href="https://doi.org/10.1093/bioinformatics/17.4.383">https://doi.org/10.1093/bioinformatics/17.4.383</a>
@@ -2110,8 +2158,8 @@ Zmasek, C. M., &amp; Eddy, S. R. (2001). <span>ATV</span>: Display and manipulat
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./03_tidytree.html" class="pagination-link" aria-label="Manipulating Tree with Data">
-        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Manipulating Tree with Data</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./04_treeio_exporting_tree.html" class="pagination-link" aria-label="Exporting tree with data">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Exporting tree with data</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

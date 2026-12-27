@@ -2,13 +2,13 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="description" content="Master ggtree package suite to handle tree with data.">
 
-<title>8&nbsp; Tree and Tree-like Objects in R – Data Integration, Manipulation and Visualization of Phylogenetic Trees</title>
+<title>14&nbsp; Tree and Tree-like Objects in R – Data Integration, Manipulation and Visualization of Phylogenetic Trees</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -92,8 +92,8 @@ div.csl-indent {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./09_ggtree_annotation.html" rel="next">
-<link href="./07_ggtree_aesthetics.html" rel="prev">
+<link href="./14_ggtree_exts.html" rel="next">
+<link href="./13_interactive_ggtree.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -101,7 +101,7 @@ div.csl-indent {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -148,7 +148,7 @@ div.csl-indent {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./06_ggtree_layouts.html">Part II: Tree data visualization and annotation</a></li><li class="breadcrumb-item"><a href="./08_ggtree_tree_objects.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Tree and Tree-like Objects in R</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./05a_treelayout.html">Part II: Layout, visualization and core tree objects</a></li><li class="breadcrumb-item"><a href="./08_ggtree_tree_objects.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Tree and Tree-like Objects in R</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -191,7 +191,7 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Part I: Tree data input, output, and manipulation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I: The ggtree ecosystem and tree data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
@@ -208,14 +208,14 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./03_tidytree.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Manipulating Tree with Data</span></span></a>
+  <a href="./04_treeio_exporting_tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Exporting tree with data</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./04_treeio_exporting_tree.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Exporting tree with data</span></span></a>
+  <a href="./03_tidytree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Manipulating Tree with Data</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -229,25 +229,25 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">Part II: Tree data visualization and annotation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II: Layout, visualization and core tree objects</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./05a_treelayout.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Tree Layout with treelayout</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./06_ggtree_layouts.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Tree Visualization: Layouts and Components</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Tree Visualization: Layouts and Components</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./07_ggtree_aesthetics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Tree Aesthetics: Color, Scale, and Theme</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./08_ggtree_tree_objects.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Tree and Tree-like Objects in R</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Tree Aesthetics: Color, Scale, and Theme</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -282,14 +282,8 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./14_ggtree_exts.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">ggtreeExtra for Presenting Data on a Circular Layout</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./15_ggmsa.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Visualizing Multiple Sequence Alignments with ggmsa</span></span></a>
+  <a href="./08_ggtree_tree_objects.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Tree and Tree-like Objects in R</span></span></a>
   </div>
 </li>
       </ul>
@@ -297,13 +291,49 @@ div.csl-indent {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-3-label">Part III: ggtree extensions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III: Extensions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./14_ggtree_exts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">ggtreeExtra for Presenting Data on a Circular Layout</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14a_ggtreeDendro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Dendrograms and Decision Trees</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14b_ggtreeSpace.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Visualizing Phylomorphospace with ggtreeSpace</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14c_ggtreeEpi.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Visualizing Temporal, Geographic and Epidemiological Data with ggtreeEpi</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14d_ggtreeClonal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Visualizing Clonal Lineage Trees with ggtreeClonal</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15_ggmsa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Visualizing Multiple Sequence Alignments with ggmsa</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./16_ggtree_exts-others.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Other ggtree Extensions</span></span></a>
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Other ggtree Extensions and Domain Packages</span></span></a>
   </div>
 </li>
       </ul>
@@ -317,13 +347,13 @@ div.csl-indent {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./17_ggtree_utilities.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">ggtree Utilities</span></span></a>
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">ggtree Utilities</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./18_ggtree_gallery.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Gallery of Reproducible Examples</span></span></a>
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Gallery of Reproducible Examples</span></span></a>
   </div>
 </li>
       </ul>
@@ -337,19 +367,19 @@ div.csl-indent {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./A-app-faq.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Frequently Asked Questions</span></span></a>
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Frequently Asked Questions</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./A-app-tools.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Related Tools</span></span></a>
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Related Tools</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./A-app-fig-tab.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Figures and Tables</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Figures and Tables</span></span></a>
   </div>
 </li>
       </ul>
@@ -370,33 +400,31 @@ div.csl-indent {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">8.1</span> Introduction</a></li>
-  <li><a href="#ggtree-for-phylogenetic-tree-objects" id="toc-ggtree-for-phylogenetic-tree-objects" class="nav-link" data-scroll-target="#ggtree-for-phylogenetic-tree-objects"><span class="header-section-number">8.2</span> ggtree for Phylogenetic Tree Objects</a>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">14.1</span> Introduction</a></li>
+  <li><a href="#ggtree-for-phylogenetic-tree-objects" id="toc-ggtree-for-phylogenetic-tree-objects" class="nav-link" data-scroll-target="#ggtree-for-phylogenetic-tree-objects"><span class="header-section-number">14.2</span> ggtree for Phylogenetic Tree Objects</a>
   <ul class="collapse">
-  <li><a href="#sec-phylobase" id="toc-sec-phylobase" class="nav-link" data-scroll-target="#sec-phylobase"><span class="header-section-number">8.2.1</span> The phylo4 and phylo4d objects</a></li>
-  <li><a href="#sec-phylog" id="toc-sec-phylog" class="nav-link" data-scroll-target="#sec-phylog"><span class="header-section-number">8.2.2</span> The phylog object</a></li>
-  <li><a href="#sec-phyloseq" id="toc-sec-phyloseq" class="nav-link" data-scroll-target="#sec-phyloseq"><span class="header-section-number">8.2.3</span> The phyloseq object</a></li>
-  <li><a href="#sec-obkdata" id="toc-sec-obkdata" class="nav-link" data-scroll-target="#sec-obkdata"><span class="header-section-number">8.2.4</span> The obkData object</a></li>
+  <li><a href="#sec-phylobase" id="toc-sec-phylobase" class="nav-link" data-scroll-target="#sec-phylobase"><span class="header-section-number">14.2.1</span> The phylo4 and phylo4d objects</a></li>
+  <li><a href="#sec-phylog" id="toc-sec-phylog" class="nav-link" data-scroll-target="#sec-phylog"><span class="header-section-number">14.2.2</span> The phylog object</a></li>
+  <li><a href="#sec-phyloseq" id="toc-sec-phyloseq" class="nav-link" data-scroll-target="#sec-phyloseq"><span class="header-section-number">14.2.3</span> The phyloseq object</a></li>
+  <li><a href="#sec-obkdata" id="toc-sec-obkdata" class="nav-link" data-scroll-target="#sec-obkdata"><span class="header-section-number">14.2.4</span> The obkData object</a></li>
   </ul></li>
-  <li><a href="#sec-dendrogram" id="toc-sec-dendrogram" class="nav-link" data-scroll-target="#sec-dendrogram"><span class="header-section-number">8.3</span> Dendrograms and Decision Trees</a>
+  <li><a href="#sec-igraph" id="toc-sec-igraph" class="nav-link" data-scroll-target="#sec-igraph"><span class="header-section-number">14.3</span> ggtree for Tree Graph</a></li>
+  <li><a href="#sec-phylogenetic-networks" id="toc-sec-phylogenetic-networks" class="nav-link" data-scroll-target="#sec-phylogenetic-networks"><span class="header-section-number">14.4</span> Visualizing Phylogenetic Networks</a>
   <ul class="collapse">
-  <li><a href="#dendrograms-in-ggtree" id="toc-dendrograms-in-ggtree" class="nav-link" data-scroll-target="#dendrograms-in-ggtree"><span class="header-section-number">8.3.1</span> Dendrograms in ggtree</a></li>
-  <li><a href="#sec-ggtreeDendro" id="toc-sec-ggtreeDendro" class="nav-link" data-scroll-target="#sec-ggtreeDendro"><span class="header-section-number">8.3.2</span> The ggtreeDendro package</a></li>
-  <li><a href="#cutting-and-highlighting-subtrees" id="toc-cutting-and-highlighting-subtrees" class="nav-link" data-scroll-target="#cutting-and-highlighting-subtrees"><span class="header-section-number">8.3.3</span> Cutting and highlighting subtrees</a></li>
-  <li><a href="#decision-trees" id="toc-decision-trees" class="nav-link" data-scroll-target="#decision-trees"><span class="header-section-number">8.3.4</span> Decision trees</a></li>
+  <li><a href="#sec-network-data" id="toc-sec-network-data" class="nav-link" data-scroll-target="#sec-network-data"><span class="header-section-number">14.4.1</span> Network data model</a></li>
+  <li><a href="#sec-network-layout" id="toc-sec-network-layout" class="nav-link" data-scroll-target="#sec-network-layout"><span class="header-section-number">14.4.2</span> Network layout and visualization</a></li>
   </ul></li>
-  <li><a href="#sec-igraph" id="toc-sec-igraph" class="nav-link" data-scroll-target="#sec-igraph"><span class="header-section-number">8.4</span> ggtree for Tree Graph</a></li>
-  <li><a href="#sec-other-structures" id="toc-sec-other-structures" class="nav-link" data-scroll-target="#sec-other-structures"><span class="header-section-number">8.5</span> Other Tree-like Structures</a></li>
-  <li><a href="#sec-summary9" id="toc-sec-summary9" class="nav-link" data-scroll-target="#sec-summary9"><span class="header-section-number">8.6</span> Summary</a></li>
+  <li><a href="#sec-other-structures" id="toc-sec-other-structures" class="nav-link" data-scroll-target="#sec-other-structures"><span class="header-section-number">14.5</span> Other Tree-like Structures</a></li>
+  <li><a href="#sec-summary9" id="toc-sec-summary9" class="nav-link" data-scroll-target="#sec-summary9"><span class="header-section-number">14.6</span> Summary</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/YuLab-SMU/treedata-book/edit/main/08_ggtree_tree_objects.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/YuLab-SMU/treedata-book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/YuLab-SMU/treedata-book/blob/main/08_ggtree_tree_objects.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./06_ggtree_layouts.html">Part II: Tree data visualization and annotation</a></li><li class="breadcrumb-item"><a href="./08_ggtree_tree_objects.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Tree and Tree-like Objects in R</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./05a_treelayout.html">Part II: Layout, visualization and core tree objects</a></li><li class="breadcrumb-item"><a href="./08_ggtree_tree_objects.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Tree and Tree-like Objects in R</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="sec-chapter9" class="quarto-section-identifier"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Tree and Tree-like Objects in R</span></span></h1>
+<h1 class="title"><span id="sec-chapter9" class="quarto-section-identifier"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Tree and Tree-like Objects in R</span></span></h1>
 </div>
 
 
@@ -414,283 +442,26 @@ div.csl-indent {
 
 
 <div style="page-break-after: always;"></div>
-<section id="introduction" class="level2" data-number="8.1">
-<h2 data-number="8.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">8.1</span> Introduction</h2>
-<p>The previous two chapters drew trees from <code>phylo</code> and <code>treedata</code> objects. Those are not the only tree classes in R: other packages define their own, each shaped around the data its discipline cares about. This chapter shows that <code>ggtree()</code> works with them directly, so a reader whose tree comes from clustering, ecology, microbiome sequencing, or a general graph package does not need to abandon it or convert it by hand. For hierarchical clustering results and decision trees, the <a href="https://bioconductor.org/packages/ggtreeDendro"><strong>ggtreeDendro</strong></a> package provides a unified <code>autoplot()</code> interface and specialized layers, covered in <a href="#sec-dendrogram">Section 8.3</a>. The chapter closes with tree structures that have no dedicated class at all.</p>
+<section id="introduction" class="level2" data-number="14.1">
+<h2 data-number="14.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">14.1</span> Introduction</h2>
+<p>Earlier chapters drew trees from <code>phylo</code> and <code>treedata</code> objects. Those are not the only tree classes in R: other packages define their own, each shaped around the data its discipline cares about. This chapter shows that <code>ggtree()</code> works with them directly, so a reader whose tree comes from clustering, ecology, microbiome sequencing, or a general graph package does not need to abandon it or convert it by hand. For hierarchical clustering results and decision trees, the <a href="https://bioconductor.org/packages/ggtreeDendro"><strong>ggtreeDendro</strong></a> package provides a unified <code>autoplot()</code> interface and specialized layers, covered in the chapter <a href="14a_ggtreeDendro.html">Dendrograms and Decision Trees</a>. The chapter closes with tree structures that have no dedicated class at all.</p>
 </section>
-<section id="ggtree-for-phylogenetic-tree-objects" class="level2" data-number="8.2">
-<h2 data-number="8.2" class="anchored" data-anchor-id="ggtree-for-phylogenetic-tree-objects"><span class="header-section-number">8.2</span> ggtree for Phylogenetic Tree Objects</h2>
-<p>The <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> packages <span class="citation" data-cites="wang_treeio_2020">(<a href="#ref-wang_treeio_2020" role="doc-biblioref">Wang et al., 2020</a>)</span> allow parsing evolutionary inferences from several software outputs and linking external data to the tree structure. It serves as an infrastructure to bring evolutionary data to the R community. The <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> package <span class="citation" data-cites="yu_ggtree:_2017">(<a href="#ref-yu_ggtree:_2017" role="doc-biblioref">Yu et al., 2017</a>)</span> works seamlessly with <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> to visualize tree-associated data to annotate the tree. The <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> package is a general tool for tree visualization and annotation and it fits the ecosystem of R packages. Most of the S3/S4 tree objects defined by other R packages are also supported by <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a>, including <code>phylo</code> (<a href="06_ggtree_layouts.html#visualizing-phylogenetic-tree-with-ggtree">session 6.2</a>), <code>multiPhylo</code> (<a href="07_ggtree_aesthetics.html#visualize-a-list-of-trees">session 7.6</a>), <code>phylo4</code>, <code>phylo4d</code>, <code>phyloseq</code>, and <code>obkData</code>. With <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a>, we are able to generate more complex tree graphs which is not possible or easy to do with other packages. For example, the visualization of the <code>phyloseq</code> object in Figure <a href="#fig-phyloseq" class="quarto-xref">Figure&nbsp;<span>8.4</span></a> is not supported by the <a href="https://bioconductor.org/packages/phyloseq"><strong>phyloseq</strong></a> package. The <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> package also extends the possibility of linking external data to these tree objects <span class="citation" data-cites="yu_two_2018">(<a href="#ref-yu_two_2018" role="doc-biblioref">Yu et al., 2018</a>)</span>.</p>
-<section id="sec-phylobase" class="level3" data-number="8.2.1">
-<h3 data-number="8.2.1" class="anchored" data-anchor-id="sec-phylobase"><span class="header-section-number">8.2.1</span> The phylo4 and phylo4d objects</h3>
-<p>The <code>phylo4</code> and <code>phylo4d</code> are defined in the <a href="https://CRAN.R-project.org/package=phylobase"><strong>phylobase</strong></a> package. The <code>phylo4</code> object is an S4 version of <code>phylo</code>, while <code>phylo4d</code> extends <code>phylo4</code> with a data frame that contains trait data. The <a href="https://CRAN.R-project.org/package=phylobase"><strong>phylobase</strong></a> package provides a <code>plot()</code> method, which is internally called the <code>treePlot()</code> function, to display the tree with the data. However, there are some restrictions of the <code>plot()</code> method, it can only plot numeric values for tree-associated data as bubbles and cannot generate figure legend. <code>Phylobase</code> doesn’t implement a visualization method to display categorical values. Using associated data as visual characteristics such as color, size, and shape, is also not supported. Although it is possible to color the tree using associated data, it requires users to extract the data and map them to the color vector manually followed by passing the color vector to the <code>plot</code> method. This is tedious and error-prone since the order of the color vector needs to be consistent with the edge list stored in the object.</p>
-<p>The <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> package supports <code>phylo4d</code> object and all the associated data stored in the <code>phylo4d</code> object can be used directly to annotate the tree (Figure <a href="#fig-fp4d" class="quarto-xref">Figure&nbsp;<span>8.1</span></a>).</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(phylobase)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(geospiza_raw)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>g1 <span class="ot">&lt;-</span> <span class="fu">as</span>(geospiza_raw<span class="sc">$</span>tree, <span class="st">"phylo4"</span>)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>g2 <span class="ot">&lt;-</span> <span class="fu">phylo4d</span>(g1, geospiza_raw<span class="sc">$</span>data, <span class="at">missing.data=</span><span class="st">"warn"</span>)</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>d1 <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x =</span> <span class="fu">seq</span>(<span class="fl">1.1</span>, <span class="dv">2</span>, <span class="at">length.out =</span> <span class="dv">5</span>),</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>                <span class="at">lab =</span> <span class="fu">names</span>(geospiza_raw<span class="sc">$</span>data))</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(g2) <span class="sc">+</span> <span class="fu">geom_tippoint</span>(<span class="fu">aes</span>(<span class="at">size =</span> wingL), <span class="at">x =</span> d1<span class="sc">$</span>x[<span class="dv">1</span>], <span class="at">shape =</span> <span class="dv">1</span>) <span class="sc">+</span> </span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tippoint</span>(<span class="fu">aes</span>(<span class="at">size =</span> tarsusL), <span class="at">x =</span> d1<span class="sc">$</span>x[<span class="dv">2</span>], <span class="at">shape =</span> <span class="dv">1</span>) <span class="sc">+</span> </span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tippoint</span>(<span class="fu">aes</span>(<span class="at">size =</span> culmenL), <span class="at">x =</span> d1<span class="sc">$</span>x[<span class="dv">3</span>], <span class="at">shape =</span> <span class="dv">1</span>) <span class="sc">+</span> </span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tippoint</span>(<span class="fu">aes</span>(<span class="at">size =</span> beakD),   <span class="at">x =</span> d1<span class="sc">$</span>x[<span class="dv">4</span>], <span class="at">shape =</span> <span class="dv">1</span>) <span class="sc">+</span> </span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tippoint</span>(<span class="fu">aes</span>(<span class="at">size =</span> gonysW),  <span class="at">x =</span> d1<span class="sc">$</span>x[<span class="dv">5</span>], <span class="at">shape =</span> <span class="dv">1</span>) <span class="sc">+</span> </span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_size_continuous</span>(<span class="at">range =</span> <span class="fu">c</span>(<span class="dv">3</span>,<span class="dv">12</span>), <span class="at">name=</span><span class="st">""</span>) <span class="sc">+</span> </span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> <span class="dv">0</span>, <span class="at">label =</span> lab), <span class="at">data =</span> d1, <span class="at">angle =</span> <span class="dv">45</span>) <span class="sc">+</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tiplab</span>(<span class="at">offset =</span> <span class="fl">1.3</span>) <span class="sc">+</span> <span class="fu">xlim</span>(<span class="dv">0</span>, <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="fu">c</span>(.<span class="dv">1</span>, .<span class="dv">75</span>)) <span class="sc">+</span> <span class="fu">vexpand</span>(.<span class="dv">05</span>, <span class="sc">-</span><span class="dv">1</span>) </span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="do">## users can use `as.treedata(g2)` to convert `g2` to a `treedata` object</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="do">## and use `get_tree_data()` function to extract the associated data </span></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> <span class="fu">gheatmap</span>(<span class="fu">ggtree</span>(g1), <span class="at">data=</span>geospiza_raw<span class="sc">$</span>data, <span class="at">colnames_angle=</span><span class="dv">45</span>) <span class="sc">+</span> </span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tiplab</span>(<span class="at">offset=</span><span class="dv">1</span>) <span class="sc">+</span> <span class="fu">hexpand</span>(.<span class="dv">2</span>) <span class="sc">+</span> <span class="fu">vexpand</span>(.<span class="dv">05</span>, <span class="sc">-</span><span class="dv">1</span>) <span class="sc">+</span> </span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="fu">c</span>(.<span class="dv">1</span>, .<span class="dv">75</span>))</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>p1</span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>p2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="fig-fp4d" class="quarto-layout-panel">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-fp4d-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="quarto-layout-row">
-<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-fp4d" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div id="fig-fp4d-1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="(ref:fp4dscap)">
-<figure class="quarto-float quarto-subfloat-fig figure">
-<div aria-describedby="fig-fp4d-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="08_ggtree_tree_objects_files/figure-html/fig-fp4d-1.png" class="img-fluid figure-img" style="width:90.0%" data-fig-scap="(ref:fp4dscap)" data-ref-parent="fig-fp4d">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-fp4d-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(a) Reproduce the output of the plot() method provided in the phylobase package
-</figcaption>
-</figure>
-</div>
-</div>
-<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-fp4d" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div id="fig-fp4d-2" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="(ref:fp4dscap)">
-<figure class="quarto-float quarto-subfloat-fig figure">
-<div aria-describedby="fig-fp4d-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="08_ggtree_tree_objects_files/figure-html/fig-fp4d-2.png" class="img-fluid figure-img" style="width:90.0%" data-fig-scap="(ref:fp4dscap)" data-ref-parent="fig-fp4d">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-fp4d-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(b) Visualize trait data as a heatmap, which is not supported in phylobase
-</figcaption>
-</figure>
-</div>
-</div>
-</div>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fp4d-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.1: <strong>Visualizing <code>phylo4d</code> data using ggtree.</strong>
-</figcaption>
-</figure>
-</div>
-</section>
-<section id="sec-phylog" class="level3" data-number="8.2.2">
-<h3 data-number="8.2.2" class="anchored" data-anchor-id="sec-phylog"><span class="header-section-number">8.2.2</span> The phylog object</h3>
-<p>The <code>phylog</code> is defined in the <a href="https://CRAN.R-project.org/package=ade4"><strong>ade4</strong></a> package. The package is designed for analyzing ecological data and provides <code>newick2phylog()</code>, <code>hclust2phylog()</code>, and <code>taxo2phylog()</code> functions to create phylogeny from Newick string, hierarchical clustering result, or a taxonomy (see also the <a href="https://bioconductor.org/packages/MicrobiotaProcess"><strong>MicrobiotaProcess</strong></a> package described in <a href="16_ggtree_exts-others.html">Chapter 16</a>). The <code>phylog</code> object is also supported by <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> as demonstrated in Figure <a href="#fig-phylog" class="quarto-xref">Figure&nbsp;<span>8.2</span></a>.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ade4)</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(taxo.eg)</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>tax <span class="ot">&lt;-</span> <span class="fu">as.taxo</span>(taxo.eg[[<span class="dv">1</span>]])</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(tax) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"genus"</span>, <span class="st">"family"</span>, <span class="st">"order"</span>)</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(tax)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>      genus family order
-esp3     g1   fam1  ORD1
-esp1     g1   fam1  ORD1
-esp2     g1   fam1  ORD1
-esp4     g1   fam1  ORD1
-esp5     g1   fam1  ORD1
-esp6     g1   fam1  ORD1
-esp7     g1   fam1  ORD1
-esp8     g2   fam2  ORD2
-esp9     g3   fam2  ORD2
-esp10    g4   fam3  ORD2
-esp11    g5   fam3  ORD2
-esp12    g6   fam4  ORD2
-esp13    g7   fam4  ORD2
-esp14    g8   fam5  ORD2
-esp15    g8   fam5  ORD2</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>tax.phy <span class="ot">&lt;-</span> <span class="fu">taxo2phylog</span>(<span class="fu">as.taxo</span>(taxo.eg[[<span class="dv">1</span>]]))</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(tax.phy)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Phylogenetic tree with 15 leaves and 16 nodes
-$class: phylog
-$call: taxo2phylog(taxo = as.taxo(taxo.eg[[1]]))
-$tre: ((((esp3,esp1,esp2,esp4,e...15)l1g8)l2fam5)l3ORD2)Root; 
-
-        class   length content                                     
-$leaves numeric 15     length of the first preceeding adjacent edge
-$nodes  numeric 16     length of the first preceeding adjacent edge
-$parts  list    16     subsets of descendant nodes                 
-$paths  list    31     path from root to node or leave             
-$droot  numeric 31     distance to root                            </code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggtree</span>(tax.phy) <span class="sc">+</span> <span class="fu">geom_tiplab</span>() <span class="sc">+</span> </span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_nodelab</span>(<span class="at">geom=</span><span class="st">'label'</span>) <span class="sc">+</span> <span class="fu">hexpand</span>(.<span class="dv">05</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in (function (mapping = NULL, data = NULL, ..., stat = "identity", :
-Ignoring unknown parameters: `label.size`</code></pre>
-</div>
-<div class="cell-output-display">
-<div id="fig-phylog" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="(ref:phylogscap)">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-phylog-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="08_ggtree_tree_objects_files/figure-html/fig-phylog-1.png" class="img-fluid figure-img" style="width:100.0%" data-fig-scap="(ref:phylogscap)">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-phylog-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.2: <strong>Visualizing a <code>phylog</code> tree object.</strong>
-</figcaption>
-</figure>
-</div>
-</div>
-</div>
-</section>
-<section id="sec-phyloseq" class="level3" data-number="8.2.3">
-<h3 data-number="8.2.3" class="anchored" data-anchor-id="sec-phyloseq"><span class="header-section-number">8.2.3</span> The phyloseq object</h3>
-<p>The <code>phyloseq</code> class defined in the <a href="https://bioconductor.org/packages/phyloseq"><strong>phyloseq</strong></a> package was designed for storing microbiome data, including a phylogenetic tree, associated sample data, and taxonomy assignment. It can import data from popular pipelines, such as <a href="http://qiime.org/"><strong>QIIME</strong></a> <span class="citation" data-cites="kuczynski_using_2011">(<a href="#ref-kuczynski_using_2011" role="doc-biblioref">Kuczynski et al., 2011</a>)</span>, <a href="http://mothur.org/"><strong>mothur</strong></a> <span class="citation" data-cites="schloss_introducing_2009">(<a href="#ref-schloss_introducing_2009" role="doc-biblioref">Schloss et al., 2009</a>)</span>, <a href="https://bioconductor.org/packages/dada2"><strong>dada2</strong></a> <span class="citation" data-cites="callahan_dada2_2016">(<a href="#ref-callahan_dada2_2016" role="doc-biblioref">Callahan et al., 2016</a>)</span> and <a href="http://pyrotagger.jgi-psf.org/"><strong>PyroTagger</strong></a> <span class="citation" data-cites="kunin_pyrotagger_2010">(<a href="#ref-kunin_pyrotagger_2010" role="doc-biblioref">Kunin &amp; Hugenholtz, 2010</a>)</span>, <em>etc</em>. The <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> supports visualizing the phylogenetic tree stored in the <code>phyloseq</code> object and related data can be used to annotate the tree as demonstrated in Figures <a href="#fig-reproducephyloseq" class="quarto-xref">Figure&nbsp;<span>8.3</span></a> and <a href="#fig-phyloseq" class="quarto-xref">Figure&nbsp;<span>8.4</span></a>.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(phyloseq)</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(scales)</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(GlobalPatterns)</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>GP <span class="ot">&lt;-</span> <span class="fu">prune_taxa</span>(<span class="fu">taxa_sums</span>(GlobalPatterns) <span class="sc">&gt;</span> <span class="dv">0</span>, GlobalPatterns)</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>GP.chl <span class="ot">&lt;-</span> <span class="fu">subset_taxa</span>(GP, Phylum<span class="sc">==</span><span class="st">"Chlamydiae"</span>)</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="fu">ggtree</span>(GP.chl) <span class="sc">+</span> </span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_nodelab</span>(<span class="fu">aes</span>(<span class="at">label=</span>label), <span class="at">hjust=</span><span class="sc">-</span>.<span class="dv">05</span>, <span class="at">size=</span><span class="fl">3.5</span>) <span class="sc">+</span></span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x=</span>x<span class="sc">+</span>hjust, <span class="at">color=</span>SampleType, <span class="at">shape=</span>Family, </span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>                <span class="at">size=</span>Abundance), <span class="at">na.rm=</span><span class="cn">TRUE</span>) <span class="sc">+</span></span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tiplab</span>(<span class="fu">aes</span>(<span class="at">label=</span>Genus), <span class="at">hjust=</span><span class="sc">-</span>.<span class="dv">35</span>) <span class="sc">+</span>                </span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_size_continuous</span>(<span class="at">trans=</span><span class="fu">log_trans</span>(<span class="dv">5</span>)) <span class="sc">+</span></span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position=</span><span class="st">"right"</span>) <span class="sc">+</span> <span class="fu">hexpand</span>(.<span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div id="fig-reproducephyloseq" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="(ref:reproducephyloseqscap)">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-reproducephyloseq-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="08_ggtree_tree_objects_files/figure-html/fig-reproducephyloseq-1.png" class="img-fluid figure-img" style="width:100.0%" data-fig-scap="(ref:reproducephyloseqscap)">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-reproducephyloseq-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.3: <strong>Visualizing a <code>phyloseq</code> tree object.</strong> This example mimics the output of the <code>plot_tree()</code> function provided in the <code>r Biocpkg("phyloseq")</code> package.
-</figcaption>
-</figure>
-</div>
-</div>
-</div>
-<p>Figure <a href="#fig-reproducephyloseq" class="quarto-xref">Figure&nbsp;<span>8.3</span></a> reproduces the output of the <code>phyloseq::plot_tree()</code> function. Users of <a href="https://bioconductor.org/packages/phyloseq"><strong>phyloseq</strong></a> will find <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> useful for visualizing microbiome data and for further annotation since <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> supports high-level annotation using the grammar of graphics and can add tree data layers that are not available in <a href="https://bioconductor.org/packages/phyloseq"><strong>phyloseq</strong></a>.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggridges)</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(<span class="st">"GlobalPatterns"</span>)</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>GP <span class="ot">&lt;-</span> GlobalPatterns</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>GP <span class="ot">&lt;-</span> <span class="fu">prune_taxa</span>(<span class="fu">taxa_sums</span>(GP) <span class="sc">&gt;</span> <span class="dv">600</span>, GP)</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="fu">sample_data</span>(GP)<span class="sc">$</span>human <span class="ot">&lt;-</span> <span class="fu">get_variable</span>(GP, <span class="st">"SampleType"</span>) <span class="sc">%in%</span> </span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="st">"Feces"</span>, <span class="st">"Skin"</span>) </span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>mergedGP <span class="ot">&lt;-</span> <span class="fu">merge_samples</span>(GP, <span class="st">"SampleType"</span>)</span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>mergedGP <span class="ot">&lt;-</span> <span class="fu">rarefy_even_depth</span>(mergedGP,<span class="at">rngseed=</span><span class="dv">394582</span>)</span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>mergedGP <span class="ot">&lt;-</span> <span class="fu">tax_glom</span>(mergedGP,<span class="st">"Order"</span>) </span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>melt_simple <span class="ot">&lt;-</span> <span class="fu">psmelt</span>(mergedGP) <span class="sc">%&gt;%</span> </span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Abundance <span class="sc">&lt;</span> <span class="dv">120</span>) <span class="sc">%&gt;%</span> </span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(OTU, <span class="at">val=</span>Abundance)</span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="fu">ggtree</span>(mergedGP) <span class="sc">+</span> </span>
-<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tippoint</span>(<span class="fu">aes</span>(<span class="at">color=</span>Phylum), <span class="at">size=</span><span class="fl">1.5</span>) <span class="sc">+</span></span>
-<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_facet</span>(<span class="at">mapping =</span> <span class="fu">aes</span>(<span class="at">x=</span>val,<span class="at">group=</span>label, </span>
-<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>                           <span class="at">fill=</span>Phylum),</span>
-<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>            <span class="at">data =</span> melt_simple, </span>
-<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>            <span class="at">geom =</span> geom_density_ridges,</span>
-<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>            <span class="at">panel=</span><span class="st">"Abundance"</span>,  </span>
-<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>            <span class="at">color=</span><span class="st">'grey80'</span>, <span class="at">lwd=</span>.<span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">guides</span>(<span class="at">color =</span> <span class="fu">guide_legend</span>(<span class="at">ncol=</span><span class="dv">1</span>))          </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div id="fig-phyloseq" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="(ref:phyloseqscap)">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-phyloseq-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="08_ggtree_tree_objects_files/figure-html/fig-phyloseq-1.png" class="img-fluid figure-img" style="width:100.0%" data-fig-scap="(ref:phyloseqscap)">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-phyloseq-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.4: <strong>Phylogenetic tree with OTU abundance densities.</strong> Tips were colored by Phylum, and the corresponding abundances across different samples were visualized as density ridgelines and sorted according to the tree structure.
-</figcaption>
-</figure>
-</div>
-</div>
-</div>
-<p>This example uses microbiome data provided in the <a href="https://bioconductor.org/packages/phyloseq"><strong>phyloseq</strong></a> package and density ridgeline is employed to visualize species abundance data. The <code>geom_facet()</code> layer automatically re-arranges the abundance data according to the tree structure, visualizes the data using the specified <code>geom</code> function, <em>i.e.</em>, <code>geom_density_ridges()</code>, and aligns the density curves with the tree as demonstrated in Figure <a href="#fig-phyloseq" class="quarto-xref">Figure&nbsp;<span>8.4</span></a>. Note that data stored in the <code>phyloseq</code> object is visible to <code>ggtree()</code> and can be used directly in tree visualization (<code>Phylum</code> was used to color tips and density ridgelines in this example). The source code of this example was firstly published in the supplemental file of <span class="citation" data-cites="yu_two_2018">(<a href="#ref-yu_two_2018" role="doc-biblioref">Yu et al., 2018</a>)</span>.</p>
-</section>
-<section id="sec-obkdata" class="level3" data-number="8.2.4">
-<h3 data-number="8.2.4" class="anchored" data-anchor-id="sec-obkdata"><span class="header-section-number">8.2.4</span> The obkData object</h3>
-<p>The <code>okbData</code> is defined in the <a href="https://CRAN.R-project.org/package=OutbreakTools"><strong>OutbreakTools</strong></a> package to store incidence-based outbreak data, including meta data of sampling and information of infected individuals such as age and onset of symptoms. The <code>ggtree</code> supports the <code>obkData</code> object and the information can be used to annotate the tree as shown in the following example.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: outbreaktools</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig.width: 6.3</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig.height: 7</span></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig.cap: "(ref:outbreaktoolscap)"</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig.scap: "(ref:outbreaktoolsscap)"</span></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: FALSE</span></span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="co">#| out.extra: ''</span></span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: FALSE</span></span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(OutbreakTools)</span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(FluH1N1pdm2009)</span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="fu">attach</span>(FluH1N1pdm2009)</span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">new</span>(<span class="st">"obkData"</span>, </span>
-<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>         <span class="at">individuals =</span> individuals, </span>
-<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>         <span class="at">dna =</span> dna,</span>
-<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>         <span class="at">dna.individualID =</span> samples<span class="sc">$</span>individualID, </span>
-<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>         <span class="at">dna.date =</span> samples<span class="sc">$</span>date,</span>
-<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>         <span class="at">trees =</span> FluH1N1pdm2009<span class="sc">$</span>trees)</span>
-<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a><span class="fu">ggtree</span>(x, <span class="at">mrsd=</span><span class="st">"2009-09-30"</span>, <span class="at">as.Date=</span><span class="cn">TRUE</span>, <span class="at">right=</span><span class="cn">TRUE</span>) <span class="sc">+</span></span>
-<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tippoint</span>(<span class="fu">aes</span>(<span class="at">color=</span>location), <span class="at">size=</span><span class="dv">3</span>, <span class="at">alpha=</span>.<span class="dv">75</span>) <span class="sc">+</span></span>
-<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_color_brewer</span>(<span class="st">"location"</span>, <span class="at">palette=</span><span class="st">"Spectral"</span>) <span class="sc">+</span></span>
-<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_tree2</span>(<span class="at">legend.position=</span><span class="st">'right'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-</section>
-<section id="sec-dendrogram" class="level2" data-number="8.3">
-<h2 data-number="8.3" class="anchored" data-anchor-id="sec-dendrogram"><span class="header-section-number">8.3</span> Dendrograms and Decision Trees</h2>
-<p>Hierarchical clustering is one of the most common sources of trees outside evolutionary biology: <code>stats::hclust()</code> and similar functions produce dendrograms that can be visualized directly with <code>ggtree()</code>. The same tree-like layout is used by classification and regression trees, where each internal node carries a splitting rule and each tip carries a prediction instead of a cluster label. This section covers both kinds of trees: first the native support of <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> for hierarchy objects, then <a href="https://bioconductor.org/packages/ggtreeDendro"><strong>ggtreeDendro</strong></a>, which provides a unified <code>autoplot()</code> interface and specialized layers for clustering and decision trees.</p>
-<section id="dendrograms-in-ggtree" class="level3" data-number="8.3.1">
-<h3 data-number="8.3.1" class="anchored" data-anchor-id="dendrograms-in-ggtree"><span class="header-section-number">8.3.1</span> Dendrograms in ggtree</h3>
-<p>A dendrogram is a tree diagram to display hierarchical clustering and classification/regression trees. In R, we can calculate a hierarchical clustering using the function <code>hclust()</code>.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>hc <span class="ot">&lt;-</span> <span class="fu">hclust</span>(<span class="fu">dist</span>(mtcars))</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>hc</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-Call:
-hclust(d = dist(mtcars))
-
-Cluster method   : complete 
-Distance         : euclidean 
-Number of objects: 32 </code></pre>
-</div>
-</div>
-<p>The <code>hclust</code> object describes the tree produced by the clustering process. It can be converted to a <code>dendrogram</code> object, which stores the tree as deeply-nested lists.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>den <span class="ot">&lt;-</span> <span class="fu">as.dendrogram</span>(hc)</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>den</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>'dendrogram' with 2 branches and 32 members total, at height 425.3447 </code></pre>
-</div>
-</div>
+<section id="ggtree-for-phylogenetic-tree-objects" class="level2" data-number="14.2">
+<h2 data-number="14.2" class="anchored" data-anchor-id="ggtree-for-phylogenetic-tree-objects"><span class="header-section-number">14.2</span> ggtree for Phylogenetic Tree Objects</h2>
+<p>The <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> packages <span class="citation" data-cites="wang_treeio_2020">(<a href="#ref-wang_treeio_2020" role="doc-biblioref">Wang et al., 2020</a>)</span> allow parsing evolutionary inferences from several software outputs and linking external data to the tree structure. It serves as an infrastructure to bring evolutionary data to the R community. The <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> package <span class="citation" data-cites="yu_ggtree:_2017">(<a href="#ref-yu_ggtree:_2017" role="doc-biblioref">Yu et al., 2017</a>)</span> works seamlessly with <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> to visualize tree-associated data to annotate the tree. The <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> package is a general tool for tree visualization and annotation and it fits the ecosystem of R packages. Most of the S3/S4 tree objects defined by other R packages are also supported by <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a>, including <code>phylo</code> (<a href="06_ggtree_layouts.html#visualizing-phylogenetic-tree-with-ggtree">session 7.2</a>), <code>multiPhylo</code> (<a href="07_ggtree_aesthetics.html#visualize-a-list-of-trees">session 8.6</a>), <code>phylo4</code>, <code>phylo4d</code>, <code>phyloseq</code>, and <code>obkData</code>. With <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a>, we are able to generate more complex tree graphs which is not possible or easy to do with other packages. For example, the visualization of the <code>phyloseq</code> object in Figure <a href="#fig-phyloseq" class="quarto-xref">Figure&nbsp;<span>14.4</span></a> is not supported by the <a href="https://bioconductor.org/packages/phyloseq"><strong>phyloseq</strong></a> package. The <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> package also extends the possibility of linking external data to these tree objects <span class="citation" data-cites="yu_two_2018">(<a href="#ref-yu_two_2018" role="doc-biblioref">Yu et al., 2018</a>)</span>.</p>
 <div class="cell">
 <div id="tbl-tree-objects" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tree-objects-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;8.1: Tree-like objects supported by <code>r Biocpkg("ggtree")</code>.
+Table&nbsp;14.1: Tree-like objects supported by <code>r Biocpkg("ggtree")</code>.
 </figcaption>
 <div aria-describedby="tbl-tree-objects-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="table cell caption-top table-sm table-striped small">
 <thead>
 <tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">Object</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Package</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th" scope="col">Object</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th" scope="col">Package</th>
 </tr>
 </thead>
 <tbody>
@@ -781,286 +552,250 @@ Table&nbsp;8.1: Tree-like objects supported by <code>r Biocpkg("ggtree")</code>.
 </figure>
 </div>
 </div>
-<p>The <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> package supports most of the hierarchical clustering objects defined in the R community, including <code>hclust</code> and <code>dendrogram</code> as well as <code>agnes</code>, <code>diana</code>, and <code>twins</code> that are defined in the <a href="https://CRAN.R-project.org/package=cluster"><strong>cluster</strong></a> package, and the <code>pvclust</code> object defined in the <a href="https://CRAN.R-project.org/package=pvclust"><strong>pvclust</strong></a> package (Table <a href="#tbl-tree-objects" class="quarto-xref">Table&nbsp;<span>8.1</span></a>). Users can use <code>ggtree(object)</code> to display its tree structure, and use other layers and utilities to customize the graph and of course, add annotations to the tree.</p>
-<p>The <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> provides <code>layout_dendrogram()</code> to layout the tree top-down, and <code>theme_dendrogram()</code> to display tree height (similar to <code>theme_tree2()</code> for phylogenetic tree). Figure <a href="#fig-ggtreehclust" class="quarto-xref">Figure&nbsp;<span>8.5</span></a> splits the <code>mtcars</code> clustering into four subtrees with <code>cutree()</code>, finds their most recent common ancestors with <code>MRCA()</code>, and colors them with <code>groupClade()</code> (see also the example in <span class="citation" data-cites="yu_cp_2020">(<a href="#ref-yu_cp_2020" role="doc-biblioref">Yu, 2020</a>)</span>).</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>MRCA <span class="ot">=</span> ggtree<span class="sc">:::</span>MRCA.ggtree</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>clus <span class="ot">&lt;-</span> <span class="fu">cutree</span>(hc, <span class="dv">4</span>)</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>g <span class="ot">&lt;-</span> <span class="fu">split</span>(<span class="fu">names</span>(clus), clus)</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(hc, <span class="at">linetype=</span><span class="st">'dashed'</span>)</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>clades <span class="ot">&lt;-</span> <span class="fu">sapply</span>(g, <span class="cf">function</span>(n) <span class="fu">MRCA</span>(p, n))</span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">groupClade</span>(p, clades, <span class="at">group_name=</span><span class="st">'subtree'</span>) <span class="sc">+</span> <span class="fu">aes</span>(<span class="at">color=</span>subtree)</span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">label =</span> <span class="fu">names</span>(clus), </span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>                  <span class="at">cyl =</span> mtcars[<span class="fu">names</span>(clus), <span class="st">"cyl"</span>])</span>
-<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>p <span class="sc">%&lt;+%</span> d <span class="sc">+</span> </span>
-<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">layout_dendrogram</span>() <span class="sc">+</span> </span>
-<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tippoint</span>(<span class="fu">aes</span>(<span class="at">fill=</span><span class="fu">factor</span>(cyl), <span class="at">x=</span>x<span class="fl">+.5</span>), </span>
-<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>                <span class="at">size=</span><span class="dv">5</span>, <span class="at">shape=</span><span class="dv">21</span>, <span class="at">color=</span><span class="st">'black'</span>) <span class="sc">+</span> </span>
-<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tiplab</span>(<span class="fu">aes</span>(<span class="at">label=</span>cyl), <span class="at">size=</span><span class="dv">3</span>, <span class="at">hjust=</span>.<span class="dv">5</span>, <span class="at">color=</span><span class="st">'black'</span>) <span class="sc">+</span></span>
-<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tiplab</span>(<span class="at">angle=</span><span class="dv">90</span>, <span class="at">hjust=</span><span class="dv">1</span>, <span class="at">offset=</span><span class="sc">-</span><span class="dv">10</span>, <span class="at">show.legend=</span><span class="cn">FALSE</span>) <span class="sc">+</span> </span>
-<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_brewer</span>(<span class="at">palette=</span><span class="st">'Set1'</span>, <span class="at">breaks=</span><span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>) <span class="sc">+</span></span>
-<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_dendrogram</span>(<span class="at">plot.margin=</span><span class="fu">margin</span>(<span class="dv">6</span>,<span class="dv">6</span>,<span class="dv">80</span>,<span class="dv">6</span>)) <span class="sc">+</span></span>
-<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position=</span><span class="fu">c</span>(.<span class="dv">9</span>, .<span class="dv">6</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div id="fig-ggtreehclust" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="(ref:ggtreehclustscap)">
+<section id="sec-phylobase" class="level3" data-number="14.2.1">
+<h3 data-number="14.2.1" class="anchored" data-anchor-id="sec-phylobase"><span class="header-section-number">14.2.1</span> The phylo4 and phylo4d objects</h3>
+<p>The <code>phylo4</code> and <code>phylo4d</code> are defined in the <a href="https://CRAN.R-project.org/package=phylobase"><strong>phylobase</strong></a> package. The <code>phylo4</code> object is an S4 version of <code>phylo</code>, while <code>phylo4d</code> extends <code>phylo4</code> with a data frame that contains trait data. The <a href="https://CRAN.R-project.org/package=phylobase"><strong>phylobase</strong></a> package provides a <code>plot()</code> method, which is internally called the <code>treePlot()</code> function, to display the tree with the data. However, there are some restrictions of the <code>plot()</code> method, it can only plot numeric values for tree-associated data as bubbles and cannot generate figure legend. <code>Phylobase</code> doesn’t implement a visualization method to display categorical values. Using associated data as visual characteristics such as color, size, and shape, is also not supported. Although it is possible to color the tree using associated data, it requires users to extract the data and map them to the color vector manually followed by passing the color vector to the <code>plot</code> method. This is tedious and error-prone since the order of the color vector needs to be consistent with the edge list stored in the object.</p>
+<p>The <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> package supports <code>phylo4d</code> object and all the associated data stored in the <code>phylo4d</code> object can be used directly to annotate the tree (Figure <a href="#fig-fp4d" class="quarto-xref">Figure&nbsp;<span>14.1</span></a>).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(phylobase)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(geospiza_raw)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>g1 <span class="ot">&lt;-</span> <span class="fu">as</span>(geospiza_raw<span class="sc">$</span>tree, <span class="st">"phylo4"</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>g2 <span class="ot">&lt;-</span> <span class="fu">phylo4d</span>(g1, geospiza_raw<span class="sc">$</span>data, <span class="at">missing.data=</span><span class="st">"warn"</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>d1 <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x =</span> <span class="fu">seq</span>(<span class="fl">1.1</span>, <span class="dv">2</span>, <span class="at">length.out =</span> <span class="dv">5</span>),</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>                <span class="at">lab =</span> <span class="fu">names</span>(geospiza_raw<span class="sc">$</span>data))</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggtree</span>(g2) <span class="sc">+</span> <span class="fu">geom_tippoint</span>(<span class="fu">aes</span>(<span class="at">size =</span> wingL), <span class="at">x =</span> d1<span class="sc">$</span>x[<span class="dv">1</span>], <span class="at">shape =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tippoint</span>(<span class="fu">aes</span>(<span class="at">size =</span> tarsusL), <span class="at">x =</span> d1<span class="sc">$</span>x[<span class="dv">2</span>], <span class="at">shape =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tippoint</span>(<span class="fu">aes</span>(<span class="at">size =</span> culmenL), <span class="at">x =</span> d1<span class="sc">$</span>x[<span class="dv">3</span>], <span class="at">shape =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tippoint</span>(<span class="fu">aes</span>(<span class="at">size =</span> beakD),   <span class="at">x =</span> d1<span class="sc">$</span>x[<span class="dv">4</span>], <span class="at">shape =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tippoint</span>(<span class="fu">aes</span>(<span class="at">size =</span> gonysW),  <span class="at">x =</span> d1<span class="sc">$</span>x[<span class="dv">5</span>], <span class="at">shape =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_size_continuous</span>(<span class="at">range =</span> <span class="fu">c</span>(<span class="dv">3</span>,<span class="dv">12</span>), <span class="at">name=</span><span class="st">""</span>) <span class="sc">+</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> <span class="dv">0</span>, <span class="at">label =</span> lab), <span class="at">data =</span> d1, <span class="at">angle =</span> <span class="dv">45</span>) <span class="sc">+</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tiplab</span>(<span class="at">offset =</span> <span class="fl">1.3</span>) <span class="sc">+</span> <span class="fu">xlim</span>(<span class="dv">0</span>, <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="fu">c</span>(.<span class="dv">1</span>, .<span class="dv">75</span>)) <span class="sc">+</span> <span class="fu">vexpand</span>(.<span class="dv">05</span>, <span class="sc">-</span><span class="dv">1</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="do">## users can use `as.treedata(g2)` to convert `g2` to a `treedata` object</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="do">## and use `get_tree_data()` function to extract the associated data</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> <span class="fu">gheatmap</span>(<span class="fu">ggtree</span>(g1), <span class="at">data=</span>geospiza_raw<span class="sc">$</span>data, <span class="at">colnames_angle=</span><span class="dv">45</span>) <span class="sc">+</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tiplab</span>(<span class="at">offset=</span><span class="dv">1</span>) <span class="sc">+</span> <span class="fu">hexpand</span>(.<span class="dv">2</span>) <span class="sc">+</span> <span class="fu">vexpand</span>(.<span class="dv">05</span>, <span class="sc">-</span><span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="fu">c</span>(.<span class="dv">1</span>, .<span class="dv">75</span>))</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>p1</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>p2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="fig-fp4d" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-ggtreehclust-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="08_ggtree_tree_objects_files/figure-html/fig-ggtreehclust-1.png" class="img-fluid figure-img" style="width:100.0%" data-fig-scap="(ref:ggtreehclustscap)">
+<div aria-describedby="fig-fp4d-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-fp4d" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-fp4d-1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="(ref:fp4dscap)">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-fp4d-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="08_ggtree_tree_objects_files/figure-html/fig-fp4d-1.png" class="img-fluid figure-img" style="width:90.0%" data-fig-scap="(ref:fp4dscap)" data-ref-parent="fig-fp4d">
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggtreehclust-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.5: <strong>Visualizing dendrogram.</strong> Use <code>cutree()</code> to split the tree into several groups and <code>groupClade()</code> to assign this grouping information. The tree was displayed in the classic top-down layout with branches colored by the grouping information and the tips were colored and labeled by the number of cylinders.
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-fp4d-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) Reproduce the output of the plot() method provided in the phylobase package
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-fp4d" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-fp4d-2" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="(ref:fp4dscap)">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-fp4d-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="08_ggtree_tree_objects_files/figure-html/fig-fp4d-2.png" class="img-fluid figure-img" style="width:90.0%" data-fig-scap="(ref:fp4dscap)" data-ref-parent="fig-fp4d">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-fp4d-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b) Visualize trait data as a heatmap, which is not supported in phylobase
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>MRCA <span class="ot">=</span> tidytree<span class="sc">::</span>MRCA</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fp4d-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.1: <strong>Visualizing <code>phylo4d</code> data using ggtree.</strong>
+</figcaption>
+</figure>
 </div>
 </section>
-<section id="sec-ggtreeDendro" class="level3" data-number="8.3.2">
-<h3 data-number="8.3.2" class="anchored" data-anchor-id="sec-ggtreeDendro"><span class="header-section-number">8.3.2</span> The ggtreeDendro package</h3>
-<p><a href="https://bioconductor.org/packages/ggtreeDendro"><strong>ggtreeDendro</strong></a> provides S3 <code>autoplot()</code> methods for clustering results and tree-based models. Each method converts the object to a tree (with associated data when the object carries any) and calls <code>ggtree()</code>. The result is an ordinary ggtree object, so any layer, theme, external data and extension discussed in this book can be added to it. Table <a href="#tbl-dendro-objects" class="quarto-xref">Table&nbsp;<span>8.2</span></a> lists the supported classes.</p>
+<section id="sec-phylog" class="level3" data-number="14.2.2">
+<h3 data-number="14.2.2" class="anchored" data-anchor-id="sec-phylog"><span class="header-section-number">14.2.2</span> The phylog object</h3>
+<p>The <code>phylog</code> is defined in the <a href="https://CRAN.R-project.org/package=ade4"><strong>ade4</strong></a> package. The package is designed for analyzing ecological data and provides <code>newick2phylog()</code>, <code>hclust2phylog()</code>, and <code>taxo2phylog()</code> functions to create phylogeny from Newick string, hierarchical clustering result, or a taxonomy (see also the <a href="https://bioconductor.org/packages/MicrobiotaProcess"><strong>MicrobiotaProcess</strong></a> package described in <a href="16_ggtree_exts-others.html">Chapter 19</a>). The <code>phylog</code> object is also supported by <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> as demonstrated in Figure <a href="#fig-phylog" class="quarto-xref">Figure&nbsp;<span>14.2</span></a>.</p>
 <div class="cell">
-<div id="tbl-dendro-objects" class="cell quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dendro-objects-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;8.2: Tree-like objects with <code>autoplot()</code> methods in <code>r Biocpkg("ggtreeDendro")</code>.
-</figcaption>
-<div aria-describedby="tbl-dendro-objects-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output-display">
-<table class="table cell caption-top table-sm table-striped small">
-<thead>
-<tr class="header">
-<th style="text-align: left;" data-quarto-table-cell-role="th">Object</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Package</th>
-<th style="text-align: left;" data-quarto-table-cell-role="th">Notes</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd" data-grouplength="4">
-<td colspan="3" style="border-bottom: 1px solid"><strong>Clustering trees</strong></td>
-</tr>
-<tr class="even">
-<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">hclust</td>
-<td style="text-align: left;">stats</td>
-<td style="text-align: left;">hierarchical clustering; also returned by amap, fastcluster and HGC</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">dendrogram</td>
-<td style="text-align: left;">stats</td>
-<td style="text-align: left;">nested-list representation of a clustering tree</td>
-</tr>
-<tr class="even">
-<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">agnes, diana, twins</td>
-<td style="text-align: left;">cluster</td>
-<td style="text-align: left;">agglomerative, divisive and hybrid clustering</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">pvclust</td>
-<td style="text-align: left;">pvclust</td>
-<td style="text-align: left;">AU and BP p-values can be labelled on nodes</td>
-</tr>
-<tr class="even" data-grouplength="5">
-<td colspan="3" style="border-bottom: 1px solid"><strong>Wrappers and compatible classes</strong></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">linkage</td>
-<td style="text-align: left;">mdendro</td>
-<td style="text-align: left;">multiscale linkage; supports other layouts such as circular</td>
-</tr>
-<tr class="even">
-<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">dendro</td>
-<td style="text-align: left;">ggdendro</td>
-<td style="text-align: left;">output of ggdendro::dendro_data()</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">hdbscan</td>
-<td style="text-align: left;">dbscan</td>
-<td style="text-align: left;">hclust object stored in $hc</td>
-</tr>
-<tr class="even">
-<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">hkmeans</td>
-<td style="text-align: left;">factoextra</td>
-<td style="text-align: left;">hclust object stored in $hclust</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">bclust</td>
-<td style="text-align: left;">flexclust / e1071</td>
-<td style="text-align: left;">S4 object from flexclust or S3 object from e1071</td>
-</tr>
-<tr class="even" data-grouplength="2">
-<td colspan="3" style="border-bottom: 1px solid"><strong>Specialized clustering results</strong></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">ClusterExperiment</td>
-<td style="text-align: left;">ClusterExperiment</td>
-<td style="text-align: left;">dendrogram with merged clusters</td>
-</tr>
-<tr class="even">
-<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">genoMatriXeR, multiLocalZScore</td>
-<td style="text-align: left;">regioneReloaded</td>
-<td style="text-align: left;">row or column dendrogram of a matrix</td>
-</tr>
-<tr class="odd" data-grouplength="2">
-<td colspan="3" style="border-bottom: 1px solid"><strong>Decision trees</strong></td>
-</tr>
-<tr class="even">
-<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">rpart</td>
-<td style="text-align: left;">rpart</td>
-<td style="text-align: left;">classification and regression tree</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left; padding-left: 2em;" data-indentlevel="1">party</td>
-<td style="text-align: left;">partykit</td>
-<td style="text-align: left;">conditional inference and model tree</td>
-</tr>
-</tbody>
-</table>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ade4)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(taxo.eg)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>tax <span class="ot">&lt;-</span> <span class="fu">as.taxo</span>(taxo.eg[[<span class="dv">1</span>]])</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(tax) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"genus"</span>, <span class="st">"family"</span>, <span class="st">"order"</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(tax)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>      genus family order
+esp3     g1   fam1  ORD1
+esp1     g1   fam1  ORD1
+esp2     g1   fam1  ORD1
+esp4     g1   fam1  ORD1
+esp5     g1   fam1  ORD1
+esp6     g1   fam1  ORD1
+esp7     g1   fam1  ORD1
+esp8     g2   fam2  ORD2
+esp9     g3   fam2  ORD2
+esp10    g4   fam3  ORD2
+esp11    g5   fam3  ORD2
+esp12    g6   fam4  ORD2
+esp13    g7   fam4  ORD2
+esp14    g8   fam5  ORD2
+esp15    g8   fam5  ORD2</code></pre>
 </div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>tax.phy <span class="ot">&lt;-</span> <span class="fu">taxo2phylog</span>(<span class="fu">as.taxo</span>(taxo.eg[[<span class="dv">1</span>]]))</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(tax.phy)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Phylogenetic tree with 15 leaves and 16 nodes
+$class: phylog
+$call: taxo2phylog(taxo = as.taxo(taxo.eg[[1]]))
+$tre: ((((esp3,esp1,esp2,esp4,e...15)l1g8)l2fam5)l3ORD2)Root; 
+
+        class   length content                                     
+$leaves numeric 15     length of the first preceeding adjacent edge
+$nodes  numeric 16     length of the first preceeding adjacent edge
+$parts  list    16     subsets of descendant nodes                 
+$paths  list    31     path from root to node or leave             
+$droot  numeric 31     distance to root                            </code></pre>
 </div>
-</figure>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggtreeDendro)</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">autoplot</span>(hc) <span class="sc">+</span> <span class="fu">geom_tiplab</span>(<span class="at">size =</span> <span class="dv">3</span>)</span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> <span class="fu">autoplot</span>(den) <span class="sc">+</span> <span class="fu">geom_rect_subtree</span>(<span class="dv">4</span>)</span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>aplot<span class="sc">::</span><span class="fu">plot_list</span>(p1, p2, <span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">tag_levels =</span> <span class="st">"A"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div id="fig-dendro-autoplot" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="autoplot() for hclust and dendrogram objects">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-dendro-autoplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="08_ggtree_tree_objects_files/figure-html/fig-dendro-autoplot-1.png" class="img-fluid figure-img" style="width:100.0%" data-fig-scap="autoplot() for hclust and dendrogram objects">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dendro-autoplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.6: <strong>Visualizing clustering trees with <code>ggtreeDendro</code>.</strong> Panel A applies <code>autoplot()</code> to the <code>hclust</code> object <code>hc</code>; panel B applies it to the <code>dendrogram</code> object <code>den</code> and highlights the four subtrees with <code>geom_rect_subtree(4)</code>.
-</figcaption>
-</figure>
-</div>
-</div>
-</div>
-<p>The default layout for clustering objects is <code>"dendrogram"</code>, which draws the tree top-down and adds <code>theme_dendrogram()</code>. Passing <code>layout = "circular"</code>, <code>"fan"</code> or any other ggtree layout changes the drawing; <code>ladderize</code> and <code>hang</code> are also available. Panel B shows <code>geom_rect_subtree(4)</code>, which highlights the four subtrees obtained by cutting the tree into four groups without manually calling <code>cutree()</code> or <code>MRCA()</code>.</p>
-<p>The same interface applies to objects that wrap or inherit from an <code>hclust</code> object. For example, <code>agnes()</code> and <code>diana()</code> from <a href="https://CRAN.R-project.org/package=cluster"><strong>cluster</strong></a> return clustering objects that <code>autoplot()</code> handles directly (Figure <a href="#fig-dendro-cluster" class="quarto-xref">Figure&nbsp;<span>8.7</span></a>).</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cluster)</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">autoplot</span>(<span class="fu">agnes</span>(mtcars)) <span class="sc">+</span> <span class="fu">geom_tiplab</span>(<span class="at">size =</span> <span class="dv">3</span>)</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> <span class="fu">autoplot</span>(<span class="fu">diana</span>(mtcars)) <span class="sc">+</span> <span class="fu">geom_tiplab</span>(<span class="at">size =</span> <span class="dv">3</span>)</span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>aplot<span class="sc">::</span><span class="fu">plot_list</span>(p1, p2, <span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">tag_levels =</span> <span class="st">"A"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div id="fig-dendro-cluster" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="autoplot() for agnes and diana objects">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-dendro-cluster-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="08_ggtree_tree_objects_files/figure-html/fig-dendro-cluster-1.png" class="img-fluid figure-img" style="width:100.0%" data-fig-scap="autoplot() for agnes and diana objects">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dendro-cluster-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.7: <strong>Clustering objects from the cluster package.</strong> <code>autoplot()</code> draws an <code>agnes</code> (A) and a <code>diana</code> (B) object with the same interface as <code>hclust</code>.
-</figcaption>
-</figure>
-</div>
-</div>
-</div>
-<p><code>autoplot()</code> also handles <code>pvclust</code> objects, on which it annotates the AU and BP p-values when <code>label_edge = TRUE</code> and can highlight clusters whose AU p-value passes the threshold when <code>pvrect = TRUE</code> (default <code>alpha = 0.95</code>). Other supported wrappers include <code>bclust</code>, <code>hdbscan</code>, <code>hkmeans</code>, <code>dendro</code>, <code>linkage</code>, <code>ClusterExperiment</code>, <code>genoMatriXeR</code> and <code>multiLocalZScore</code> (Table <a href="#tbl-dendro-objects" class="quarto-xref">Table&nbsp;<span>8.2</span></a>). In addition, <code>plot_wgcna()</code> draws the gene dendrogram and module colors of a <code>WGCNA::blockwiseModules()</code> result with a <code>gheatmap()</code> strip.</p>
-</section>
-<section id="cutting-and-highlighting-subtrees" class="level3" data-number="8.3.3">
-<h3 data-number="8.3.3" class="anchored" data-anchor-id="cutting-and-highlighting-subtrees"><span class="header-section-number">8.3.3</span> Cutting and highlighting subtrees</h3>
-<p><a href="https://bioconductor.org/packages/ggtreeDendro"><strong>ggtreeDendro</strong></a> provides three layers for working with groups. <code>geom_rect_subtree()</code> highlights selected subtrees as rectangles, <code>geom_line_cutree()</code> draws the line at the height where the tree is cut, and <code>scale_color_subtree()</code> colors branches by subtree. All three accept the same group specification: the number of groups <code>k</code>, the output of <code>cutree()</code>, a <code>kmeans</code> object, or a named vector assigning each tip to a group. Figure <a href="#fig-dendro-layers" class="quarto-xref">Figure&nbsp;<span>8.8</span></a> shows the rectangle and line/colour layers on the same <code>mtcars</code> tree.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">autoplot</span>(hc) <span class="sc">+</span> <span class="fu">geom_rect_subtree</span>(<span class="dv">4</span>)</span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> <span class="fu">autoplot</span>(hc) <span class="sc">+</span> <span class="fu">geom_line_cutree</span>(<span class="dv">4</span>) <span class="sc">+</span></span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_color_subtree</span>(<span class="dv">4</span>) <span class="sc">+</span> <span class="fu">geom_tiplab</span>(<span class="at">size =</span> <span class="fl">2.5</span>)</span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>aplot<span class="sc">::</span><span class="fu">plot_list</span>(p1, p2, <span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">tag_levels =</span> <span class="st">"A"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div id="fig-dendro-layers" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="Subtree layers in ggtreeDendro">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-dendro-layers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="08_ggtree_tree_objects_files/figure-html/fig-dendro-layers-1.png" class="img-fluid figure-img" style="width:100.0%" data-fig-scap="Subtree layers in ggtreeDendro">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dendro-layers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.8: <strong>Cutting a dendrogram into subtrees.</strong> Panel A highlights the four subtrees with <code>geom_rect_subtree(4)</code>. Panel B draws the cut height with <code>geom_line_cutree(4)</code> and colors branches by subtree with <code>scale_color_subtree(4)</code>.
-</figcaption>
-</figure>
-</div>
-</div>
-</div>
-<p>Unlike the manual construction in Figure <a href="#fig-ggtreehclust" class="quarto-xref">Figure&nbsp;<span>8.5</span></a>, no <code>MRCA()</code> or <code>groupClade()</code> call is needed; the helpers derive the clade representatives from the tree itself.</p>
-</section>
-<section id="decision-trees" class="level3" data-number="8.3.4">
-<h3 data-number="8.3.4" class="anchored" data-anchor-id="decision-trees"><span class="header-section-number">8.3.4</span> Decision trees</h3>
-<p>Classification and regression trees fitted by <a href="https://CRAN.R-project.org/package=rpart"><strong>rpart</strong></a> and conditional inference or model trees fitted by <a href="https://CRAN.R-project.org/package=partykit"><strong>partykit</strong></a> are supported by <code>autoplot.rpart()</code> and <code>autoplot.party()</code>. The methods label internal nodes with the split rule and tips with the predicted response and the number of observations (Figure <a href="#fig-dendro-decision" class="quarto-xref">Figure&nbsp;<span>8.9</span></a>).</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(rpart)</span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">rpart</span>(Species <span class="sc">~</span> ., <span class="at">data =</span> iris, <span class="at">control =</span> <span class="fu">rpart.control</span>(<span class="at">cp =</span> <span class="fl">0.2</span>))</span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(partykit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggtree</span>(tax.phy) <span class="sc">+</span> <span class="fu">geom_tiplab</span>() <span class="sc">+</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_nodelab</span>(<span class="at">geom=</span><span class="st">'label'</span>) <span class="sc">+</span> <span class="fu">hexpand</span>(.<span class="dv">05</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
-<pre><code>Loading required package: grid</code></pre>
+<pre><code>Warning in (function (mapping = NULL, data = NULL, ..., stat = "identity", :
+Ignoring unknown parameters: `label.size`</code></pre>
 </div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Loading required package: libcoin</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Loading required package: mvtnorm</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">autoplot</span>(fit)</span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> <span class="fu">autoplot</span>(<span class="fu">as.party</span>(fit))</span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>aplot<span class="sc">::</span><span class="fu">plot_list</span>(p1, p2, <span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">tag_levels =</span> <span class="st">"A"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-dendro-decision" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="autoplot() for rpart and party objects">
+<div id="fig-phylog" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="(ref:phylogscap)">
 <figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-dendro-decision-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="08_ggtree_tree_objects_files/figure-html/fig-dendro-decision-1.png" class="img-fluid figure-img" style="width:100.0%" data-fig-scap="autoplot() for rpart and party objects">
+<div aria-describedby="fig-phylog-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="08_ggtree_tree_objects_files/figure-html/fig-phylog-1.png" class="img-fluid figure-img" style="width:100.0%" data-fig-scap="(ref:phylogscap)">
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dendro-decision-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.9: <strong>Decision trees with ggtreeDendro.</strong> Panel A shows an <code>rpart</code> classification tree of the iris data; panel B shows the same fit converted to a <code>partykit</code> <code>party</code> object with <code>as.party()</code>. Internal nodes carry the split rule and tips carry the predicted species and sample count.
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-phylog-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.2: <strong>Visualizing a <code>phylog</code> tree object.</strong>
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>For <code>rpart</code>, the internal label has the form <code>variable: left | right</code>, for example <code>Petal.Length: &lt; 2.45 | &gt;= 2.45</code>. For <code>partykit</code> trees, multiway splits on factors are expanded with their level names, and the tip prediction is reported as a range for <code>modelparty</code> leaves whose fitted values vary. The plot data of the returned ggtree object keeps the original tree statistics: the <code>rpart</code> method adds <code>rpart_node</code> (the original node id), <code>split</code>, <code>split_label</code>, <code>prediction</code>, <code>n</code> and <code>deviance</code>, while the <code>partykit</code> method adds <code>party_node</code>, <code>split</code>, <code>split_label</code>, <code>prediction</code> and <code>n</code>. Standard ggtree layers can use these columns directly. Figure <a href="#fig-dendro-decision-layers" class="quarto-xref">Figure&nbsp;<span>8.10</span></a> highlights the node that splits <em>versicolor</em> from <em>virginica</em> and colors the tips by their predicted class.</p>
+</section>
+<section id="sec-phyloseq" class="level3" data-number="14.2.3">
+<h3 data-number="14.2.3" class="anchored" data-anchor-id="sec-phyloseq"><span class="header-section-number">14.2.3</span> The phyloseq object</h3>
+<p>The <code>phyloseq</code> class defined in the <a href="https://bioconductor.org/packages/phyloseq"><strong>phyloseq</strong></a> package was designed for storing microbiome data, including a phylogenetic tree, associated sample data, and taxonomy assignment. It can import data from popular pipelines, such as <a href="http://qiime.org/"><strong>QIIME</strong></a> <span class="citation" data-cites="kuczynski_using_2011">(<a href="#ref-kuczynski_using_2011" role="doc-biblioref">Kuczynski et al., 2011</a>)</span>, <a href="http://mothur.org/"><strong>mothur</strong></a> <span class="citation" data-cites="schloss_introducing_2009">(<a href="#ref-schloss_introducing_2009" role="doc-biblioref">Schloss et al., 2009</a>)</span>, <a href="https://bioconductor.org/packages/dada2"><strong>dada2</strong></a> <span class="citation" data-cites="callahan_dada2_2016">(<a href="#ref-callahan_dada2_2016" role="doc-biblioref">Callahan et al., 2016</a>)</span> and <a href="http://pyrotagger.jgi-psf.org/"><strong>PyroTagger</strong></a> <span class="citation" data-cites="kunin_pyrotagger_2010">(<a href="#ref-kunin_pyrotagger_2010" role="doc-biblioref">Kunin &amp; Hugenholtz, 2010</a>)</span>, <em>etc</em>. The <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> supports visualizing the phylogenetic tree stored in the <code>phyloseq</code> object and related data can be used to annotate the tree as demonstrated in Figures <a href="#fig-reproducephyloseq" class="quarto-xref">Figure&nbsp;<span>14.3</span></a> and <a href="#fig-phyloseq" class="quarto-xref">Figure&nbsp;<span>14.4</span></a>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">autoplot</span>(fit)</span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>clade <span class="ot">&lt;-</span> p<span class="sc">$</span>data<span class="sc">$</span>node[<span class="sc">!</span>p<span class="sc">$</span>data<span class="sc">$</span>isTip <span class="sc">&amp;</span></span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">grepl</span>(<span class="st">"Petal.Width"</span>, p<span class="sc">$</span>data<span class="sc">$</span>split_label)]</span>
-<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>p <span class="sc">+</span> <span class="fu">geom_hilight</span>(<span class="at">node =</span> clade, <span class="at">fill =</span> <span class="st">"steelblue"</span>, <span class="at">alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
-<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tippoint</span>(<span class="fu">aes</span>(<span class="at">color =</span> prediction), <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(phyloseq)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(scales)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(GlobalPatterns)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>GP <span class="ot">&lt;-</span> <span class="fu">prune_taxa</span>(<span class="fu">taxa_sums</span>(GlobalPatterns) <span class="sc">&gt;</span> <span class="dv">0</span>, GlobalPatterns)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>GP.chl <span class="ot">&lt;-</span> <span class="fu">subset_taxa</span>(GP, Phylum<span class="sc">==</span><span class="st">"Chlamydiae"</span>)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="fu">ggtree</span>(GP.chl) <span class="sc">+</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_nodelab</span>(<span class="fu">aes</span>(<span class="at">label=</span>label), <span class="at">hjust=</span><span class="sc">-</span>.<span class="dv">05</span>, <span class="at">size=</span><span class="fl">3.5</span>) <span class="sc">+</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x=</span>x<span class="sc">+</span>hjust, <span class="at">color=</span>SampleType, <span class="at">shape=</span>Family,</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>                <span class="at">size=</span>Abundance), <span class="at">na.rm=</span><span class="cn">TRUE</span>) <span class="sc">+</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tiplab</span>(<span class="fu">aes</span>(<span class="at">label=</span>Genus), <span class="at">hjust=</span><span class="sc">-</span>.<span class="dv">35</span>) <span class="sc">+</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_size_continuous</span>(<span class="at">trans=</span><span class="fu">log_trans</span>(<span class="dv">5</span>)) <span class="sc">+</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position=</span><span class="st">"right"</span>) <span class="sc">+</span> <span class="fu">hexpand</span>(.<span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="fig-dendro-decision-layers" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="ggtree layers on a decision tree">
+<div id="fig-reproducephyloseq" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="(ref:reproducephyloseqscap)">
 <figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-dendro-decision-layers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="08_ggtree_tree_objects_files/figure-html/fig-dendro-decision-layers-1.png" class="img-fluid figure-img" style="width:100.0%" data-fig-scap="ggtree layers on a decision tree">
+<div aria-describedby="fig-reproducephyloseq-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="08_ggtree_tree_objects_files/figure-html/fig-reproducephyloseq-1.png" class="img-fluid figure-img" style="width:100.0%" data-fig-scap="(ref:reproducephyloseqscap)">
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dendro-decision-layers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.10: <strong>Annotating a decision tree with ggtree layers.</strong> The internal node labelled <code>Petal.Width: &lt; 1.75 | &gt;= 1.75</code> is highlighted with <code>geom_hilight()</code>, and tips are colored by the <code>prediction</code> column stored in the plot data.
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-reproducephyloseq-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.3: <strong>Visualizing a <code>phyloseq</code> tree object.</strong> This example mimics the output of the <code>plot_tree()</code> function provided in the <code>r Biocpkg("phyloseq")</code> package.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Pass <code>labels = FALSE</code> to <code>autoplot.rpart()</code> or <code>autoplot.party()</code> to suppress the default split-rule and tip-label layers, for example when drawing custom labels. Decision trees default to the <code>"rectangular"</code> layout (other ggtree layouts work too); in rectangular layouts, the right margin is sized from the longest tip label so long predictions are not clipped. The converted tree uses unit edge lengths for the layout, so branch lengths reflect the depth of the tree rather than the split thresholds or the model improvement.</p>
-</section>
-</section>
-<section id="sec-igraph" class="level2" data-number="8.4">
-<h2 data-number="8.4" class="anchored" data-anchor-id="sec-igraph"><span class="header-section-number">8.4</span> ggtree for Tree Graph</h2>
-<p>The tree graph (as an <code>igraph</code> object) can be converted to a <code>phylo</code> object using <code>as.phylo()</code> method provided in the <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> package (Table <a href="#tbl-tree-objects" class="quarto-xref">Table&nbsp;<span>8.1</span></a>). The <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> supports directly visualizing tree graph as demonstrated in Figure <a href="#fig-treeGraph" class="quarto-xref">Figure&nbsp;<span>8.11</span></a>. Note that currently not all <code>igraph</code> objects can be supported by <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a>. Currently, it can only be supported when it is a tree graph.</p>
+<p>Figure <a href="#fig-reproducephyloseq" class="quarto-xref">Figure&nbsp;<span>14.3</span></a> reproduces the output of the <code>phyloseq::plot_tree()</code> function. Users of <a href="https://bioconductor.org/packages/phyloseq"><strong>phyloseq</strong></a> will find <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> useful for visualizing microbiome data and for further annotation since <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> supports high-level annotation using the grammar of graphics and can add tree data layers that are not available in <a href="https://bioconductor.org/packages/phyloseq"><strong>phyloseq</strong></a>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(igraph)</span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>g <span class="ot">&lt;-</span> <span class="fu">graph.tree</span>(<span class="dv">40</span>, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggridges)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(<span class="st">"GlobalPatterns"</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>GP <span class="ot">&lt;-</span> GlobalPatterns</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>GP <span class="ot">&lt;-</span> <span class="fu">prune_taxa</span>(<span class="fu">taxa_sums</span>(GP) <span class="sc">&gt;</span> <span class="dv">600</span>, GP)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="fu">sample_data</span>(GP)<span class="sc">$</span>human <span class="ot">&lt;-</span> <span class="fu">get_variable</span>(GP, <span class="st">"SampleType"</span>) <span class="sc">%in%</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="st">"Feces"</span>, <span class="st">"Skin"</span>)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>mergedGP <span class="ot">&lt;-</span> <span class="fu">merge_samples</span>(GP, <span class="st">"SampleType"</span>)</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>mergedGP <span class="ot">&lt;-</span> <span class="fu">rarefy_even_depth</span>(mergedGP,<span class="at">rngseed=</span><span class="dv">394582</span>)</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>mergedGP <span class="ot">&lt;-</span> <span class="fu">tax_glom</span>(mergedGP,<span class="st">"Order"</span>)</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>melt_simple <span class="ot">&lt;-</span> <span class="fu">psmelt</span>(mergedGP) <span class="sc">%&gt;%</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Abundance <span class="sc">&lt;</span> <span class="dv">120</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(OTU, <span class="at">val=</span>Abundance)</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="fu">ggtree</span>(mergedGP) <span class="sc">+</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tippoint</span>(<span class="fu">aes</span>(<span class="at">color=</span>Phylum), <span class="at">size=</span><span class="fl">1.5</span>) <span class="sc">+</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_facet</span>(<span class="at">mapping =</span> <span class="fu">aes</span>(<span class="at">x=</span>val,<span class="at">group=</span>label,</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>                           <span class="at">fill=</span>Phylum),</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>            <span class="at">data =</span> melt_simple,</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>            <span class="at">geom =</span> geom_density_ridges,</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>            <span class="at">panel=</span><span class="st">"Abundance"</span>,</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>            <span class="at">color=</span><span class="st">'grey80'</span>, <span class="at">lwd=</span>.<span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">guides</span>(<span class="at">color =</span> <span class="fu">guide_legend</span>(<span class="at">ncol=</span><span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-phyloseq" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="(ref:phyloseqscap)">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-phyloseq-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="08_ggtree_tree_objects_files/figure-html/fig-phyloseq-1.png" class="img-fluid figure-img" style="width:100.0%" data-fig-scap="(ref:phyloseqscap)">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-phyloseq-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.4: <strong>Phylogenetic tree with OTU abundance densities.</strong> Tips were colored by Phylum, and the corresponding abundances across different samples were visualized as density ridgelines and sorted according to the tree structure.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>This example uses microbiome data provided in the <a href="https://bioconductor.org/packages/phyloseq"><strong>phyloseq</strong></a> package and density ridgeline is employed to visualize species abundance data. The <code>geom_facet()</code> layer automatically re-arranges the abundance data according to the tree structure, visualizes the data using the specified <code>geom</code> function, <em>i.e.</em>, <code>geom_density_ridges()</code>, and aligns the density curves with the tree as demonstrated in Figure <a href="#fig-phyloseq" class="quarto-xref">Figure&nbsp;<span>14.4</span></a>. Note that data stored in the <code>phyloseq</code> object is visible to <code>ggtree()</code> and can be used directly in tree visualization (<code>Phylum</code> was used to color tips and density ridgelines in this example). The source code of this example was firstly published in the supplemental file of <span class="citation" data-cites="yu_two_2018">(<a href="#ref-yu_two_2018" role="doc-biblioref">Yu et al., 2018</a>)</span>.</p>
+</section>
+<section id="sec-obkdata" class="level3" data-number="14.2.4">
+<h3 data-number="14.2.4" class="anchored" data-anchor-id="sec-obkdata"><span class="header-section-number">14.2.4</span> The obkData object</h3>
+<p>The <code>okbData</code> is defined in the <a href="https://CRAN.R-project.org/package=OutbreakTools"><strong>OutbreakTools</strong></a> package to store incidence-based outbreak data, including meta data of sampling and information of infected individuals such as age and onset of symptoms. The <code>ggtree</code> supports the <code>obkData</code> object and the information can be used to annotate the tree as shown in the following example.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: outbreaktools</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig.width: 6.3</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig.height: 7</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig.cap: "(ref:outbreaktoolscap)"</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig.scap: "(ref:outbreaktoolsscap)"</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: FALSE</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="co">#| out.extra: ''</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: FALSE</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(OutbreakTools)</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(FluH1N1pdm2009)</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="fu">attach</span>(FluH1N1pdm2009)</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">new</span>(<span class="st">"obkData"</span>,</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>         <span class="at">individuals =</span> individuals,</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>         <span class="at">dna =</span> dna,</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>         <span class="at">dna.individualID =</span> samples<span class="sc">$</span>individualID,</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>         <span class="at">dna.date =</span> samples<span class="sc">$</span>date,</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>         <span class="at">trees =</span> FluH1N1pdm2009<span class="sc">$</span>trees)</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a><span class="fu">ggtree</span>(x, <span class="at">mrsd=</span><span class="st">"2009-09-30"</span>, <span class="at">as.Date=</span><span class="cn">TRUE</span>, <span class="at">right=</span><span class="cn">TRUE</span>) <span class="sc">+</span></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tippoint</span>(<span class="fu">aes</span>(<span class="at">color=</span>location), <span class="at">size=</span><span class="dv">3</span>, <span class="at">alpha=</span>.<span class="dv">75</span>) <span class="sc">+</span></span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_color_brewer</span>(<span class="st">"location"</span>, <span class="at">palette=</span><span class="st">"Spectral"</span>) <span class="sc">+</span></span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_tree2</span>(<span class="at">legend.position=</span><span class="st">'right'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="sec-igraph" class="level2" data-number="14.3">
+<h2 data-number="14.3" class="anchored" data-anchor-id="sec-igraph"><span class="header-section-number">14.3</span> ggtree for Tree Graph</h2>
+<p>The tree graph (as an <code>igraph</code> object) can be converted to a <code>phylo</code> object using <code>as.phylo()</code> method provided in the <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> package (Table <a href="#tbl-tree-objects" class="quarto-xref">Table&nbsp;<span>14.1</span></a>). The <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> supports directly visualizing tree graph as demonstrated in Figure <a href="#fig-treeGraph" class="quarto-xref">Figure&nbsp;<span>14.5</span></a>. Note that currently not all <code>igraph</code> objects can be supported by <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a>. Currently, it can only be supported when it is a tree graph.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(igraph)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>g <span class="ot">&lt;-</span> <span class="fu">graph.tree</span>(<span class="dv">40</span>, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Warning: `graph.tree()` was deprecated in igraph 2.1.0.
 ℹ Please use `make_tree()` instead.</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>arrow_size <span class="ot">&lt;-</span> <span class="fu">unit</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">3</span>), <span class="at">times =</span> <span class="fu">c</span>(<span class="dv">27</span>, <span class="dv">13</span>)), <span class="st">"mm"</span>)</span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggtree</span>(g, <span class="at">layout=</span><span class="st">'slanted'</span>, <span class="at">arrow =</span> <span class="fu">arrow</span>(<span class="at">length=</span>arrow_size)) <span class="sc">+</span> </span>
-<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size=</span><span class="dv">5</span>, <span class="at">color=</span><span class="st">'steelblue'</span>, <span class="at">alpha=</span>.<span class="dv">6</span>) <span class="sc">+</span> </span>
-<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tiplab</span>(<span class="at">hjust=</span>.<span class="dv">5</span>,<span class="at">vjust=</span><span class="dv">2</span>) <span class="sc">+</span> <span class="fu">layout_dendrogram</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>arrow_size <span class="ot">&lt;-</span> <span class="fu">unit</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">3</span>), <span class="at">times =</span> <span class="fu">c</span>(<span class="dv">27</span>, <span class="dv">13</span>)), <span class="st">"mm"</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggtree</span>(g, <span class="at">layout=</span><span class="st">'slanted'</span>, <span class="at">arrow =</span> <span class="fu">arrow</span>(<span class="at">length=</span>arrow_size)) <span class="sc">+</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size=</span><span class="dv">5</span>, <span class="at">color=</span><span class="st">'steelblue'</span>, <span class="at">alpha=</span>.<span class="dv">6</span>) <span class="sc">+</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tiplab</span>(<span class="at">hjust=</span>.<span class="dv">5</span>,<span class="at">vjust=</span><span class="dv">2</span>) <span class="sc">+</span> <span class="fu">layout_dendrogram</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Warning: Computation failed in `stat_tree()`.
 Caused by error in `dplyr::filter()`:
@@ -1077,36 +812,139 @@ Caused by error:
 <img src="08_ggtree_tree_objects_files/figure-html/fig-treeGraph-1.png" class="img-fluid figure-img" style="width:100.0%" data-fig-scap="(ref:treeGraphscap)">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-treeGraph-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.11: <strong>Visualizing a tree graph.</strong> The lines with arrows indicate the relationship between the parent node and the child node. All nodes were indicated by steelblue circle points.
+Figure&nbsp;14.5: <strong>Visualizing a tree graph.</strong> The lines with arrows indicate the relationship between the parent node and the child node. All nodes were indicated by steelblue circle points.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 </section>
-<section id="sec-other-structures" class="level2" data-number="8.5">
-<h2 data-number="8.5" class="anchored" data-anchor-id="sec-other-structures"><span class="header-section-number">8.5</span> Other Tree-like Structures</h2>
-<p>The <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> package can be used to visualize any data in a hierarchical structure. Here, we use the GNI (Gross National Income) numbers in 2014 as an example. After preparing an edge list, that is a matrix or data frame that contains two columns indicating the relationship of parent and child nodes, we can use the <code>as.phylo()</code> method provided by the <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> package to convert the edge list to a <code>phylo</code> object. Then it can be visualized using <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> with associated data. In this example, the population was used to scale the size of circle points for each country (Figure <a href="#fig-gni2014" class="quarto-xref">Figure&nbsp;<span>8.12</span></a>).</p>
+<section id="sec-phylogenetic-networks" class="level2" data-number="14.4">
+<h2 data-number="14.4" class="anchored" data-anchor-id="sec-phylogenetic-networks"><span class="header-section-number">14.4</span> Visualizing Phylogenetic Networks</h2>
+<p>Phylogenetic networks extend trees to represent reticulate evolutionary events such as hybridization, introgression and horizontal gene transfer. The <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> package suite now supports both <strong>explicit</strong> networks (rooted, directed networks with reticulation/hybrid nodes) and <strong>split</strong> or implicit networks (unrooted networks that summarize conflicting splits), from data input and manipulation to layout and visualization.</p>
+<section id="sec-network-data" class="level3" data-number="14.4.1">
+<h3 data-number="14.4.1" class="anchored" data-anchor-id="sec-network-data"><span class="header-section-number">14.4.1</span> Network data model</h3>
+<p>The <a href="https://CRAN.R-project.org/package=tidytree"><strong>tidytree</strong></a> package provides <code>tidynetwork()</code> to represent a network as a node table and an edge table. An explicit network has <code>type = "explicit"</code>; its edges are classified as <code>tree</code>, <code>hybrid_major</code> or <code>hybrid_minor</code>, and a hybrid node can carry inheritance probabilities in <code>gamma</code>. A split network has <code>type = "split"</code>, unrooted and undirected edges (<code>edge_type = "split"</code>), and a <code>split_id</code> column linking edges to the split system stored in <code>$splits</code>.</p>
+<p>Extended Newick (eNewick) strings can be read with <code>read_enewick()</code> and written with <code>write_enewick()</code> from <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a>. Hybrid nodes are encoded by repeated <code>#H</code> labels, and inheritance probabilities can be supplied as edge annotations (<code>[&amp;gamma=...]</code>). Plain Newick trees are read as networks with no hybrid nodes. <code>as.tidynetwork()</code> converts <code>ape::evonet</code> and <code>phangorn::networx</code> objects into <code>tidynetwork</code> objects, and <code>as.evonet()</code> and <code>as.networx()</code> convert them back.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(treeio)</span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggtree)</span>
-<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(<span class="st">"GNI2014"</span>, <span class="at">package=</span><span class="st">"treemap"</span>)</span>
-<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> GNI2014[, <span class="fu">c</span>(<span class="dv">3</span>,<span class="dv">1</span>)]</span>
-<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>n[,<span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="fu">as.character</span>(n[,<span class="dv">1</span>])</span>
-<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>n[,<span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="fu">gsub</span>(<span class="st">"</span><span class="sc">\\</span><span class="st">s</span><span class="sc">\\</span><span class="st">(.*</span><span class="sc">\\</span><span class="st">)"</span>, <span class="st">""</span>, n[,<span class="dv">1</span>])</span>
-<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>w <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="st">"World"</span>, <span class="fu">as.character</span>(<span class="fu">unique</span>(n[,<span class="dv">1</span>])))</span>
-<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(w) <span class="ot">&lt;-</span> <span class="fu">colnames</span>(n)</span>
-<span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1"></a>edgelist <span class="ot">&lt;-</span> <span class="fu">rbind</span>(n, w)</span>
-<span id="cb31-14"><a href="#cb31-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-15"><a href="#cb31-15" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">as.phylo</span>(edgelist)</span>
-<span id="cb31-16"><a href="#cb31-16" aria-hidden="true" tabindex="-1"></a><span class="fu">ggtree</span>(y, <span class="at">layout=</span><span class="st">'circular'</span>) <span class="sc">%&lt;+%</span> GNI2014 <span class="sc">+</span> </span>
-<span id="cb31-17"><a href="#cb31-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">color=</span>continent) <span class="sc">+</span> <span class="fu">geom_tippoint</span>(<span class="fu">aes</span>(<span class="at">size=</span>population), <span class="at">alpha=</span>.<span class="dv">6</span>) <span class="sc">+</span> </span>
-<span id="cb31-18"><a href="#cb31-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tiplab</span>(<span class="fu">aes</span>(<span class="at">label=</span>country), <span class="at">offset=</span>.<span class="dv">05</span>, <span class="at">size=</span><span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb31-19"><a href="#cb31-19" aria-hidden="true" tabindex="-1"></a>    <span class="fu">xlim</span>(<span class="cn">NA</span>, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>enewick <span class="ot">&lt;-</span> <span class="fu">paste0</span>(</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"(((t2:0.6,t6:0.1)#H1:0.7[&amp;gamma=0.7],t5:0.9):0.4,"</span>,</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"(t3:0.3,(t1:0.8,t4:0.5):0.4):0.3,"</span>,</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"#H1:0.5[&amp;gamma=0.3]);"</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>net <span class="ot">&lt;-</span> <span class="fu">read_enewick</span>(<span class="at">text =</span> enewick)</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>net</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>tidynetwork (explicit)
+  nodes: 11 (tips: 6, hybrid: 1)
+  edges: 11
+  rooted: TRUE, directed: TRUE</code></pre>
+</div>
+</div>
+</section>
+<section id="sec-network-layout" class="level3" data-number="14.4.2">
+<h3 data-number="14.4.2" class="anchored" data-anchor-id="sec-network-layout"><span class="header-section-number">14.4.2</span> Network layout and visualization</h3>
+<p>Coordinates for a <code>tidynetwork</code> are computed by <code>treelayout::network_layout()</code>, which is called by <code>ggnetwork()</code> in <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a>. For explicit networks, the <code>tree</code> and <code>hybrid_major</code> edges form the backbone, and the layout can be <code>"rectangular"</code> (default) or <code>"slanted"</code>; <code>branch.length = "none"</code> draws a cladogram. Hybrid-minor edges are drawn by <code>geom_hybrid_edge()</code> and can be restyled with standard ggplot2 aesthetics. In the slanted layout both backbone and hybrid connections are drawn as straight segments.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>p_rect <span class="ot">&lt;-</span> <span class="fu">ggnetwork</span>(net) <span class="sc">+</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tiplab</span>(<span class="at">size =</span> <span class="fl">3.5</span>) <span class="sc">+</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tippoint</span>(<span class="at">size =</span> <span class="dv">2</span>, <span class="at">colour =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hybrid_edge</span>(<span class="at">colour =</span> <span class="st">"firebrick"</span>, <span class="at">curvature =</span> <span class="fl">0.2</span>)</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>p_slanted <span class="ot">&lt;-</span> <span class="fu">ggnetwork</span>(net, <span class="at">layout =</span> <span class="st">"slanted"</span>) <span class="sc">+</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tiplab</span>(<span class="at">size =</span> <span class="fl">3.5</span>) <span class="sc">+</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tippoint</span>(<span class="at">size =</span> <span class="dv">2</span>, <span class="at">colour =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hybrid_edge</span>(<span class="at">colour =</span> <span class="st">"firebrick"</span>, <span class="at">curvature =</span> <span class="dv">0</span>)</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>p_rect</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>p_slanted</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="fig-phylonetwork-explicit" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-phylonetwork-explicit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-phylonetwork-explicit" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-phylonetwork-explicit-1" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-phylonetwork-explicit-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="08_ggtree_tree_objects_files/figure-html/fig-phylonetwork-explicit-1.png" class="img-fluid figure-img" data-ref-parent="fig-phylonetwork-explicit" width="864">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-phylonetwork-explicit-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) Rectangular layout
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-phylonetwork-explicit" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-phylonetwork-explicit-2" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-phylonetwork-explicit-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="08_ggtree_tree_objects_files/figure-html/fig-phylonetwork-explicit-2.png" class="img-fluid figure-img" data-ref-parent="fig-phylonetwork-explicit" width="864">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-phylonetwork-explicit-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b) Slanted layout
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-phylonetwork-explicit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.6: <strong>Visualizing explicit phylogenetic networks.</strong> A reticulation is represented by the red hybrid-minor edge. Left: rectangular layout (default). Right: slanted layout, where connections are drawn as straight segments.
+</figcaption>
+</figure>
+</div>
+<p>For split networks, <code>network_layout()</code> uses an equal-angle algorithm and <code>ggnetwork()</code> draws all edges with <code>geom_split_edge()</code> in a fixed aspect ratio (<code>coord_fixed()</code>). In the example below, a neighbor-net is reconstructed from a distance matrix with <code>phangorn::neighborNet()</code> <span class="citation" data-cites="schliep_phangorn_2011">(<a href="#ref-schliep_phangorn_2011" role="doc-biblioref">Schliep, 2011</a>)</span>, converted to a <code>tidynetwork</code> and plotted; the boxes correspond to incompatible splits. Tip labels are automatically oriented outward by <code>geom_tiplab()</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">7</span>)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">8</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">matrix</span>(stats<span class="sc">::</span><span class="fu">runif</span>(n <span class="sc">*</span> n), n, n)</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> (m <span class="sc">+</span> <span class="fu">t</span>(m)) <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="fu">diag</span>(m) <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="fu">dimnames</span>(m) <span class="ot">&lt;-</span> <span class="fu">list</span>(LETTERS[<span class="dv">1</span><span class="sc">:</span>n], LETTERS[<span class="dv">1</span><span class="sc">:</span>n])</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>netw <span class="ot">&lt;-</span> phangorn<span class="sc">::</span><span class="fu">neighborNet</span>(stats<span class="sc">::</span><span class="fu">as.dist</span>(m))</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>split_net <span class="ot">&lt;-</span> <span class="fu">as.tidynetwork</span>(netw)</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a><span class="fu">ggnetwork</span>(split_net) <span class="sc">+</span></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_split_edge</span>(<span class="at">colour =</span> <span class="st">"steelblue"</span>, <span class="at">linewidth =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tiplab</span>(<span class="at">size =</span> <span class="fl">3.5</span>) <span class="sc">+</span></span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tippoint</span>(<span class="at">size =</span> <span class="dv">2</span>, <span class="at">colour =</span> <span class="st">"firebrick"</span>) <span class="sc">+</span></span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggexpand</span>(.<span class="dv">1</span>) <span class="sc">+</span> <span class="fu">ggexpand</span>(.<span class="dv">1</span>, <span class="at">direction =</span> <span class="sc">-</span><span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-phylonetworx" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="Visualizing a split network">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-phylonetworx-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="08_ggtree_tree_objects_files/figure-html/fig-phylonetworx-1.png" class="img-fluid figure-img" data-fig-scap="Visualizing a split network" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-phylonetworx-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.7: <strong>Visualizing a split network.</strong> A neighbor-net with incompatible splits shown as boxes, drawn with the equal-angle layout. The panel is expanded with <code>ggexpand()</code> to make room for tip labels.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Both explicit and split networks return <code>ggplot</code> objects (class <code>"ggnetwork"</code>) that can be combined with existing <code>ggtree</code> annotation layers such as <code>geom_tiplab()</code> and <code>geom_tippoint()</code>.</p>
+</section>
+</section>
+<section id="sec-other-structures" class="level2" data-number="14.5">
+<h2 data-number="14.5" class="anchored" data-anchor-id="sec-other-structures"><span class="header-section-number">14.5</span> Other Tree-like Structures</h2>
+<p>The <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> package can be used to visualize any data in a hierarchical structure. Here, we use the GNI (Gross National Income) numbers in 2014 as an example. After preparing an edge list, that is a matrix or data frame that contains two columns indicating the relationship of parent and child nodes, we can use the <code>as.phylo()</code> method provided by the <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> package to convert the edge list to a <code>phylo</code> object. Then it can be visualized using <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> with associated data. In this example, the population was used to scale the size of circle points for each country (Figure <a href="#fig-gni2014" class="quarto-xref">Figure&nbsp;<span>14.8</span></a>).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(treeio)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggtree)</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(<span class="st">"GNI2014"</span>, <span class="at">package=</span><span class="st">"treemap"</span>)</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> GNI2014[, <span class="fu">c</span>(<span class="dv">3</span>,<span class="dv">1</span>)]</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>n[,<span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="fu">as.character</span>(n[,<span class="dv">1</span>])</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>n[,<span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="fu">gsub</span>(<span class="st">"</span><span class="sc">\\</span><span class="st">s</span><span class="sc">\\</span><span class="st">(.*</span><span class="sc">\\</span><span class="st">)"</span>, <span class="st">""</span>, n[,<span class="dv">1</span>])</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>w <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="st">"World"</span>, <span class="fu">as.character</span>(<span class="fu">unique</span>(n[,<span class="dv">1</span>])))</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(w) <span class="ot">&lt;-</span> <span class="fu">colnames</span>(n)</span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>edgelist <span class="ot">&lt;-</span> <span class="fu">rbind</span>(n, w)</span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">as.phylo</span>(edgelist)</span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a><span class="fu">ggtree</span>(y, <span class="at">layout=</span><span class="st">'circular'</span>) <span class="sc">%&lt;+%</span> GNI2014 <span class="sc">+</span></span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">color=</span>continent) <span class="sc">+</span> <span class="fu">geom_tippoint</span>(<span class="fu">aes</span>(<span class="at">size=</span>population), <span class="at">alpha=</span>.<span class="dv">6</span>) <span class="sc">+</span></span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_tiplab</span>(<span class="fu">aes</span>(<span class="at">label=</span>country), <span class="at">offset=</span>.<span class="dv">05</span>, <span class="at">size=</span><span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a>    <span class="fu">xlim</span>(<span class="cn">NA</span>, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-gni2014" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-scap="(ref:gni2014scap)">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1114,16 +952,16 @@ Figure&nbsp;8.11: <strong>Visualizing a tree graph.</strong> The lines with arro
 <img src="08_ggtree_tree_objects_files/figure-html/fig-gni2014-1.png" class="img-fluid figure-img" style="width:100.0%" data-fig-scap="(ref:gni2014scap)">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gni2014-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.12: <strong>Visualizing data in any hierarchical structure.</strong> Hierarchical data represented as nodes connected by edges can be converted to a <code>phylo</code> object and visualized by <code>r Biocpkg("ggtree")</code> to explore their relationships or other properties that are associated with the relationships.
+Figure&nbsp;14.8: <strong>Visualizing data in any hierarchical structure.</strong> Hierarchical data represented as nodes connected by edges can be converted to a <code>phylo</code> object and visualized by <code>r Biocpkg("ggtree")</code> to explore their relationships or other properties that are associated with the relationships.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 </section>
-<section id="sec-summary9" class="level2" data-number="8.6">
-<h2 data-number="8.6" class="anchored" data-anchor-id="sec-summary9"><span class="header-section-number">8.6</span> Summary</h2>
-<p>The <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> supports various tree objects defined in the R language and extension packages, which makes it very easy to integrate <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> into existing pipelines. Moreover, <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> allows external data integration and exploration of these data on the tree, which will greatly promote the data visualization and result in interpretation in the downstream analysis of existing pipelines. For clustering dendrograms and decision trees, <a href="https://bioconductor.org/packages/ggtreeDendro"><strong>ggtreeDendro</strong></a> adds a uniform <code>autoplot()</code> interface and dedicated subtree layers on top of that support. Most importantly, the support for converting edge list to a tree object enables more tree-like structures to be incorporated into the framework of <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> and <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a>. This will enable more tree-like structures and related heterogeneous data in different disciplines to be integrated and visualized through <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> and <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a>, which facilitates integrated analysis and comparative analysis to discover more systematic patterns and insights.</p>
+<section id="sec-summary9" class="level2" data-number="14.6">
+<h2 data-number="14.6" class="anchored" data-anchor-id="sec-summary9"><span class="header-section-number">14.6</span> Summary</h2>
+<p>The <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> supports various tree objects defined in the R language and extension packages, which makes it very easy to integrate <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> into existing pipelines. Moreover, <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a> allows external data integration and exploration of these data on the tree, which will greatly promote the data visualization and result in interpretation in the downstream analysis of existing pipelines. For clustering dendrograms and decision trees, <a href="https://bioconductor.org/packages/ggtreeDendro"><strong>ggtreeDendro</strong></a> adds a uniform <code>autoplot()</code> interface and dedicated subtree layers on top of that support; see the chapter <a href="14a_ggtreeDendro.html">Dendrograms and Decision Trees</a>. Most importantly, the support for converting edge list to a tree object enables more tree-like structures to be incorporated into the framework of <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> and <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a>. This will enable more tree-like structures and related heterogeneous data in different disciplines to be integrated and visualized through <a href="https://bioconductor.org/packages/treeio"><strong>treeio</strong></a> and <a href="https://bioconductor.org/packages/ggtree"><strong>ggtree</strong></a>, which facilitates integrated analysis and comparative analysis to discover more systematic patterns and insights.</p>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
@@ -1136,14 +974,14 @@ Kuczynski, J., Stombaugh, J., Walters, W. A., González, A., Caporaso, J. G., &a
 <div id="ref-kunin_pyrotagger_2010" class="csl-entry" role="listitem">
 Kunin, V., &amp; Hugenholtz, P. (2010). <span>PyroTagger</span> : <span>A</span> fast , accurate pipeline for analysis of <span class="nocase">rRNA</span> amplicon pyrosequence data. <em>The Open Journal</em>, 1–8. <a href="http://www.theopenjournal.org/toj_articles/1">http://www.theopenjournal.org/toj_articles/1</a>
 </div>
+<div id="ref-schliep_phangorn_2011" class="csl-entry" role="listitem">
+Schliep, K. P. (2011). Phangorn: Phylogenetic analysis in <span>R</span>. <em>Bioinformatics</em>, <em>27</em>(4), 592–593. <a href="https://doi.org/10.1093/bioinformatics/btq706">https://doi.org/10.1093/bioinformatics/btq706</a>
+</div>
 <div id="ref-schloss_introducing_2009" class="csl-entry" role="listitem">
 Schloss, P. D., Westcott, S. L., Ryabin, T., Hall, J. R., Hartmann, M., Hollister, E. B., Lesniewski, R. A., Oakley, B. B., Parks, D. H., Robinson, C. J., Sahl, J. W., Stres, B., Thallinger, G. G., Van Horn, D. J., &amp; Weber, C. F. (2009). Introducing mothur: Open-source, platform-independent, community-supported software for describing and comparing microbial communities. <em>Applied and Environmental Microbiology</em>, <em>75</em>(23), 7537–7541. <a href="https://doi.org/10.1128/AEM.01541-09">https://doi.org/10.1128/AEM.01541-09</a>
 </div>
 <div id="ref-wang_treeio_2020" class="csl-entry" role="listitem">
 Wang, L.-G., Lam, T. T.-Y., Xu, S., Dai, Z., Zhou, L., Feng, T., Guo, P., Dunn, C. W., Jones, B. R., Bradley, T., Zhu, H., Guan, Y., Jiang, Y., &amp; Yu, G. (2020). Treeio: An r package for phylogenetic tree input and output with richly annotated and associated data. <em>Molecular Biology and Evolution</em>, <em>37</em>(2), 599–603. <a href="https://doi.org/10.1093/molbev/msz240">https://doi.org/10.1093/molbev/msz240</a>
-</div>
-<div id="ref-yu_cp_2020" class="csl-entry" role="listitem">
-Yu, G. (2020). Using ggtree to visualize data on tree-like structures. <em>Current Protocols in Bioinformatics</em>, <em>69</em>(1), e96. <a href="https://doi.org/10.1002/cpbi.96">https://doi.org/10.1002/cpbi.96</a>
 </div>
 <div id="ref-yu_two_2018" class="csl-entry" role="listitem">
 Yu, G., Lam, T. T.-Y., Zhu, H., &amp; Guan, Y. (2018). Two methods for mapping and visualizing associated data on phylogeny using ggtree. <em>Molecular Biology and Evolution</em>, <em>35</em>(12), 3041–3043. <a href="https://doi.org/10.1093/molbev/msy194">https://doi.org/10.1093/molbev/msy194</a>
@@ -1633,13 +1471,13 @@ Yu, G., Smith, D. K., Zhu, H., Guan, Y., &amp; Lam, T. T.-Y. (2017). Ggtree: An 
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="./07_ggtree_aesthetics.html" class="pagination-link" aria-label="Tree Aesthetics: Color, Scale, and Theme">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Tree Aesthetics: Color, Scale, and Theme</span></span>
+      <a href="./13_interactive_ggtree.html" class="pagination-link" aria-label="Interactive `ggtree`">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Interactive <code>ggtree</code></span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./09_ggtree_annotation.html" class="pagination-link" aria-label="Tree Annotation">
-        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Tree Annotation</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./14_ggtree_exts.html" class="pagination-link" aria-label="ggtreeExtra for Presenting Data on a Circular Layout">
+        <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">ggtreeExtra for Presenting Data on a Circular Layout</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
